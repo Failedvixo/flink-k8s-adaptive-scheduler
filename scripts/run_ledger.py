@@ -12,6 +12,9 @@ This samples independently of any monitor, identically for every arm, from start
              vertices; restarts reset the counter, and are bridged by adding the last value seen)
   offered    cumulative records the profile asked for (RATE x the DIST multiplier, integrated)
   latency    per-record p50 and p99 at the sinks (the slowest sink subtask), as the gauges report
+  sink_cum   cumulative records the SINKS received (read-records; restarts bridged by adding the
+             last value seen). A VALIDITY CONTROL, not a metric (2026-10-22): the Q8 join emitted
+             nothing from minute 2 on for a month (2026-09-18) while delivery and latency looked fine
 
 The run's throughput is delivered / offered over the whole run; its latency is the time-weighted
 distribution of the samples. Bridging a restart misses what the sources emitted between the last
@@ -41,13 +44,15 @@ def snapshot(base, with_latency=True):
     if not d:
         return None
     sources, sinks = ac.graph_roles(d)
-    records = 0.0
+    records = sink_records = 0.0
     for v in d.get("vertices", []):
-        if v["id"] in sources:
-            try:
+        try:
+            if v["id"] in sources:
                 records += float((v.get("metrics") or {}).get("write-records") or 0)
-            except (TypeError, ValueError):
-                pass
+            if v["id"] in sinks:
+                sink_records += float((v.get("metrics") or {}).get("read-records") or 0)
+        except (TypeError, ValueError):
+            pass
     started = max((v.get("start-time", 0) for v in d.get("vertices", [])), default=0)
     p50 = p99 = bp = None
     if with_latency:
@@ -71,7 +76,7 @@ def snapshot(base, with_latency=True):
             if g.get("latencySamples", 0) > 0 and g.get("latencyP50Ms", -1) >= 0:
                 p50 = max(p50 or 0.0, g["latencyP50Ms"])
                 p99 = max(p99 or 0.0, g.get("latencyP99Ms", g["latencyP50Ms"]))
-    return {"records": records, "started": started, "p50": p50, "p99": p99, "bp": bp,
+    return {"records": records, "sink_records": sink_records, "started": started, "p50": p50, "p99": p99, "bp": bp,
             "running": all(v.get("status") == "RUNNING" for v in d.get("vertices", []))}
 
 
@@ -105,11 +110,12 @@ def main():
     bridge, last_records, last_started, restarts = 0.0, None, None, 0
     last_change_t, recent_rate = None, 0.0
     stalled = 0.0
+    sink_bridge, last_sink = 0.0, 0.0
     rows = []
     with open(args.out, "w", newline="") as handle:
         w = csv.writer(handle)
         w.writerow(["t", "elapsed_s", "offered_rate", "offered_cum", "delivered_cum", "p50_ms",
-                    "p99_ms", "running", "restarts", "bp_ms"])
+                    "p99_ms", "running", "restarts", "bp_ms", "sink_cum"])
         while time.time() - t0 < args.duration and not stop:
             time.sleep(max(0.0, args.interval - (time.time() - prev_t)))
             now = time.time()
@@ -120,7 +126,8 @@ def main():
             s = snapshot(base, with_latency=(tick % args.latency_every == 0))
             if s is None:
                 w.writerow([round(now, 1), round(now - t0, 1), round(rate_now), round(offered),
-                            round(bridge + (last_records or 0)), "", "", False, restarts, ""])
+                            round(bridge + (last_records or 0)), "", "", False, restarts, "",
+                            round(sink_bridge + last_sink)])
                 stalled += args.interval
                 continue
             if last_started is not None and (s["started"] != last_started or
@@ -133,6 +140,7 @@ def main():
                 restart_t = s["started"] / 1000.0 if s["started"] else now
                 gap = max(0.0, min(restart_t, now) - (last_change_t or restart_t))
                 bridge += (last_records or 0.0) + recent_rate * min(gap, 3 * args.interval)
+                sink_bridge += last_sink
                 restarts += 1
                 last_records, last_change_t = s["records"], now
             elif last_records is not None and s["records"] != last_records:
@@ -142,14 +150,15 @@ def main():
             elif last_change_t is None:
                 last_change_t = now
             delivered = bridge + s["records"]
-            last_records, last_started = s["records"], s["started"]
+            last_records, last_started, last_sink = s["records"], s["started"], s["sink_records"]
             if not s["running"]:
                 stalled += args.interval
-            rows.append((now - t0, rate_now, s["p50"], s["p99"]))
+            rows.append((now - t0, rate_now, s["p50"], s["p99"], sink_bridge + last_sink))
             w.writerow([round(now, 1), round(now - t0, 1), round(rate_now), round(offered),
                         round(delivered), s["p50"] if s["p50"] is not None else "",
                         s["p99"] if s["p99"] is not None else "", s["running"], restarts,
-                        round(s["bp"], 1) if s.get("bp") is not None else ""])
+                        round(s["bp"], 1) if s.get("bp") is not None else "",
+                        round(sink_bridge + last_sink)])
             handle.flush()
 
     # The last counter value is up to one refresh (~10 s) old: add what the sources emitted since,
@@ -157,8 +166,8 @@ def main():
     total_delivered = bridge + (last_records or 0.0)
     if last_change_t is not None:
         total_delivered += recent_rate * min(max(0.0, time.time() - last_change_t), 15.0)
-    p50s = [p for _t, _r, p, _q in rows if p is not None]
-    p99s = [q for _t, _r, _p, q in rows if q is not None]
+    p50s = [p for _t, _r, p, _q, _s in rows if p is not None]
+    p99s = [q for _t, _r, _p, q, _s in rows if q is not None]
     print(f"registro de la corrida: {args.out}")
     print(f"  entregado / pedido en toda la corrida: {total_delivered:,.0f} / {offered:,.0f} = "
           f"{total_delivered / offered:.1%}" if offered else "  sin tasa pedida")
@@ -166,6 +175,12 @@ def main():
         print(f"  latencia p50: media {sum(p50s) / len(p50s) / 1000:.1f} s; "
               f"p99: media {sum(p99s) / len(p99s) / 1000:.1f} s, máxima {max(p99s) / 1000:.1f} s")
     print(f"  reinicios: {restarts}; tiempo sin todas las tareas corriendo: ~{stalled:.0f} s")
+    if rows:
+        # Validity control: the sinks must keep receiving to the end, not only in the first minutes.
+        late = [r for r in rows if r[0] >= rows[-1][0] - 120]
+        grew = late[-1][4] - late[0][4] if len(late) > 1 else 0
+        print(f"  sink: {rows[-1][4]:,.0f} registros recibidos en total"
+              + ("" if grew > 0 else "   ATENCIÓN: el sink no recibió nada en los últimos 2 min"))
     return 0
 
 

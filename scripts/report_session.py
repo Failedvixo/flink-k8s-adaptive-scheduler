@@ -77,7 +77,16 @@ def load_campaign(camp, last=None):
             if "paralelismo medio del operador escalado:" in line:
                 k_avg = float(line.split(":")[1].split()[0])
         placed = collections.Counter(r.get("arm", "") for r in late).most_common(1)
-        runs.append({"pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "f": f_ratio,
+        # Validity control (2026-10-22): records the sinks received per second over the measured
+        # span, and whether they still received anything in the run's last 2 min (Q8, 2026-09-18:
+        # the join went silent at minute 2 while delivery and latency looked fine). None = old ledger.
+        sink, sink_dead = None, None
+        if led[-1].get("sink_cum") not in (None, ""):
+            def sink_at(t):
+                return float(min(led, key=lambda r: abs(float(r["elapsed_s"]) - t))["sink_cum"] or 0)
+            sink = (sink_at(t_end) - sink_at(t_end - span)) / span
+            sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
+        runs.append({"sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
                      "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d})
     return runs
@@ -155,6 +164,14 @@ def main():
                        f"{(f'{st.mean(r[chr(107)] for r in rs if r[chr(107)]):.2f}') if any(r['k'] for r in rs) else '2'} | "
                        f"{' · '.join(fmt_pct(r['w']) for r in rs)} | "
                        f"{places[0][0] if places else ''} |")
+        sinks = [r for r in runs if r["sink"] is not None]
+        if sinks:
+            dead = [f"{r['arm']} pasada {r['pass']}" for r in sinks if r["sink_dead"]]
+            per_arm = "; ".join(f"{a} {st.mean(r['sink'] for r in sinks if r['arm'] == a):.0f}"
+                                for a in arms if any(r["arm"] == a for r in sinks))
+            out += ["", f"Control de salida — registros/s que reciben los sinks ({lbl}): {per_arm}."
+                    + (f" **SIN SALIDA en los últimos 2 min: {', '.join(dead)}**" if dead else
+                       " Todas las corridas siguen emitiendo al final.")]
         own_arm = "V4" if b == "A" else f"V4_{args.query.upper()}"
         if b in ("A", "G"):
             own = [r["w"] for r in runs if r["arm"] == own_arm and r["w"] is not None]
