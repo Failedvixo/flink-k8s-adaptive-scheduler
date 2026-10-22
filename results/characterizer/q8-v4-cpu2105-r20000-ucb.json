@@ -1,0 +1,576 @@
+{
+  "n": {
+    "load=HIGH|disk=N|free=022|heavy=200": {
+      "1": 1
+    },
+    "load=HIGH|disk=N|free=022|heavy=210": {
+      "1": 1
+    },
+    "load=HIGH|disk=N|free=112|heavy=120": {
+      "0": 1
+    },
+    "load=HIGH|disk=N|free=122|heavy=100": {
+      "0": 1,
+      "1": 2
+    },
+    "load=HIGH|disk=N|free=122|heavy=101": {
+      "0": 1
+    },
+    "load=HIGH|disk=N|free=122|heavy=102": {
+      "0": 1
+    },
+    "load=HIGH|disk=N|free=122|heavy=110": {
+      "0": 2,
+      "1": 1,
+      "2": 1
+    },
+    "load=HIGH|disk=N|free=122|heavy=111": {
+      "0": 1,
+      "1": 1
+    },
+    "load=HIGH|disk=N|free=212|heavy=020": {
+      "0": 1,
+      "1": 4
+    },
+    "load=HIGH|disk=N|free=212|heavy=021": {
+      "0": 1
+    },
+    "load=HIGH|disk=N|free=222|heavy=000": {
+      "0": 2,
+      "1": 6,
+      "2": 4
+    },
+    "load=HIGH|disk=N|free=222|heavy=001": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+    },
+    "load=HIGH|disk=N|free=222|heavy=002": {
+      "0": 1
+    },
+    "load=HIGH|disk=N|free=222|heavy=010": {
+      "0": 4,
+      "1": 2,
+      "2": 1
+    },
+    "load=HIGH|disk=N|free=222|heavy=011": {
+      "0": 2,
+      "1": 1
+    },
+    "load=HIGH|disk=Y|free=012|heavy=220": {
+      "1": 1
+    },
+    "load=HIGH|disk=Y|free=112|heavy=120": {
+      "0": 1,
+      "1": 1
+    },
+    "load=HIGH|disk=Y|free=122|heavy=110": {
+      "0": 1,
+      "1": 2
+    },
+    "load=HIGH|disk=Y|free=212|heavy=020": {
+      "0": 1
+    },
+    "load=HIGH|disk=Y|free=222|heavy=000": {
+      "0": 2,
+      "1": 11,
+      "2": 3
+    },
+    "load=HIGH|disk=Y|free=222|heavy=001": {
+      "0": 1
+    },
+    "load=HIGH|disk=Y|free=222|heavy=002": {
+      "0": 1
+    },
+    "load=HIGH|disk=Y|free=222|heavy=010": {
+      "0": 2,
+      "1": 3,
+      "2": 4
+    },
+    "load=HIGH|disk=Y|free=222|heavy=011": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=002|heavy=010": {
+      "2": 1
+    },
+    "load=LOW|disk=N|free=002|heavy=011": {
+      "2": 2
+    },
+    "load=LOW|disk=N|free=002|heavy=020": {
+      "2": 6
+    },
+    "load=LOW|disk=N|free=002|heavy=100": {
+      "2": 1
+    },
+    "load=LOW|disk=N|free=002|heavy=101": {
+      "2": 1
+    },
+    "load=LOW|disk=N|free=002|heavy=110": {
+      "2": 2
+    },
+    "load=LOW|disk=N|free=002|heavy=120": {
+      "2": 4
+    },
+    "load=LOW|disk=N|free=002|heavy=121": {
+      "2": 2
+    },
+    "load=LOW|disk=N|free=002|heavy=210": {
+      "2": 2
+    },
+    "load=LOW|disk=N|free=002|heavy=211": {
+      "2": 1
+    },
+    "load=LOW|disk=N|free=002|heavy=220": {
+      "2": 2
+    },
+    "load=LOW|disk=N|free=011|heavy=011": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=011|heavy=220": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=012|heavy=001": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=010": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=011": {
+      "1": 4,
+      "2": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=020": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=100": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=101": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=102": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=012|heavy=110": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=111": {
+      "1": 4
+    },
+    "load=LOW|disk=N|free=012|heavy=120": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=121": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=201": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=202": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=210": {
+      "1": 4
+    },
+    "load=LOW|disk=N|free=012|heavy=211": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=012|heavy=220": {
+      "1": 2,
+      "2": 5
+    },
+    "load=LOW|disk=N|free=021|heavy=210": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=022|heavy=001": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=010": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=022|heavy=011": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=100": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=101": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=102": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=110": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=022|heavy=111": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=201": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=202": {
+      "1": 2
+    },
+    "load=LOW|disk=N|free=022|heavy=210": {
+      "1": 2,
+      "2": 3
+    },
+    "load=LOW|disk=N|free=022|heavy=211": {
+      "1": 1
+    },
+    "load=LOW|disk=N|free=102|heavy=020": {
+      "0": 2
+    },
+    "load=LOW|disk=N|free=102|heavy=120": {
+      "0": 2
+    },
+    "load=LOW|disk=N|free=102|heavy=121": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=112|heavy=011": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=112|heavy=020": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=112|heavy=120": {
+      "0": 1,
+      "1": 3
+    },
+    "load=LOW|disk=N|free=112|heavy=121": {
+      "0": 1,
+      "1": 2
+    },
+    "load=LOW|disk=N|free=122|heavy=001": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=010": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=011": {
+      "0": 2
+    },
+    "load=LOW|disk=N|free=122|heavy=100": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=101": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=102": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=110": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=122|heavy=111": {
+      "0": 2
+    },
+    "load=LOW|disk=N|free=202|heavy=020": {
+      "0": 2
+    },
+    "load=LOW|disk=N|free=212|heavy=011": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=212|heavy=020": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=222|heavy=001": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=222|heavy=010": {
+      "0": 1
+    },
+    "load=LOW|disk=N|free=222|heavy=011": {
+      "0": 2,
+      "1": 1
+    }
+  },
+  "q": {
+    "load=HIGH|disk=N|free=022|heavy=200": {
+      "1": -0.1867858452595165
+    },
+    "load=HIGH|disk=N|free=022|heavy=210": {
+      "1": -0.028790630925988048
+    },
+    "load=HIGH|disk=N|free=112|heavy=120": {
+      "0": 0.186849829062632
+    },
+    "load=HIGH|disk=N|free=122|heavy=100": {
+      "0": -0.1867858452595165,
+      "1": -0.18482114816371714
+    },
+    "load=HIGH|disk=N|free=122|heavy=101": {
+      "0": -0.16768940242009356
+    },
+    "load=HIGH|disk=N|free=122|heavy=102": {
+      "0": -0.07531635181394401
+    },
+    "load=HIGH|disk=N|free=122|heavy=110": {
+      "0": 0.02720610852393867,
+      "1": -0.09897462333381375,
+      "2": 0.11571471814434339
+    },
+    "load=HIGH|disk=N|free=122|heavy=111": {
+      "0": -0.06009067449023877,
+      "1": 0.11571471814434339
+    },
+    "load=HIGH|disk=N|free=212|heavy=020": {
+      "0": 0.186849829062632,
+      "1": 0.07954262713047534
+    },
+    "load=HIGH|disk=N|free=212|heavy=021": {
+      "0": 0.01002060370574076
+    },
+    "load=HIGH|disk=N|free=222|heavy=000": {
+      "0": -0.18482114816371714,
+      "1": 0.36118030797886025,
+      "2": -0.23827956067284242
+    },
+    "load=HIGH|disk=N|free=222|heavy=001": {
+      "0": -0.16768940242009356,
+      "1": -0.2433700015348087,
+      "2": -0.06830907331094983
+    },
+    "load=HIGH|disk=N|free=222|heavy=002": {
+      "0": -0.07531635181394401
+    },
+    "load=HIGH|disk=N|free=222|heavy=010": {
+      "0": 0.37952003045405125,
+      "1": -0.0020776653023740765,
+      "2": -0.06009067449023877
+    },
+    "load=HIGH|disk=N|free=222|heavy=011": {
+      "0": -0.1814568228896071,
+      "1": 0.01002060370574076
+    },
+    "load=HIGH|disk=Y|free=012|heavy=220": {
+      "1": 0.186849829062632
+    },
+    "load=HIGH|disk=Y|free=112|heavy=120": {
+      "0": -0.13287254564621648,
+      "1": 0.030987182459447715
+    },
+    "load=HIGH|disk=Y|free=122|heavy=110": {
+      "0": -0.12263789261414769,
+      "1": 0.29163301631308775
+    },
+    "load=HIGH|disk=Y|free=212|heavy=020": {
+      "0": -0.13287254564621648
+    },
+    "load=HIGH|disk=Y|free=222|heavy=000": {
+      "0": -0.3214008699938018,
+      "1": 0.2481173780025676,
+      "2": -0.13779599643812027
+    },
+    "load=HIGH|disk=Y|free=222|heavy=001": {
+      "0": -0.015760218122083957
+    },
+    "load=HIGH|disk=Y|free=222|heavy=002": {
+      "0": -0.03598643926937661
+    },
+    "load=HIGH|disk=Y|free=222|heavy=010": {
+      "0": -0.08654549601365964,
+      "1": 0.09695130526772247,
+      "2": 0.15125446523304206
+    },
+    "load=HIGH|disk=Y|free=222|heavy=011": {
+      "0": -0.14853807255481247
+    },
+    "load=LOW|disk=N|free=002|heavy=010": {
+      "2": 0.18350067416264282
+    },
+    "load=LOW|disk=N|free=002|heavy=011": {
+      "2": 0.12473001116529392
+    },
+    "load=LOW|disk=N|free=002|heavy=020": {
+      "2": 0.11838503845893482
+    },
+    "load=LOW|disk=N|free=002|heavy=100": {
+      "2": -0.1923071781918361
+    },
+    "load=LOW|disk=N|free=002|heavy=101": {
+      "2": -0.015760218122083957
+    },
+    "load=LOW|disk=N|free=002|heavy=110": {
+      "2": -0.14026181521291672
+    },
+    "load=LOW|disk=N|free=002|heavy=120": {
+      "2": 0.2837013156828575
+    },
+    "load=LOW|disk=N|free=002|heavy=121": {
+      "2": 0.09102090640678114
+    },
+    "load=LOW|disk=N|free=002|heavy=210": {
+      "2": -0.050754749610337685
+    },
+    "load=LOW|disk=N|free=002|heavy=211": {
+      "2": -0.06009067449023877
+    },
+    "load=LOW|disk=N|free=002|heavy=220": {
+      "2": -0.04894407257417968
+    },
+    "load=LOW|disk=N|free=011|heavy=011": {
+      "1": 0.028627451629686246
+    },
+    "load=LOW|disk=N|free=011|heavy=220": {
+      "1": -0.13287254564621648
+    },
+    "load=LOW|disk=N|free=012|heavy=001": {
+      "1": -0.07581326216358658
+    },
+    "load=LOW|disk=N|free=012|heavy=010": {
+      "1": 0.3394762472008892
+    },
+    "load=LOW|disk=N|free=012|heavy=011": {
+      "1": 0.1860775150550631,
+      "2": 0.05905900322051706
+    },
+    "load=LOW|disk=N|free=012|heavy=020": {
+      "1": 0.06068837965343682
+    },
+    "load=LOW|disk=N|free=012|heavy=100": {
+      "1": -0.3269222029261214
+    },
+    "load=LOW|disk=N|free=012|heavy=101": {
+      "1": -0.026792370807542727
+    },
+    "load=LOW|disk=N|free=012|heavy=102": {
+      "1": -0.050832632769448674
+    },
+    "load=LOW|disk=N|free=012|heavy=110": {
+      "1": -0.14026181521291672
+    },
+    "load=LOW|disk=N|free=012|heavy=111": {
+      "1": -0.3716184590398854
+    },
+    "load=LOW|disk=N|free=012|heavy=120": {
+      "1": -0.16825685966748338
+    },
+    "load=LOW|disk=N|free=012|heavy=121": {
+      "1": 0.19671502084538378
+    },
+    "load=LOW|disk=N|free=012|heavy=201": {
+      "1": -0.285071984114159
+    },
+    "load=LOW|disk=N|free=012|heavy=202": {
+      "1": -0.12803779808370483
+    },
+    "load=LOW|disk=N|free=012|heavy=210": {
+      "1": -0.03332928720650111
+    },
+    "load=LOW|disk=N|free=012|heavy=211": {
+      "1": -0.10215414663340591
+    },
+    "load=LOW|disk=N|free=012|heavy=220": {
+      "1": -0.04894407257417968,
+      "2": -0.18203873963879336
+    },
+    "load=LOW|disk=N|free=021|heavy=210": {
+      "1": -0.12263789261414769
+    },
+    "load=LOW|disk=N|free=022|heavy=001": {
+      "1": -0.07581326216358658
+    },
+    "load=LOW|disk=N|free=022|heavy=010": {
+      "1": 0.18350067416264282
+    },
+    "load=LOW|disk=N|free=022|heavy=011": {
+      "1": 0.12473001116529392
+    },
+    "load=LOW|disk=N|free=022|heavy=100": {
+      "1": -0.3269222029261214
+    },
+    "load=LOW|disk=N|free=022|heavy=101": {
+      "1": -0.026792370807542727
+    },
+    "load=LOW|disk=N|free=022|heavy=102": {
+      "1": -0.06117694675794024
+    },
+    "load=LOW|disk=N|free=022|heavy=110": {
+      "1": -0.08250695012524513
+    },
+    "load=LOW|disk=N|free=022|heavy=111": {
+      "1": -0.2433700015348087
+    },
+    "load=LOW|disk=N|free=022|heavy=201": {
+      "1": -0.285071984114159
+    },
+    "load=LOW|disk=N|free=022|heavy=202": {
+      "1": -0.12803779808370483
+    },
+    "load=LOW|disk=N|free=022|heavy=210": {
+      "1": -0.050754749610337685,
+      "2": -0.26857698482498343
+    },
+    "load=LOW|disk=N|free=022|heavy=211": {
+      "1": -0.06009067449023877
+    },
+    "load=LOW|disk=N|free=102|heavy=020": {
+      "0": 0.050786749766554645
+    },
+    "load=LOW|disk=N|free=102|heavy=120": {
+      "0": 0.29163301631308775
+    },
+    "load=LOW|disk=N|free=102|heavy=121": {
+      "0": 0.01002060370574076
+    },
+    "load=LOW|disk=N|free=112|heavy=011": {
+      "0": 0.043473645129758307
+    },
+    "load=LOW|disk=N|free=112|heavy=020": {
+      "0": 0.035699046854962835
+    },
+    "load=LOW|disk=N|free=112|heavy=120": {
+      "0": -0.09897462333381375,
+      "1": 0.4740851000106358
+    },
+    "load=LOW|disk=N|free=112|heavy=121": {
+      "0": 0.11571471814434339,
+      "1": 0.017035026299759292
+    },
+    "load=LOW|disk=N|free=122|heavy=001": {
+      "0": -0.044596036566815635
+    },
+    "load=LOW|disk=N|free=122|heavy=010": {
+      "0": 0.18350067416264282
+    },
+    "load=LOW|disk=N|free=122|heavy=011": {
+      "0": 0.12473001116529392
+    },
+    "load=LOW|disk=N|free=122|heavy=100": {
+      "0": -0.1923071781918361
+    },
+    "load=LOW|disk=N|free=122|heavy=101": {
+      "0": -0.015760218122083957
+    },
+    "load=LOW|disk=N|free=122|heavy=102": {
+      "0": -0.03598643926937661
+    },
+    "load=LOW|disk=N|free=122|heavy=110": {
+      "0": -0.08250695012524513
+    },
+    "load=LOW|disk=N|free=122|heavy=111": {
+      "0": -0.2433700015348087
+    },
+    "load=LOW|disk=N|free=202|heavy=020": {
+      "0": 0.050786749766554645
+    },
+    "load=LOW|disk=N|free=212|heavy=011": {
+      "0": 0.043473645129758307
+    },
+    "load=LOW|disk=N|free=212|heavy=020": {
+      "0": 0.035699046854962835
+    },
+    "load=LOW|disk=N|free=222|heavy=001": {
+      "0": -0.044596036566815635
+    },
+    "load=LOW|disk=N|free=222|heavy=010": {
+      "0": 0.18350067416264282
+    },
+    "load=LOW|disk=N|free=222|heavy=011": {
+      "0": 0.12473001116529392,
+      "1": 0.043473645129758307
+    }
+  }
+}
