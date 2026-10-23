@@ -9,6 +9,7 @@ import org.apache.flink.api.common.functions.AggregateFunction;
 import org.apache.flink.api.common.functions.JoinFunction;
 import org.apache.flink.api.common.state.ListState;
 import org.apache.flink.api.common.state.ListStateDescriptor;
+import org.apache.flink.api.common.state.StateTtlConfig;
 import org.apache.flink.api.common.state.ValueState;
 import org.apache.flink.api.common.state.ValueStateDescriptor;
 import org.apache.flink.api.common.typeinfo.TypeHint;
@@ -536,6 +537,25 @@ public class RefNexmarkJob {
     // epoch, the total rate rounded down to a multiple of 49.
     static final int Q6_LAST_N = 10;
 
+    /**
+     * How long a seller's last prices are kept after their last closed auction, seconds: 600
+     * unless Q6_SELLER_TTL_SEC overrides it.
+     *
+     * <p>WHY A TTL (2026-10-23). Beam keeps every seller's last N prices forever, and the
+     * generator brings new sellers all the time, so the state grows linearly with the job's
+     * age: over the 8-h training the checkpoint went from 55 MB to ~430 MB and its duration to
+     * 1-3.5 min, and the last third of the episodes collapsed to 2-20% whatever the placement
+     * (Q5 and Q11 stayed flat at 2-8 MB). Same move as Q3's TTL: a seller idle for 10 min is
+     * forgotten; an active one keeps its rolling average.
+     */
+    static long q6SellerTtlSec() {
+        final String env = System.getenv("Q6_SELLER_TTL_SEC");
+        if (env != null && !env.isEmpty()) {
+            return Long.parseLong(env);
+        }
+        return 600L;
+    }
+
     private static void runQ6(StreamExecutionEnvironment env, int rate, int durationSec,
                               int heavyPar, long maxEventAgeMs) {
         final int epochs = Math.max(1, rate / 49);
@@ -572,7 +592,7 @@ public class RefNexmarkJob {
         // (seller, average of the last N closing prices, input time).
         final SingleOutputStreamOperator<Tuple3<Long, Long, Long>> averages = winning
                 .keyBy((KeySelector<Tuple4<Long, Long, Long, Long>, Long>) t -> t.f0)
-                .process(new SellerAverage(Q6_LAST_N))
+                .process(new SellerAverage(Q6_LAST_N, q6SellerTtlSec()))
                 .returns(TypeInformation.of(new TypeHint<Tuple3<Long, Long, Long>>() {}));
         g(averages.name("q6-seller-avg").uid("q6-seller-avg"), "avg", "q6-seller-avg");
 
@@ -674,16 +694,24 @@ public class RefNexmarkJob {
             Long, Tuple4<Long, Long, Long, Long>, Tuple3<Long, Long, Long>> {
         private static final long serialVersionUID = 1L;
         private final int lastN;
+        private final long ttlSec;
         private transient ListState<Long> prices;
 
-        public SellerAverage(int lastN) {
+        public SellerAverage(int lastN, long ttlSec) {
             this.lastN = lastN;
+            this.ttlSec = ttlSec;
         }
 
         @Override
         public void open(org.apache.flink.api.common.functions.OpenContext ctx) {
-            prices = getRuntimeContext().getListState(
-                    new ListStateDescriptor<>("last-prices", TypeInformation.of(Long.class)));
+            final ListStateDescriptor<Long> desc =
+                    new ListStateDescriptor<>("last-prices", TypeInformation.of(Long.class));
+            desc.enableTimeToLive(StateTtlConfig.newBuilder(java.time.Duration.ofSeconds(ttlSec))
+                    .setUpdateType(StateTtlConfig.UpdateType.OnCreateAndWrite)
+                    .setStateVisibility(StateTtlConfig.StateVisibility.NeverReturnExpired)
+                    .cleanupInRocksdbCompactFilter(1000)
+                    .build());
+            prices = getRuntimeContext().getListState(desc);
         }
 
         @Override
