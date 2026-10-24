@@ -8,7 +8,7 @@
 #
 #   phase 1, SELECTION (every query):
 #   G  constant, 6 + 10 min, parallelism 2: the v4 trained on EACH of the five queries (V4_<Qn>,
-#      this query's own included) + the untrained one (V4_PRIOR)                         x5
+#      this query's own included) + the untrained one (V4_PRIOR)                         x3
 #   -> scripts/select_v4.py picks ONE table for all queries: lowest mean rank over 5 queries x
 #      {delivery, p50 latency, sources' backpressure}; the rule is fixed before any result.
 #
@@ -38,6 +38,11 @@ BLOCKS="${BLOCKS:-A V R}"
 SELECTED="$ROOT_DIR/results/sessions/selected-v4.txt"
 ALL="q3 q5 q6 q8 q11"
 PERIOD="${PERIOD:-1200}"
+# G WITH 3 PASSES, NOT 5 (2026-10-24). At ~24 min a run the full design came to ~199 h against
+# ~191 h left before Nov 1. G only SELECTS — no claim is tested on it; A, V and R evaluate on fresh
+# runs and keep the professor's 5 repetitions — and each table is still judged over 15 runs
+# (5 queries x 3), by worst-case ranks. Saves ~24 h.
+G_RUNS="${G_RUNS:-3}"
 
 # rate, JOB_WINDOW, the heavy operator (what the autoscaler scales), sine low and high (the peak
 # goes past the best placement's capacity at parallelism 2; Q6 collapses for every placement
@@ -106,7 +111,7 @@ for b in $BLOCKS; do
         echo "  v4 seleccionado: $SEL  ($SEL_ARM, peor posición entre queries $SEL_SCORE)" | tee -a "$LOG"
     fi
     case "$b" in
-        G) run_block G "$(tables_arms) V4_PRIOR" 5 CONSTANT 960 600 ;;
+        G) run_block G "$(tables_arms) V4_PRIOR" "$G_RUNS" CONSTANT 960 600 ;;
         A) run_block A "STOCK V4 STOCK_BANDIT BANDIT" 5 CONSTANT 960 600 QTABLE="$SEL" ;;
         V) run_block V "STOCK V4 BANDIT" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" QTABLE="$SEL" ;;
         R) run_block R "STOCK V4 BANDIT V4_PRIOR_BANDIT" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" \
