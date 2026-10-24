@@ -106,6 +106,12 @@ def load_campaign(camp, last=None):
             if "paralelismo medio del operador escalado:" in line:
                 k_avg = float(line.split(":")[1].split()[0])
         placed = collections.Counter(r.get("arm", "") for r in late).most_common(1)
+        table = ""
+        drv = Path(d) / "driver.log"
+        for dline in open(drv, errors="ignore") if drv.exists() else []:
+            if "tabla v4:" in dline:
+                table = dline.split("tabla v4:")[1].split()[0]
+                break
         # Validity control (2026-10-22): records the sinks received per second over the measured
         # span, and whether they still received anything in the run's last 2 min (Q8, 2026-09-18:
         # the join went silent at minute 2 while delivery and latency looked fine). None = old ledger.
@@ -115,10 +121,33 @@ def load_campaign(camp, last=None):
                 return float(min(led, key=lambda r: abs(float(r["elapsed_s"]) - t))["sink_cum"] or 0)
             sink = (sink_at(t_end) - sink_at(t_end - span)) / span
             sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
-        runs.append({"sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
+        runs.append({"table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
                      "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d})
     return runs
+
+
+def current_table(arm):
+    """The table a V4_<Qn> arm should be using now: that query's trained table, or None."""
+    q = arm[3:].lower()
+    hits = sorted(glob.glob(str(ROOT / f"results/characterizer/{q}-v4-cpu2105-r*-ucb.json")))
+    return hits[0][len(str(ROOT)) + 1:] if hits else None
+
+
+def load_g(sess, last):
+    """Block G of a query: its campaign plus GX (extra arms run later), without the V4_<Qn> runs
+    made with a table that has since been replaced (2026-10-24: Q3 recalibrated and retrained)."""
+    runs = []
+    for b in ("G", "GX"):
+        mark = sess / f"block-{b}.done"
+        if mark.exists():
+            runs += load_campaign(ROOT / mark.read_text().strip(), last)
+    keep = []
+    for r in runs:
+        if r["arm"].startswith("V4_Q") and r["table"] and r["table"] != current_table(r["arm"]):
+            continue
+        keep.append(r)
+    return keep
 
 
 def perm_p(x, y):
@@ -174,7 +203,8 @@ def main():
         if b not in blocks:
             continue
         span = MEASURED.get(b, LAST)
-        runs = load_campaign(blocks[b], span)
+        runs = load_g(sess, span) if b == "G" and not any(o.startswith("G=") for o in args.block) \
+            else load_campaign(blocks[b], span)
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
         out += [f"## Bloque {b} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",

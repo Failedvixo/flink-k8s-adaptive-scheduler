@@ -43,6 +43,11 @@ PERIOD="${PERIOD:-1200}"
 # runs and keep the professor's 5 repetitions — and each table is still judged over 15 runs
 # (5 queries x 3), by worst-case ranks. Saves ~24 h.
 G_RUNS="${G_RUNS:-3}"
+# GX — EXTRA G ARMS (2026-10-24). Q3 was recalibrated and its table retrained after the G blocks of
+# Q5 and Q8 had run with the old one: GX runs only the given arms (G_EXTRA_ARMS, e.g. "V4_Q3") on
+# this query, same conditions as G. select_v4.py and report_session.py merge GX into G and drop the
+# V4_<Qn> runs whose table is not the current one (the run's driver.log names its table).
+G_EXTRA_ARMS="${G_EXTRA_ARMS:-}"
 
 # rate, JOB_WINDOW, the heavy operator (what the autoscaler scales), sine low and high (the peak
 # goes past the best placement's capacity at parallelism 2; Q6 collapses for every placement
@@ -105,13 +110,15 @@ run_block() {          # name arms runs dist duration measure_last [extra env as
 }
 
 for b in $BLOCKS; do
-    if [ "$b" != G ]; then
+    if [ "$b" != G ] && [ "$b" != GX ]; then
         [ -f "$SELECTED" ] || { echo "ERROR: falta $SELECTED — corre G en todas las queries y scripts/select_v4.py" | tee -a "$LOG" >&2; exit 2; }
         read -r SEL SEL_ARM SEL_SCORE < "$SELECTED"
         echo "  v4 seleccionado: $SEL  ($SEL_ARM, peor posición entre queries $SEL_SCORE)" | tee -a "$LOG"
     fi
     case "$b" in
         G) run_block G "$(tables_arms) V4_PRIOR" "$G_RUNS" CONSTANT 960 600 ;;
+        GX) [ -n "$G_EXTRA_ARMS" ] || { echo "GX necesita G_EXTRA_ARMS (p. ej. V4_Q3)" | tee -a "$LOG"; continue; }
+            run_block GX "$G_EXTRA_ARMS" "$G_RUNS" CONSTANT 960 600 ;;
         A) run_block A "STOCK V4 STOCK_BANDIT BANDIT" 5 CONSTANT 960 600 QTABLE="$SEL" ;;
         V) run_block V "STOCK V4 BANDIT" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" QTABLE="$SEL" ;;
         R) run_block R "STOCK V4 BANDIT V4_PRIOR_BANDIT" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" \

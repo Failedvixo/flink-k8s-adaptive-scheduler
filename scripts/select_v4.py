@@ -55,7 +55,7 @@ def main():
         mark = ROOT / "results" / "sessions" / q / "block-G.done"
         if not mark.exists():
             sys.exit(f"falta el bloque G de {q} ({mark})")
-        runs = rs.load_campaign(ROOT / mark.read_text().strip(), 600.0)
+        runs = rs.load_g(ROOT / "results" / "sessions" / q, 600.0)
         arms = sorted({r["arm"] for r in runs if r["arm"].startswith("V4_Q") or r["arm"] == "V4_PRIOR"})
         q_ranks = {}
         for key, name, higher in METRICS:
