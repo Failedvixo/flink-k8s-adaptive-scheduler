@@ -41,7 +41,7 @@ for q in $QUERIES; do
     # 1 (5 slots) instead; submitting at 3 still brings all 12 slots into the pool.
     TRANS=""
     case "$q" in
-        q3)  RATE=30000; WIN=10;     HEAVY=q3-state-join;   SUBMIT=3 ;;   # TTL 60 s
+        q3)  RATE=40000; WIN=10;     HEAVY=q3-state-join;   SUBMIT=3 ;;   # TTL 60 s; 40000 since 2026-10-24 (30000: only ~12 points between plans)
         q5)  RATE=4000;  WIN="60:1"; HEAVY=hot-items-count; SUBMIT=3 ;;
         q6)  RATE=95000; WIN=10;     HEAVY=q6-winning-bids; SUBMIT=3; TRANS=1 ;;
         q8)  RATE=20000; WIN=10;     HEAVY=new-users-join;  SUBMIT=3 ;;

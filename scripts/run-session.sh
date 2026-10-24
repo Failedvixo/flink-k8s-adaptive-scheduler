@@ -53,7 +53,7 @@ G_EXTRA_ARMS="${G_EXTRA_ARMS:-}"
 # goes past the best placement's capacity at parallelism 2; Q6 collapses for every placement
 # above ~110000, so its peak stays short of that)
 case "$Q" in
-    q3)  RATE=30000; WIN=10;     HEAVY=q3-state-join;   LO=15000; HI=37500 ;;
+    q3)  RATE=40000; WIN=10;     HEAVY=q3-state-join;   LO=20000; HI=50000 ;;   # 40000 since 2026-10-24
     q5)  RATE=4000;  WIN="60:1"; HEAVY=hot-items-count; LO=2000;  HI=5000 ;;
     q6)  RATE=95000; WIN=10;     HEAVY=q6-winning-bids; LO=47500; HI=105000 ;;
     q8)  RATE=20000; WIN=10;     HEAVY=new-users-join;  LO=10000; HI=25000 ;;
