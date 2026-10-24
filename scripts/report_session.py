@@ -43,11 +43,33 @@ PRIMARY = {"A": [("V4", "STOCK"), ("BANDIT", "V4"), ("STOCK_BANDIT", "STOCK"), (
 LAST = 600.0
 
 
-def window(led, start, end):
-    """(delivered/offered, mean p50 latency in s) between two elapsed times of a ledger."""
+def skew_at(skew, t):
+    """The sources' clock skew (ms) at elapsed time t, interpolated from the monitor's samples."""
+    if not skew:
+        return 0.0
+    if t <= skew[0][0]:
+        return skew[0][1]
+    for (t0, s0), (t1, s1) in zip(skew, skew[1:]):
+        if t0 <= t <= t1:
+            return s0 + (s1 - s0) * (t - t0) / (t1 - t0) if t1 > t0 else s1
+    return skew[-1][1]
+
+
+def window(led, start, end, skew=None):
+    """(delivered/offered, mean p50 latency in s, mean bp, mean p99 in s) between two elapsed times.
+
+    OFFERED ON THE SOURCES' CLOCK (2026-10-24). The sources schedule events on the monotonic clock,
+    which on this host runs ~7-8% faster than the wall clock the ledger integrates the rate with:
+    a job that keeps up read 105.8% in the first G run of Q8. The monitor records the sources'
+    clockSkewMs; offered over the window is the wall-clock integral plus the rate times the skew
+    gained in it — what the sources were actually asked for."""
     a = min(led, key=lambda r: abs(float(r["elapsed_s"]) - start))
     b = min(led, key=lambda r: abs(float(r["elapsed_s"]) - end))
     off = float(b["offered_cum"]) - float(a["offered_cum"])
+    if skew:
+        ta, tb = float(a["elapsed_s"]), float(b["elapsed_s"])
+        rate = off / (tb - ta) if tb > ta else 0.0
+        off += rate * (skew_at(skew, tb) - skew_at(skew, ta)) / 1000.0
     lats = [float(r["p50_ms"]) for r in led if r["p50_ms"] not in ("", "None")
             and start <= float(r["elapsed_s"]) <= end]
     bps = [float(r["bp_ms"]) for r in led if r.get("bp_ms") not in (None, "", "None")
@@ -71,11 +93,13 @@ def load_campaign(camp, last=None):
             continue
         t_end = float(led[-1]["elapsed_s"])
         span = LAST if last is None else last
+        mon = [r for f in glob.glob(f"{d}/monitor2-*.csv") for r in csv.DictReader(open(f))]
+        skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in mon
+                      if r.get("clock_skew_ms") not in (None, "", "None"))
         # p99 (2026-10-24): descriptive, reported beside p50; NOT part of select_v4's rule, which
         # was fixed before any result with delivery, p50 and backpressure.
-        w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end)
-        f_ratio, f_lat, _, _ = window(led, 0, t_end)
-        mon = [r for f in glob.glob(f"{d}/monitor2-*.csv") for r in csv.DictReader(open(f))]
+        w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end, skew)
+        f_ratio, f_lat, _, _ = window(led, 0, t_end, skew)
         late = [r for r in mon if float(r.get("elapsed_s") or 0) >= t_end - span] or mon
         k_avg = None
         for line in open(Path(d) / "monitor.log", errors="ignore") if (Path(d) / "monitor.log").exists() else []:
