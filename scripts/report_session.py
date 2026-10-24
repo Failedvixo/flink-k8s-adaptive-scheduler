@@ -52,8 +52,11 @@ def window(led, start, end):
             and start <= float(r["elapsed_s"]) <= end]
     bps = [float(r["bp_ms"]) for r in led if r.get("bp_ms") not in (None, "", "None")
            and start <= float(r["elapsed_s"]) <= end]
+    p99s = [float(r["p99_ms"]) for r in led if r.get("p99_ms") not in (None, "", "None")
+            and start <= float(r["elapsed_s"]) <= end]
     return ((float(b["delivered_cum"]) - float(a["delivered_cum"])) / off if off > 0 else None,
-            st.mean(lats) / 1000 if lats else None, st.mean(bps) if bps else None)
+            st.mean(lats) / 1000 if lats else None, st.mean(bps) if bps else None,
+            st.mean(p99s) / 1000 if p99s else None)
 
 
 def load_campaign(camp, last=None):
@@ -68,8 +71,10 @@ def load_campaign(camp, last=None):
             continue
         t_end = float(led[-1]["elapsed_s"])
         span = LAST if last is None else last
-        w_ratio, w_lat, w_bp = window(led, t_end - span, t_end)
-        f_ratio, f_lat, _ = window(led, 0, t_end)
+        # p99 (2026-10-24): descriptive, reported beside p50; NOT part of select_v4's rule, which
+        # was fixed before any result with delivery, p50 and backpressure.
+        w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end)
+        f_ratio, f_lat, _, _ = window(led, 0, t_end)
         mon = [r for f in glob.glob(f"{d}/monitor2-*.csv") for r in csv.DictReader(open(f))]
         late = [r for r in mon if float(r.get("elapsed_s") or 0) >= t_end - span] or mon
         k_avg = None
@@ -86,7 +91,7 @@ def load_campaign(camp, last=None):
                 return float(min(led, key=lambda r: abs(float(r["elapsed_s"]) - t))["sink_cum"] or 0)
             sink = (sink_at(t_end) - sink_at(t_end - span)) / span
             sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
-        runs.append({"sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "f": f_ratio,
+        runs.append({"sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
                      "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d})
     return runs
@@ -149,17 +154,19 @@ def main():
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
         out += [f"## Bloque {b} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
-                f"| Brazo | n | Entrega ({lbl}) | Latencia p50 | Entrega toda la corrida "
+                f"| Brazo | n | Entrega ({lbl}) | Latencia p50 | Latencia p99 | Entrega toda la corrida "
                 "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
-                "|---|---|---|---|---|---|---|---|---|"]
+                "|---|---|---|---|---|---|---|---|---|---|"]
         for a in arms:
             rs = sorted((r for r in runs if r["arm"] == a), key=lambda r: r["pass"])
             ws = [r["w"] for r in rs if r["w"] is not None]
             ls_ = [r["w_lat"] for r in rs if r["w_lat"] is not None]
+            p99_ = [r["w_p99"] for r in rs if r["w_p99"] is not None]
             fs = [r["f"] for r in rs if r["f"] is not None]
             places = collections.Counter(r["placed"] for r in rs).most_common(1)
             out.append(f"| {a} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
-                       f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {fmt_pct(st.mean(fs)) if fs else '—'} | "
+                       f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
+                       f"{fmt_pct(st.mean(fs)) if fs else '—'} | "
                        f"{st.mean(r['moves'] for r in rs):.1f} | "
                        f"{(f'{st.mean(r[chr(107)] for r in rs if r[chr(107)]):.2f}') if any(r['k'] for r in rs) else '2'} | "
                        f"{' · '.join(fmt_pct(r['w']) for r in rs)} | "
@@ -187,7 +194,7 @@ def main():
             out += ["", f"Comparaciones declaradas (permutación exacta; con Bonferroni sobre {k} "
                         f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
             for x, y in pairs:
-                for key, label in (("w", f"entrega ({lbl})"), ("w_lat", "latencia"), ("w_bp", "contrapresión"),
+                for key, label in (("w", f"entrega ({lbl})"), ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
                                    ("f", "entrega toda la corrida"),
                                    ("k", "paralelismo medio")):
                     c = compare(runs, x, y, key)
