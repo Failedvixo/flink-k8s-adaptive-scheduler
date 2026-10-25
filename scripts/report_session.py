@@ -106,6 +106,10 @@ def load_campaign(camp, last=None):
             if "paralelismo medio del operador escalado:" in line:
                 k_avg = float(line.split(":")[1].split()[0])
         placed = collections.Counter(r.get("arm", "") for r in late).most_common(1)
+        # The initial plan waited for the periodic checkpoint (manual one failed) — the behaviour
+        # replaced on 2026-10-25 by an immediate replan; such a run measured a stuck job, not a table.
+        mlog = Path(d) / "monitor.log"
+        stuck = mlog.exists() and "queda para el periódico" in open(mlog, errors="ignore").read()
         table = ""
         drv = Path(d) / "driver.log"
         for dline in open(drv, errors="ignore") if drv.exists() else []:
@@ -121,7 +125,7 @@ def load_campaign(camp, last=None):
                 return float(min(led, key=lambda r: abs(float(r["elapsed_s"]) - t))["sink_cum"] or 0)
             sink = (sink_at(t_end) - sink_at(t_end - span)) / span
             sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
-        runs.append({"table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
+        runs.append({"stuck": stuck, "table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
                      "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d})
     return runs
@@ -145,6 +149,10 @@ def load_g(sess, last):
     keep = []
     for r in runs:
         if r["arm"].startswith("V4_Q") and r["table"] and r["table"] != current_table(r["arm"]):
+            continue
+        if r["stuck"]:                 # initial plan delayed by the old checkpoint fallback
+            print(f"  (descartada: {Path(r['dir']).name} — plan inicial retrasado por checkpoint fallido)",
+                  file=sys.stderr)
             continue
         keep.append(r)
     return keep

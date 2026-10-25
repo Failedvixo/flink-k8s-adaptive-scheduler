@@ -921,9 +921,19 @@ def main():
                         took, ck_error = trigger_checkpoint(jid)
                         why += f"; checkpoint {took:.0f} s" if took is not None else ""
                         if ck_error:
-                            # The request stays armed: the restart comes with the next periodic
-                            # checkpoint instead (<= 180 s), replaying more. Logged, not fatal.
-                            why += f"; ! checkpoint manual falló ({ck_error}), queda para el periódico"
+                            # FALL BACK TO "NOW" (2026-10-25). Waiting for the next periodic
+                            # checkpoint left the first G run of Q6 stuck: the fork's initial
+                            # placement put winning-bids x2 on slow, the job collapsed (6%), neither
+                            # the manual nor the periodic checkpoint could complete, and the plan
+                            # landed ~6.5 min later — 3 min into the measured window (68.8% for a
+                            # table that then delivered 100%). A new token with "now" restarts at
+                            # once from the latest completed checkpoint; the fork drops the armed
+                            # request with the old execution state, so there is no second restart.
+                            now_token = str(int(time.time() * 1000))
+                            _, now_err = ca.node_command(args.node, ["sh", "-c",
+                                                         f"printf '%s now\\n' {now_token} > {REPLAN_FILE}"])
+                            why += (f"; ! checkpoint manual falló ({ck_error}), replan inmediato"
+                                    + (f" FALLÓ: {now_err}" if now_err else ""))
                     if not ok or error:
                         decision, why = "error", str(error)
                     else:
