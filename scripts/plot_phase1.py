@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.patches
 import matplotlib.ticker
 
 matplotlib.use("Agg")
@@ -37,6 +38,7 @@ METRICS = (("w", True), ("w_lat", False), ("w_bp", False))      # select_v4's ru
 # Reference palette (dataviz skill): one-hue blue ramp for magnitude, neutral ink for text.
 RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 BLUE = "#2a78d6"
+ACCENT = "#eb6834"      # categorical slot 2 (orange): marks the diagonal, a non-data highlight
 GRAY = "#a3a29c"
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 SEQ = LinearSegmentedColormap.from_list("seq", RAMP)
@@ -104,6 +106,12 @@ def heatmap(data, order, key, scale, fmt, title, subtitle, cbar, path, reverse=F
     ax.set_xticks([x - 0.5 for x in range(1, len(QUERIES))], minor=True)
     ax.set_yticks([y - 0.5 for y in range(1, len(order))], minor=True)
     ax.grid(which="minor", color=SURFACE, linewidth=2)
+    # The diagonal: each table on the query it was trained on (rows and columns share the order).
+    for i, a in enumerate(order):
+        if a.startswith("V4_Q") and a[3:].lower() in QUERIES:
+            j = QUERIES.index(a[3:].lower())
+            ax.add_patch(matplotlib.patches.Rectangle((j - 0.43, i - 0.41), 0.86, 0.82, fill=False,
+                                                      edgecolor=ACCENT, linewidth=2.4, zorder=5))
     ax.tick_params(which="minor", length=0)
     cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cb.outline.set_visible(False)
@@ -111,6 +119,7 @@ def heatmap(data, order, key, scale, fmt, title, subtitle, cbar, path, reverse=F
     ax.set_title(title, loc="left", pad=22)
     ax.text(0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color=INK2)
     ax.set_xlabel("query donde se evalúa")
+    ax.set_ylabel("query donde se entrenó la tabla")
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -223,11 +232,17 @@ def main():
     selected = next(a for a in order if a != "V4_PRIOR")
     out = ROOT / "results" / "sessions" / "plots" / "fase1"
     out.mkdir(parents=True, exist_ok=True)
-    heatmap(data, order, "w", 100, lambda v: f"{v:.0f}%",
-            "Entrega por tabla y query", "media de las corridas, últimos 10 min, % de lo pedido",
+    # Matrices: rows in the same order as the columns (training query = evaluation query on the
+    # diagonal), the untrained control last.
+    mat = [f"V4_{q.upper()}" for q in QUERIES if f"V4_{q.upper()}" in arms] + \
+          [a for a in arms if a == "V4_PRIOR"]
+    heatmap(data, mat, "w", 100, lambda v: f"{v:.0f}%",
+            "Entrega por tabla y query", "media de las corridas, últimos 10 min, % de lo pedido · "
+            "recuadro naranjo = la tabla en su propia query",
             "entrega (%)", out / "entrega.png")
-    heatmap(data, order, "w_lat", 1, lambda v: f"{v:.1f} s",
-            "Latencia p50 por tabla y query", "media de las corridas, últimos 10 min",
+    heatmap(data, mat, "w_lat", 1, lambda v: f"{v:.1f} s",
+            "Latencia p50 por tabla y query", "media de las corridas, últimos 10 min · "
+            "recuadro naranjo = la tabla en su propia query",
             "latencia p50 (s)", out / "latencia.png")
     runs_plot(data, order, selected, out / "corridas.png")
     selection_plot(pos, order, selected, out / "seleccion.png")
