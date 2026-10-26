@@ -34,6 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arm_controller as ac                                    # noqa: E402
 import agent_v5_loop as v5loop                                 # noqa: E402
+import replan_monitor as rm                                    # noqa: E402
 
 
 def snapshot(base, with_latency=True):
@@ -68,6 +69,14 @@ def snapshot(base, with_latency=True):
                 except (KeyError, TypeError, ValueError):
                     pass
         bp = sum(vals) / len(vals) if vals else None
+        # THE SOURCES' CLOCK SKEW (2026-10-26). Delivery is corrected by it (the sources schedule on
+        # the monotonic clock, ~7% faster than the wall clock here), and it was only recorded by the
+        # monitor — which logs no window for a STOCK run that opens a block (it reads the slice
+        # layout the fork writes only when applying a plan, and the one left is another query's).
+        try:
+            skew = rm.source_clock_skew_ms(base, jid, d)
+        except Exception:                                   # a diagnostic must never stop the ledger
+            skew = None
     for v in d.get("vertices", []) if with_latency else []:
         if v["id"] not in sinks:
             continue
@@ -76,7 +85,8 @@ def snapshot(base, with_latency=True):
             if g.get("latencySamples", 0) > 0 and g.get("latencyP50Ms", -1) >= 0:
                 p50 = max(p50 or 0.0, g["latencyP50Ms"])
                 p99 = max(p99 or 0.0, g.get("latencyP99Ms", g["latencyP50Ms"]))
-    return {"records": records, "sink_records": sink_records, "started": started, "p50": p50, "p99": p99, "bp": bp,
+    return {"skew": skew if with_latency else None,
+            "records": records, "sink_records": sink_records, "started": started, "p50": p50, "p99": p99, "bp": bp,
             "running": all(v.get("status") == "RUNNING" for v in d.get("vertices", []))}
 
 
@@ -115,7 +125,7 @@ def main():
     with open(args.out, "w", newline="") as handle:
         w = csv.writer(handle)
         w.writerow(["t", "elapsed_s", "offered_rate", "offered_cum", "delivered_cum", "p50_ms",
-                    "p99_ms", "running", "restarts", "bp_ms", "sink_cum"])
+                    "p99_ms", "running", "restarts", "bp_ms", "sink_cum", "clock_skew_ms"])
         while time.time() - t0 < args.duration and not stop:
             time.sleep(max(0.0, args.interval - (time.time() - prev_t)))
             now = time.time()
@@ -127,7 +137,7 @@ def main():
             if s is None:
                 w.writerow([round(now, 1), round(now - t0, 1), round(rate_now), round(offered),
                             round(bridge + (last_records or 0)), "", "", False, restarts, "",
-                            round(sink_bridge + last_sink)])
+                            round(sink_bridge + last_sink), ""])
                 stalled += args.interval
                 continue
             if last_started is not None and (s["started"] != last_started or
@@ -158,7 +168,8 @@ def main():
                         round(delivered), s["p50"] if s["p50"] is not None else "",
                         s["p99"] if s["p99"] is not None else "", s["running"], restarts,
                         round(s["bp"], 1) if s.get("bp") is not None else "",
-                        round(sink_bridge + last_sink)])
+                        round(sink_bridge + last_sink),
+                        round(s["skew"], 1) if s.get("skew") is not None else ""])
             handle.flush()
 
     # The last counter value is up to one refresh (~10 s) old: add what the sources emitted since,

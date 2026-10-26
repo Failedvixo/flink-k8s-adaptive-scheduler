@@ -94,8 +94,13 @@ def load_campaign(camp, last=None):
         t_end = float(led[-1]["elapsed_s"])
         span = LAST if last is None else last
         mon = [r for f in glob.glob(f"{d}/monitor2-*.csv") for r in csv.DictReader(open(f))]
-        skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in mon
+        # The sources' clock skew: the ledger's own column first (2026-10-26, every arm), else the
+        # monitor's windows (none for a STOCK run that opens a block), else estimated below.
+        skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in led
                       if r.get("clock_skew_ms") not in (None, "", "None"))
+        if len(skew) < 2:
+            skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in mon
+                          if r.get("clock_skew_ms") not in (None, "", "None"))
         # p99 (2026-10-24): descriptive, reported beside p50; NOT part of select_v4's rule, which
         # was fixed before any result with delivery, p50 and backpressure.
         w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end, skew)
@@ -127,7 +132,23 @@ def load_campaign(camp, last=None):
             sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
         runs.append({"stuck": stuck, "table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
-                     "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d})
+                     "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d,
+                     "skew": skew, "led": led, "span": span, "skew_est": False})
+    # A run with no skew at all: use the campaign's median drift (ms of skew per s of wall clock),
+    # measured on its other runs — the drift varies 6.6-8.3% between runs, so this is good to ~1%.
+    rates = [(r["skew"][-1][1] - r["skew"][0][1]) / (r["skew"][-1][0] - r["skew"][0][0])
+             for r in runs if len(r["skew"]) >= 2 and r["skew"][-1][0] > r["skew"][0][0]]
+    if rates:
+        rate = sorted(rates)[len(rates) // 2]
+        for r in runs:
+            if len(r["skew"]) < 2:
+                led, t_end = r["led"], float(r["led"][-1]["elapsed_s"])
+                est = [(0.0, 0.0), (t_end, rate * t_end)]
+                r["w"] = window(led, t_end - r["span"], t_end, est)[0]
+                r["f"] = window(led, 0, t_end, est)[0]
+                r["skew_est"] = True
+    for r in runs:
+        r.pop("led", None)
     return runs
 
 
@@ -233,6 +254,10 @@ def main():
                        f"{(f'{st.mean(r[chr(107)] for r in rs if r[chr(107)]):.2f}') if any(r['k'] for r in rs) else '2'} | "
                        f"{' · '.join(fmt_pct(r['w']) for r in rs)} | "
                        f"{places[0][0] if places else ''} |")
+        est = [f"{r['arm']} pasada {r['pass']}" for r in runs if r.get("skew_est")]
+        if est:
+            out += ["", "Entrega con desfase de reloj ESTIMADO (deriva mediana de la campaña; el "
+                    f"monitor no registró ventanas): {', '.join(est)}."]
         sinks = [r for r in runs if r["sink"] is not None]
         if sinks:
             dead = [f"{r['arm']} pasada {r['pass']}" for r in sinks if r["sink_dead"]]
