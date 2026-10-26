@@ -728,7 +728,14 @@ def main():
 
             # The decision.
             decision, why, chosen = "quedarse", "", here
-            if not initial_done:
+            if not initial_done and n_heavy == 0:
+                # WAIT FOR A HEAVY OPERATOR (2026-10-26). v4 decided once, at the first window — on
+                # the sine that fell in the valley (~10000 ev/s on Q8), where nothing is heavy, so it
+                # kept Flink's placement (join x2 on slow) for the whole period: 66% in block V, i.e.
+                # STOCK, not "v4's plan". Under constant load the heavy operator shows at once and
+                # nothing changes; on the sine v4 now decides on the way up.
+                why = "plan inicial de v4: esperando un operador pesado"
+            elif not initial_done:
                 initial_done = True
                 if sarsa_arm and sarsa_arm != here:
                     decision, why, chosen = "mover", "plan inicial de v4", sarsa_arm
