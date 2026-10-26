@@ -81,6 +81,34 @@ def window(led, start, end, skew=None):
             st.mean(p99s) / 1000 if p99s else None)
 
 
+PEAK = 0.8      # "the peak": offered rate >= 80% of the run's maximum (V and R blocks)
+
+
+def peak_delivery(led, start, end, skew=None):
+    """Delivered/offered over the minutes where the offered rate is near its maximum.
+
+    WHY (2026-10-26). Over a whole sine period every placement keeps up in the valley, so the
+    period's delivery dilutes the shortfall at the top (STOCK read 83-87% on Q8 while delivering
+    77-91% near the peak). Descriptive, beside the period's delivery: the declared comparisons
+    stay on the latter. Sums the ledger's increments over the samples whose offered rate is
+    >= PEAK x the run's maximum, the offered ones corrected by the sources' clock skew."""
+    rows = [r for r in led if start <= float(r["elapsed_s"]) <= end]
+    if len(rows) < 2:
+        return None
+    top = max(float(r["offered_rate"]) for r in rows)
+    off = got = 0.0
+    for a, b in zip(rows, rows[1:]):
+        if float(b["offered_rate"]) < PEAK * top:
+            continue
+        ta, tb = float(a["elapsed_s"]), float(b["elapsed_s"])
+        d_off = float(b["offered_cum"]) - float(a["offered_cum"])
+        if skew and tb > ta:
+            d_off += d_off / (tb - ta) * (skew_at(skew, tb) - skew_at(skew, ta)) / 1000.0
+        off += d_off
+        got += float(b["delivered_cum"]) - float(a["delivered_cum"])
+    return got / off if off > 0 else None
+
+
 def load_campaign(camp, last=None):
     runs = []
     for line in open(Path(camp) / "runs.txt"):
@@ -105,6 +133,7 @@ def load_campaign(camp, last=None):
         # was fixed before any result with delivery, p50 and backpressure.
         w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end, skew)
         f_ratio, f_lat, _, _ = window(led, 0, t_end, skew)
+        w_peak = peak_delivery(led, t_end - span, t_end, skew)
         late = [r for r in mon if float(r.get("elapsed_s") or 0) >= t_end - span] or mon
         k_avg = None
         for line in open(Path(d) / "monitor.log", errors="ignore") if (Path(d) / "monitor.log").exists() else []:
@@ -130,7 +159,7 @@ def load_campaign(camp, last=None):
                 return float(min(led, key=lambda r: abs(float(r["elapsed_s"]) - t))["sink_cum"] or 0)
             sink = (sink_at(t_end) - sink_at(t_end - span)) / span
             sink_dead = sink_at(t_end) - sink_at(t_end - 120) <= 0
-        runs.append({"stuck": stuck, "table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "f": f_ratio,
+        runs.append({"stuck": stuck, "table": table, "sink": sink, "sink_dead": sink_dead, "pass": int(p), "arm": arm, "w": w_ratio, "w_lat": w_lat, "w_bp": w_bp, "w_p99": w_p99, "w_peak": w_peak, "f": f_ratio,
                      "f_lat": f_lat, "moves": sum(r.get("decision") == "mover" for r in mon),
                      "placed": placed[0][0] if placed else "", "k": k_avg, "dir": d,
                      "skew": skew, "led": led, "span": span, "skew_est": False})
@@ -146,6 +175,7 @@ def load_campaign(camp, last=None):
                 est = [(0.0, 0.0), (t_end, rate * t_end)]
                 r["w"] = window(led, t_end - r["span"], t_end, est)[0]
                 r["f"] = window(led, 0, t_end, est)[0]
+                r["w_peak"] = peak_delivery(led, t_end - r["span"], t_end, est)
                 r["skew_est"] = True
     for r in runs:
         r.pop("led", None)
@@ -236,18 +266,22 @@ def main():
             else load_campaign(blocks[b], span)
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
+        sine = b in ("V", "R")
         out += [f"## Bloque {b} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
-                f"| Brazo | n | Entrega ({lbl}) | Latencia p50 | Latencia p99 | Entrega toda la corrida "
+                f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en el pico " if sine else "")
+                + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
                 "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
-                "|---|---|---|---|---|---|---|---|---|---|"]
+                "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if sine else "")]
         for a in arms:
             rs = sorted((r for r in runs if r["arm"] == a), key=lambda r: r["pass"])
             ws = [r["w"] for r in rs if r["w"] is not None]
             ls_ = [r["w_lat"] for r in rs if r["w_lat"] is not None]
             p99_ = [r["w_p99"] for r in rs if r["w_p99"] is not None]
+            pk = [r["w_peak"] for r in rs if r.get("w_peak") is not None]
             fs = [r["f"] for r in rs if r["f"] is not None]
             places = collections.Counter(r["placed"] for r in rs).most_common(1)
             out.append(f"| {a} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
+                       + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "") +
                        f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
                        f"{fmt_pct(st.mean(fs)) if fs else '—'} | "
                        f"{st.mean(r['moves'] for r in rs):.1f} | "
@@ -281,7 +315,8 @@ def main():
             out += ["", f"Comparaciones declaradas (permutación exacta; con Bonferroni sobre {k} "
                         f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
             for x, y in pairs:
-                for key, label in (("w", f"entrega ({lbl})"), ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
+                for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en el pico (descriptiva)"),
+                                   ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
                                    ("f", "entrega toda la corrida"),
                                    ("k", "paralelismo medio")):
                     c = compare(runs, x, y, key)
