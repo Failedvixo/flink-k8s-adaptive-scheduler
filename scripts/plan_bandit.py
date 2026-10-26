@@ -728,6 +728,7 @@ def main():
 
             # The decision.
             decision, why, chosen = "quedarse", "", here
+            initial_now = False
             if not initial_done and n_heavy == 0:
                 # WAIT FOR A HEAVY OPERATOR (2026-10-26). v4 decided once, at the first window — on
                 # the sine that fell in the valley (~10000 ev/s on Q8), where nothing is heavy, so it
@@ -737,6 +738,7 @@ def main():
                 why = "plan inicial de v4: esperando un operador pesado"
             elif not initial_done:
                 initial_done = True
+                initial_now = True
                 if sarsa_arm and sarsa_arm != here:
                     decision, why, chosen = "mover", "plan inicial de v4", sarsa_arm
                 else:
@@ -777,7 +779,11 @@ def main():
             # placement move in the cycle it fires. Up: the job fell short --up-streak windows in a
             # row. Down: --down-streak windows in a row in which the operator, spread over one
             # subtask less, would still stay under --up-util busy ms/s per subtask.
-            if args.autoscale and args.scale_vertex and initial_done:
+            # NOT IN THE CYCLE OF THE INITIAL PLAN (2026-10-26). Block R of Q8: the first window with a
+            # heavy operator was also short, the scaler fired in that cycle and overrode v4's initial
+            # plan, and BANDIT started from Flink's placement (join x2 on slow) — "+1 on fast", then
+            # exploring for the rest of the run. The plan is applied first; scaling from the next one.
+            if args.autoscale and args.scale_vertex and initial_done and not initial_now:
                 group = {v["id"] for v in detail.get("vertices", []) if args.scale_vertex in v.get("name", "")}
                 kcur = max((int(v.get("parallelism", 1)) for v in detail.get("vertices", [])
                             if v["id"] in group), default=0)
