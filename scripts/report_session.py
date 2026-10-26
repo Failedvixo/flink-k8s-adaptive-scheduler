@@ -179,6 +179,9 @@ def load_campaign(camp, last=None):
                 r["skew_est"] = True
     for r in runs:
         r.pop("led", None)
+        # EFFICIENCY (2026-10-26, block R): delivery per subtask of the scaled operator — what the
+        # rescaling buys is fewer subtasks, which delivery alone does not show. Descriptive.
+        r["eff"] = r["w"] / r["k"] if r.get("w") is not None and r.get("k") else None
     return runs
 
 
@@ -267,21 +270,25 @@ def main():
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
         sine = b in ("V", "R")
+        scaled = b == "R"
         out += [f"## Bloque {b} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
                 f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en el pico " if sine else "")
+                + ("| Entrega por subtarea " if scaled else "")
                 + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
                 "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
-                "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if sine else "")]
+                "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if sine else "") + ("---|" if scaled else "")]
         for a in arms:
             rs = sorted((r for r in runs if r["arm"] == a), key=lambda r: r["pass"])
             ws = [r["w"] for r in rs if r["w"] is not None]
             ls_ = [r["w_lat"] for r in rs if r["w_lat"] is not None]
             p99_ = [r["w_p99"] for r in rs if r["w_p99"] is not None]
             pk = [r["w_peak"] for r in rs if r.get("w_peak") is not None]
+            ef = [r["eff"] for r in rs if r.get("eff") is not None]
             fs = [r["f"] for r in rs if r["f"] is not None]
             places = collections.Counter(r["placed"] for r in rs).most_common(1)
             out.append(f"| {a} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
-                       + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "") +
+                       + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "")
+                       + (f"{fmt_pct(st.mean(ef)) if ef else '—'} | " if scaled else "") +
                        f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
                        f"{fmt_pct(st.mean(fs)) if fs else '—'} | "
                        f"{st.mean(r['moves'] for r in rs):.1f} | "
@@ -316,6 +323,7 @@ def main():
                         f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
             for x, y in pairs:
                 for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en el pico (descriptiva)"),
+                                   ("eff", "entrega por subtarea (descriptiva)"),
                                    ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
                                    ("f", "entrega toda la corrida"),
                                    ("k", "paralelismo medio")):
