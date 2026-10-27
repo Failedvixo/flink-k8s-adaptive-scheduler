@@ -36,10 +36,16 @@ ROOT = Path(__file__).resolve().parent.parent
 # directories keep the letter A.
 DISPLAY = {"A": "C"}
 # Arm names shown to readers: STOCK is Flink's own scheduler. Internal names stay as they are.
-ARM_DISPLAY = {"STOCK": "Flink", "STOCK_BANDIT": "Flink + BANDIT", "V4_PRIOR_BANDIT": "PRIOR + BANDIT"}
+# Names readers see (professor, 2026-10-28: "identificar claramente las propuestas"): the planner is
+# SARSA, the online module the bandit; BANDIT is the whole proposal (SARSA plan + bandit online).
+ARM_DISPLAY = {"STOCK": "Flink (por defecto)", "V4": "SARSA", "BANDIT": "SARSA + bandit",
+               "STOCK_BANDIT": "Flink + bandit", "V4_PRIOR": "SARSA sin entrenar",
+               "V4_PRIOR_BANDIT": "SARSA sin entrenar + bandit"}
 
 
 def arm_name(a):
+    if a.startswith("V4_Q"):
+        return f"SARSA ({a[3:]})"
     return ARM_DISPLAY.get(a, a)
 BLOCK_TITLES = {"A": "constante, sin reescalado (incluye generalización)", "G": "constante, generalización",
                 "V": "sinusoide, sin reescalado", "R": "sinusoide, con reescalado coordinado"}

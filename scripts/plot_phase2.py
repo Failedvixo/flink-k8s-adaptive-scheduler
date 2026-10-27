@@ -52,13 +52,14 @@ def load(q, block, span):
 
 
 def panels(block):
-    out = [("w", "Entrega", "% de lo pedido", 100.0)]
+    out = [("w", "Throughput entregado", "% de la tasa ofrecida", 100.0)]
     if block in ("V", "R"):
-        out.append(("w_peak", "Entrega en el pico", "% de lo pedido", 100.0))
+        out.append(("w_peak", "Throughput en el pico de carga", "% de la tasa ofrecida", 100.0))
     if block == "R":
-        out.append(("eff", "Entrega por subtarea", "% por subtarea", 100.0))
-    out += [("w_lat", "Latencia p50", "segundos", 1.0), ("w_p99", "Latencia p99", "segundos", 1.0),
-            ("w_bp", "Contrapresión", "ms/s bloqueadas", 1.0)]
+        out.append(("eff", "Throughput por subtarea", "% de la tasa ofrecida / paralelismo", 100.0))
+    out += [("w_lat", "Latencia extremo a extremo p50", "segundos", 1.0),
+            ("w_p99", "Latencia extremo a extremo p99", "segundos", 1.0),
+            ("w_bp", "Contrapresión en las fuentes", "ms bloqueados por segundo", 1.0)]
     return out
 
 
@@ -72,7 +73,8 @@ def block_plot(q, block, title, span, runs, dark, path):
     axes = list(axes.flat)
     for ax in axes[len(ps):]:
         ax.set_visible(False)
-    names = [rs.arm_name(a).replace(" + ", "\n+ ") for a in arms]
+    names = [rs.arm_name(a).replace(" + ", "\n+ ").replace(" (", "\n(").replace(" sin entrenar", "\nsin entrenar")
+             for a in arms]
     for ax, (key, name, unit, scale) in zip(axes, ps):
         for i, a in enumerate(arms):
             vs = [r[key] * scale for r in runs if r["arm"] == a and r.get(key) is not None]
@@ -95,9 +97,10 @@ def block_plot(q, block, title, span, runs, dark, path):
     fig.suptitle(f"{q.upper()} — Bloque {disp}: {title}", x=0.01, ha="left", fontweight="bold",
                  fontsize=12, color=p1.TITLE)
     meas = "últimos 10 min" if span == 600.0 else "un periodo completo de la sinusoide (20 min)"
-    fig.text(0.01, 1 - 0.16 / rows, f"{meas} · punto = una corrida · raya = media\n"
-             f"entregas: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9, color=p1.INK2)
-    fig.tight_layout(rect=(0, 0, 1, 1 - 0.17 / rows))
+    fig.text(0.01, 1 - 0.19 / rows, f"{meas} · punto = una corrida · raya = media\n"
+             f"throughput entregado = eventos que emiten las fuentes / eventos que genera la carga (tasa ofrecida)\n"
+             f"throughput: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9, color=p1.INK2)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.2 / rows))
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
@@ -137,11 +140,11 @@ def summary_plot(q, data, dark, path):
     ax.set_xticks(xs, [f"Bloque {rs.DISPLAY.get(b, b)}\n{t}" for b, t, _s in BLOCKS], fontsize=9)
     ax.set_xlim(-0.3, len(BLOCKS) - 0.3)
     ax.set_ylim(0, 105)
-    ax.set_ylabel("entrega (% de lo pedido)")
+    ax.set_ylabel("throughput entregado (% de la tasa ofrecida)")
     ax.yaxis.grid(True, color=p1.GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
-    ax.set_title(f"{q.upper()} — entrega media por brazo y bloque", loc="left", pad=22)
+    ax.set_title(f"{q.upper()} — throughput entregado medio por estrategia y bloque", loc="left", pad=22)
     ax.text(0, 1.02, "punto = media de 5 corridas · línea vertical = rango entre corridas",
             transform=ax.transAxes, fontsize=9, color=p1.INK2)
     fig.tight_layout()
