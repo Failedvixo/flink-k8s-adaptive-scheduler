@@ -43,12 +43,23 @@ GRAY = "#a3a29c"
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 SEQ = LinearSegmentedColormap.from_list("seq", RAMP)
 
-plt.rcParams.update({
-    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
-    "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
-    "text.color": INK, "font.size": 10, "axes.titlesize": 12, "axes.titleweight": "bold",
-    "axes.spines.top": False, "axes.spines.right": False,
-})
+TITLE = INK
+
+
+def apply_theme(dark):
+    """Light (thesis) or dark (the slides' black template, titles in its cyan). On the dark surface
+    the magnitude ramp runs dark -> light, so more is still more contrast against the background."""
+    global INK, INK2, GRID, SURFACE, SEQ, TITLE, BLUE, GRAY
+    if dark:
+        INK, INK2, GRID, SURFACE = "#f0efec", "#c3c2b7", "#3a3a37", "#000000"
+        TITLE, BLUE, GRAY = "#c6fbff", "#3987e5", "#8a8984"
+        SEQ = LinearSegmentedColormap.from_list("seq", list(reversed(RAMP)))
+    plt.rcParams.update({
+        "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+        "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
+        "text.color": INK, "font.size": 10, "axes.titlesize": 12, "axes.titleweight": "bold",
+        "axes.titlecolor": TITLE, "axes.spines.top": False, "axes.spines.right": False,
+    })
 
 
 def load():
@@ -94,10 +105,11 @@ def heatmap(data, order, key, scale, fmt, title, subtitle, cbar, path, reverse=F
         for j, v in enumerate(row):
             if v != v:
                 continue
-            dark = ((v - lo) / (hi - lo) if hi > lo else 0) > 0.55
-            dark = not dark if reverse else dark
+            norm = (v - lo) / (hi - lo) if hi > lo else 0.0
+            r, g, b_, _ = cmap(norm)
+            light_cell = 0.2126 * r + 0.7152 * g + 0.0722 * b_ > 0.5
             ax.text(j, i, fmt(v), ha="center", va="center", fontsize=10,
-                    color="white" if dark else INK)
+                    color="#0b0b0b" if light_cell else "white")
     ax.set_xticks(range(len(QUERIES)), [QLABEL[q] for q in QUERIES])
     ax.set_yticks(range(len(order)), [label(a) for a in order])
     ax.tick_params(length=0)
@@ -116,8 +128,9 @@ def heatmap(data, order, key, scale, fmt, title, subtitle, cbar, path, reverse=F
     cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cb.outline.set_visible(False)
     cb.set_label(cbar, color=INK2)
-    ax.set_title(title, loc="left", pad=22)
-    ax.text(0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color=INK2)
+    ax.set_title(title, loc="left", pad=34)
+    ax.text(0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color=INK2, va="bottom",
+            linespacing=1.4)
     ax.set_xlabel("query donde se evalúa")
     ax.set_ylabel("query donde se entrenó la tabla")
     fig.tight_layout()
@@ -145,7 +158,7 @@ def runs_plot(data, order, selected, path):
         ax.tick_params(length=0)
     axes[0].set_ylabel("entrega (% de lo pedido, últimos 10 min)")
     fig.suptitle("Cada corrida del bloque G, por query", x=0.01, ha="left", fontweight="bold",
-                 fontsize=12)
+                 fontsize=12, color=TITLE)
     fig.text(0.01, 0.905, f"punto = una corrida · raya = media · azul = tabla seleccionada "
              f"({selected[3:]}); eje x = tabla evaluada", fontsize=9, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -216,7 +229,7 @@ def per_query_plot(q, runs, order, selected, path):
         ax.tick_params(length=0)
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     fig.suptitle(f"{QLABEL[q].replace(chr(10), ' ')} a {RATE[q]:,} ev/s — bloque G", x=0.01,
-                 ha="left", fontweight="bold", fontsize=12)
+                 ha="left", fontweight="bold", fontsize=12, color=TITLE)
     fig.text(0.01, 0.885, f"últimos 10 min de cada corrida · punto = una corrida · raya = media · "
              f"azul = tabla seleccionada ({selected[3:]}) · throughput: más alto es mejor; "
              f"latencias y contrapresión: más bajo es mejor", fontsize=9, color=INK2)
@@ -226,24 +239,33 @@ def per_query_plot(q, runs, order, selected, path):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dark", action="store_true", help="black background for the slides -> fase1-oscuro/")
+    args = ap.parse_args()
+    apply_theme(args.dark)
     data, arms = load()
     pos = positions(data, arms)
     order = sorted(arms, key=lambda a: (max(pos[a].values()), st.mean(pos[a].values())))
     selected = next(a for a in order if a != "V4_PRIOR")
-    out = ROOT / "results" / "sessions" / "plots" / "fase1"
+    out = ROOT / "results" / "sessions" / "plots" / ("fase1-oscuro" if args.dark else "fase1")
     out.mkdir(parents=True, exist_ok=True)
     # Matrices: rows in the same order as the columns (training query = evaluation query on the
     # diagonal), the untrained control last.
     mat = [f"V4_{q.upper()}" for q in QUERIES if f"V4_{q.upper()}" in arms] + \
           [a for a in arms if a == "V4_PRIOR"]
     heatmap(data, mat, "w", 100, lambda v: f"{v:.0f}%",
-            "Entrega por tabla y query", "media de las corridas, últimos 10 min, % de lo pedido · "
+            "Entrega por tabla y query", "media de las corridas, últimos 10 min, % de lo pedido\n"
             "recuadro naranjo = la tabla en su propia query",
             "entrega (%)", out / "entrega.png")
     heatmap(data, mat, "w_lat", 1, lambda v: f"{v:.1f} s",
-            "Latencia p50 por tabla y query", "media de las corridas, últimos 10 min · "
+            "Latencia p50 por tabla y query", "media de las corridas, últimos 10 min\n"
             "recuadro naranjo = la tabla en su propia query",
             "latencia p50 (s)", out / "latencia.png")
+    heatmap(data, mat, "w_bp", 1, lambda v: f"{v:.0f}",
+            "Contrapresión por tabla y query", "media de las corridas, últimos 10 min, ms/s con las fuentes "
+            "bloqueadas\nrecuadro naranjo = la tabla en su propia query",
+            "contrapresión (ms/s)", out / "contrapresion.png")
     runs_plot(data, order, selected, out / "corridas.png")
     selection_plot(pos, order, selected, out / "seleccion.png")
     for q in QUERIES:
