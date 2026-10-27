@@ -35,6 +35,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # Names shown to readers (2026-10-27): block A is "C", for constant load; the scripts, markers and
 # directories keep the letter A.
 DISPLAY = {"A": "C"}
+# Arm names shown to readers: STOCK is Flink's own scheduler. Internal names stay as they are.
+ARM_DISPLAY = {"STOCK": "Flink", "STOCK_BANDIT": "Flink + BANDIT"}
+
+
+def arm_name(a):
+    return ARM_DISPLAY.get(a, a)
 BLOCK_TITLES = {"A": "constante, sin reescalado (incluye generalización)", "G": "constante, generalización",
                 "V": "sinusoide, sin reescalado", "R": "sinusoide, con reescalado coordinado"}
 # Measured span per block: the last 10 min under constant load (CAPSys' protocol); one whole sine
@@ -300,7 +306,7 @@ def main():
             ef = [r["eff"] for r in rs if r.get("eff") is not None]
             fs = [r["f"] for r in rs if r["f"] is not None]
             places = collections.Counter(r["placed"] for r in rs).most_common(1)
-            out.append(f"| {a} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
+            out.append(f"| {arm_name(a)} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
                        + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "")
                        + (f"{fmt_pct(st.mean(ef)) if ef else '—'} | " if scaled else "") +
                        f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
@@ -349,7 +355,7 @@ def main():
                     if c:
                         d, p, nx, ny = c
                         mark = " ✔" if p < 0.05 / k else (" (p<0,05 sin corregir)" if p < 0.05 else "")
-                        out.append(f"- {x} vs {y}, {label}: {d:+.1%}, p={p:.3f} (n={nx} vs {ny}){mark}")
+                        out.append(f"- {arm_name(x)} vs {arm_name(y)}, {label}: {d:+.1%}, p={p:.3f} (n={nx} vs {ny}){mark}")
         if b in ("A", "G") and own_v4_w and any(a.startswith("V4_Q") for a in arms):
             out += ["", f"Brecha de generalización (últimos 10 min, contra {own_arm}, la tabla entrenada en esta query):", ""]
             for a in arms:
