@@ -192,11 +192,22 @@ def current_table(arm):
     return hits[0][len(str(ROOT)) + 1:] if hits else None
 
 
+# Added AFTER Q8's results (2026-10-26): STOCK_BANDIT in block V. Kept apart from the declared pairs,
+# with their own Bonferroni, so adding them does not move the threshold of the original comparisons.
+ADDED = {"V": [("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")]}
+
+
 def load_g(sess, last):
     """Block G of a query: its campaign plus GX (extra arms run later), without the V4_<Qn> runs
     made with a table that has since been replaced (2026-10-24: Q3 recalibrated and retrained)."""
+    return load_merged(sess, "G", last)
+
+
+def load_merged(sess, block, last):
+    """A block plus its extra-arms block (G + GX, V + VX), without runs made with a replaced table
+    or with the initial plan delayed by the old checkpoint fallback."""
     runs = []
-    for b in ("G", "GX"):
+    for b in (block, block + "X"):
         mark = sess / f"block-{b}.done"
         if mark.exists():
             runs += load_campaign(ROOT / mark.read_text().strip(), last)
@@ -265,7 +276,7 @@ def main():
         if b not in blocks:
             continue
         span = MEASURED.get(b, LAST)
-        runs = load_g(sess, span) if b == "G" and not any(o.startswith("G=") for o in args.block) \
+        runs = load_merged(sess, b, span) if b in ("G", "V") and not any(o.startswith(f"{b}=") for o in args.block) \
             else load_campaign(blocks[b], span)
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
@@ -317,11 +328,15 @@ def main():
             if "V4_PRIOR" in arms and "V4" in arms:
                 pairs.append(("V4", "V4_PRIOR"))
         pairs = [(x, y) for x, y in pairs if x in arms and y in arms]
-        if pairs:
-            k = len(pairs)
-            out += ["", f"Comparaciones declaradas (permutación exacta; con Bonferroni sobre {k} "
+        added = [(x, y) for x, y in ADDED.get(b, []) if x in arms and y in arms]
+        for title, group in (("Comparaciones declaradas", pairs),
+                             ("Comparaciones AGREGADAS tras los resultados de Q8", added)):
+            if not group:
+                continue
+            k = len(group)
+            out += ["", f"{title} (permutación exacta; con Bonferroni sobre {k} "
                         f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
-            for x, y in pairs:
+            for x, y in group:
                 for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en el pico (descriptiva)"),
                                    ("eff", "entrega por subtarea (descriptiva)"),
                                    ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
