@@ -32,6 +32,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Names shown to readers (2026-10-27): block A is "C", for constant load; the scripts, markers and
+# directories keep the letter A.
+DISPLAY = {"A": "C"}
 BLOCK_TITLES = {"A": "constante, sin reescalado (incluye generalización)", "G": "constante, generalización",
                 "V": "sinusoide, sin reescalado", "R": "sinusoide, con reescalado coordinado"}
 # Measured span per block: the last 10 min under constant load (CAPSys' protocol); one whole sine
@@ -282,7 +285,7 @@ def main():
         lbl = f"{span / 60:.0f} min medidos"
         sine = b in ("V", "R")
         scaled = b == "R"
-        out += [f"## Bloque {b} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
+        out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
                 f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en el pico " if sine else "")
                 + ("| Entrega por subtarea " if scaled else "")
                 + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
