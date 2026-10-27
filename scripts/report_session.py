@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # directories keep the letter A.
 DISPLAY = {"A": "C"}
 # Arm names shown to readers: STOCK is Flink's own scheduler. Internal names stay as they are.
-ARM_DISPLAY = {"STOCK": "Flink", "STOCK_BANDIT": "Flink + BANDIT"}
+ARM_DISPLAY = {"STOCK": "Flink", "STOCK_BANDIT": "Flink + BANDIT", "V4_PRIOR_BANDIT": "PRIOR + BANDIT"}
 
 
 def arm_name(a):

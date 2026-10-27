@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Plots of phase 2 for one query: blocks C (constant), V (sine) and R (sine + rescaling).
+
+Same data as report_session.py — V merged with VX, delivery on the sources' clock, the measured span
+of each block (last 10 min for C, one whole sine period for V and R) — and the names shown to
+readers: block A is "C", STOCK is "Flink", STOCK_BANDIT is "Flink + BANDIT".
+
+Writes PNGs to results/sessions/plots/<query>/ (or <query>-oscuro/ with --dark):
+  bloque-C.png, bloque-V.png, bloque-R.png   every run and its mean, one panel per metric
+  resumen.png                                mean delivery per arm across the three blocks
+
+Usage:
+  scripts/plot_phase2.py q8
+  scripts/plot_phase2.py q8 --dark
+"""
+import argparse
+import statistics as st
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt                                  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import plot_phase1 as p1                                          # noqa: E402
+import report_session as rs                                       # noqa: E402
+
+# Fixed arm order and colour (reference categorical palette, slots in order; Flink in neutral gray).
+ARMS = ["STOCK", "V4", "BANDIT", "STOCK_BANDIT", "V4_PRIOR_BANDIT"]
+LIGHT = {"V4": "#2a78d6", "BANDIT": "#eb6834", "STOCK_BANDIT": "#1baf7a", "V4_PRIOR_BANDIT": "#eda100"}
+DARK = {"V4": "#3987e5", "BANDIT": "#d95926", "STOCK_BANDIT": "#199e70", "V4_PRIOR_BANDIT": "#c98500"}
+BLOCKS = [("A", "constante", 600.0), ("V", "carga variable (sinusoide)", 1200.0),
+          ("R", "carga variable con reescalado", 1200.0)]
+
+
+def colour(arm, dark):
+    if arm == "STOCK":
+        return p1.GRAY
+    return (DARK if dark else LIGHT)[arm]
+
+
+def load(q, block, span):
+    sess = ROOT / "results" / "sessions" / q
+    if not (sess / f"block-{block}.done").exists():
+        return []
+    if block == "V":
+        return rs.load_merged(sess, "V", span)
+    return rs.load_campaign(ROOT / (sess / f"block-{block}.done").read_text().strip(), span)
+
+
+def panels(block):
+    out = [("w", "Entrega", "% de lo pedido", 100.0)]
+    if block in ("V", "R"):
+        out.append(("w_peak", "Entrega en el pico", "% de lo pedido", 100.0))
+    if block == "R":
+        out.append(("eff", "Entrega por subtarea", "% por subtarea", 100.0))
+    out += [("w_lat", "Latencia p50", "segundos", 1.0), ("w_p99", "Latencia p99", "segundos", 1.0),
+            ("w_bp", "Contrapresión", "ms/s bloqueadas", 1.0)]
+    return out
+
+
+def block_plot(q, block, title, span, runs, dark, path):
+    arms = [a for a in ARMS if any(r["arm"] == a for r in runs)]
+    ps = panels(block)
+    # More than four metrics go on two rows, so the figure keeps a slide's proportions.
+    cols = len(ps) if len(ps) <= 4 else (len(ps) + 1) // 2
+    rows = 1 if len(ps) <= 4 else 2
+    fig, axes = plt.subplots(rows, cols, figsize=(3.4 * cols, 3.9 * rows + 0.6), squeeze=False)
+    axes = list(axes.flat)
+    for ax in axes[len(ps):]:
+        ax.set_visible(False)
+    names = [rs.arm_name(a).replace(" + ", "\n+ ") for a in arms]
+    for ax, (key, name, unit, scale) in zip(axes, ps):
+        for i, a in enumerate(arms):
+            vs = [r[key] * scale for r in runs if r["arm"] == a and r.get(key) is not None]
+            if not vs:
+                continue
+            c = colour(a, dark)
+            ax.hlines(st.mean(vs), i - 0.32, i + 0.32, color=c, linewidth=2.5)
+            jit = [i + (k - (len(vs) - 1) / 2) * 0.12 for k in range(len(vs))]
+            ax.scatter(jit, vs, s=28, color=c, edgecolor=p1.SURFACE, linewidth=1.1, zorder=3)
+        ax.set_title(name, loc="left", fontsize=11)
+        ax.set_ylabel(unit)
+        ax.set_ylim(0, 110 if scale == 100.0 else None)
+        if key == "w_bp":
+            ax.set_ylim(0, 1000)
+        ax.set_xticks(range(len(arms)), names, fontsize=8)
+        ax.yaxis.grid(True, color=p1.GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+    disp = rs.DISPLAY.get(block, block)
+    fig.suptitle(f"{q.upper()} — Bloque {disp}: {title}", x=0.01, ha="left", fontweight="bold",
+                 fontsize=12, color=p1.TITLE)
+    meas = "últimos 10 min" if span == 600.0 else "un periodo completo de la sinusoide (20 min)"
+    fig.text(0.01, 1 - 0.16 / rows, f"{meas} · punto = una corrida · raya = media\n"
+             f"entregas: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9, color=p1.INK2)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.17 / rows))
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def summary_plot(q, data, dark, path):
+    fig, ax = plt.subplots(figsize=(7.4, 4.4))
+    xs = list(range(len(BLOCKS)))
+    labels = []                                  # (y, text, colour) at the last block, placed below
+    for a in ARMS:
+        pts = []
+        for x, (block, _t, _s) in zip(xs, BLOCKS):
+            vs = [r["w"] * 100 for r in data.get(block, []) if r["arm"] == a and r["w"] is not None]
+            if vs:
+                pts.append((x, st.mean(vs), min(vs), max(vs)))
+        if not pts:
+            continue
+        c = colour(a, dark)
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c, linewidth=2, marker="o", label=rs.arm_name(a),
+                markersize=8, markeredgecolor=p1.SURFACE, markeredgewidth=1.5, zorder=3)
+        for x, m, lo, hi in pts:
+            ax.vlines(x, lo, hi, color=c, linewidth=1, alpha=0.5)
+        labels.append((pts[-1][0], pts[-1][1], rs.arm_name(a)))
+    # Direct labels at each line's end, nudged apart so that close means (V4 and BANDIT on R) don't
+    # overprint; a label sits at its line's end unless that collides.
+    for x in sorted({l[0] for l in labels}):
+        here = sorted([l for l in labels if l[0] == x], key=lambda l: -l[1])
+        placed = []
+        for _x, y, text in here:
+            yy = y if not placed or placed[-1] - y >= 4.5 else placed[-1] - 4.5
+            placed.append(yy)
+            ax.text(x + 0.08, yy, text, va="center", fontsize=9, color=p1.INK)
+    # A legend as well as the direct labels: the labels are nudged apart where means are close, and
+    # the legend keeps every line identifiable whatever the nudge.
+    leg = ax.legend(loc="lower left", fontsize=8.5, frameon=False, ncol=2)
+    for t in leg.get_texts():
+        t.set_color(p1.INK)
+    ax.set_xticks(xs, [f"Bloque {rs.DISPLAY.get(b, b)}\n{t}" for b, t, _s in BLOCKS], fontsize=9)
+    ax.set_xlim(-0.3, len(BLOCKS) - 0.3)
+    ax.set_ylim(0, 105)
+    ax.set_ylabel("entrega (% de lo pedido)")
+    ax.yaxis.grid(True, color=p1.GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+    ax.set_title(f"{q.upper()} — entrega media por brazo y bloque", loc="left", pad=22)
+    ax.text(0, 1.02, "punto = media de 5 corridas · línea vertical = rango entre corridas",
+            transform=ax.transAxes, fontsize=9, color=p1.INK2)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("query")
+    ap.add_argument("--dark", action="store_true", help="black background for the slides")
+    args = ap.parse_args()
+    p1.apply_theme(args.dark)
+    out = ROOT / "results" / "sessions" / "plots" / (args.query + ("-oscuro" if args.dark else ""))
+    out.mkdir(parents=True, exist_ok=True)
+    data = {}
+    for block, title, span in BLOCKS:
+        runs = load(args.query, block, span)
+        if not runs:
+            continue
+        data[block] = runs
+        block_plot(args.query, block, title, span, runs, args.dark,
+                   out / f"bloque-{rs.DISPLAY.get(block, block)}.png")
+    summary_plot(args.query, data, args.dark, out / "resumen.png")
+    for f in sorted(out.glob("*.png")):
+        print(f)
+
+
+if __name__ == "__main__":
+    main()
