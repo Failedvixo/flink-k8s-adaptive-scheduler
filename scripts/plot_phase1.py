@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import report_session as rs                                       # noqa: E402
 
 QUERIES = ["q3", "q5", "q6", "q8", "q11"]
-QLABEL = {"q3": "Q3\n(disco)", "q5": "Q5\n(CPU)", "q6": "Q6\n(CPU+disco)", "q8": "Q8\n(disco)",
+QLABEL = {"q3": "Q3\n(disco)", "q5": "Q5\n(CPU)", "q6": "Q6\n(CPU)", "q8": "Q8\n(disco)",
           "q11": "Q11\n(CPU)"}
 METRICS = (("w", True), ("w_lat", False), ("w_bp", False))      # select_v4's rule
 
