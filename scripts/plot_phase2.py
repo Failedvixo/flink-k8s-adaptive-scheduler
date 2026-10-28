@@ -186,10 +186,16 @@ def main():
         data[block] = runs
         disp = rs.DISPLAY.get(block, block)
         if args.slides:
+            rest = [k for k, *_ in panels(block) if k not in MAIN]
+            # A detail figure of one panel (block C has only p99 left) is too narrow for its
+            # subtitle: that panel joins the main figure instead.
+            main = list(MAIN) + (rest if len(rest) < 2 else [])
             block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}-principal.png",
-                       keys=MAIN, big=True)
-            block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}-detalle.png",
-                       keys=[k for k, *_ in panels(block) if k not in MAIN], big=True)
+                       keys=main, big=True)
+            (out / f"bloque-{disp}-detalle.png").unlink(missing_ok=True)
+            if len(rest) >= 2:
+                block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}-detalle.png",
+                           keys=rest, big=True)
         else:
             block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}.png")
     summary_plot(args.query, data, args.dark, out / "resumen.png")
