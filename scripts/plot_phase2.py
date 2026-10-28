@@ -9,9 +9,14 @@ Writes PNGs to results/sessions/plots/<query>/ (or <query>-oscuro/ with --dark):
   bloque-C.png, bloque-V.png, bloque-R.png   every run and its mean, one panel per metric
   resumen.png                                mean delivery per arm across the three blocks
 
+With --slides (to <query>-diapo[-oscuro]/) each block is split in two figures with larger type, so
+each fits a slide on its own: bloque-X-principal.png (delivery, p50, backpressure — the metrics of
+the hypothesis) and bloque-X-detalle.png (peak delivery, delivery per subtask, p99).
+
 Usage:
   scripts/plot_phase2.py q8
   scripts/plot_phase2.py q8 --dark
+  scripts/plot_phase2.py q8 --slides --dark
 """
 import argparse
 import statistics as st
@@ -63,18 +68,26 @@ def panels(block):
     return out
 
 
-def block_plot(q, block, title, span, runs, dark, path):
+MAIN = ("w", "w_lat", "w_bp")     # the metrics of the hypothesis: one slide per block
+
+
+def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
     arms = [a for a in ARMS if any(r["arm"] == a for r in runs)]
-    ps = panels(block)
+    ps = [p for p in panels(block) if keys is None or p[0] in keys]
+    if not ps:
+        return
     # More than four metrics go on two rows, so the figure keeps a slide's proportions.
     cols = len(ps) if len(ps) <= 4 else (len(ps) + 1) // 2
     rows = 1 if len(ps) <= 4 else 2
-    fig, axes = plt.subplots(rows, cols, figsize=(3.4 * cols, 3.9 * rows + 0.6), squeeze=False)
+    # Slides: at most three panels, drawn wider and taller so the type survives being projected.
+    w, h = (4.6, 5.0) if big else (3.4, 3.9)
+    fig, axes = plt.subplots(rows, cols, figsize=(w * cols, h * rows + 0.6), squeeze=False)
     axes = list(axes.flat)
     for ax in axes[len(ps):]:
         ax.set_visible(False)
     names = [rs.arm_name(a).replace(" + ", "\n+ ").replace(" (", "\n(").replace(" sin entrenar", "\nsin entrenar")
              for a in arms]
+    fs = 1.35 if big else 1.0
     for ax, (key, name, unit, scale) in zip(axes, ps):
         for i, a in enumerate(arms):
             vs = [r[key] * scale for r in runs if r["arm"] == a and r.get(key) is not None]
@@ -83,24 +96,26 @@ def block_plot(q, block, title, span, runs, dark, path):
             c = colour(a, dark)
             ax.hlines(st.mean(vs), i - 0.32, i + 0.32, color=c, linewidth=2.5)
             jit = [i + (k - (len(vs) - 1) / 2) * 0.12 for k in range(len(vs))]
-            ax.scatter(jit, vs, s=28, color=c, edgecolor=p1.SURFACE, linewidth=1.1, zorder=3)
-        ax.set_title(name, loc="left", fontsize=11)
-        ax.set_ylabel(unit)
+            ax.scatter(jit, vs, s=28 * fs * fs, color=c, edgecolor=p1.SURFACE, linewidth=1.1, zorder=3)
+        ax.set_title(name, loc="left", fontsize=11 * fs)
+        ax.set_ylabel(unit, fontsize=10 * fs)
+        ax.tick_params(axis="y", labelsize=9 * fs)
         ax.set_ylim(0, 110 if scale == 100.0 else None)
         if key == "w_bp":
             ax.set_ylim(0, 1000)
-        ax.set_xticks(range(len(arms)), names, fontsize=8)
+        ax.set_xticks(range(len(arms)), names, fontsize=8 * fs)
         ax.yaxis.grid(True, color=p1.GRID, linewidth=0.8)
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
     disp = rs.DISPLAY.get(block, block)
     fig.suptitle(f"{q.upper()} — Bloque {disp}: {title}", x=0.01, ha="left", fontweight="bold",
-                 fontsize=12, color=p1.TITLE)
+                 fontsize=12 * fs, color=p1.TITLE)
     meas = "últimos 10 min" if span == 600.0 else "un periodo completo de la sinusoide (20 min)"
-    fig.text(0.01, 1 - 0.19 / rows, f"{meas} · punto = una corrida · raya = media\n"
+    fig.text(0.01, 1 - (0.2 if big else 0.19) / rows, f"{meas} · punto = una corrida · raya = media\n"
              f"throughput entregado = eventos que emiten las fuentes / eventos que genera la carga (tasa ofrecida)\n"
-             f"throughput: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9, color=p1.INK2)
-    fig.tight_layout(rect=(0, 0, 1, 1 - 0.2 / rows))
+             f"throughput: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9 * fs,
+             color=p1.INK2)
+    fig.tight_layout(rect=(0, 0, 1, 1 - (0.215 if big else 0.2) / rows))
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
@@ -156,9 +171,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("query")
     ap.add_argument("--dark", action="store_true", help="black background for the slides")
+    ap.add_argument("--slides", action="store_true",
+                    help="two larger figures per block (main metrics / detail) -> <query>-diapo/")
     args = ap.parse_args()
     p1.apply_theme(args.dark)
-    out = ROOT / "results" / "sessions" / "plots" / (args.query + ("-oscuro" if args.dark else ""))
+    out = ROOT / "results" / "sessions" / "plots" / (
+        args.query + ("-diapo" if args.slides else "") + ("-oscuro" if args.dark else ""))
     out.mkdir(parents=True, exist_ok=True)
     data = {}
     for block, title, span in BLOCKS:
@@ -166,8 +184,14 @@ def main():
         if not runs:
             continue
         data[block] = runs
-        block_plot(args.query, block, title, span, runs, args.dark,
-                   out / f"bloque-{rs.DISPLAY.get(block, block)}.png")
+        disp = rs.DISPLAY.get(block, block)
+        if args.slides:
+            block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}-principal.png",
+                       keys=MAIN, big=True)
+            block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}-detalle.png",
+                       keys=[k for k, *_ in panels(block) if k not in MAIN], big=True)
+        else:
+            block_plot(args.query, block, title, span, runs, args.dark, out / f"bloque-{disp}.png")
     summary_plot(args.query, data, args.dark, out / "resumen.png")
     for f in sorted(out.glob("*.png")):
         print(f)
