@@ -29,6 +29,7 @@
 #   BLOCKS=G scripts/run-session.sh q5        # phase 1, for each query
 #   scripts/select_v4.py                      # the selection, once all G blocks are done
 #   scripts/run-session.sh q5                 # phase 2 (A V R), for each query
+#   BLOCKS=AX scripts/run-session.sh q5       # Flink's balanced scheduling (STOCK_TASKS) added to C
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -54,6 +55,10 @@ G_EXTRA_ARMS="${G_EXTRA_ARMS:-}"
 # session. VX runs extra arms (V_EXTRA_ARMS) on a V block already done — Q8's — and the report
 # merges it into V, as GX into G.
 V_EXTRA_ARMS="${V_EXTRA_ARMS:-}"
+# FLINK'S BALANCED SCHEDULING IN C (2026-11-05, professor: compare against the state of the art).
+# AX runs extra arms (A_EXTRA_ARMS, default STOCK_TASKS = Flink with load-balance.mode TASKS,
+# FLIP-370) on a C block already done, same conditions; the report merges it into C, as VX into V.
+A_EXTRA_ARMS="${A_EXTRA_ARMS:-STOCK_TASKS}"
 
 # rate, JOB_WINDOW, the heavy operator (what the autoscaler scales), sine low and high (the peak
 # goes past the best placement's capacity at parallelism 2; Q6 collapses for every placement
@@ -126,6 +131,7 @@ for b in $BLOCKS; do
         GX) [ -n "$G_EXTRA_ARMS" ] || { echo "GX necesita G_EXTRA_ARMS (p. ej. V4_Q3)" | tee -a "$LOG"; continue; }
             run_block GX "$G_EXTRA_ARMS" "$G_RUNS" CONSTANT 960 600 ;;
         A) run_block A "STOCK V4 STOCK_BANDIT BANDIT" 5 CONSTANT 960 600 QTABLE="$SEL" ;;
+        AX) run_block AX "$A_EXTRA_ARMS" 5 CONSTANT 960 600 QTABLE="$SEL" ;;
         V) run_block V "STOCK V4 STOCK_BANDIT BANDIT" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" QTABLE="$SEL" ;;
         VX) [ -n "$V_EXTRA_ARMS" ] || { echo "VX necesita V_EXTRA_ARMS (p. ej. STOCK_BANDIT)" | tee -a "$LOG"; continue; }
             run_block VX "$V_EXTRA_ARMS" 5 "SINE:$PERIOD:$LO,$HI" $((360 + PERIOD)) "$PERIOD" QTABLE="$SEL" ;;

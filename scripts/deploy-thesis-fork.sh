@@ -48,9 +48,9 @@ log_error() {
 
 STRATEGY="${1:-ROUND_ROBIN}"
 case "$STRATEGY" in
-    STOCK|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL) ;;
+    STOCK|STOCK_TASKS|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL) ;;
     *)
-        log_error "Unknown strategy '$STRATEGY' (expected STOCK, FCFS, ROUND_ROBIN, LEAST_LOADED, LPT, PACK, ACO, GA, OPTIMAL or RL)"
+        log_error "Unknown strategy '$STRATEGY' (expected STOCK, STOCK_TASKS, FCFS, ROUND_ROBIN, LEAST_LOADED, LPT, PACK, ACO, GA, OPTIMAL or RL)"
         exit 1
         ;;
 esac

@@ -18,7 +18,7 @@
 # inside the container.
 #
 # Usage:
-#   scripts/publish-arm.sh STOCK|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL
+#   scripts/publish-arm.sh STOCK|STOCK_TASKS|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL
 #   scripts/publish-arm.sh --read      # what is published right now
 
 set -eu
@@ -50,9 +50,9 @@ if [ "$ARM" = "--read" ]; then
 fi
 
 case "$ARM" in
-    STOCK|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL) ;;
+    STOCK|STOCK_TASKS|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL) ;;
     *)
-        echo "Usage: $0 STOCK|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL  |  $0 --read" >&2
+        echo "Usage: $0 STOCK|STOCK_TASKS|FCFS|DEFAULT|ROUND_ROBIN|LEAST_LOADED|LPT|PACK|ACO|GA|OPTIMAL|RL  |  $0 --read" >&2
         exit 1
         ;;
 esac

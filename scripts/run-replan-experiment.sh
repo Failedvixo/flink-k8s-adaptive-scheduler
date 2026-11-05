@@ -66,6 +66,10 @@ case "$ARM" in
     # Round Robin (2026-10-19): the fork's ROUND_ROBIN arm, measured only — the second baseline of
     # the retrained-v4 comparison (STOCK / RR / V4), alongside Flink's own placement.
     RR) BANDIT_MODE=stock; FORK_ARM=ROUND_ROBIN ;;
+    # Flink's balanced tasks scheduling (2026-11-05): STOCK with load-balance.mode TASKS (FLIP-370),
+    # the state of the art inside Flink, measured only — the professor asked for a state-of-the-art
+    # baseline beside Flink's default. The fork switches it per run, so the session keeps its config.
+    STOCK_TASKS) BANDIT_MODE=stock; FORK_ARM=STOCK_TASKS ;;
     # Controls (2026-10-21). STOCK_BANDIT: the bandit over Flink's own placement — no v4 plan,
     # no v4 candidate — to show the monitor works over any base. V4_PRIOR: v4 with an EMPTY table,
     # i.e. its prior alone (heavy work to the fastest machine with room): the reference against
@@ -82,7 +86,7 @@ case "$ARM" in
     BANDIT) BANDIT_MODE=bandit ;;
     MON) MODE_ARGS="" ;;
     NOMON) MODE_ARGS="--observe-only" ;;
-    *) echo "ERROR: ARM debe ser STOCK, RR, V4, BANDIT, STOCK_BANDIT, V4_PRIOR, V4_PRIOR_BANDIT o V4_Q<n> (o MON / NOMON)" >&2; exit 2 ;;
+    *) echo "ERROR: ARM debe ser STOCK, STOCK_TASKS, RR, V4, BANDIT, STOCK_BANDIT, V4_PRIOR, V4_PRIOR_BANDIT o V4_Q<n> (o MON / NOMON)" >&2; exit 2 ;;
 esac
 [ "$QTABLE" = none ] || [ -f "$ROOT_DIR/$QTABLE" ] || [ -f "$QTABLE" ] || { echo "ERROR: no existe $QTABLE" >&2; exit 2; }
 

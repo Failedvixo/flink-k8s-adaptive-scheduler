@@ -40,7 +40,7 @@ DISPLAY = {"A": "C"}
 # SARSA, the online module the bandit; BANDIT is the whole proposal (SARSA plan + bandit online).
 ARM_DISPLAY = {"STOCK": "Flink (por defecto)", "V4": "SARSA", "BANDIT": "SARSA + bandit",
                "STOCK_BANDIT": "Flink + bandit", "V4_PRIOR": "SARSA sin entrenar",
-               "V4_PRIOR_BANDIT": "SARSA sin entrenar + bandit"}
+               "V4_PRIOR_BANDIT": "SARSA sin entrenar + bandit", "STOCK_TASKS": "Flink (balanceo por tareas)"}
 
 
 def arm_name(a):
@@ -209,7 +209,10 @@ def current_table(arm):
 
 # Added AFTER Q8's results (2026-10-26): STOCK_BANDIT in block V. Kept apart from the declared pairs,
 # with their own Bonferroni, so adding them does not move the threshold of the original comparisons.
-ADDED = {"V": [("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")]}
+# And STOCK_TASKS in block C (2026-11-05, after every session): Flink's balanced tasks scheduling,
+# the state-of-the-art baseline the professor asked for, run later as block AX.
+ADDED = {"V": [("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")],
+         "A": [("V4", "STOCK_TASKS"), ("STOCK_TASKS", "STOCK"), ("BANDIT", "STOCK_TASKS")]}
 
 
 def load_g(sess, last):
@@ -219,7 +222,7 @@ def load_g(sess, last):
 
 
 def load_merged(sess, block, last):
-    """A block plus its extra-arms block (G + GX, V + VX), without runs made with a replaced table
+    """A block plus its extra-arms block (G + GX, A + AX, V + VX), without runs made with a replaced table
     or with the initial plan delayed by the old checkpoint fallback."""
     runs = []
     for b in (block, block + "X"):
@@ -291,7 +294,7 @@ def main():
         if b not in blocks:
             continue
         span = MEASURED.get(b, LAST)
-        runs = load_merged(sess, b, span) if b in ("G", "V") and not any(o.startswith(f"{b}=") for o in args.block) \
+        runs = load_merged(sess, b, span) if b in ("G", "A", "V") and not any(o.startswith(f"{b}=") for o in args.block) \
             else load_campaign(blocks[b], span)
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
@@ -345,7 +348,8 @@ def main():
         pairs = [(x, y) for x, y in pairs if x in arms and y in arms]
         added = [(x, y) for x, y in ADDED.get(b, []) if x in arms and y in arms]
         for title, group in (("Comparaciones declaradas", pairs),
-                             ("Comparaciones AGREGADAS tras los resultados de Q8", added)):
+                             ("Comparaciones AGREGADAS después del diseño original" if b == "A"
+                              else "Comparaciones AGREGADAS tras los resultados de Q8", added)):
             if not group:
                 continue
             k = len(group)

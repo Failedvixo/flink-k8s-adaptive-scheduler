@@ -34,9 +34,11 @@ import plot_phase1 as p1                                          # noqa: E402
 import report_session as rs                                       # noqa: E402
 
 # Fixed arm order and colour (reference categorical palette, slots in order; Flink in neutral gray).
-ARMS = ["STOCK", "V4", "BANDIT", "STOCK_BANDIT", "V4_PRIOR_BANDIT"]
-LIGHT = {"V4": "#2a78d6", "BANDIT": "#eb6834", "STOCK_BANDIT": "#1baf7a", "V4_PRIOR_BANDIT": "#eda100"}
-DARK = {"V4": "#3987e5", "BANDIT": "#d95926", "STOCK_BANDIT": "#199e70", "V4_PRIOR_BANDIT": "#c98500"}
+ARMS = ["STOCK", "STOCK_TASKS", "V4", "BANDIT", "STOCK_BANDIT", "V4_PRIOR_BANDIT"]
+LIGHT = {"V4": "#2a78d6", "BANDIT": "#eb6834", "STOCK_BANDIT": "#1baf7a", "V4_PRIOR_BANDIT": "#eda100",
+         "STOCK_TASKS": "#8b5cc8"}
+DARK = {"V4": "#3987e5", "BANDIT": "#d95926", "STOCK_BANDIT": "#199e70", "V4_PRIOR_BANDIT": "#c98500",
+        "STOCK_TASKS": "#9d74dc"}
 BLOCKS = [("A", "constante", 600.0), ("V", "carga variable (sinusoide)", 1200.0),
           ("R", "carga variable con reescalado", 1200.0)]
 
@@ -51,8 +53,8 @@ def load(q, block, span):
     sess = ROOT / "results" / "sessions" / q
     if not (sess / f"block-{block}.done").exists():
         return []
-    if block == "V":
-        return rs.load_merged(sess, "V", span)
+    if block in ("A", "V"):
+        return rs.load_merged(sess, block, span)
     return rs.load_campaign(ROOT / (sess / f"block-{block}.done").read_text().strip(), span)
 
 
