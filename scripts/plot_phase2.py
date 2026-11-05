@@ -61,12 +61,12 @@ def load(q, block, span):
 def panels(block):
     out = [("w", "Throughput entregado", "% de la tasa ofrecida", 100.0)]
     if block in ("V", "R"):
-        out.append(("w_peak", "Throughput en el pico de carga", "% de la tasa ofrecida", 100.0))
+        out.append(("w_peak", "Throughput en carga máxima", "% de la tasa ofrecida", 100.0))
     if block == "R":
         out.append(("eff", "Throughput por subtarea", "% de la tasa ofrecida / paralelismo", 100.0))
     out += [("w_lat", "Latencia extremo a extremo p50", "segundos", 1.0),
             ("w_p99", "Latencia extremo a extremo p99", "segundos", 1.0),
-            ("w_bp", "Contrapresión en las fuentes", "ms bloqueados por segundo", 1.0)]
+            ("w_bp", "Backpressure en las fuentes", "ms bloqueados por segundo", 1.0)]
     return out
 
 
@@ -113,9 +113,9 @@ def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
     fig.suptitle(f"{q.upper()} — Bloque {disp}: {title}", x=0.01, ha="left", fontweight="bold",
                  fontsize=12 * fs, color=p1.TITLE)
     meas = "últimos 10 min" if span == 600.0 else "un periodo completo de la sinusoide (20 min)"
-    fig.text(0.01, 1 - (0.2 if big else 0.19) / rows, f"{meas} · punto = una corrida · raya = media\n"
+    fig.text(0.01, 1 - (0.2 if big else 0.19) / rows, f"{meas} · punto = un run · raya = media\n"
              f"throughput entregado = eventos que emiten las fuentes / eventos que genera la carga (tasa ofrecida)\n"
-             f"throughput: más alto es mejor; latencias y contrapresión: más bajo es mejor", fontsize=9 * fs,
+             f"throughput: más alto es mejor; latencias y backpressure: más bajo es mejor", fontsize=9 * fs,
              color=p1.INK2)
     fig.tight_layout(rect=(0, 0, 1, 1 - (0.215 if big else 0.2) / rows))
     fig.savefig(path, dpi=200)
@@ -162,7 +162,7 @@ def summary_plot(q, data, dark, path):
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
     ax.set_title(f"{q.upper()} — throughput entregado medio por estrategia y bloque", loc="left", pad=22)
-    ax.text(0, 1.02, "punto = media de 5 corridas · línea vertical = rango entre corridas",
+    ax.text(0, 1.02, "punto = media de 5 runs · línea vertical = rango entre runs",
             transform=ax.transAxes, fontsize=9, color=p1.INK2)
     fig.tight_layout()
     fig.savefig(path, dpi=200)

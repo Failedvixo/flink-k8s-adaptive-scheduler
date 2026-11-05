@@ -301,7 +301,7 @@ def main():
         sine = b in ("V", "R")
         scaled = b == "R"
         out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
-                f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en el pico " if sine else "")
+                f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en carga máxima " if sine else "")
                 + ("| Entrega por subtarea " if scaled else "")
                 + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
                 "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
@@ -356,9 +356,9 @@ def main():
             out += ["", f"{title} (permutación exacta; con Bonferroni sobre {k} "
                         f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
             for x, y in group:
-                for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en el pico (descriptiva)"),
+                for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en carga máxima (descriptiva)"),
                                    ("eff", "entrega por subtarea (descriptiva)"),
-                                   ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "contrapresión"),
+                                   ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "backpressure"),
                                    ("f", "entrega toda la corrida"),
                                    ("k", "paralelismo medio")):
                     c = compare(runs, x, y, key)

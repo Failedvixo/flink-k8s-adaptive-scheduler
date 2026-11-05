@@ -8,7 +8,7 @@ figures show exactly what the selection saw.
 Writes PNGs to results/sessions/plots/fase1/:
   entrega.png     mean delivery, table x query (heatmap)
   latencia.png    mean p50 latency, table x query (heatmap)
-  corridas.png    every run, one panel per query (the spread behind each mean)
+  runs.png        every run, one panel per query (the spread behind each mean)
   seleccion.png   position per query and worst case — the minimax rule
   <q>-metricas.png  per query: throughput, p50, p99 and backpressure, every run
 
@@ -157,9 +157,9 @@ def runs_plot(data, order, selected, path):
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
     axes[0].set_ylabel("throughput entregado (% de la tasa ofrecida)")
-    fig.suptitle("Cada corrida del bloque G, por query", x=0.01, ha="left", fontweight="bold",
+    fig.suptitle("Cada run del bloque G, por query", x=0.01, ha="left", fontweight="bold",
                  fontsize=12, color=TITLE)
-    fig.text(0.01, 0.905, f"punto = una corrida · raya = media · azul = tabla seleccionada "
+    fig.text(0.01, 0.905, f"punto = un run · raya = media · azul = tabla seleccionada "
              f"({selected[3:]}); eje x = tabla SARSA evaluada (query donde se entrenó) · últimos 10 min",
              fontsize=9, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -180,7 +180,7 @@ def selection_plot(pos, order, selected, path):
         ax.text(max(ps) + 0.12, y, f"peor {max(ps):.2f}", va="center", fontsize=9, color=INK2)
     ax.set_yticks(range(len(rows)), [label(a) for a in rows])
     ax.set_xlim(0.7, 7.0)
-    ax.set_xlabel("posición en la query (rango medio en throughput, latencia p50 y contrapresión; 1 = mejor)")
+    ax.set_xlabel("posición en la query (rango medio en throughput, latencia p50 y backpressure; 1 = mejor)")
     ax.xaxis.grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
@@ -197,7 +197,7 @@ RATE = {"q3": 40000, "q5": 4000, "q6": 95000, "q8": 20000, "q11": 95000}   # run
 PANELS = (("w", "Throughput entregado", "eventos/s", None),
           ("w_lat", "Latencia extremo a extremo p50", "segundos", None),
           ("w_p99", "Latencia extremo a extremo p99", "segundos", None),
-          ("w_bp", "Contrapresión en las fuentes", "ms bloqueados por segundo", 1000))
+          ("w_bp", "Backpressure en las fuentes", "ms bloqueados por segundo", 1000))
 
 
 def per_query_plot(q, runs, order, selected, path):
@@ -231,9 +231,9 @@ def per_query_plot(q, runs, order, selected, path):
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     fig.suptitle(f"{QLABEL[q].replace(chr(10), ' ')} a {RATE[q]:,} ev/s — bloque G", x=0.01,
                  ha="left", fontweight="bold", fontsize=12, color=TITLE)
-    fig.text(0.01, 0.885, f"últimos 10 min de cada corrida · punto = una corrida · raya = media · "
+    fig.text(0.01, 0.885, f"últimos 10 min de cada run · punto = un run · raya = media · "
              f"azul = tabla seleccionada ({selected[3:]}) · eje x = tabla SARSA evaluada · throughput: más alto es mejor; "
-             f"latencias y contrapresión: más bajo es mejor", fontsize=9, color=INK2)
+             f"latencias y backpressure: más bajo es mejor", fontsize=9, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -256,19 +256,19 @@ def main():
     mat = [f"V4_{q.upper()}" for q in QUERIES if f"V4_{q.upper()}" in arms] + \
           [a for a in arms if a == "V4_PRIOR"]
     heatmap(data, mat, "w", 100, lambda v: f"{v:.0f}%",
-            "Throughput entregado por tabla SARSA y query", "media de las corridas, últimos 10 min, % de la tasa ofrecida\n"
+            "Throughput entregado por tabla SARSA y query", "media de los runs, últimos 10 min, % de la tasa ofrecida\n"
             "(eventos emitidos por las fuentes / eventos generados por la carga)\n"
             "recuadro naranjo = la tabla en su propia query",
             "throughput entregado (%)", out / "entrega.png")
     heatmap(data, mat, "w_lat", 1, lambda v: f"{v:.1f} s",
-            "Latencia extremo a extremo p50 por tabla SARSA y query", "media de las corridas, últimos 10 min\n"
+            "Latencia extremo a extremo p50 por tabla SARSA y query", "media de los runs, últimos 10 min\n"
             "recuadro naranjo = la tabla en su propia query",
             "latencia p50 (s)", out / "latencia.png")
     heatmap(data, mat, "w_bp", 1, lambda v: f"{v:.0f}",
-            "Contrapresión en las fuentes por tabla SARSA y query", "media de las corridas, últimos 10 min, "
+            "Backpressure en las fuentes por tabla SARSA y query", "media de los runs, últimos 10 min, "
             "ms por segundo con las fuentes bloqueadas\nrecuadro naranjo = la tabla en su propia query",
-            "contrapresión (ms/s)", out / "contrapresion.png")
-    runs_plot(data, order, selected, out / "corridas.png")
+            "backpressure (ms/s)", out / "backpressure.png")
+    runs_plot(data, order, selected, out / "runs.png")
     selection_plot(pos, order, selected, out / "seleccion.png")
     for q in QUERIES:
         per_query_plot(q, data[q], order, selected, out / f"{q}-metricas.png")

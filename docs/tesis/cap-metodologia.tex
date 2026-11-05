@@ -1,0 +1,344 @@
+% Capítulo: Metodología experimental
+% \pendiente{...} marca datos que faltan confirmar antes de entregar. Para compilar sin definirlo:
+% \newcommand{\pendiente}[1]{\textbf{[PENDIENTE: #1]}}
+% Requiere en el preámbulo: \usepackage{tabularx} (tabla de consultas).
+
+\chapter{Metodología experimental}
+\label{cap:metodologia}
+
+\section{Enfoque metodológico y preguntas de investigación}
+\label{sec:met-enfoque}
+
+La evaluación de una estrategia de scheduling en un SPS requiere distinguir
+tres actividades: la evaluación de su rendimiento frente a una referencia, la atribución de ese
+rendimiento a cada uno de sus componentes y el diagnóstico de los mecanismos internos que lo
+explican. En este trabajo, un experimento controlado decide si una estrategia mejora una métrica
+frente a la referencia bajo condiciones idénticas; la comparación entre variantes de la propuesta
+(con y sin rescheduling en línea, con y sin una tabla entrenada) aísla el aporte de cada
+módulo; y las trazas de cada ejecución (ubicación aplicada, decisiones del módulo en línea y
+métricas por minuto) permiten explicar los resultados observados.
+
+La hipótesis de este trabajo plantea que una estrategia de scheduling adaptativa basada en
+aprendizaje por refuerzo, que decide tanto la ubicación inicial de los operadores como su
+rescheduling durante la ejecución, puede reducir la latencia y la saturación del sistema
+manteniendo niveles comparables de throughput y de utilización de recursos. Para evaluarla, el
+estudio se estructura en torno a cuatro preguntas de investigación (PI):
+
+\begin{description}
+  \item[PI 1.] ¿En qué medida el plan inicial producido por el agente SARSA mejora el throughput
+    entregado, la latencia extremo a extremo y el backpressure respecto del scheduler por
+    defecto de Flink, bajo carga constante, carga variable y carga variable con reescalado?
+  \item[PI 2.] ¿Mejora el rescheduling en línea (bandit) un plan inicial que ya es bueno, y
+    corrige un plan inicial deficiente?
+  \item[PI 3.] ¿Generaliza una tabla Q entrenada sobre una consulta a consultas con
+    perfiles de recursos distintos?
+  \item[PI 4.] ¿Cómo se compara la propuesta con el balanceo de tareas que ofrece el propio Flink
+    \cite{flink2023flip370}?
+\end{description}
+
+El planteamiento experimental no presupone respuestas afirmativas para ninguna de estas
+preguntas. En particular, la investigación partió de una hipótesis distinta: que seleccionar en
+línea entre políticas de ubicación mejoraría el rendimiento sobre un clúster de máquinas
+idénticas. En ese montaje, las diferencias entre las políticas evaluadas no fueron
+significativas. Ese resultado no permite concluir que las políticas sean equivalentes, ya que
+las tasas de carga no estaban calibradas y es posible que ninguna de ellas llevara al sistema a
+una condición en que la ubicación importara (Sección~\ref{sec:enfoques-explorados}). Sobre
+máquinas idénticas, la ubicación influye en el rendimiento a través de la comunicación entre
+operadores y de la contención entre operadores que compiten por un mismo recurso
+\cite{wang2025capsys}; sobre máquinas heterogéneas se agrega una decisión más: qué máquina recibe
+cada operador, ya que un mismo operador rinde distinto según la capacidad de la máquina donde se
+ubica \cite{huang2021tata,li2023cetsa}. Este trabajo se orientó hacia ese segundo escenario.
+
+\section{Diseño experimental y control de factores}
+\label{sec:met-diseno}
+
+La unidad de observación es un \emph{run}: una ejecución completa de un job, definida por
+la tupla $(q, e, c, r)$, donde $q$ es la consulta, $e$ la estrategia de scheduling, $c$ la
+condición de carga y $r$ la repetición. Cada run parte de un estado limpio del clúster: sin
+jobs en ejecución, sin solicitudes de rescheduling pendientes y sin checkpoints ni
+subidas parciales remanentes de runs anteriores en el almacenamiento de estado.
+
+Se controlan explícitamente cuatro factores:
+
+\begin{enumerate}
+  \item \textbf{Consulta}: cinco consultas de Nexmark con perfiles de recursos distintos
+    (Sección~\ref{sec:met-consultas}).
+  \item \textbf{Patrón de carga}: tasa constante o sinusoidal.
+  \item \textbf{Reescalado}: paralelismo fijo, o un autoescalador común que ajusta entre una y
+    tres subtareas el paralelismo del operador más costoso de la consulta. El autoescalador es el
+    mismo para todas las estrategias, de modo que la comparación mide únicamente la ubicación.
+  \item \textbf{Estrategia de scheduling}: el scheduler por defecto de Flink, el
+    balanceo de tareas de Flink, el plan inicial de SARSA, el plan de SARSA con
+    rescheduling en línea, el rescheduling en línea sobre el plan por defecto de Flink y
+    el rescheduling en línea partiendo de una tabla sin entrenar.
+\end{enumerate}
+
+Dentro de un bloque experimental, todas las estrategias se ejecutan en la misma sesión, con el
+mismo binario del procesador, la misma tasa de eventos, la misma tabla Q y la misma
+configuración del clúster. Para evitar que una deriva del entorno a lo largo de la sesión
+favorezca a una estrategia, los runs se organizan en pasadas: cada pasada ejecuta un run
+de cada estrategia, y el orden de las estrategias se rota entre pasadas, de modo que cada
+estrategia ocupa cada posición del orden aproximadamente el mismo número de veces.
+
+\section{Consultas y protocolo por etapas}
+\label{sec:met-consultas}
+
+\subsection{Consultas evaluadas}
+
+Las consultas corresponden al conjunto utilizado por CAPSys \cite{wang2025capsys}: Q3, Q5, Q6, Q8
+y Q11 del benchmark Nexmark \cite{tucker2008nexmark}, en las definiciones de la suite de Apache
+Beam. Se eligen porque cubren operadores con estado de distinto tipo y porque el operador que
+limita el rendimiento de cada una es intensivo en un recurso distinto, como muestra el
+perfilado de operadores realizado sobre cada consulta (Tabla~\ref{tab:consultas}).
+
+\begin{table}[!htb]
+  \centering
+  \small
+  \caption{Consultas evaluadas, operador escalado en los experimentos con reescalado y tasas de
+    evaluación, en eventos por segundo.}
+  \label{tab:consultas}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xll rr@{}}
+    \hline
+    Consulta & Operador dominante & Recurso & Operador escalado
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\constante\end{tabular}
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\sinusoidal\end{tabular} \\
+    \hline
+    Q3  & join con estado, sin ventana (TTL 60 s)          & disco & \texttt{q3-state-join}   & 40\,000 & 20\,000--50\,000 \\
+    Q5  & ventana deslizante (60 s, avance 1 s)            & CPU   & \texttt{hot-items-count} & 4\,000  & 2\,000--5\,000 \\
+    Q6  & join de pujas ganadoras y promedio por vendedor  & CPU   & \texttt{q6-winning-bids} & 95\,000 & 47\,500--105\,000 \\
+    Q8  & join en ventana fija de 10 s                     & disco & \texttt{new-users-join}  & 20\,000 & 10\,000--25\,000 \\
+    Q11 & ventana de sesión (gap 10 s)                     & CPU   & \texttt{q11-sessions}    & 95\,000 & 47\,500--118\,750 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Calibración de las tasas}
+
+La tasa de eventos no puede tomarse de otro trabajo, porque la capacidad de procesamiento es
+una propiedad del clúster, de la consulta, del paralelismo y del backend de estado. Una tasa
+heredada de una evaluación sobre un clúster de mayor tamaño deja al generador de carga sin
+capacidad para producirla, y las diferencias medidas reflejan entonces los límites del
+generador y no los de la ubicación. Por ello, al igual que CAPSys \cite{wang2025capsys}, la
+tasa se determinó empíricamente para cada consulta.
+
+El criterio de calibración es que la decisión de ubicación tenga un efecto observable: la tasa
+elegida debe ser una en que el mejor plan sostiene la carga ofrecida (entrega al menos el 95\%
+de ella) y un plan deficiente no la sostiene. A una tasa menor, cualquier plan entrega la
+totalidad de los eventos y las estrategias no se distinguen; a una tasa mayor, ningún plan la
+sostiene. La calibración no utiliza ninguna de las estrategias evaluadas, de modo que la tasa
+no se elige con el mismo método cuyo rendimiento se mide.
+
+Para medir la capacidad de cada plan se fijó el paralelismo en dos y se aplicaron, dentro de un
+mismo job y por turnos, cuatro ubicaciones fijas del operador dominante: sus dos subtareas en
+la máquina rápida, una en la rápida y otra en la intermedia, ambas en la intermedia y ambas en
+la lenta. El resto de los operadores se mantuvo en una ubicación fija, de modo que solo cambia
+la ubicación del operador que limita el rendimiento. Estas cuatro ubicaciones recorren el rango
+de decisiones posibles para ese operador dada la cantidad de slots de cada máquina, desde la
+que concentra el trabajo en la máquina de mayor capacidad hasta la que lo concentra en la de
+menor capacidad. Cada ubicación se midió durante dos minutos, tras dos minutos de
+estabilización, en al menos dos tasas por consulta. Si la tasa ofrecida es algo mayor que la que un
+plan puede procesar, ese plan entrega aproximadamente su capacidad. Por eso, una tasa
+moderadamente superior a la capacidad del mejor plan permite medir la de los cuatro planes en un
+mismo job; a tasas mucho mayores, el sistema puede degradarse por debajo de su capacidad, por lo
+que se usaron tasas cercanas a ella.
+
+La sinusoide oscila entre la mitad de la tasa de calibración y un máximo que supera la
+capacidad del mejor plan a paralelismo dos, de modo que el tramo de carga máxima exige reescalar. En Q6 el
+máximo se mantuvo por debajo de los 110\,000 eventos por segundo, porque sobre ese valor el job
+colapsa con cualquier ubicación. El período de la sinusoide es de 20 minutos: detectar la
+necesidad de reescalar, reescalar y estabilizar el sistema toma entre tres y cinco minutos, por
+lo que un período más corto no deja espacio para que el reescalado tenga efecto.
+
+\subsection{Protocolo en dos fases}
+
+La evaluación se divide en dos fases con runs independientes, de modo que la selección de la
+tabla Q no influya en los resultados con que se evalúa.
+
+\paragraph{Fase 1: selección.} Se entrenó una tabla Q por consulta, es decir, el conjunto de valores que SARSA aprende para cada par estado--acción
+(Sección~\ref{sec:sarsa-entrenamiento}). En el bloque G, cada tabla se evalúa sobre las cinco
+consultas, junto con la tabla vacía como control, bajo carga constante: cada run dura 16
+minutos y se miden los últimos 10. Se seleccionó una única tabla para todas las consultas
+mediante un criterio minimax fijado antes de observar los resultados: en cada consulta, las
+tablas se ordenan por throughput entregado, latencia p50 y backpressure; la posición de una
+tabla en la consulta es el promedio de sus tres posiciones; y se elige la tabla cuya peor
+posición entre las cinco consultas es la mejor. Se usan posiciones y no valores porque las
+consultas operan a tasas de entre 4\,000 y 95\,000 eventos por segundo, y los valores absolutos
+harían que una sola consulta decidiera la selección. La tabla vacía participa del orden, pero
+no puede ser seleccionada. Este bloque se ejecutó con tres repeticiones por tabla y consulta, en
+lugar de cinco, por el tiempo disponible del clúster; dado que la fase 1 solo selecciona y no se
+prueban hipótesis sobre ella, cada tabla se juzga igualmente sobre quince runs.
+
+\paragraph{Fase 2: evaluación.} Con la tabla seleccionada se ejecutan, para cada consulta, tres
+bloques con cinco repeticiones por estrategia:
+
+\begin{itemize}
+  \item \textbf{Bloque C} (carga constante, sin reescalado): runs de 16 minutos, se miden los
+    últimos 10. Estrategias: Flink por defecto, balanceo de tareas de Flink, SARSA, Flink con
+    bandit y SARSA con bandit.
+  \item \textbf{Bloque V} (carga sinusoidal, sin reescalado): seis minutos de calentamiento
+    seguidos de un período completo de la sinusoide, que es el intervalo medido. Mismas
+    estrategias que el bloque C.
+  \item \textbf{Bloque R} (carga sinusoidal con reescalado): misma carga que el bloque V, con el
+    autoescalador común activo. Estrategias: Flink por defecto, SARSA, SARSA con bandit y SARSA
+    sin entrenar con bandit.
+\end{itemize}
+
+Cada consulta se evaluó en una sesión propia, y el entorno se reinició entre sesiones.
+
+\section{Métricas y análisis estadístico}
+\label{sec:met-metricas}
+
+\subsection{Métricas}
+
+Se reportan tres métricas principales, que observan el mismo fenómeno ---la saturación de un
+operador mal ubicado--- desde tres puntos de vista distintos:
+
+\begin{itemize}
+  \item \textbf{Throughput entregado}: los eventos emitidos por las fuentes dividido por los
+    eventos que genera la carga, expresado como porcentaje de la tasa ofrecida. Indica si la
+    ubicación permite sostener la carga. Se mide en las fuentes porque, ante el backpressure,
+    las fuentes de Flink reducen su tasa de emisión, de modo que los eventos que la fuente no
+    alcanza a emitir corresponden exactamente a la carga que el sistema no sostuvo. La medición
+    se corrige por la diferencia entre el reloj del generador de carga y el del procesador. Esta
+    métrica corresponde a la noción de throughput sostenible usada en la evaluación de
+    SPS, y es el objetivo principal de trabajos como TATA
+    \cite{huang2021tata} y CAPSys \cite{wang2025capsys}.
+  \item \textbf{Latencia extremo a extremo}: para cada resultado emitido, la diferencia entre el
+    instante en que se emite y el instante en que se generó el evento de entrada más reciente que
+    lo produjo (en los joins, el más tardío de los dos eventos combinados; en las ventanas, el
+    cierre de la ventana). Se calculan los percentiles p50 y p99 sobre los últimos 60 segundos en
+    el sink más lento, y se promedian sobre el intervalo medido. Indica la calidad de servicio
+    percibida por el usuario, que es la métrica de los acuerdos de nivel de servicio.
+  \item \textbf{Backpressure en las fuentes}: el tiempo, en milisegundos por segundo, que las
+    fuentes permanecen bloqueadas porque los operadores siguientes no aceptan más datos
+    (\texttt{backPressuredTimeMsPerSecond}), promediado sobre el intervalo medido. Indica la
+    saturación interna del sistema y aparece antes de que caiga el throughput.
+\end{itemize}
+
+Bajo carga variable se reporta además el \textbf{throughput en carga máxima}, calculado sobre los
+minutos en que la tasa ofrecida supera el 80\% de su máximo, porque es en ese tramo donde la
+ubicación determina si el sistema sostiene la carga. Con reescalado se reporta el
+\textbf{throughput por subtarea} (el throughput entregado dividido por el paralelismo medio del
+operador escalado) y el paralelismo medio, que miden la eficiencia en el uso de recursos. Estas
+métricas se reportan de forma descriptiva y no forman parte de las comparaciones declaradas.
+
+Como control de validez, en cada run se verifica que los sinks sigan recibiendo registros
+durante todo el intervalo medido; un run cuyas fuentes emiten pero cuya salida se detiene
+indicaría un job que no produce resultados, y no un throughput válido.
+
+Se consideraron y descartaron dos alternativas. La primera fue medir el costo de cada operador
+mediante el tiempo ocupado que reporta Flink (\texttt{busyTimeMsPerSecond}) para usarlo como
+métrica o como entrada del scheduling: sobre una misma ubicación, el operador de join
+registró valores de 40, 184 y 324 ms/s en runs distintos, lo que lo hace inutilizable como
+medida estable. Además, el tiempo ocupado confunde el uso de CPU con la espera en el acceso al
+estado \cite{schmitz2025justin}. La segunda fue calcular el throughput a partir del contador
+acumulado de registros de la API REST de Flink, que presenta saltos tras cada reinicio del job;
+se reemplazó por contadores propios de las fuentes.
+
+\subsection{Análisis estadístico}
+
+Las estrategias se comparan mediante una prueba de permutación exacta y bilateral sobre la
+diferencia de medias, que no supone una distribución de los datos y es adecuada para muestras
+pequeñas. Con cinco runs por estrategia existen $\binom{10}{5} = 252$ asignaciones
+posibles, de modo que el menor valor $p$ alcanzable es $2/252 \approx 0{,}008$. Dentro de cada
+bloque se declaró de antemano un conjunto de comparaciones, y se aplica la corrección de
+Bonferroni sobre ese conjunto: con cuatro comparaciones el umbral es $p < 0{,}0125$ y con tres,
+$p < 0{,}0167$. Las comparaciones con el balanceo de tareas de Flink, que responden a la PI~4,
+forman una familia separada con su propia corrección. Se reportan
+también los valores $p < 0{,}05$ sin corregir, identificados como tales.
+
+Se descartan del análisis los runs en que el plan inicial no se aplicó por una falla de
+checkpoint ajena a la estrategia; cada exclusión se registra en el reporte de la sesión.
+
+\section{Entorno computacional y reproducibilidad}
+\label{sec:met-entorno}
+
+Los experimentos se ejecutaron sobre Apache Flink 2.3.0, con las modificaciones descritas en el
+Capítulo~\ref{cap:implementacion}, desplegado en Kubernetes mediante minikube, en un único nodo
+ejecutado como contenedor Docker dentro de WSL2 sobre un computador personal
+(\pendiente{procesador, núcleos y memoria del computador}). El nodo dispone de 7~GiB de memoria.
+
+El clúster de procesamiento está compuesto por tres TaskManagers, cada uno en su propio pod, con
+capacidades deliberadamente distintas (Tabla~\ref{tab:taskmanagers}). La configuración sigue el
+diseño de TATA \cite{huang2021tata}, que evalúa sobre tres TaskManagers de 1, 2 y 4 núcleos, a
+la mitad de la escala. Las capacidades se redujeron respecto de una primera configuración de 4,
+2 y 1 núcleos porque, al ejecutarse cada subtarea en un único hilo, con esos valores los planes
+de ubicación se diferenciaban en apenas un 15\%; con 2, 1 y 0,5 núcleos la diferencia entre
+planes alcanza aproximadamente un factor de dos. La cantidad de slots representa un recurso
+bueno pero escaso (fast) frente a uno deficiente pero abundante (slow). El ancho de banda de
+disco de la máquina rápida se limitó a 5~MB/s de lectura y escritura para introducir una
+segunda dimensión de recurso: las consultas con estado grande en disco compiten por E/S, una
+forma de contención identificada por CAPSys \cite{wang2025capsys}. Con este límite, el
+throughput de Q8 cae un 52\% cuando su join se ubica en esa máquina, de modo que la mejor máquina
+en CPU no es la mejor para todos los operadores.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Configuración de los TaskManagers.}
+  \label{tab:taskmanagers}
+  \begin{tabular}{lccc}
+    \hline
+    TaskManager & CPU & Slots & Disco \\
+    \hline
+    fast   & 2   & 2 & limitado a 5 MB/s \\
+    medium & 1   & 4 & sin límite \\
+    slow   & 0,5 & 6 & sin límite \\
+    \hline
+  \end{tabular}
+\end{table}
+
+El estado de los operadores se almacena en RocksDB. Los checkpoints se toman cada 180 segundos,
+con garantía \emph{at-least-once}, sobre un almacenamiento compatible con S3 (MinIO). El
+scheduler de Flink opera en modo adaptativo, que permite reescalar sin reenviar el job, y
+cada etapa del job ocupa su propio grupo de slots. Los controladores de la propuesta se ejecutan
+fuera del clúster: obtienen las métricas mediante la API REST de Flink y comunican sus
+decisiones al scheduler mediante archivos compartidos con el JobManager.
+
+Las consultas se generan con la implementación de referencia de Nexmark de DS2
+\cite{kalavri2018ds2}, sobre el generador de eventos de Apache Beam. Para la reproducibilidad,
+cada sesión queda registrada por completo: la configuración de cada run, la ubicación
+aplicada por el scheduler, las decisiones del módulo en línea, las métricas por minuto y el
+reporte con todas las comparaciones, generado automáticamente a partir de los registros
+\pendiente{repositorio o anexo donde quedan disponibles los scripts}.
+
+\section{Amenazas a la validez}
+\label{sec:met-amenazas}
+
+\paragraph{Validez interna.}
+\begin{itemize}
+  \item \textbf{Emulación en una sola máquina.} Los tres TaskManagers comparten el procesador,
+    la memoria y el disco del mismo computador. Los límites de CPU y de disco se imponen mediante
+    \emph{cgroups}, pero la contención en recursos no limitados, como el ancho de banda de
+    memoria, puede introducir interferencias que no existirían en máquinas físicas separadas.
+  \item \textbf{Variabilidad por checkpoints.} Los checkpoints largos reducen el throughput
+    durante aproximadamente un minuto, y un checkpoint fallido reinicia el job. Ambos efectos
+    introducen varianza entre runs, que se mitiga midiendo intervalos de 10 o 20 minutos y
+    ejecutando cinco repeticiones.
+  \item \textbf{Repeticiones de la fase 1.} El bloque G usa tres repeticiones; la selección de la
+    tabla puede ser sensible a un run atípico, como el run de 48\% de la tabla
+    seleccionada en Q5.
+\end{itemize}
+
+\paragraph{Validez de constructo.}
+\begin{itemize}
+  \item \textbf{Recompensa sin latencia.} La recompensa con que se entrenaron las tablas considera
+    únicamente el throughput; la latencia mejora como consecuencia, pero no se optimiza
+    directamente.
+  \item \textbf{Calibración de Q6.} A la tasa de evaluación de Q6 solo falla la ubicación que usa
+    la máquina lenta, por lo que esa consulta discrimina principalmente entre evitarla o no, y
+    no entre planes intermedios.
+  \item \textbf{Definición de la latencia p99.} El percentil se calcula sobre ventanas de 60
+    segundos y luego se promedia, por lo que representa la cola típica de cada minuto y no el
+    percentil de todos los resultados del intervalo.
+\end{itemize}
+
+\paragraph{Validez externa.}
+\begin{itemize}
+  \item \textbf{Escala.} El clúster tiene tres máquinas de tres clases. No se evaluó cómo se
+    comporta la propuesta con más máquinas o con más clases, donde el espacio de estados de la
+    tabla crece.
+  \item \textbf{Carga sintética y estacionaria.} Nexmark genera una distribución de datos
+    estacionaria. Escenarios donde cambia la distribución de claves, aparece otro job que
+    compite por recursos o una máquina se degrada durante la ejecución no fueron evaluados, y
+    son precisamente aquellos donde el rescheduling en línea podría aportar más.
+\end{itemize}
