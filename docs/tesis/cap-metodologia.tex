@@ -199,14 +199,24 @@ operador mal ubicado--- desde tres puntos de vista distintos:
     ubicación permite sostener la carga. Se mide en las fuentes porque, ante el backpressure,
     las fuentes de Flink reducen su tasa de emisión, de modo que los eventos que la fuente no
     alcanza a emitir corresponden exactamente a la carga que el sistema no sostuvo. La medición
-    se corrige por la diferencia entre el reloj del generador de carga y el del procesador. Esta
+    se corrige por la diferencia entre el reloj con que las fuentes generan los eventos y el reloj
+    con que se calcula la tasa ofrecida; como las fuentes vuelven a sincronizar su reloj cada vez
+    que el job se reinicia, la diferencia se acumula por separado entre reinicios. Esta
     métrica corresponde a la noción de throughput sostenible usada en la evaluación de
     SPS, y es el objetivo principal de trabajos como TATA
     \cite{huang2021tata} y CAPSys \cite{wang2025capsys}.
-  \item \textbf{Latencia extremo a extremo}: para cada resultado emitido, la diferencia entre el
-    instante en que se emite y el instante en que se generó el evento de entrada más reciente que
-    lo produjo (en los joins, el más tardío de los dos eventos combinados; en las ventanas, el
-    cierre de la ventana). Se calculan los percentiles p50 y p99 sobre los últimos 60 segundos en
+  \item \textbf{Latencia extremo a extremo}: cada evento lleva un timestamp con la hora en que
+    se generó, y la latencia de un registro de salida es el tiempo entre ese timestamp y el momento
+    en que el registro sale del job. Cuando un registro de salida se produce a partir de varios eventos, se usa el
+    timestamp del último que se necesitaba para producirlo: en los joins (Q3 y Q8), el más tardío
+    de los dos eventos combinados; en las agregaciones, el cierre de la ventana (Q5), de la subasta
+    (Q6) o de la sesión (Q11). Así, la latencia mide la demora que agrega el sistema y no la
+    espera que impone la propia query. Como el timestamp corresponde a la hora en que el evento
+    debía generarse, el tiempo que espera en una fuente frenada por backpressure también cuenta
+    como latencia. Esta definición corresponde a la latencia en tiempo de evento de Karimov et
+    al.~\cite{karimov2018benchmarking}, que asigna a cada registro de salida el mayor timestamp de los
+    eventos que lo produjeron, para excluir el tiempo en que la ventana acumula datos, y que
+    cuenta el tiempo de espera de los eventos antes de entrar al sistema. Se calculan los percentiles p50 y p99 sobre los últimos 60 segundos en
     el sink más lento, y se promedian sobre el intervalo medido. Indica la calidad de servicio
     percibida por el usuario, que es la métrica de los acuerdos de nivel de servicio.
   \item \textbf{Backpressure en las fuentes}: el tiempo, en milisegundos por segundo, que las
@@ -222,33 +232,56 @@ ubicación determina si el sistema sostiene la carga. Con reescalado se reporta 
 operador escalado) y el paralelismo medio, que miden la eficiencia en el uso de recursos. Estas
 métricas se reportan de forma descriptiva y no forman parte de las comparaciones declaradas.
 
-Como control de validez, en cada run se verifica que los sinks sigan recibiendo registros
-durante todo el intervalo medido; un run cuyas fuentes emiten pero cuya salida se detiene
-indicaría un job que no produce resultados, y no un throughput válido.
+Como control de validez, en cada run se registra la tasa de registros que reciben los sinks
+durante el intervalo medido y se verifica que sigan recibiéndolos en los dos últimos minutos.
+Un run cuyas fuentes emiten pero cuya salida se detiene corresponde a un job que no produce
+resultados, por lo que su throughput entregado no debe interpretarse de forma aislada. Estos
+runs no se excluyen: la detención de la salida es una consecuencia de la ubicación evaluada, y
+se señala en el análisis.
 
-Se consideraron y descartaron dos alternativas. La primera fue medir el costo de cada operador
-mediante el tiempo ocupado que reporta Flink (\texttt{busyTimeMsPerSecond}) para usarlo como
-métrica o como entrada del scheduling: sobre una misma ubicación, el operador de join
-registró valores de 40, 184 y 324 ms/s en runs distintos, lo que lo hace inutilizable como
-medida estable. Además, el tiempo ocupado confunde el uso de CPU con la espera en el acceso al
-estado \cite{schmitz2025justin}. La segunda fue calcular el throughput a partir del contador
+Se consideraron y descartaron dos alternativas. La primera fue usar el tiempo ocupado que
+reporta Flink (\texttt{busyTimeMsPerSecond}) como medida numérica del costo de cada operador,
+ya fuera como métrica de evaluación o como peso de cada operador para el scheduling: sobre una
+misma ubicación, el operador de join registró valores de 40, 184 y 324 ms/s en runs distintos,
+por lo que su valor absoluto no es una medida estable. Además, el tiempo ocupado confunde el
+uso de CPU con la espera en el acceso al estado \cite{schmitz2025justin}, y tiene un techo de
+1\,000 ms/s, de modo que un operador saturado no puede reportar cuánto más necesitaría. Por
+ello, la propuesta lo utiliza solo de forma relativa y discretizada: para identificar qué
+operadores son pesados respecto del más costoso del job y cuáles están saturados
+(Capítulo~\ref{cap:implementacion}). La segunda fue calcular el throughput a partir del contador
 acumulado de registros de la API REST de Flink, que presenta saltos tras cada reinicio del job;
 se reemplazó por contadores propios de las fuentes.
 
 \subsection{Análisis estadístico}
 
 Las estrategias se comparan mediante una prueba de permutación exacta y bilateral sobre la
-diferencia de medias, que no supone una distribución de los datos y es adecuada para muestras
-pequeñas. Con cinco runs por estrategia existen $\binom{10}{5} = 252$ asignaciones
-posibles, de modo que el menor valor $p$ alcanzable es $2/252 \approx 0{,}008$. Dentro de cada
-bloque se declaró de antemano un conjunto de comparaciones, y se aplica la corrección de
-Bonferroni sobre ese conjunto: con cuatro comparaciones el umbral es $p < 0{,}0125$ y con tres,
-$p < 0{,}0167$. Las comparaciones con el balanceo de tareas de Flink, que responden a la PI~4,
-forman una familia separada con su propia corrección. Se reportan
-también los valores $p < 0{,}05$ sin corregir, identificados como tales.
+diferencia de medias \cite{good2005permutation,ernst2004permutation}. La prueba parte de la
+hipótesis nula de que la estrategia no influye en la métrica: si así fuera, cualquier reparto de
+los runs observados entre las dos estrategias sería igualmente probable. El valor $p$ es la
+fracción de todos los repartos posibles cuya diferencia de medias es, en valor absoluto, al
+menos tan grande como la observada. La prueba no supone una distribución de los datos, lo que
+la hace adecuada para muestras pequeñas y para mediciones de rendimiento, cuya distribución
+rara vez es normal \cite{hoefler2015scientific}. Con cinco runs por estrategia existen
+$\binom{10}{5} = 252$ repartos posibles, de modo que el menor valor $p$ alcanzable es
+$2/252 \approx 0{,}008$.
 
-Se descartan del análisis los runs en que el plan inicial no se aplicó por una falla de
-checkpoint ajena a la estrategia; cada exclusión se registra en el reporte de la sesión.
+En cada bloque no se comparan todos los pares de estrategias, sino un conjunto fijo de
+comparaciones, definido junto con el diseño del bloque y antes de ejecutarlo, en el que cada
+comparación responde a una de las preguntas de investigación.
+Fijar el conjunto evita elegir qué comparar a partir de los resultados, y determina el número
+de comparaciones sobre el que se corrige. Sobre ese conjunto se aplica la corrección de
+Bonferroni \cite{dunn1961multiple}, por separado para cada métrica: con cuatro comparaciones
+el umbral es $p < 0{,}0125$ y con tres, $p < 0{,}0167$. Las comparaciones con el balanceo de
+tareas de Flink, que responden a la PI~4, y las de Flink con bandit en el bloque V forman
+familias separadas, cada una con su propia corrección. Se reportan también los valores
+$p < 0{,}05$ sin corregir, identificados como tales.
+
+
+Se excluyen del análisis dos tipos de runs, ambos ajenos a la estrategia evaluada: los que se
+ejecutaron con una versión anterior de una tabla Q, reemplazada al recalibrar la tasa de su
+query de entrenamiento, y aquellos en que el plan inicial no llegó a aplicarse por una falla de
+checkpoint. Todas las exclusiones ocurrieron en la fase 1, y cada run excluido se repitió; en la
+fase 2 no se excluyó ningún run.
 
 \section{Entorno computacional y reproducibilidad}
 \label{sec:met-entorno}
@@ -314,9 +347,14 @@ reporte con todas las comparaciones, generado automáticamente a partir de los r
     durante aproximadamente un minuto, y un checkpoint fallido reinicia el job. Ambos efectos
     introducen varianza entre runs, que se mitiga midiendo intervalos de 10 o 20 minutos y
     ejecutando cinco repeticiones.
-  \item \textbf{Repeticiones de la fase 1.} El bloque G usa tres repeticiones; la selección de la
-    tabla puede ser sensible a un run atípico, como el run de 48\% de la tabla
-    seleccionada en Q5.
+  \item \textbf{Dependencia del plan de partida.} El agente decide observando el job bajo el plan
+    inicial de Flink, que varía entre runs. Cuando ese plan ya ubica bien al operador dominante,
+    este no aparece saturado, y la tabla puede moverlo a una ubicación peor: en Q5 ocurrió en dos
+    de los cinco runs en que Flink partió con la mejor ubicación, uno de ellos el run de 48\% de
+    la tabla seleccionada en la fase 1.
+  \item \textbf{Repeticiones de la fase 1.} El bloque G usa tres repeticiones. Como el plan de
+    partida varía, la posición de una tabla en una query depende en parte de cuántos de sus tres
+    runs partieron de un plan favorable.
 \end{itemize}
 
 \paragraph{Validez de constructo.}

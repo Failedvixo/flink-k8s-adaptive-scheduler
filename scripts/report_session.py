@@ -58,16 +58,23 @@ PRIMARY = {"A": [("V4", "STOCK"), ("BANDIT", "V4"), ("STOCK_BANDIT", "STOCK"), (
 LAST = 600.0
 
 
-def skew_at(skew, t):
-    """The sources' clock skew (ms) at elapsed time t, interpolated from the monitor's samples."""
-    if not skew:
-        return 0.0
-    if t <= skew[0][0]:
-        return skew[0][1]
-    for (t0, s0), (t1, s1) in zip(skew, skew[1:]):
-        if t0 <= t <= t1:
-            return s0 + (s1 - s0) * (t - t0) / (t1 - t0) if t1 > t0 else s1
-    return skew[-1][1]
+def skew_gain(skew, ta, tb):
+    """Milliseconds the sources' clock gained on the wall clock between elapsed times ta and tb.
+
+    RESTARTS RE-ANCHOR THE SOURCES (2026-11-05). Each source reads the wall clock once when it
+    opens and then runs on the monotonic clock (NexmarkEpochs.Clock), so the skew grows from ~0
+    after every (re)start and drops back at the next one. The schedule the sources were asked for
+    is the sum of what each anchor segment's clock advanced; the old `skew(tb) - skew(ta)` took the
+    jump at a restart as negative time. A Q5 run with a replan inside its window read 105.3%, and
+    every R run (rescales) read low or high by the skew accumulated before each restart. Samples
+    are (elapsed, skew_ms, restarts): increments count only between samples of the same segment."""
+    g = 0.0
+    for (t0, s0, r0), (t1, s1, r1) in zip(skew, skew[1:]):
+        if r0 != r1 or t1 <= ta or t0 >= tb or t1 <= t0:
+            continue
+        lo, hi = max(t0, ta), min(t1, tb)
+        g += (s1 - s0) * (hi - lo) / (t1 - t0)
+    return g
 
 
 def window(led, start, end, skew=None):
@@ -84,7 +91,7 @@ def window(led, start, end, skew=None):
     if skew:
         ta, tb = float(a["elapsed_s"]), float(b["elapsed_s"])
         rate = off / (tb - ta) if tb > ta else 0.0
-        off += rate * (skew_at(skew, tb) - skew_at(skew, ta)) / 1000.0
+        off += rate * skew_gain(skew, ta, tb) / 1000.0
     lats = [float(r["p50_ms"]) for r in led if r["p50_ms"] not in ("", "None")
             and start <= float(r["elapsed_s"]) <= end]
     bps = [float(r["bp_ms"]) for r in led if r.get("bp_ms") not in (None, "", "None")
@@ -118,7 +125,7 @@ def peak_delivery(led, start, end, skew=None):
         ta, tb = float(a["elapsed_s"]), float(b["elapsed_s"])
         d_off = float(b["offered_cum"]) - float(a["offered_cum"])
         if skew and tb > ta:
-            d_off += d_off / (tb - ta) * (skew_at(skew, tb) - skew_at(skew, ta)) / 1000.0
+            d_off += d_off / (tb - ta) * skew_gain(skew, ta, tb) / 1000.0
         off += d_off
         got += float(b["delivered_cum"]) - float(a["delivered_cum"])
     return got / off if off > 0 else None
@@ -139,11 +146,15 @@ def load_campaign(camp, last=None):
         mon = [r for f in glob.glob(f"{d}/monitor2-*.csv") for r in csv.DictReader(open(f))]
         # The sources' clock skew: the ledger's own column first (2026-10-26, every arm), else the
         # monitor's windows (none for a STOCK run that opens a block), else estimated below.
-        skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in led
-                      if r.get("clock_skew_ms") not in (None, "", "None"))
+        # Each sample carries the ledger's restart count, so skew_gain can tell segments apart.
+        led_t = [(float(r["elapsed_s"]), r.get("restarts", "0")) for r in led]
+        restarts_at = lambda t: min(led_t, key=lambda x: abs(x[0] - t))[1]   # noqa: E731
+        skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"]), r.get("restarts", "0"))
+                      for r in led if r.get("clock_skew_ms") not in (None, "", "None"))
         if len(skew) < 2:
-            skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"])) for r in mon
-                          if r.get("clock_skew_ms") not in (None, "", "None"))
+            skew = sorted((float(r["elapsed_s"]), float(r["clock_skew_ms"]),
+                           restarts_at(float(r["elapsed_s"])))
+                          for r in mon if r.get("clock_skew_ms") not in (None, "", "None"))
         # p99 (2026-10-24): descriptive, reported beside p50; NOT part of select_v4's rule, which
         # was fixed before any result with delivery, p50 and backpressure.
         w_ratio, w_lat, w_bp, w_p99 = window(led, t_end - span, t_end, skew)
@@ -180,14 +191,14 @@ def load_campaign(camp, last=None):
                      "skew": skew, "led": led, "span": span, "skew_est": False})
     # A run with no skew at all: use the campaign's median drift (ms of skew per s of wall clock),
     # measured on its other runs — the drift varies 6.6-8.3% between runs, so this is good to ~1%.
-    rates = [(r["skew"][-1][1] - r["skew"][0][1]) / (r["skew"][-1][0] - r["skew"][0][0])
+    rates = [skew_gain(r["skew"], r["skew"][0][0], r["skew"][-1][0]) / (r["skew"][-1][0] - r["skew"][0][0])
              for r in runs if len(r["skew"]) >= 2 and r["skew"][-1][0] > r["skew"][0][0]]
     if rates:
         rate = sorted(rates)[len(rates) // 2]
         for r in runs:
             if len(r["skew"]) < 2:
                 led, t_end = r["led"], float(r["led"][-1]["elapsed_s"])
-                est = [(0.0, 0.0), (t_end, rate * t_end)]
+                est = [(0.0, 0.0, "0"), (t_end, rate * t_end, "0")]
                 r["w"] = window(led, t_end - r["span"], t_end, est)[0]
                 r["f"] = window(led, 0, t_end, est)[0]
                 r["w_peak"] = peak_delivery(led, t_end - r["span"], t_end, est)
