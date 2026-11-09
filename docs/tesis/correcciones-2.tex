@@ -1,0 +1,133 @@
+% =====================================================================================
+% CORRECCIONES 2 — para aplicar sobre main.tex (borrador del 6-nov)
+% Cada bloque dice qué BUSCAR en tu main.tex, la ACCIÓN y el texto nuevo (sin comentar).
+% Los textos de BUSCAR son frases cortas: búscalas con Ctrl+F en Overleaf, porque en el .tex
+% pueden estar partidas en dos líneas.
+% Bloques 1–3: hipótesis y objetivos alineados con la hipótesis del profesor.
+% Bloques 4–9: lo que faltaba de la revisión anterior (puntos 4 a 7).
+% =====================================================================================
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 1 · §3.1 Enfoque metodológico · hipótesis (la del profesor, con la terminología
+%            de la tesis: scheduling/rescheduling, SPS)
+% BUSCAR:   el párrafo que empieza "La hipótesis de este trabajo plantea que una estrategia de
+%           scheduling adaptativa" y termina "...manteniendo niveles comparables de throughput
+%           y de utilización de recursos."
+% ACCIÓN:   REEMPLAZAR esa parte (deja la frase siguiente, "Para evaluarla, el estudio se
+%           estructura en torno a cuatro preguntas...", tal como está) por:
+% NOTA:     "aborde conjuntamente" en lugar de "optimice conjuntamente": SARSA y el bandit
+%           son dos aprendices que no optimizan un objetivo común. Si el profesor prefiere
+%           "optimice", cámbialo aquí y en el BLOQUE 2.
+% -------------------------------------------------------------------------------------
+La hipótesis de este trabajo plantea que una estrategia de scheduling adaptativa basada en
+aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los operadores y las
+decisiones de rescheduling, puede reducir la latencia y las violaciones de los acuerdos de nivel
+de servicio (SLA) en SPS distribuidos bajo cargas de trabajo dinámicas, en comparación con las
+estrategias heurísticas de scheduling convencionales, manteniendo niveles comparables de
+throughput y de utilización de recursos.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 2 · §1.2 Objetivos · objetivo general
+% BUSCAR:   "\paragraph{Objetivo general.}" hasta "...respecto del scheduler por defecto de
+%           Apache Flink."
+% ACCIÓN:   REEMPLAZAR el párrafo completo por:
+% POR QUÉ:  el anterior decía "que aumente el throughput", y la hipótesis dice que el
+%           throughput se mantiene; un evaluador vería la contradicción entre §1.2 y §3.1.
+% -------------------------------------------------------------------------------------
+\paragraph{Objetivo general.} Diseñar, implementar y evaluar una estrategia de scheduling
+adaptativa basada en aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los
+operadores y las decisiones de rescheduling en un SPS sobre un clúster heterogéneo, para reducir
+la latencia y las violaciones de los acuerdos de nivel de servicio (SLA) bajo cargas de trabajo
+dinámicas respecto de las estrategias heurísticas de scheduling de Apache Flink, manteniendo
+niveles comparables de throughput y de utilización de recursos.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 3 · §1.2 Objetivos · objetivo específico 5
+% BUSCAR:   "\item Evaluar la propuesta con consultas del benchmark Nexmark"
+% ACCIÓN:   REEMPLAZAR ese \item completo por:
+% -------------------------------------------------------------------------------------
+  \item Evaluar la propuesta con consultas del benchmark Nexmark bajo carga constante, carga
+    variable y carga variable con reescalado, en términos de latencia, throughput entregado,
+    backpressure y utilización de recursos, comparándola con el scheduler por defecto de Flink y
+    con su balanceo de tareas mediante pruebas estadísticas.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 4 · Introducción · párrafo después del de heterogeneidad
+% BUSCAR:   "Esta inestabilidad enfatiza la necesidad"
+% ACCIÓN:   REEMPLAZAR esas cuatro palabras por:
+% POR QUÉ:  ahora el párrafo anterior habla de heterogeneidad, y "esta inestabilidad" parece
+%           referirse a ella.
+% -------------------------------------------------------------------------------------
+La variabilidad de la carga y de los recursos enfatiza la necesidad
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 5 · §2.2–2.4 · "planificación" → scheduling (11 reemplazos)
+% ACCIÓN:   en cada línea, BUSCAR el texto de la izquierda y REEMPLAZAR por el de la derecha.
+% -------------------------------------------------------------------------------------
+% (a) "realizar una única planificación previa"
+%       → "realizar una única asignación previa"
+% (b) "ni replanificación durante la operación"
+%       → "ni rescheduling durante la operación"
+% (c) "algoritmos de planificación o scheduling la cual"
+%       → "algoritmos de scheduling, la cual"
+% (d) "son estrategias de planificación que, partiendo"
+%       → "son estrategias de scheduling que, partiendo"
+% (e) "Estos son métodos de planificación que, conociendo"
+%       → "Estos son métodos de scheduling que, conociendo"
+% (f) "un modelo matemático para planificar trabajos en una máquina"
+%       → "un modelo matemático para el scheduling de trabajos en una máquina"
+% (g) "una política de planificación óptima"
+%       → "una política de scheduling óptima"
+% (h) "son estrategias de planificación que asignan tareas"
+%       → "son estrategias de scheduling que asignan tareas"
+% (i) "Estos son métodos de planificación que, al igual que"
+%       → "Estos son métodos de scheduling que, al igual que"
+% (j) "y la planificación optimizada de tareas"
+%       → "y el scheduling optimizado de tareas"
+% (k) "estos utilizan los enfoques de planificación que utilizan técnicas de Reinforcement
+%      Learning (RL)"
+%       → "estos utilizan técnicas de Reinforcement Learning (RL)"
+%     (además de la palabra, elimina el "utilizan... que utilizan" repetido)
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 6 · §2.4 · GA + Q-learning · espacio faltante
+% BUSCAR:   "grafos complejos,lo que"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+grafos complejos, lo que
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 7 · §2.4 · Decima
+% BUSCAR:   "en un clúster de 25 nodos y con consultas TPC-H y trazas reales de Alibaba,"
+% ACCIÓN:   REEMPLAZAR por:
+% POR QUÉ:  las trazas de Alibaba se usaron en simulación, no en el clúster de 25 nodos. Si lo
+%           confirmas en el PDF del paper puedes dejar la versión con ambas cosas separadas.
+% -------------------------------------------------------------------------------------
+en un clúster de 25 nodos con consultas TPC-H, y en simulación con trazas reales de Alibaba,
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 8 · §3.5 Entorno computacional · concordancia
+% BUSCAR:   "con las modificaciones descritas en el Sección"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+con las modificaciones descritas en la Sección
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 9 · §4.7.4 Modificaciones al scheduler · regla por defecto repetida
+% BUSCAR:   "El asignador por defecto de Flink empareja slices y slots en el orden en que los
+%           recorre, sin considerar las diferencias entre TaskManagers."
+% ACCIÓN:   REEMPLAZAR esa oración por:
+% POR QUÉ:  la regla ya se explica en §4.7.2 y en el Algoritmo 4; aquí basta remitir.
+%           Si la etiqueta del algoritmo no es alg:flink, usa la que tenga en tu main.
+% -------------------------------------------------------------------------------------
+El asignador por defecto de Flink (Algoritmo~\ref{alg:flink}) no considera las diferencias
+entre TaskManagers.

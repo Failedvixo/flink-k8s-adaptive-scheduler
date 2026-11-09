@@ -1,0 +1,100 @@
+% Subsecciones para el final de la Introducción (después del párrafo "Dada la diversidad de
+% estrategias existentes..."). Estructura de la introducción de Riquelme: motivación, problema,
+% objetivos, contribuciones y estructura del documento.
+% Antes de esto conviene poner un \subsection{Motivación} al inicio de la introducción actual,
+% que ya cumple ese papel.
+
+\subsection{Problema de investigación}
+\label{sec:intro-problema}
+
+Los SPS distribuyen las subtareas de cada operador entre las máquinas de un clúster, y esa
+ubicación determina cuánta carga puede sostener la aplicación. Los schedulers de los SPS más
+usados suponen, implícitamente, máquinas equivalentes. En Apache Flink, el scheduler por defecto
+asigna las subtareas a los slots libres en el orden en que los recorre, y su alternativa de
+balanceo reparte el número de tareas por igual entre las máquinas
+\cite{flink2023flip370}; ninguno de los dos considera que una máquina pueda tener más capacidad
+de procesamiento que otra, ni que un operador pueda estar limitado por un recurso distinto de la
+CPU.
+
+Sin embargo, los clústeres reales rara vez son homogéneos: combinan generaciones de hardware,
+tipos de instancias de nube con capacidades y precios distintos, o nodos de borde con recursos
+limitados \cite{li2023cetsa,huang2021tata,ecker2025latency}. Sobre máquinas heterogéneas, la
+ubicación agrega una decisión que no existe en un clúster homogéneo: qué máquina recibe cada
+operador. Esa decisión depende del recurso que limita a cada operador. Un operador intensivo en
+CPU rinde más en la máquina con más núcleos, pero un operador cuyo estado se escribe
+intensamente en disco puede rendir menos en esa misma máquina si su disco es más lento.
+
+Las propuestas existentes para ubicar operadores sobre recursos heterogéneos dependen de
+información que en la práctica no está disponible o es costosa de obtener. Las heurísticas y
+metaheurísticas optimizan un modelo de costo que requiere conocer de antemano el costo de cada
+operador \cite{cardellini2016optimal,li2023cetsa,ecker2025latency}; los enfoques de aprendizaje
+por refuerzo profundo requieren un número elevado de episodios, por lo que suelen entrenarse
+sobre un simulador o un estimador del throughput \cite{ni2020,huang2021tata}; y, entre los trabajos revisados, los
+que usan aprendizaje por refuerzo sin redes profundas, que requieren menos interacciones para
+aprender, se concentran en decidir el grado de paralelismo de los operadores y no su ubicación
+\cite{heinze2014autoscaling,cardellini2018modelbased,russorusso2019heterogeneous}. Además, la mayoría decide la ubicación una sola vez, al
+desplegar la aplicación.
+
+El problema que aborda este trabajo es, por lo tanto, cómo ubicar los operadores de una
+aplicación de stream processing sobre un clúster heterogéneo cuando el costo de cada operador y
+su rendimiento en cada máquina no se conocen de antemano y solo pueden medirse con la aplicación
+en ejecución, y cómo corregir esa ubicación durante la ejecución cuando resulta deficiente.
+
+\subsection{Objetivos}
+\label{sec:intro-objetivos}
+
+\paragraph{Objetivo general.} Diseñar, implementar y evaluar una estrategia de scheduling
+adaptativa basada en aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los
+operadores y las decisiones de rescheduling en un SPS sobre un clúster heterogéneo, para reducir
+la latencia y las violaciones de los acuerdos de nivel de servicio (SLA) bajo cargas de trabajo
+dinámicas respecto de las estrategias heurísticas de scheduling de Apache Flink, manteniendo
+niveles comparables de throughput y de utilización de recursos.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}
+  \item Analizar el estado del arte del scheduling en stream processing y el comportamiento del
+    scheduler de Apache Flink, para identificar las limitaciones de las estrategias existentes
+    sobre recursos heterogéneos.
+  \item Diseñar un agente de aprendizaje por refuerzo que decida la ubicación inicial de los
+    operadores a partir de atributos medidos durante la ejecución, sin requerir un modelo de
+    costo de los operadores.
+  \item Diseñar un mecanismo de rescheduling en línea que evalúe la ubicación vigente mediante
+    mediciones y la corrija cuando entrega menos de lo esperado.
+  \item Implementar ambos componentes sobre Apache Flink, modificando su scheduler para aplicar
+    planes de ubicación externos y para reubicar un job sin cambiar su paralelismo.
+  \item Evaluar la propuesta con consultas del benchmark Nexmark bajo carga constante, carga
+    variable y carga variable con reescalado, en términos de latencia, throughput entregado,
+    backpressure y utilización de recursos, comparándola con el scheduler por defecto de Flink y
+    con su balanceo de tareas mediante pruebas estadísticas.
+\end{enumerate}
+
+\subsection{Contribuciones}
+\label{sec:intro-contribuciones}
+
+\pendiente{ajustar con los resultados finales}
+
+\begin{itemize}
+  \item Una formulación del plan inicial de ubicación como un problema de aprendizaje por
+    refuerzo tabular, cuyo estado describe cada operador con atributos discretos y relativos
+    (carga, saturación e intensidad de disco) en lugar de su costo absoluto, lo que permite
+    aprender con pocas decenas de episodios ejecutados sobre el sistema real y aplicar una misma
+    política a consultas que no se usaron en el entrenamiento.
+  \item Un mecanismo de rescheduling en línea basado en un bandit, cuyos brazos son
+    distribuciones de los operadores pesados entre clases de máquina y cuyo conocimiento sobre
+    cada brazo es independiente de la tasa de carga, lo que permite usarlo con carga variable.
+  \item Una implementación sobre Apache Flink 2.3 que permite aplicar planes de ubicación
+    externos y reubicar un job en ejecución sin cambiar su paralelismo.
+  \item Una evaluación experimental sobre cinco consultas de Nexmark y tres condiciones de carga,
+    con un protocolo que separa la selección de la política de su evaluación y con pruebas
+    estadísticas corregidas por comparaciones múltiples.
+\end{itemize}
+
+\subsection{Estructura del documento}
+\label{sec:intro-estructura}
+
+La Sección~\ref{sec:marco} presenta los conceptos de Apache Flink, de aprendizaje por refuerzo y
+del benchmark Nexmark en que se basa el trabajo, y revisa el estado del arte en algoritmos de
+scheduling y en su aplicación al stream processing. La
+Sección~\ref{cap:metodologia} describe la metodología experimental, y la
+Sección~\ref{cap:diseno}, el diseño y la implementación de la propuesta. La Sección~\ref{cap:resultados} presenta los resultados y su discusión, y la última
+sección, las conclusiones.

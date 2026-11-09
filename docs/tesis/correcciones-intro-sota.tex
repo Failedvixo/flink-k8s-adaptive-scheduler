@@ -1,0 +1,352 @@
+% =====================================================================================
+% CORRECCIONES A main.tex: introducción, marco teórico y estado del arte
+% =====================================================================================
+% Este archivo NO se compila: cada bloque indica DÓNDE va en main.tex, QUÉ hacer
+% (BORRAR, REEMPLAZAR, INSERTAR o MOVER) y el texto nuevo. Los bloques siguen el orden de
+% main.tex de arriba hacia abajo. Para ubicar cada lugar, busca en main.tex el texto citado
+% en "BUSCAR".
+% =====================================================================================
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 1 · Introducción · corregir los nombres de los vértices de la Figura 1
+% BUSCAR:   "Entonces en este caso los vértices $a_{1}$, $a_{2}$, $a_{4}$ y $a_{4}$"
+% ACCIÓN:   REEMPLAZAR esa oración por:
+% -------------------------------------------------------------------------------------
+En este caso, los vértices $a_{1}$, $a_{2}$, $a_{3}$ y $a_{4}$ representan operadores, y cada
+arista, el flujo de datos entre ellos.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 2 · Introducción · motivación de la heterogeneidad (párrafo NUEVO)
+% BUSCAR:   el párrafo que empieza "No obstante, este enfoque pone el énfasis en la
+%           elasticidad lógica del sistema"
+% ACCIÓN:   INSERTAR este párrafo inmediatamente DESPUÉS de ese párrafo.
+% POR QUÉ:  la introducción motiva el dinamismo de la carga, pero el problema de la tesis
+%           es la heterogeneidad de las máquinas; sin este párrafo, §1.1 aparece de la nada.
+% -------------------------------------------------------------------------------------
+A esta variabilidad de la carga se suma la de los propios recursos. Los clústeres sobre los que
+se ejecutan los SPS rara vez están formados por máquinas idénticas: combinan generaciones de
+hardware, tipos de instancias de nube con capacidades y precios distintos, o nodos de borde con
+recursos limitados \cite{li2023cetsa,huang2021tata,ecker2025latency}. En ese escenario, el
+rendimiento de una aplicación ya no depende solo de cuántas réplicas tiene cada operador, sino
+también de en qué máquina se ejecuta cada una: un mismo operador puede sostener una carga en una
+máquina y saturarse en otra. Repartir el trabajo por igual entre las máquinas, que es lo que
+hacen por defecto los schedulers de los SPS más usados, deja de ser suficiente. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 3 · Introducción · BORRAR el párrafo que repite el problema
+% BUSCAR:   "El problema central abordado en esta investigación se centra en el diseño de un
+%           algoritmo de scheduling capaz de manejar de manera eficiente el dinamismo"
+% ACCIÓN:   BORRAR el párrafo completo (termina en "...que conforman un flujo de
+%           procesamiento.\\").
+% POR QUÉ:  el problema se plantea en §1.1, y este párrafo lo plantea distinto (dinamismo
+%           en vez de heterogeneidad).
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 4 · Introducción · métricas sin definirlas de nuevo
+% BUSCAR:   el párrafo que empieza "Un scheduler eficaz se espera que sea capaz de mantener
+%           un equilibrio entre múltiples objetivos"
+% ACCIÓN:   REEMPLAZAR el párrafo completo por:
+% POR QUÉ:  las métricas se definen en §3.4; la definición de latencia de la introducción
+%           ("desde su llegada hasta la generación de su resultado") no coincide con la de §3.4.
+% -------------------------------------------------------------------------------------
+Un scheduler eficaz debe equilibrar varios objetivos: maximizar el volumen de datos procesados,
+minimizar el tiempo de respuesta, evitar cuellos de botella y adaptarse a cambios en la carga.
+Por eso, la evaluación de estrategias de scheduling en stream processing se apoya en métricas de
+calidad de servicio ampliamente aceptadas, como el throughput y la latencia extremo a extremo,
+que se definen con precisión en la Sección~\ref{sec:met-metricas}. Por ejemplo, Janßen et al.\
+\cite{rener2018} buscan optimizar ambas métricas evitando la congestión del ancho de banda. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 5 · Introducción · MOVER la transición al estado del arte
+% BUSCAR:   el último párrafo de la introducción, "Dada la diversidad de estrategias
+%           existentes, para abordar el problema descrito se realiza una categorización"
+% ACCIÓN:   BORRARLO de la introducción e INSERTAR la versión de abajo como primer párrafo de
+%           \subsection{Categorías de Algoritmos} (antes de "Dentro de las categorías de
+%           algoritmos de scheduling existen dos ramas principales").
+% -------------------------------------------------------------------------------------
+Dada la diversidad de estrategias existentes, conviene organizarlas antes de revisar las que se
+aplican al stream processing. Esta clasificación permite identificar las fortalezas y
+debilidades de cada enfoque y los contextos en que resulta adecuado. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 6 · §1.4 Estructura del documento
+% BUSCAR:   \subsection{Estructura del documento}
+% ACCIÓN:   REEMPLAZAR el párrafo de esa subsección por:
+% POR QUÉ:  el actual dice dos veces "La Sección 2", porque marco teórico y estado del arte
+%           ahora son una sola sección.
+% -------------------------------------------------------------------------------------
+La Sección~\ref{sec:marco} presenta los conceptos en que se basa el trabajo (la arquitectura de
+un SPS, el aprendizaje por refuerzo y el benchmark Nexmark) y revisa el estado del arte en
+algoritmos de scheduling y en su aplicación al stream processing. La
+Sección~\ref{sec:met} describe la metodología experimental, y la
+Sección~\ref{cap:diseno}, el diseño y la implementación de la propuesta. Finalmente,
+\pendiente{secciones de resultados y conclusiones}.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 7 · §2.1 · el problema de ubicación como concepto general
+% BUSCAR:   en \subsection{Arquitectura de un SPS distribuido}, el párrafo
+%           "\paragraph{Scheduling de operadores.}" (termina en "desde su último estado
+%           guardado.")
+% ACCIÓN:   INSERTAR este párrafo inmediatamente DESPUÉS de ese párrafo.
+% NOTA:     es el primer párrafo de §4.1, movido aquí porque es teoría general (ver
+%           BLOQUE 15).
+% -------------------------------------------------------------------------------------
+El problema de ubicación de operadores consiste en asignar los operadores de una aplicación de
+stream processing a los recursos de cómputo disponibles de modo que la asignación cumpla ciertos
+criterios \cite{ecker2025latency}. Cada recurso ofrece capacidades, como poder de procesamiento,
+memoria o ancho de banda, que determinan qué asignaciones son válidas; cuando todos los recursos
+tienen las mismas capacidades el problema es homogéneo, y cuando difieren, heterogéneo. Sobre
+esas capacidades se definen restricciones, que toda asignación válida debe cumplir, y una función
+objetivo, como maximizar el throughput o minimizar el uso de recursos. Con $M$ operadores y $N$
+recursos existen $O(N^M)$ asignaciones posibles, y el problema es NP-difícil en general
+\cite{nardelli2019efficient,ecker2025latency}, por lo que en la práctica se resuelve con
+heurísticas.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 8 · §2.4 · nombre de CPOP
+% BUSCAR:   "\textit{Critical Path on a Processor Algorithm
+%           (CPOPA)}"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+\textit{Critical-Path-on-a-Processor (CPOP)}
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 9 · §2.4 · limitación de HLFET
+% BUSCAR:   "Sin embargo, sufre limitaciones al escalar a grafos grandes, ya que la solución
+%           óptima mediante programación dinámica resulta computacionalmente inviable.
+%           Además, la precisión depende de disponer de estimaciones confiables de los
+%           tiempos de tarea."
+% ACCIÓN:   REEMPLAZAR esas dos oraciones por:
+% POR QUÉ:  la programación dinámica era el método de los autores para calcular el óptimo de
+%           referencia, no una limitación de HLFET.
+% -------------------------------------------------------------------------------------
+Sin embargo, la comparación con el óptimo solo fue posible en grafos pequeños, porque calcularlo
+resulta computacionalmente inviable en grafos grandes. Además, HLFET depende de disponer de
+estimaciones confiables del tiempo de cada tarea antes de la ejecución.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 10 · §2.4 · BORRAR la descripción repetida de Janßen et al.
+% BUSCAR:   "También se tiene \cite{rener2018} donde el scheduler propuesto extiende Apache
+%           Flink"
+% ACCIÓN:   REEMPLAZAR ese párrafo, su lista (Steepest Descent / HLF y TD) y el párrafo
+%           siguiente ("En su evaluación, realizada sobre una aplicación IoT de detección de
+%           incendios en un entorno simulado con GNS3...") por esta única oración:
+% POR QUÉ:  el mismo trabajo se describe completo en §2.5, y aquí decía "simulado" y allá
+%           "emulado" (GNS3 es un emulador).
+% -------------------------------------------------------------------------------------
+En el ámbito del stream processing, Janßen et al.\ \cite{rener2018} aplican metaheurísticas de
+búsqueda local a la ubicación estática de tareas sobre recursos heterogéneos; este trabajo se
+describe en la Sección~\ref{sec:sisp}. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 11 · §2.4 · final del trabajo de GA + Q-learning
+% BUSCAR:   "limitando su aplicabilidad a entornos estáticos de stream processing."
+% ACCIÓN:   REEMPLAZAR por:
+% POR QUÉ:  el trabajo no es de stream processing.
+% -------------------------------------------------------------------------------------
+lo que limita su aplicabilidad a entornos estáticos.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 12 · §2.4 · STUN
+% BUSCAR:   "También se tiene el trabajo de \cite{stun2022} el cual propone STUN"
+% ACCIÓN:   REEMPLAZAR el párrafo completo por:
+% POR QUÉ:  STUN no es un algoritmo de scheduling sino un ajustador de parámetros del
+%           scheduler de Linux; hay que decirlo para que su clasificación se entienda.
+%           (Las cifras son las tuyas; no las verifiqué.)
+% -------------------------------------------------------------------------------------
+Aunque no es un algoritmo de asignación de tareas, STUN \cite{stun2022} muestra cómo el
+aprendizaje por refuerzo puede ajustar un scheduler existente antes de la ejecución: utiliza
+Q-learning, junto con un filtrado adaptativo de parámetros, para configurar las políticas y los
+parámetros del scheduler del kernel de Linux para una carga estática. En evaluaciones con
+Hackbench, Sysbench y una aplicación de detección de rostros, logra mejoras de hasta 27,7\% en
+micro-benchmarks, 22,4\% en cuadros por segundo y 256\% en entornos multinúcleo. Su alcance se
+limita a cargas estáticas y a ajustar parámetros, sin decidir dónde se ejecuta cada tarea. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 13 · §2.4 · REEMPLAZAR The Dataflow Model por un scheduler dinámico heurístico
+% BUSCAR:   "En el trabajo ``\textit{The Dataflow Model: A Practical Approach to Balancing
+%           Correctness, Latency, and Cost"
+% ACCIÓN:   REEMPLAZAR desde esa oración hasta el final del párrafo ("...ventanas no
+%           alineadas y triggers complejos.") por:
+% POR QUÉ:  The Dataflow Model es un modelo de programación (ventanas, triggers, watermarks),
+%           no un algoritmo de scheduling.
+% NOTA:     el texto completo de Aniello et al. no está disponible en acceso abierto (ACM DL;
+%           se puede descargar con la cuenta de la biblioteca UDP). Este párrafo afirma solo lo
+%           que dice el resumen del paper; si consigues el PDF y quieres agregar una cifra,
+%           agrégala al final de la cuarta oración.
+% -------------------------------------------------------------------------------------
+Un ejemplo es el trabajo de Aniello et al.\ \cite{aniello2013adaptive}, que propone dos
+schedulers para Apache Storm. El primero, fuera de línea, decide la ubicación antes de la
+ejecución a partir de la estructura de la topología. El segundo, en línea, monitorea el
+desempeño de la aplicación durante la ejecución y la vuelve a ubicar cuando corresponde. En su
+evaluación, ambos producen ubicaciones con un rendimiento significativamente mejor que las del
+scheduler por defecto de Storm. Al decidir a partir de la estructura y del desempeño observado de
+la topología, sin embargo, no consideran diferencias de capacidad entre las máquinas. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 14 · §2.4 · Zhang y Dietterich (nombre y título)
+% BUSCAR:   "``\textit{A Reinforcement Learning Approach to Jobshop Schedulin}''
+%           (1995)\cite{zhang1995} de Wei Zhang y Thomas G Diettench"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+``\textit{A Reinforcement Learning Approach to Job-Shop Scheduling}''
+(1995) \cite{zhang1995}, de Wei Zhang y Thomas G. Dietterich,
+% ADEMÁS, en el mismo párrafo, REEMPLAZAR la oración
+%   "En su evaluación sobre problemas reales de la NASA SSPP, logró mejorar el RDF en un 3.9\%
+%    respecto al método de iterative repair con simulated annealing, mostrando mejor
+%    escalabilidad en problemas complejos."
+% por (verificado en el PDF: el 3,9% es sobre 50 problemas pequeños, Figura 3):
+En su evaluación, el scheduler aprendido supera al método de reparación iterativa con simulated
+annealing, el mejor conocido para el scheduling de las cargas de los transbordadores espaciales de la
+NASA: sobre 50 problemas de pequeña escala, con el mismo tiempo de cómputo, obtiene un RDF de
+1,320 frente a 1,371, una mejora de 3,9\%, y la ventaja se mantiene en problemas más grandes y
+en los problemas reales de la NASA, aunque fue entrenado solo con problemas pequeños.
+% ADEMÁS, en el .bib, corregir la entrada zhang1995 (confirmado en el registro oficial de
+% IJCAI, https://ijcai.org/proceedings/1995/144):
+%   @inproceedings{zhang1995,
+%     author    = {Zhang, Wei and Dietterich, Thomas G.},
+%     title     = {A Reinforcement Learning Approach to Job-Shop Scheduling},
+%     booktitle = {Proceedings of the 14th International Joint Conference on Artificial
+%                  Intelligence (IJCAI-95)},
+%     pages     = {1114--1119},
+%     year      = {1995}
+%   }
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 15 · §2.4 · cifra de Decima
+% BUSCAR:   "logra reducciones de hasta 43\% en el tiempo promedio de finalización respecto
+%           a heurísticas optimizadas."
+% ACCIÓN:   REEMPLAZAR por:
+% POR QUÉ:  el resumen del paper dice "at least 21%" y "up to 2x" (arXiv 1810.01963).
+% -------------------------------------------------------------------------------------
+mejora el tiempo promedio de finalización de los jobs en al menos un 21\% respecto de
+heurísticas ajustadas manualmente, y hasta en un factor de dos en los períodos de alta carga del
+clúster.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 16 · §2.5 · título de la subsección
+% BUSCAR:   "\subsection{Planificación en Stream Proccesing}\label{sec:sisp}"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+\subsection{Scheduling en stream processing}\label{sec:sisp}
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 17 · §2.5 · referencia a la sección de aprendizaje por refuerzo
+% BUSCAR:   "Como se describió en la Sección 2, los algoritmos basados en aprendizaje por
+%           refuerzo"
+% ACCIÓN:   REEMPLAZAR "Como se describió en la Sección 2," por:
+% -------------------------------------------------------------------------------------
+Como se describió en la Sección~\ref{sec:mt-rl},
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 18 · §2.5 · BORRAR el cierre repetido
+% BUSCAR:   "En conjunto, los enfoques de Deep RL han mostrado mejoras sustanciales en la
+%           asignación de tareas"
+% ACCIÓN:   BORRAR el párrafo completo.
+% POR QUÉ:  lo resume §2.6, y dice "los métodos tabulares se han concentrado en la
+%           elasticidad", que no es exacto (Russo Russo et al. usan aproximación lineal).
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 19 · §3 Metodología completa
+% ACCIÓN:   REEMPLAZAR todo, desde "\section{Metodología experimental}" hasta antes de
+%           "\section{Diseño e implementación}", por el contenido de cap-metodologia.tex
+%           (o por \input{cap-metodologia}).
+% POR QUÉ:  la versión de main.tex es anterior: dice "corrida", "tabla de decisiones",
+%           "contrapresión", "Capítulo~\ref{cap:implementacion}" (sale "??") y le faltan la
+%           corrección del reloj entre reinicios y la nota sobre el autoescalador y DS2.
+% NOTA:     cap-metodologia.tex usa \label{cap:metodologia}; si mantienes \label{sec:met},
+%           agrega ambas etiquetas al \section.
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 20 · DESCARTADO: la hipótesis es la del profesor (ver cap-metodologia.tex §3.1); el
+%            objetivo general se ajustó a ella en intro-problema-objetivos.tex.
+% (texto anterior, NO aplicar:)
+% BUSCAR:   "puede reducir la latencia y la saturación del sistema manteniendo niveles
+%           comparables de throughput y de utilización de recursos."
+% ACCIÓN:   REEMPLAZAR por:
+% POR QUÉ:  el objetivo general y la propuesta buscan AUMENTAR el throughput entregado, y
+%           así es como se mide; la hipótesis actual dice que se mantiene.
+% -------------------------------------------------------------------------------------
+aumenta el throughput entregado y reduce la latencia y el backpressure respecto del scheduler
+por defecto de Flink sobre un clúster heterogéneo.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 21 · §4.1 · primer párrafo (movido a §2.1 en el BLOQUE 7)
+% BUSCAR:   en \subsection{Formulación del problema}, el párrafo que empieza "El problema de
+%           ubicación de operadores consiste en asignar"
+% ACCIÓN:   REEMPLAZAR el párrafo completo por:
+% -------------------------------------------------------------------------------------
+Esta sección formaliza, para el caso de este trabajo, el problema de ubicación de operadores
+descrito en la Sección~\ref{sec:mt-sps}.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 22 · §4.1 · segundo párrafo, sin repetir el grafo de operadores
+% BUSCAR:   "En este trabajo, una aplicación se representa como un grafo dirigido de
+%           operadores, en el que los eventos fluyen desde las fuentes hasta los sinks. Cada
+%           operador se ejecuta como un conjunto de subtareas paralelas, y su paralelismo es
+%           el número de esas subtareas. El scheduler agrupa"
+% ACCIÓN:   REEMPLAZAR esas tres oraciones (hasta "El scheduler agrupa", sin incluirlo) por:
+% -------------------------------------------------------------------------------------
+Como se describió en la Sección~\ref{sec:mt-sps}, una aplicación es un grafo de operadores cuyas
+subtareas paralelas se ejecutan en los slots de las máquinas.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 23 · §5 · título
+% BUSCAR:   "\section{Resultados y discución}"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+\section{Resultados y discusión}
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 24 · Terminología en la introducción y en el estado del arte
+% ACCIÓN:   buscar "planificación" y "planificar" en main.tex y cambiarlos por "scheduling"
+%           revisando la concordancia caso a caso, por ejemplo:
+%             "estrategias de planificación"   -> "estrategias de scheduling"
+%             "algoritmos de planificación"    -> "algoritmos de scheduling"
+%             "un componente de planificación" -> "un componente de scheduling"
+%             "Una planificación adecuada"     -> "Un scheduling adecuado"
+%           Aparece en la introducción y en las subsecciones de categorías de algoritmos.
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% ENTRADA NUEVA PARA EL .bib (BLOQUE 13)
+% Datos confirmados en Crossref.
+% -------------------------------------------------------------------------------------
+% @inproceedings{aniello2013adaptive,
+%   author    = {Aniello, Leonardo and Baldoni, Roberto and Querzoni, Leonardo},
+%   title     = {Adaptive Online Scheduling in {Storm}},
+%   booktitle = {Proceedings of the 7th ACM International Conference on Distributed
+%                Event-Based Systems (DEBS '13)},
+%   pages     = {207--218},
+%   year      = {2013},
+%   publisher = {ACM},
+%   doi       = {10.1145/2488222.2488267}
+% }

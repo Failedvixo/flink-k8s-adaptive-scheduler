@@ -1,0 +1,76 @@
+% =====================================================================================
+% CORRECCIONES 3 — sobre el borrador del 6-nov (versión 3 del PDF)
+% Mismo formato: BUSCAR (Ctrl+F en Overleaf), ACCIÓN y texto nuevo sin comentar.
+% =====================================================================================
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 1 · §4.1 Formulación del problema · objetivo alineado con la hipótesis
+% BUSCAR:   "El objetivo es encontrar la ubicación que maximiza el throughput entregado"
+%           hasta "...como métricas secundarias (Sección~\ref{...})."
+% ACCIÓN:   REEMPLAZAR esas dos líneas por:
+% POR QUÉ:  la hipótesis pone la latencia como objetivo y el throughput como algo que se
+%           mantiene; §4.1 decía lo contrario. El texto nuevo explica por qué el diseño
+%           maximiza throughput y aun así apunta a la latencia (las fuentes frenadas
+%           cuentan como latencia, Sección 3.4) y menciona que el bandit sí la incluye
+%           explícitamente (Ecuación 7). Revisa el nombre de las etiquetas en tu main.
+% -------------------------------------------------------------------------------------
+El objetivo es encontrar una ubicación que reduzca la latencia sin disminuir el throughput
+entregado $T(x)$, la fracción de la carga ofrecida que el job procesa. Ambos objetivos están
+ligados: cuando una ubicación no alcanza a procesar la carga, el backpressure frena las fuentes
+y los eventos esperan antes de entrar al sistema, de modo que la latencia crece junto con la
+carga que no se entrega (Sección~\ref{sec:met-metricas}). Por eso el plan inicial busca
+maximizar $T(x)$, y el rescheduling en línea considera además la latencia de forma explícita
+(Sección~\ref{sec:dis-bandit}).
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 2 · Algoritmo 3, línea 11 · símbolo indicador mal dibujado
+% BUSCAR:   "\mathbb{1}[a \ne m]"
+% ACCIÓN:   REEMPLAZAR por:
+% POR QUÉ:  amssymb no tiene un "1" de pizarra; LaTeX dibuja otro glifo (en el PDF se ve
+%           como un símbolo tachado). \mathbf{1} es la notación habitual del indicador.
+% -------------------------------------------------------------------------------------
+\mathbf{1}[a \ne m]
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 3 · Preámbulo · títulos en inglés ("Figure", "Table", "References", la fecha)
+% BUSCAR:   la línea \usepackage[utf8]{inputenc} (o el bloque de \usepackage del inicio)
+% ACCIÓN:   AGREGAR debajo:
+% POR QUÉ:  sin babel en español LaTeX escribe "Figure 1", "Table 1", "References" y
+%           "November 6, 2026". es-tabla da "Tabla" (sin ella sería "Cuadro");
+%           es-noshorthands evita conflictos de babel con TikZ.
+%           OJO: con babel en español los algoritmos ya dicen "Algoritmo", eso no cambia.
+% -------------------------------------------------------------------------------------
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 4 · Concordancias y erratas (BUSCAR → REEMPLAZAR)
+% -------------------------------------------------------------------------------------
+% (a) §2.4, MDVMA:  "el scheduling optimizada de tareas"
+%                    → "el scheduling optimizado de tareas"
+% (b) §2.4, ejemplos HEFT:  "lo cuales se mencionan"
+%                    → "los cuales se mencionan"
+% (c) §2.4, categorización:  "estático y dinámicos"
+%                    → "estáticos y dinámicos"
+% (d) §2.4, categorización:  "se añade esta catagorización"
+%                    → "se añade esta categorización"
+% (e) §2.4, dos lugares:  "se tienen a los algoritmos dinámicos"
+%                    → "se tienen los algoritmos dinámicos"
+%     (en "Por otro lado, se tienen a los..." y en "Finalmente también se tienen a los...")
+% (f) §2.5, Janßen:  "la latencia end-to-end la congestión de ancho de banda"
+%                    → "la latencia extremo a extremo, la congestión de ancho de banda"
+% (g) §2.4, DeepRM y Decima: las comillas de apertura salen al revés (”Resource...).
+%     BUSCAR  "Resource Management with Deep Reinforcement Learning"  y
+%             "Learning Scheduling Algorithms for Data Processing Clusters"
+%     y escribir la apertura con dos acentos graves: ``\textit{...}''
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 5 · OPCIONAL · §3.1, PI 1 · orden de las métricas como en la hipótesis
+% BUSCAR:   "mejora el throughput entregado, la latencia extremo a extremo y el backpressure"
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+mejora la latencia extremo a extremo, el throughput entregado y el backpressure

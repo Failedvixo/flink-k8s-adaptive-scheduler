@@ -1,12 +1,12 @@
-% Capítulo: Metodología experimental
+% Sección: Metodología experimental
 % \pendiente{...} marca datos que faltan confirmar antes de entregar. Para compilar sin definirlo:
 % \newcommand{\pendiente}[1]{\textbf{[PENDIENTE: #1]}}
 % Requiere en el preámbulo: \usepackage{tabularx} (tabla de consultas).
 
-\chapter{Metodología experimental}
+\section{Metodología experimental}
 \label{cap:metodologia}
 
-\section{Enfoque metodológico y preguntas de investigación}
+\subsection{Enfoque metodológico y preguntas de investigación}
 \label{sec:met-enfoque}
 
 La evaluación de una estrategia de scheduling en un SPS requiere distinguir
@@ -19,9 +19,11 @@ módulo; y las trazas de cada ejecución (ubicación aplicada, decisiones del m�
 métricas por minuto) permiten explicar los resultados observados.
 
 La hipótesis de este trabajo plantea que una estrategia de scheduling adaptativa basada en
-aprendizaje por refuerzo, que decide tanto la ubicación inicial de los operadores como su
-rescheduling durante la ejecución, puede reducir la latencia y la saturación del sistema
-manteniendo niveles comparables de throughput y de utilización de recursos. Para evaluarla, el
+aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los operadores y las
+decisiones de rescheduling, puede reducir la latencia y las violaciones de los acuerdos de nivel
+de servicio (SLA) en SPS distribuidos bajo cargas de trabajo dinámicas, en comparación con las
+estrategias heurísticas de scheduling convencionales, manteniendo niveles comparables de
+throughput y de utilización de recursos. Para evaluarla, el
 estudio se estructura en torno a cuatro preguntas de investigación (PI):
 
 \begin{description}
@@ -49,7 +51,7 @@ operadores y de la contención entre operadores que compiten por un mismo recurs
 cada operador, ya que un mismo operador rinde distinto según la capacidad de la máquina donde se
 ubica \cite{huang2021tata,li2023cetsa}. Este trabajo se orientó hacia ese segundo escenario.
 
-\section{Diseño experimental y control de factores}
+\subsection{Diseño experimental y control de factores}
 \label{sec:met-diseno}
 
 La unidad de observación es un \emph{run}: una ejecución completa de un job, definida por
@@ -73,23 +75,45 @@ Se controlan explícitamente cuatro factores:
     el rescheduling en línea partiendo de una tabla sin entrenar.
 \end{enumerate}
 
-Dentro de un bloque experimental, todas las estrategias se ejecutan en la misma sesión, con el
+Dentro de un bloque experimental, las estrategias se ejecutan en la misma sesión, con el
 mismo binario del procesador, la misma tasa de eventos, la misma tabla Q y la misma
-configuración del clúster. Para evitar que una deriva del entorno a lo largo de la sesión
+configuración del clúster. Las dos excepciones se describen en la
+Sección~\ref{sec:met-consultas}. Para evitar que una deriva del entorno a lo largo de la sesión
 favorezca a una estrategia, los runs se organizan en pasadas: cada pasada ejecuta un run
 de cada estrategia, y el orden de las estrategias se rota entre pasadas, de modo que cada
 estrategia ocupa cada posición del orden aproximadamente el mismo número de veces.
 
-\section{Consultas y protocolo por etapas}
+\subsection{Consultas y protocolo por etapas}
 \label{sec:met-consultas}
 
-\subsection{Consultas evaluadas}
+\subsubsection{Consultas evaluadas}
 
 Las consultas corresponden al conjunto utilizado por CAPSys \cite{wang2025capsys}: Q3, Q5, Q6, Q8
-y Q11 del benchmark Nexmark \cite{tucker2008nexmark}, en las definiciones de la suite de Apache
-Beam. Se eligen porque cubren operadores con estado de distinto tipo y porque el operador que
-limita el rendimiento de cada una es intensivo en un recurso distinto, como muestra el
-perfilado de operadores realizado sobre cada consulta (Tabla~\ref{tab:consultas}).
+y Q11 del benchmark Nexmark (Sección~\ref{sec:mt-nexmark}), en las definiciones de la suite de
+Apache Beam \cite{beamnexmark}:
+
+\begin{itemize}
+  \item \textbf{Q3, sugerencia de artículos locales.} ¿Quiénes venden en ciertos estados de
+    Estados Unidos? Combina personas y subastas mediante un join incremental con estado, sin
+    ventana.
+  \item \textbf{Q5, artículos más populares.} ¿Qué subastas recibieron más pujas en el último
+    período? Cuenta pujas por subasta en una ventana deslizante.
+  \item \textbf{Q6, precio promedio por vendedor.} ¿Cuál es el precio promedio de venta de cada
+    vendedor en sus últimas diez subastas cerradas? Determina la puja ganadora de cada subasta y
+    luego promedia por vendedor.
+  \item \textbf{Q8, monitoreo de nuevos usuarios.} ¿Quiénes se registraron y abrieron una subasta
+    en el último período? Combina personas y subastas mediante un join en una ventana fija.
+  \item \textbf{Q11, sesiones de usuario.} ¿Cuántas pujas hizo cada usuario en cada sesión en que
+    estuvo activo? Agrupa las pujas en ventanas de sesión.
+\end{itemize}
+
+Se eligen porque cubren operadores con estado de distinto tipo (joins con y sin ventana,
+ventanas deslizantes y de sesión) y porque el operador que limita el rendimiento de cada una es
+intensivo en un recurso distinto, como muestra el perfilado de operadores realizado sobre cada
+consulta (Tabla~\ref{tab:consultas}): en Q3 y Q8 el join escribe intensamente su estado en
+disco, y en Q5, Q6 y Q11 el operador dominante está limitado por la CPU. Usar el mismo conjunto
+que CAPSys permite además situar los resultados respecto de un trabajo que aborda el mismo
+problema sobre Flink.
 
 \begin{table}[!htb]
   \centering
@@ -112,7 +136,7 @@ perfilado de operadores realizado sobre cada consulta (Tabla~\ref{tab:consultas}
   \end{tabularx}
 \end{table}
 
-\subsection{Calibración de las tasas}
+\subsubsection{Calibración de las tasas}
 
 La tasa de eventos no puede tomarse de otro trabajo, porque la capacidad de procesamiento es
 una propiedad del clúster, de la consulta, del paralelismo y del backend de estado. Una tasa
@@ -149,7 +173,7 @@ colapsa con cualquier ubicación. El período de la sinusoide es de 20 minutos: 
 necesidad de reescalar, reescalar y estabilizar el sistema toma entre tres y cinco minutos, por
 lo que un período más corto no deja espacio para que el reescalado tenga efecto.
 
-\subsection{Protocolo en dos fases}
+\subsubsection{Protocolo en dos fases}
 
 La evaluación se divide en dos fases con runs independientes, de modo que la selección de la
 tabla Q no influya en los resultados con que se evalúa.
@@ -179,16 +203,21 @@ bloques con cinco repeticiones por estrategia:
     seguidos de un período completo de la sinusoide, que es el intervalo medido. Mismas
     estrategias que el bloque C.
   \item \textbf{Bloque R} (carga sinusoidal con reescalado): misma carga que el bloque V, con el
-    autoescalador común activo. Estrategias: Flink por defecto, SARSA, SARSA con bandit y SARSA
-    sin entrenar con bandit.
+    autoescalador común activo. Estrategias: Flink por defecto, balanceo de tareas de Flink,
+    SARSA, Flink con bandit, SARSA con bandit y SARSA sin entrenar con bandit.
 \end{itemize}
 
-Cada consulta se evaluó en una sesión propia, y el entorno se reinició entre sesiones.
+Cada consulta se evaluó en una sesión propia, y el entorno se reinició entre sesiones. El
+balanceo de tareas de Flink, en los tres bloques, y Flink con bandit, en el bloque R, se
+ejecutaron en una segunda sesión por consulta, con la misma tasa, la misma tabla Q y la misma
+configuración del clúster, y con cinco repeticiones como las demás estrategias. Sus
+comparaciones con las estrategias de la primera sesión combinan, por lo tanto, runs de dos
+sesiones (Sección~\ref{sec:met-amenazas}).
 
-\section{Métricas y análisis estadístico}
+\subsection{Métricas y análisis estadístico}
 \label{sec:met-metricas}
 
-\subsection{Métricas}
+\subsubsection{Métricas}
 
 Se reportan tres métricas principales, que observan el mismo fenómeno ---la saturación de un
 operador mal ubicado--- desde tres puntos de vista distintos:
@@ -248,11 +277,13 @@ uso de CPU con la espera en el acceso al estado \cite{schmitz2025justin}, y tien
 1\,000 ms/s, de modo que un operador saturado no puede reportar cuánto más necesitaría. Por
 ello, la propuesta lo utiliza solo de forma relativa y discretizada: para identificar qué
 operadores son pesados respecto del más costoso del job y cuáles están saturados
-(Capítulo~\ref{cap:implementacion}). La segunda fue calcular el throughput a partir del contador
+(Sección~\ref{sec:dis-observacion}). El autoescalador común lo usa además para estimar la
+capacidad del operador escalado, como lo hace DS2 \cite{kalavri2018ds2}
+(Sección~\ref{sec:dis-autoescalador}). La segunda fue calcular el throughput a partir del contador
 acumulado de registros de la API REST de Flink, que presenta saltos tras cada reinicio del job;
 se reemplazó por contadores propios de las fuentes.
 
-\subsection{Análisis estadístico}
+\subsubsection{Análisis estadístico}
 
 Las estrategias se comparan mediante una prueba de permutación exacta y bilateral sobre la
 diferencia de medias \cite{good2005permutation,ernst2004permutation}. La prueba parte de la
@@ -271,9 +302,10 @@ comparación responde a una de las preguntas de investigación.
 Fijar el conjunto evita elegir qué comparar a partir de los resultados, y determina el número
 de comparaciones sobre el que se corrige. Sobre ese conjunto se aplica la corrección de
 Bonferroni \cite{dunn1961multiple}, por separado para cada métrica: con cuatro comparaciones
-el umbral es $p < 0{,}0125$ y con tres, $p < 0{,}0167$. Las comparaciones con el balanceo de
-tareas de Flink, que responden a la PI~4, y las de Flink con bandit en el bloque V forman
-familias separadas, cada una con su propia corrección. Se reportan también los valores
+el umbral es $p < 0{,}0125$ y con tres, $p < 0{,}0167$. Las comparaciones de Flink con bandit en el bloque V forman una familia separada, con su
+propia corrección. Las de las estrategias de la segunda sesión forman dos familias por bloque:
+frente a Flink por defecto, y frente a SARSA y SARSA con bandit; esta última incluye, en el
+bloque R, la comparación de SARSA con bandit frente a Flink con bandit. Se reportan también los valores
 $p < 0{,}05$ sin corregir, identificados como tales.
 
 
@@ -283,11 +315,19 @@ query de entrenamiento, y aquellos en que el plan inicial no llegó a aplicarse 
 checkpoint. Todas las exclusiones ocurrieron en la fase 1, y cada run excluido se repitió; en la
 fase 2 no se excluyó ningún run.
 
-\section{Entorno computacional y reproducibilidad}
+En ocho runs de Flink por defecto del bloque R, el autoescalador común no actuó durante todo el
+run: en seis no reescaló nunca y en dos solo lo hizo al comienzo. La causa fue que, con la
+estrategia por defecto, el scheduler no publicaba la composición de los slices, y el monitor,
+que la necesita para estimar la capacidad del operador escalado, descartaba sus mediciones. Los
+runs se conservan, porque excluirlos dejaría a algunas consultas con dos runs de referencia, y
+la Sección~\ref{sec:res-pi1} repite las comparaciones afectadas sin ellos. Las estrategias de la
+segunda sesión se ejecutaron con el error ya corregido.
+
+\subsection{Entorno computacional y reproducibilidad}
 \label{sec:met-entorno}
 
 Los experimentos se ejecutaron sobre Apache Flink 2.3.0, con las modificaciones descritas en el
-Capítulo~\ref{cap:implementacion}, desplegado en Kubernetes mediante minikube, en un único nodo
+Sección~\ref{sec:implementacion}, desplegado en Kubernetes mediante minikube, en un único nodo
 ejecutado como contenedor Docker dentro de WSL2 sobre un computador personal
 (\pendiente{procesador, núcleos y memoria del computador}). El nodo dispone de 7~GiB de memoria.
 
@@ -334,7 +374,7 @@ aplicada por el scheduler, las decisiones del módulo en línea, las métricas p
 reporte con todas las comparaciones, generado automáticamente a partir de los registros
 \pendiente{repositorio o anexo donde quedan disponibles los scripts}.
 
-\section{Amenazas a la validez}
+\subsection{Amenazas a la validez}
 \label{sec:met-amenazas}
 
 \paragraph{Validez interna.}
@@ -355,6 +395,14 @@ reporte con todas las comparaciones, generado automáticamente a partir de los r
   \item \textbf{Repeticiones de la fase 1.} El bloque G usa tres repeticiones. Como el plan de
     partida varía, la posición de una tabla en una query depende en parte de cuántos de sus tres
     runs partieron de un plan favorable.
+  \item \textbf{Estrategias de la segunda sesión.} El balanceo de tareas de Flink y Flink con
+    bandit en el bloque R se ejecutaron en una sesión posterior, con el scheduler desplegado de
+    nuevo. Sus comparaciones con las estrategias de la primera sesión no separan el efecto de la
+    estrategia de una posible deriva del entorno entre sesiones.
+  \item \textbf{Autoescalador inactivo en parte de los runs de referencia.} En ocho de los 25
+    runs de Flink por defecto del bloque R, el autoescalador común no actuó o actuó solo al
+    comienzo (Sección~\ref{sec:met-metricas}). La Sección~\ref{sec:res-pi1} muestra que
+    excluirlos no cambia la dirección de ninguna comparación, aunque reduce su potencia.
 \end{itemize}
 
 \paragraph{Validez de constructo.}

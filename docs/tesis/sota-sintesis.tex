@@ -1,0 +1,36 @@
+% Última subsección de "Marco teórico y estado del arte", después de "Planificación en Stream
+% Processing", como la "Síntesis del estado del arte y problema abordado" de Riquelme (2.7).
+% Reemplaza el párrafo "En conjunto, los enfoques de Deep RL..." o va inmediatamente después.
+
+\subsection{Síntesis y brecha}
+\label{sec:sota-sintesis}
+
+La revisión muestra tres familias de propuestas para ubicar operadores, con supuestos distintos
+sobre la información disponible:
+
+\begin{itemize}
+  \item Las formulaciones exactas, heurísticas y metaheurísticas
+    \cite{cardellini2016optimal,nardelli2019efficient,li2023cetsa,rener2018,SPAnt2022,ecker2025latency}
+    optimizan un modelo de costo explícito. Varias consideran recursos heterogéneos, pero todas
+    requieren conocer de antemano el costo de cada operador o la capacidad de cada recurso, y la
+    calidad de la ubicación depende de que ese modelo represente bien el sistema real.
+  \item CAPSys \cite{wang2025capsys} distingue el recurso que limita a cada tarea y evita que
+    tareas que compiten por el mismo recurso queden juntas, pero lo hace sobre máquinas idénticas
+    y a partir de un perfilado previo.
+  \item Los enfoques de aprendizaje por refuerzo profundo \cite{ModelFree2018,ni2020,huang2021tata}
+    aprenden la ubicación sin un modelo de costo explícito, pero requieren un número elevado de
+    episodios, por lo que suelen entrenarse sobre un simulador o un estimador del throughput
+    \cite{ni2020,huang2021tata}, y en su mayoría deciden la ubicación una sola vez. Los trabajos revisados que usan aprendizaje por
+    refuerzo sin redes profundas, que requieren menos interacciones, se concentran en decidir
+    el grado de paralelismo de los operadores y no su ubicación \cite{heinze2014autoscaling,
+    cardellini2018modelbased,russorusso2019heterogeneous}.
+\end{itemize}
+
+Algunos trabajos ajustan la ubicación durante la ejecución, a partir de retroalimentación medida
+\cite{SPAnt2022} o de cambios en el sistema \cite{ecker2025latency}, pero siguen optimizando un
+modelo de costo definido de antemano. Entre los trabajos revisados, ninguno aprende directamente
+de mediciones sobre el sistema real en qué clase de máquina conviene ubicar cada operador según
+el recurso que lo limita. Este
+trabajo aborda esa brecha con un agente SARSA que decide la ubicación inicial a partir de
+atributos discretos medidos de cada operador, y un bandit que verifica y corrige esa ubicación
+durante la ejecución (Sección~\ref{cap:diseno}).

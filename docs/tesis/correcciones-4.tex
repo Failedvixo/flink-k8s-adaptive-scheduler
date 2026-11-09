@@ -1,0 +1,108 @@
+% =====================================================================================
+% CORRECCIONES 4 — resultados y ajustes de metodología (9-nov)
+% Mismo formato: BUSCAR (Ctrl+F en Overleaf), ACCIÓN y texto nuevo sin comentar.
+% Sube a Overleaf la carpeta docs/tesis/figuras/ completa (4 PNG).
+% =====================================================================================
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 1 · §5 Resultados y discusión · la sección completa
+% BUSCAR:   "\section{Resultados y discusión}" (hoy está vacía, antes de \section{Conclusiones})
+% ACCIÓN:   REEMPLAZAR esa línea por TODO el contenido de cap-resultados.tex
+%           (desde "\section{Resultados y discusión}" hasta el final del archivo).
+% NOTA:     el preámbulo ya tiene adjustbox; revisa que también cargue \usepackage{graphicx}.
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 2 · §3.2 Diseño experimental · las estrategias ya no están todas en la misma sesión
+% BUSCAR:   "Dentro de un bloque experimental, todas las estrategias se ejecutan en la misma sesión"
+% ACCIÓN:   REEMPLAZAR esa oración completa (hasta "...la misma configuración del clúster.")
+%           por:
+% -------------------------------------------------------------------------------------
+Dentro de un bloque experimental, las estrategias se ejecutan en la misma sesión, con el
+mismo binario del procesador, la misma tasa de eventos, la misma tabla Q y la misma
+configuración del clúster. Las dos excepciones se describen en la
+Sección~\ref{sec:met-consultas}.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 3 · §3.3.3 Protocolo en dos fases · estrategias del bloque R
+% BUSCAR:   "autoescalador común activo. Estrategias: Flink por defecto, SARSA, SARSA con bandit"
+% ACCIÓN:   REEMPLAZAR desde "Estrategias:" hasta el final de ese \item por:
+% -------------------------------------------------------------------------------------
+Estrategias: Flink por defecto, balanceo de tareas de Flink,
+    SARSA, Flink con bandit, SARSA con bandit y SARSA sin entrenar con bandit.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 4 · §3.3.3 · la segunda sesión
+% BUSCAR:   "Cada consulta se evaluó en una sesión propia, y el entorno se reinició entre sesiones."
+% ACCIÓN:   REEMPLAZAR esa oración por:
+% -------------------------------------------------------------------------------------
+Cada consulta se evaluó en una sesión propia, y el entorno se reinició entre sesiones. El
+balanceo de tareas de Flink, en los tres bloques, y Flink con bandit, en el bloque R, se
+ejecutaron en una segunda sesión por consulta, con la misma tasa, la misma tabla Q y la misma
+configuración del clúster, y con cinco repeticiones como las demás estrategias. Sus
+comparaciones con las estrategias de la primera sesión combinan, por lo tanto, runs de dos
+sesiones (Sección~\ref{sec:met-amenazas}).
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 5 · §3.4.2 Análisis estadístico · familias de comparaciones
+% BUSCAR:   "Las comparaciones con el balanceo de tareas de Flink, que responden a la PI~4, y las
+%           de Flink con bandit en el bloque V forman familias separadas, cada una con su propia
+%           corrección."
+% ACCIÓN:   REEMPLAZAR esa oración por:
+% -------------------------------------------------------------------------------------
+Las comparaciones de Flink con bandit en el bloque V forman una familia separada, con su
+propia corrección. Las de las estrategias de la segunda sesión forman dos familias por bloque:
+frente a Flink por defecto, y frente a SARSA y SARSA con bandit; esta última incluye, en el
+bloque R, la comparación de SARSA con bandit frente a Flink con bandit.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 6 · §3.4.2 · runs de Flink por defecto en R sin autoescalador
+% BUSCAR:   "fase 2 no se excluyó ningún run."
+% ACCIÓN:   AGREGAR después de ese párrafo (párrafo nuevo):
+% -------------------------------------------------------------------------------------
+En ocho runs de Flink por defecto del bloque R, el autoescalador común no actuó durante todo el
+run: en seis no reescaló nunca y en dos solo lo hizo al comienzo. La causa fue que, con la
+estrategia por defecto, el scheduler no publicaba la composición de los slices, y el monitor,
+que la necesita para estimar la capacidad del operador escalado, descartaba sus mediciones. Los
+runs se conservan, porque excluirlos dejaría a algunas consultas con dos runs de referencia, y
+la Sección~\ref{sec:res-pi1} repite las comparaciones afectadas sin ellos. Las estrategias de la
+segunda sesión se ejecutaron con el error ya corregido.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 7 · §3.6 Amenazas a la validez · validez interna
+% BUSCAR:   el \item "Repeticiones de la fase 1." (el último de "Validez interna")
+% ACCIÓN:   AGREGAR después de ese \item, antes del \end{itemize}:
+% -------------------------------------------------------------------------------------
+  \item \textbf{Estrategias de la segunda sesión.} El balanceo de tareas de Flink y Flink con
+    bandit en el bloque R se ejecutaron en una sesión posterior, con el scheduler desplegado de
+    nuevo. Sus comparaciones con las estrategias de la primera sesión no separan el efecto de la
+    estrategia de una posible deriva del entorno entre sesiones.
+  \item \textbf{Autoescalador inactivo en parte de los runs de referencia.} En ocho de los 25
+    runs de Flink por defecto del bloque R, el autoescalador común no actuó o actuó solo al
+    comienzo (Sección~\ref{sec:met-metricas}). La Sección~\ref{sec:res-pi1} muestra que
+    excluirlos no cambia la dirección de ninguna comparación, aunque reduce su potencia.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 8 · §4.4.4 Entrenamiento · referencia pendiente a resultados
+% BUSCAR:   "Este caso se analiza con los resultados" (seguido del \pendiente o de "(Sección 5)")
+% ACCIÓN:   REEMPLAZAR la referencia por:
+% -------------------------------------------------------------------------------------
+Este caso se analiza con los resultados (Sección~\ref{sec:res-seleccion}).
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 9 · §1.4 Estructura del documento · pendiente de resultados
+% BUSCAR:   "Finalmente," seguido de "\pendiente{secciones de resultados y conclusiones}"
+% ACCIÓN:   REEMPLAZAR "Finalmente, \pendiente{...}." por:
+% NOTA:     Conclusiones sigue pendiente; ajusta la etiqueta cuando exista.
+% -------------------------------------------------------------------------------------
+La Sección~\ref{cap:resultados} presenta los resultados y su discusión, y la última sección,
+las conclusiones.

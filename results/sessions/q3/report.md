@@ -41,6 +41,39 @@ Comparaciones declaradas (permutación exacta; con Bonferroni sobre 4 comparacio
 - SARSA + bandit vs Flink + bandit, backpressure: -27.8%, p=0.024 (n=5 vs 5) (p<0,05 sin corregir)
 - SARSA + bandit vs Flink + bandit, entrega toda la corrida: +21.8%, p=0.008 (n=5 vs 5) ✔
 
+### Segunda sesión (A2): brazos agregados, sin repetir Flink por defecto
+campaña: `results/monitor-campaign/20261108-204713`
+
+| Brazo | n | Entrega (10 min medidos) | Latencia p50 | Latencia p99 | Entrega toda la corrida | Cambios | Paralelismo medio | Por corrida | Pesado al final |
+|---|---|---|---|---|---|---|---|---|---|
+| Flink (balanceo por tareas) | 5 | 89.4% | 2.7 s | 7.3 s | 89.1% | 0.0 | 2 | 91.0% · 91.1% · 88.4% · 94.5% · 82.3% | q3-state-joi fastx1+slowx1 |
+
+Control de salida — registros/s que reciben los sinks (10 min medidos): STOCK_TASKS 2388. Todas las corridas siguen emitiendo al final.
+
+Comparaciones ENTRE SESIONES con Flink por defecto (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 1 comparaciones el umbral es p < 0.0500):
+
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega (10 min medidos): +40.1%, p=0.016 (n=5 vs 5) ✔
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega en carga máxima (descriptiva): +39.9%, p=0.016 (n=5 vs 5) ✔
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia: -63.9%, p=0.008 (n=5 vs 5) ✔
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia p99: -52.1%, p=0.008 (n=5 vs 5) ✔
+- Flink (balanceo por tareas) vs Flink (por defecto), backpressure: -36.7%, p=0.008 (n=5 vs 5) ✔
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega toda la corrida: +38.6%, p=0.008 (n=5 vs 5) ✔
+
+Comparaciones ENTRE SESIONES con la propuesta (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 2 comparaciones el umbral es p < 0.0250):
+
+- SARSA vs Flink (balanceo por tareas), entrega (10 min medidos): +4.1%, p=0.127 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): +4.2%, p=0.135 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), latencia: -38.8%, p=0.095 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), latencia p99: -7.4%, p=0.556 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), backpressure: -22.4%, p=0.111 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega toda la corrida: +3.0%, p=0.254 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega (10 min medidos): -9.8%, p=0.016 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): -10.4%, p=0.016 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), latencia: +8.5%, p=0.762 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), latencia p99: +24.3%, p=0.167 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), backpressure: -8.9%, p=0.532 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega toda la corrida: -3.1%, p=0.095 (n=5 vs 5)
+
 ## Bloque G — constante, generalización
 campaña: `results/monitor-campaign/20261025-133008`
 
@@ -143,6 +176,39 @@ Comparaciones AGREGADAS tras los resultados de Q8 (permutación exacta; con Bonf
 - SARSA + bandit vs Flink + bandit, backpressure: -14.1%, p=0.222 (n=5 vs 5)
 - SARSA + bandit vs Flink + bandit, entrega toda la corrida: +8.5%, p=0.056 (n=5 vs 5)
 
+### Segunda sesión (V2): brazos agregados, sin repetir Flink por defecto
+campaña: `results/monitor-campaign/20261108-223211`
+
+| Brazo | n | Entrega (20 min medidos) | Entrega en carga máxima | Latencia p50 | Latencia p99 | Entrega toda la corrida | Cambios | Paralelismo medio | Por corrida | Pesado al final |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Flink (balanceo por tareas) | 5 | 89.2% | 80.3% | 1.4 s | 5.3 s | 90.1% | 0.0 | 2 | 86.9% · 91.1% · 86.5% · 90.9% · 90.6% | q3-state-joi fastx1+mediumx1 |
+
+Control de salida — registros/s que reciben los sinks (20 min medidos): STOCK_TASKS 2079. Todas las corridas siguen emitiendo al final.
+
+Comparaciones ENTRE SESIONES con Flink por defecto (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 1 comparaciones el umbral es p < 0.0500):
+
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega (20 min medidos): +13.8%, p=0.103 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega en carga máxima (descriptiva): +24.2%, p=0.135 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia: -59.9%, p=0.079 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia p99: -38.5%, p=0.095 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), backpressure: -29.0%, p=0.175 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega toda la corrida: +13.2%, p=0.103 (n=5 vs 5)
+
+Comparaciones ENTRE SESIONES con la propuesta (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 2 comparaciones el umbral es p < 0.0250):
+
+- SARSA vs Flink (balanceo por tareas), entrega (20 min medidos): +2.2%, p=0.175 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): +4.6%, p=0.071 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), latencia: +23.6%, p=0.310 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), latencia p99: -6.6%, p=0.468 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), backpressure: -3.4%, p=0.786 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega toda la corrida: +0.7%, p=0.698 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega (20 min medidos): -13.6%, p=0.008 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): -20.5%, p=0.016 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), latencia: +95.9%, p=0.008 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), latencia p99: +43.7%, p=0.111 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), backpressure: +14.2%, p=0.262 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega toda la corrida: -10.4%, p=0.008 (n=5 vs 5) ✔
+
 ## Bloque R — sinusoide, con reescalado coordinado
 campaña: `results/monitor-campaign/20261029-052609`
 
@@ -189,3 +255,59 @@ Comparaciones declaradas (permutación exacta; con Bonferroni sobre 4 comparacio
 - SARSA + bandit vs SARSA sin entrenar + bandit, backpressure: -19.3%, p=0.151 (n=5 vs 5)
 - SARSA + bandit vs SARSA sin entrenar + bandit, entrega toda la corrida: +15.8%, p=0.016 (n=5 vs 5) (p<0,05 sin corregir)
 - SARSA + bandit vs SARSA sin entrenar + bandit, paralelismo medio: -2.6%, p=0.786 (n=5 vs 5)
+
+### Segunda sesión (R2): brazos agregados, sin repetir Flink por defecto
+campaña: `results/monitor-campaign/20261109-010726`
+
+| Brazo | n | Entrega (20 min medidos) | Entrega en carga máxima | Entrega por subtarea | Latencia p50 | Latencia p99 | Entrega toda la corrida | Cambios | Paralelismo medio | Por corrida | Pesado al final |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Flink (balanceo por tareas) | 5 | 78.1% | 65.0% | 35.7% | 3.3 s | 8.1 s | 80.1% | 0.0 | 2.20 | 73.9% · 84.9% · 77.5% · 75.1% · 78.9% | q3-state-joi mediumx1+slowx2 |
+| Flink + bandit | 5 | 75.7% | 63.0% | 29.4% | 2.9 s | 8.1 s | 74.8% | 2.2 | 2.63 | 88.9% · 76.8% · 78.4% · 69.9% · 64.7% | q3-state-joi fastx2+mediumx1 |
+
+Control de salida — registros/s que reciben los sinks (20 min medidos): STOCK_TASKS 1883; STOCK_BANDIT 1798. Todas las corridas siguen emitiendo al final.
+
+Comparaciones ENTRE SESIONES con Flink por defecto (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 2 comparaciones el umbral es p < 0.0250):
+
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega (20 min medidos): -2.8%, p=0.540 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega en carga máxima (descriptiva): -2.9%, p=0.667 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega por subtarea (descriptiva): +25.3%, p=0.036 (n=5 vs 3) (p<0,05 sin corregir)
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia: -8.1%, p=0.762 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), latencia p99: +8.3%, p=0.611 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), backpressure: -17.5%, p=0.151 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), entrega toda la corrida: -0.6%, p=0.913 (n=5 vs 5)
+- Flink (balanceo por tareas) vs Flink (por defecto), paralelismo medio: -19.6%, p=0.018 (n=5 vs 3) ✔
+- Flink + bandit vs Flink (por defecto), entrega (20 min medidos): -5.7%, p=0.365 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), entrega en carga máxima (descriptiva): -6.0%, p=0.540 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), entrega por subtarea (descriptiva): +3.0%, p=0.929 (n=5 vs 3)
+- Flink + bandit vs Flink (por defecto), latencia: -18.0%, p=0.397 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), latencia p99: +7.7%, p=0.611 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), backpressure: -14.9%, p=0.230 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), entrega toda la corrida: -7.3%, p=0.278 (n=5 vs 5)
+- Flink + bandit vs Flink (por defecto), paralelismo medio: -3.5%, p=0.768 (n=5 vs 3)
+
+Comparaciones ENTRE SESIONES con la propuesta (sin referencia en la segunda sesión) (permutación exacta; con Bonferroni sobre 3 comparaciones el umbral es p < 0.0167):
+
+- SARSA vs Flink (balanceo por tareas), entrega (20 min medidos): +8.1%, p=0.135 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): +16.7%, p=0.159 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega por subtarea (descriptiva): +3.2%, p=0.595 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), latencia: -60.2%, p=0.040 (n=5 vs 5) (p<0,05 sin corregir)
+- SARSA vs Flink (balanceo por tareas), latencia p99: -44.5%, p=0.032 (n=5 vs 5) (p<0,05 sin corregir)
+- SARSA vs Flink (balanceo por tareas), backpressure: -33.2%, p=0.063 (n=5 vs 5)
+- SARSA vs Flink (balanceo por tareas), entrega toda la corrida: +8.5%, p=0.016 (n=5 vs 5) ✔
+- SARSA vs Flink (balanceo por tareas), paralelismo medio: +5.2%, p=0.508 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega (20 min medidos): +11.1%, p=0.063 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega en carga máxima (descriptiva): +19.3%, p=0.016 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink (balanceo por tareas), entrega por subtarea (descriptiva): +7.5%, p=0.540 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), latencia: -49.0%, p=0.071 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), latencia p99: -44.2%, p=0.032 (n=5 vs 5) (p<0,05 sin corregir)
+- SARSA + bandit vs Flink (balanceo por tareas), backpressure: -29.6%, p=0.056 (n=5 vs 5)
+- SARSA + bandit vs Flink (balanceo por tareas), entrega toda la corrida: +10.2%, p=0.032 (n=5 vs 5) (p<0,05 sin corregir)
+- SARSA + bandit vs Flink (balanceo por tareas), paralelismo medio: +6.5%, p=0.540 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, entrega (20 min medidos): +14.5%, p=0.079 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, entrega en carga máxima (descriptiva): +23.2%, p=0.063 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, entrega por subtarea (descriptiva): +30.7%, p=0.127 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, latencia: -42.8%, p=0.103 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, latencia p99: -43.9%, p=0.032 (n=5 vs 5) (p<0,05 sin corregir)
+- SARSA + bandit vs Flink + bandit, backpressure: -31.7%, p=0.071 (n=5 vs 5)
+- SARSA + bandit vs Flink + bandit, entrega toda la corrida: +18.0%, p=0.016 (n=5 vs 5) ✔
+- SARSA + bandit vs Flink + bandit, paralelismo medio: -11.2%, p=0.254 (n=5 vs 5)
