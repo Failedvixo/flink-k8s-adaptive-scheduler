@@ -220,10 +220,44 @@ def current_table(arm):
 
 # Added AFTER Q8's results (2026-10-26): STOCK_BANDIT in block V. Kept apart from the declared pairs,
 # with their own Bonferroni, so adding them does not move the threshold of the original comparisons.
-# And STOCK_TASKS in block C (2026-11-05, after every session): Flink's balanced tasks scheduling,
-# the state-of-the-art baseline the professor asked for, run later as block AX.
-ADDED = {"V": [("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")],
-         "A": [("V4", "STOCK_TASKS"), ("STOCK_TASKS", "STOCK"), ("BANDIT", "STOCK_TASKS")]}
+ADDED = {"V": [("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")]}
+
+# SECOND SESSION (2026-11-07): blocks A2, V2, R2 (scripts/run-session.sh), run about a week after the
+# original ones on a redeployed fork, with Flink's balanced tasks scheduling (STOCK_TASKS) in C, V
+# and R and Flink + bandit (STOCK_BANDIT) in R. By default WITHOUT Flink's default run again: then
+# the new arms are compared with the original runs directly, labelled as across sessions. If STOCK
+# was run again in the second session:
+#   - IN-SESSION pairs: the new arms against the second session's own STOCK, never against the
+#     original block's — the two STOCKs are not pooled.
+#   - CROSS-SESSION pairs (the new arms against SARSA's): on values normalised by each session's
+#     own STOCK mean, so a drift between the sessions cancels as long as it moves every arm alike.
+#   - DRIFT CHECK: STOCK of the second session against STOCK of the first, raw and descriptive.
+# Each family carries its own Bonferroni, as ADDED does.
+SECOND = {"A": "A2", "V": "V2", "R": "R2"}
+SECOND_PAIRS = {"A": [("STOCK_TASKS", "STOCK")], "V": [("STOCK_TASKS", "STOCK")],
+                "R": [("STOCK_TASKS", "STOCK"), ("STOCK_BANDIT", "STOCK")]}
+CROSS_PAIRS = {"A": [("V4", "STOCK_TASKS"), ("BANDIT", "STOCK_TASKS")],
+               "V": [("V4", "STOCK_TASKS"), ("BANDIT", "STOCK_TASKS")],
+               "R": [("V4", "STOCK_TASKS"), ("BANDIT", "STOCK_TASKS"), ("BANDIT", "STOCK_BANDIT")]}
+METRICS = ("w", "w_peak", "eff", "w_lat", "w_p99", "w_bp", "f", "k")
+
+
+def normalise(runs, ref="STOCK"):
+    """Copies of the runs with every metric divided by the mean of the reference arm in the SAME
+    list (one session's block). The reference itself is left out: it reads 1 by construction."""
+    means = {}
+    for key in METRICS:
+        v = [r[key] for r in runs if r["arm"] == ref and r.get(key) is not None]
+        means[key] = st.mean(v) if v and st.mean(v) else None
+    out = []
+    for r in runs:
+        if r["arm"] == ref:
+            continue
+        n = dict(r)
+        for key in METRICS:
+            n[key] = r[key] / means[key] if r.get(key) is not None and means[key] else None
+        out.append(n)
+    return out
 
 
 def load_g(sess, last):
@@ -276,6 +310,122 @@ def fmt_pct(v):
     return "—" if v is None else f"{v:.1%}"
 
 
+def arm_table(runs, arms, lbl, sine, scaled):
+    """Per arm: means over its runs, each run's delivery, where the heavy operator ended up; then
+    the runs with an estimated clock skew and the sinks' output control."""
+    out = [f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en carga máxima " if sine else "")
+           + ("| Entrega por subtarea " if scaled else "")
+           + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
+           "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
+           "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if sine else "") + ("---|" if scaled else "")]
+    for a in arms:
+        rs = sorted((r for r in runs if r["arm"] == a), key=lambda r: r["pass"])
+        ws = [r["w"] for r in rs if r["w"] is not None]
+        ls_ = [r["w_lat"] for r in rs if r["w_lat"] is not None]
+        p99_ = [r["w_p99"] for r in rs if r["w_p99"] is not None]
+        pk = [r["w_peak"] for r in rs if r.get("w_peak") is not None]
+        ef = [r["eff"] for r in rs if r.get("eff") is not None]
+        fs = [r["f"] for r in rs if r["f"] is not None]
+        places = collections.Counter(r["placed"] for r in rs).most_common(1)
+        out.append(f"| {arm_name(a)} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
+                   + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "")
+                   + (f"{fmt_pct(st.mean(ef)) if ef else '—'} | " if scaled else "") +
+                   f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
+                   f"{fmt_pct(st.mean(fs)) if fs else '—'} | "
+                   f"{st.mean(r['moves'] for r in rs):.1f} | "
+                   f"{(f'{st.mean(r[chr(107)] for r in rs if r[chr(107)]):.2f}') if any(r['k'] for r in rs) else '2'} | "
+                   f"{' · '.join(fmt_pct(r['w']) for r in rs)} | "
+                   f"{places[0][0] if places else ''} |")
+    est = [f"{r['arm']} pasada {r['pass']}" for r in runs if r.get("skew_est")]
+    if est:
+        out += ["", "Entrega con desfase de reloj ESTIMADO (deriva mediana de la campaña; el "
+                f"monitor no registró ventanas): {', '.join(est)}."]
+    sinks = [r for r in runs if r["sink"] is not None]
+    if sinks:
+        dead = [f"{r['arm']} pasada {r['pass']}" for r in sinks if r["sink_dead"]]
+        per_arm = "; ".join(f"{a} {st.mean(r['sink'] for r in sinks if r['arm'] == a):.0f}"
+                            for a in arms if any(r["arm"] == a for r in sinks))
+        out += ["", f"Control de salida — registros/s que reciben los sinks ({lbl}): {per_arm}."
+                + (f" **SIN SALIDA en los últimos 2 min: {', '.join(dead)}**" if dead else
+                   " Todas las corridas siguen emitiendo al final.")]
+    return out
+
+
+def comparisons(runs, title, group, lbl, normalised=False):
+    """One family of pairs: exact permutation test per metric, Bonferroni over the family."""
+    k = len(group)
+    out = ["", f"{title} (permutación exacta; con Bonferroni sobre {k} "
+               f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
+    for x, y in group:
+        for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en carga máxima (descriptiva)"),
+                           ("eff", "entrega por subtarea (descriptiva)"),
+                           ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "backpressure"),
+                           ("f", "entrega toda la corrida"),
+                           ("k", "paralelismo medio")):
+            c = compare(runs, x, y, key)
+            if c:
+                d, p, nx, ny = c
+                mark = " ✔" if p < 0.05 / k else (" (p<0,05 sin corregir)" if p < 0.05 else "")
+                out.append(f"- {arm_name(x)} vs {arm_name(y)}, {label}{' (normalizada)' if normalised else ''}: "
+                           f"{d:+.1%}, p={p:.3f} (n={nx} vs {ny}){mark}")
+    return out
+
+
+def second_session(sess, b, runs1, lbl, sine, scaled):
+    """The block's second session (A2, V2, R2), if it ran: its table, the in-session pairs, the
+    drift of Flink's default between sessions and the cross-session pairs on normalised values."""
+    mark = sess / f"block-{SECOND[b]}.done"
+    # A marker that names no campaign is a hold (2026-11-07: R2 held back until the fork that
+    # publishes the slice layout under STOCK is deployed), not a finished block.
+    if not mark.exists() or not (ROOT / mark.read_text().strip() / "runs.txt").exists():
+        return []
+    runs2 = load_campaign(ROOT / mark.read_text().strip(), MEASURED.get(b, LAST))
+    arms2 = list(dict.fromkeys(r["arm"] for r in runs2))
+    ref = any(r["arm"] == "STOCK" for r in runs2)
+    out = ["", f"### Segunda sesión ({SECOND[b]}): brazos agregados"
+               + (", con Flink por defecto repetido" if ref else ", sin repetir Flink por defecto"),
+           f"campaña: `{mark.read_text().strip()}`", ""]
+    out += arm_table(runs2, arms2, lbl, sine, scaled)
+    pairs = [(x, y) for x, y in SECOND_PAIRS[b] if x in arms2 and y in arms2]
+    if pairs:
+        out += comparisons(runs2, "Comparaciones dentro de la segunda sesión", pairs, lbl)
+    s1 = [r for r in runs1 if r["arm"] == "STOCK"]
+    s2 = [r for r in runs2 if r["arm"] == "STOCK"]
+    if not s2:
+        # NO STOCK IN THE SECOND SESSION (the default since 2026-11-07): the new arms are compared
+        # with the original block's runs as they are. Labelled as across sessions: a drift between
+        # the sessions is not separated from the strategy's effect.
+        both = runs1 + [r for r in runs2 if not any(q["arm"] == r["arm"] for q in runs1)]
+        arms_all = {r["arm"] for r in both}
+        for title, group in (
+                ("Comparaciones ENTRE SESIONES con Flink por defecto (sin referencia en la segunda sesión)",
+                 SECOND_PAIRS[b]),
+                ("Comparaciones ENTRE SESIONES con la propuesta (sin referencia en la segunda sesión)",
+                 CROSS_PAIRS[b])):
+            group = [(x, y) for x, y in group if x in arms_all and y in arms_all]
+            if group:
+                out += comparisons(both, title, group, lbl)
+        return out
+    if s1 and s2:
+        drift = [dict(r, arm="STOCK_2") for r in s2] + s1
+        out += ["", "Deriva entre sesiones — Flink por defecto de la segunda sesión contra el de la primera "
+                "(descriptiva; si es grande, las comparaciones normalizadas pesan menos):", ""]
+        for key, label in (("w", f"entrega ({lbl})"), ("w_lat", "latencia"), ("w_bp", "backpressure")):
+            c = compare(drift, "STOCK_2", "STOCK", key)
+            if c:
+                out.append(f"- {label}: {c[0]:+.1%}, p={c[1]:.3f} (n={c[2]} vs {c[3]})")
+    cross = [(x, y) for x, y in CROSS_PAIRS[b]
+             if any(r["arm"] == x for r in runs1) and any(r["arm"] == y for r in runs2)]
+    if cross and s1 and s2:
+        keep1 = {x for x, _ in cross}
+        keep2 = {y for _, y in cross}
+        norm = [r for r in normalise(runs1) if r["arm"] in keep1] + \
+               [r for r in normalise(runs2) if r["arm"] in keep2]
+        out += comparisons(norm, "Comparaciones entre sesiones, sobre valores normalizados por el Flink por "
+                           "defecto de cada sesión", cross, lbl, normalised=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("query")
@@ -311,42 +461,8 @@ def main():
         lbl = f"{span / 60:.0f} min medidos"
         sine = b in ("V", "R")
         scaled = b == "R"
-        out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", "",
-                f"| Brazo | n | Entrega ({lbl}) " + ("| Entrega en carga máxima " if sine else "")
-                + ("| Entrega por subtarea " if scaled else "")
-                + "| Latencia p50 | Latencia p99 | Entrega toda la corrida "
-                "| Cambios | Paralelismo medio | Por corrida | Pesado al final |",
-                "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if sine else "") + ("---|" if scaled else "")]
-        for a in arms:
-            rs = sorted((r for r in runs if r["arm"] == a), key=lambda r: r["pass"])
-            ws = [r["w"] for r in rs if r["w"] is not None]
-            ls_ = [r["w_lat"] for r in rs if r["w_lat"] is not None]
-            p99_ = [r["w_p99"] for r in rs if r["w_p99"] is not None]
-            pk = [r["w_peak"] for r in rs if r.get("w_peak") is not None]
-            ef = [r["eff"] for r in rs if r.get("eff") is not None]
-            fs = [r["f"] for r in rs if r["f"] is not None]
-            places = collections.Counter(r["placed"] for r in rs).most_common(1)
-            out.append(f"| {arm_name(a)} | {len(rs)} | {fmt_pct(st.mean(ws)) if ws else '—'} | "
-                       + (f"{fmt_pct(st.mean(pk)) if pk else '—'} | " if sine else "")
-                       + (f"{fmt_pct(st.mean(ef)) if ef else '—'} | " if scaled else "") +
-                       f"{(f'{st.mean(ls_):.1f} s') if ls_ else '—'} | {(f'{st.mean(p99_):.1f} s') if p99_ else '—'} | "
-                       f"{fmt_pct(st.mean(fs)) if fs else '—'} | "
-                       f"{st.mean(r['moves'] for r in rs):.1f} | "
-                       f"{(f'{st.mean(r[chr(107)] for r in rs if r[chr(107)]):.2f}') if any(r['k'] for r in rs) else '2'} | "
-                       f"{' · '.join(fmt_pct(r['w']) for r in rs)} | "
-                       f"{places[0][0] if places else ''} |")
-        est = [f"{r['arm']} pasada {r['pass']}" for r in runs if r.get("skew_est")]
-        if est:
-            out += ["", "Entrega con desfase de reloj ESTIMADO (deriva mediana de la campaña; el "
-                    f"monitor no registró ventanas): {', '.join(est)}."]
-        sinks = [r for r in runs if r["sink"] is not None]
-        if sinks:
-            dead = [f"{r['arm']} pasada {r['pass']}" for r in sinks if r["sink_dead"]]
-            per_arm = "; ".join(f"{a} {st.mean(r['sink'] for r in sinks if r['arm'] == a):.0f}"
-                                for a in arms if any(r["arm"] == a for r in sinks))
-            out += ["", f"Control de salida — registros/s que reciben los sinks ({lbl}): {per_arm}."
-                    + (f" **SIN SALIDA en los últimos 2 min: {', '.join(dead)}**" if dead else
-                       " Todas las corridas siguen emitiendo al final.")]
+        out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", ""]
+        out += arm_table(runs, arms, lbl, sine, scaled)
         own_arm = "V4" if b == "A" else f"V4_{args.query.upper()}"
         if b in ("A", "G"):
             own = [r["w"] for r in runs if r["arm"] == own_arm and r["w"] is not None]
@@ -363,20 +479,7 @@ def main():
                               else "Comparaciones AGREGADAS tras los resultados de Q8", added)):
             if not group:
                 continue
-            k = len(group)
-            out += ["", f"{title} (permutación exacta; con Bonferroni sobre {k} "
-                        f"comparaciones el umbral es p < {0.05 / k:.4f}):", ""]
-            for x, y in group:
-                for key, label in (("w", f"entrega ({lbl})"), ("w_peak", "entrega en carga máxima (descriptiva)"),
-                                   ("eff", "entrega por subtarea (descriptiva)"),
-                                   ("w_lat", "latencia"), ("w_p99", "latencia p99"), ("w_bp", "backpressure"),
-                                   ("f", "entrega toda la corrida"),
-                                   ("k", "paralelismo medio")):
-                    c = compare(runs, x, y, key)
-                    if c:
-                        d, p, nx, ny = c
-                        mark = " ✔" if p < 0.05 / k else (" (p<0,05 sin corregir)" if p < 0.05 else "")
-                        out.append(f"- {arm_name(x)} vs {arm_name(y)}, {label}: {d:+.1%}, p={p:.3f} (n={nx} vs {ny}){mark}")
+            out += comparisons(runs, title, group, lbl)
         if b in ("A", "G") and own_v4_w and any(a.startswith("V4_Q") for a in arms):
             out += ["", f"Brecha de generalización (últimos 10 min, contra {own_arm}, la tabla entrenada en esta query):", ""]
             for a in arms:
@@ -385,6 +488,8 @@ def main():
                     if len(x) >= 2:
                         out.append(f"- {a}: {st.mean(x):.1%} vs V4 propio {st.mean(own_v4_w):.1%} "
                                    f"({st.mean(x) / st.mean(own_v4_w) - 1:+.1%}, p={perm_p(x, own_v4_w):.3f})")
+        if b in SECOND:
+            out += second_session(sess, b, runs, lbl, sine, scaled)
         out.append("")
     text = "\n".join(out)
     if sess.exists() or not args.block:

@@ -75,7 +75,11 @@ case "$ARM" in
     # i.e. its prior alone (heavy work to the fastest machine with room): the reference against
     # which a trained table that transfers badly shows as worse than not learning (overfitting).
     # V4_Q<n>: v4 with the table trained on query Q<n>, for the cross-query generalisation matrix.
-    STOCK_BANDIT) BANDIT_MODE=bandit; FORK_ARM=STOCK; BASE=stock ;;
+    # STOCK_BANDIT runs with an EMPTY table (2026-11-07): base=stock already keeps SARSA out of the
+    # candidates, but under the autoscaler (block R) a rescale with no measured arm falls back to
+    # the table's plan. The empty table's prior (heavy work to the fastest machine with room) keeps
+    # that arm free of SARSA. Without the autoscaler the table is never read (blocks C and V).
+    STOCK_BANDIT) BANDIT_MODE=bandit; FORK_ARM=STOCK; BASE=stock; QTABLE=none ;;
     V4_PRIOR) BANDIT_MODE=v4; QTABLE=none ;;
     V4_PRIOR_BANDIT) BANDIT_MODE=bandit; QTABLE=none ;;
     V4_Q3|V4_Q5|V4_Q6|V4_Q8|V4_Q11)
