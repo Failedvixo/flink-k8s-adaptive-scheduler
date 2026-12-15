@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:27:43,192,4928,976,0.1979,48793.0,hot-items-co slowx2,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 40 s,3,976,,0.0,0.0,1.0,2859.0,11507.0,-2844.0
+16:30:50,379,3807,1816,0.477,26678.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 14 s,4,1816,cambio anterior -0.28,0.0,0.0,1.0,642.0,5987.0,-3427.0
+16:33:38,546,2468,2467,0.9994,2526.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,cambio anterior -0.50,0.039,0.0,0.0,3.0,0.0,-3349.5
+16:34:50,619,2156,2145,0.9948,2534.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.026,0.0,0.0,3.0,0.0,-4680.5
+16:36:03,691,2027,1997,0.9848,2528.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.013,0.0,0.0,3.0,0.0,-5991.0
+16:37:17,765,2101,2039,0.9704,2545.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.026,0.0,0.0,3.0,0.0,-7352.5
+16:38:30,839,2374,2269,0.9559,2519.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.072,0.0,0.0,5.0,0.0,-9402.0
+16:39:43,912,2803,2716,0.9688,2552.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.175,0.0,0.0,6.0,0.0,-10776.0
+16:40:55,984,3319,3215,0.9687,2693.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2468,,0.486,0.0,0.002,7.0,0.0,-12151.0
+16:42:23,1071,3874,3744,0.9664,5475.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a medium (nunca medido); checkpoint 8 s,3,3744,,0.883,0.0,0.0,8.0,0.0,-13539.5
+16:45:17,1246,4893,4066,0.831,14668.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido); checkpoint 7 s,4,4066,cambio anterior +0.08,0.034,0.918,0.0,769.0,2819.0,-3366.5
+16:48:27,1435,4718,1740,0.3689,29114.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 17 s,5,4066,cambio anterior +0.56,0.0,0.234,1.0,1637.0,8630.0,-3922.5
+16:51:33,1621,3469,2236,0.6444,19327.0,hot-items-co mediumx2,hot-items-count,mover,el mejor medido (capacidad 3744); checkpoint 13 s,4,4066,cambio anterior -0.18,0.0,1.0,0.0,537.0,3961.0,-4054.0

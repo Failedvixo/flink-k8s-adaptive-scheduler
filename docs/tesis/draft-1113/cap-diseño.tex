@@ -1,0 +1,1582 @@
+\chapter{Diseño e implementación}
+\label{cap:diseno}
+
+En este capítulo se presenta el proceso de diseño de la solución al problema de
+\textit{scheduling} en sistemas de \textit{stream processing}. Primero se describen el problema y
+el diseño general de la solución, en términos aplicables a cualquier SPS con la arquitectura
+descrita en la Sección~\ref{sec:mt-sps}; luego, cada uno de sus componentes; después, su
+implementación sobre un SPS concreto, Apache Flink; y por último, el diseño experimental con que se
+evaluó. \\
+
+La Sección~\ref{sec:dis-motivacion} describe el problema, sus desafíos y su formulación. La
+Sección~\ref{sec:dis-arquitectura} presenta los módulos de la solución y cómo se relacionan, y las
+Secciones~\ref{sec:dis-observacion} a~\ref{sec:dis-autoescalador} describen cada módulo, junto con
+los fundamentos en que se apoya. La Sección~\ref{sec:implementacion} describe la implementación, y
+la Sección~\ref{sec:dis-experimental}, el diseño experimental. \\
+
+\section{El problema y sus desafíos}
+\label{sec:dis-motivacion}
+
+El problema que aborda la propuesta es decidir en qué máquina de un clúster heterogéneo se
+ejecuta cada tarea de una aplicación, de modo que la aplicación sostenga la carga que recibe con
+la menor latencia posible. Resolverlo presenta cinco desafíos. \\
+
+El primero es que las tareas no son independientes. Una aplicación es un grafo de operadores por
+el que los eventos fluyen desde las \textit{sources} hasta los \textit{sinks}, y su \textit{throughput}
+queda limitado por el operador más lento del camino. Si un operador queda en una máquina
+insuficiente, se satura, y el \textit{backpressure} propaga la sobrecarga hacia los operadores
+anteriores hasta frenar las \textit{sources} (Sección~\ref{sec:mt-sps}). Una sola decisión equivocada
+afecta, por tanto, a toda la aplicación, y las decisiones compiten entre sí: ubicar una tarea en
+la máquina más rápida ocupa un \textit{slot} que otra tarea podría necesitar más. La calidad de
+una ubicación no es la suma de la calidad de cada decisión por separado. \\
+
+El segundo es el tamaño del espacio de decisiones. Con $M$ tareas y $N$ máquinas existen hasta
+$N^M$ ubicaciones posibles (Sección~\ref{sec:mt-sps}); por ejemplo, con tres máquinas y ocho
+tareas, $3^8 = 6\,561$ antes de considerar el espacio de cada máquina. Como el rendimiento de
+cada ubicación solo puede conocerse ejecutándola durante varios minutos, recorrerlas todas no es
+posible. \\
+
+El tercero es que las máquinas difieren en más de un recurso, y el recurso que limita a cada
+operador es distinto. Sobre un clúster de máquinas idénticas, ubicar los operadores consiste
+principalmente en decidir cuáles comparten máquina; sobre un clúster heterogéneo se agrega la
+decisión de qué máquina recibe cada uno. Un operador intensivo en CPU rinde más en la máquina con
+más capacidad de procesamiento, pero un operador cuyo estado se escribe intensamente en disco
+puede rendir menos en esa misma máquina si su disco es más lento. Una regla fija, como enviar el
+trabajo más pesado a la máquina más rápida, acierta en un caso y se equivoca en el otro. \\
+
+El cuarto es que el costo de los operadores no se conoce de antemano, y medirlo no es directo.
+Para decidir bien habría que saber cuánto cuesta cada operador y cuánto rinde en cada máquina.
+Ese costo solo puede observarse con la aplicación en ejecución, y lo que se observa depende de
+dónde está ubicado: un operador en una máquina insuficiente aparece saturado, y el mismo operador
+en una máquina holgada parece liviano. Las propuestas revisadas en el Capítulo~\ref{sec:marco}
+resuelven esta falta de información suponiendo un modelo de costo o perfilando los operadores de
+antemano. \\
+
+El quinto es que la ejecución cambia. Cambiar la ubicación de una aplicación con estado requiere
+detenerla y reanudarla desde su último \textit{checkpoint} (Sección~\ref{sec:mt-sps}), lo que
+interrumpe el procesamiento; y la carga puede cambiar durante la ejecución, de modo que una
+ubicación adecuada al comenzar puede dejar de serlo. Una ubicación decidida una sola vez, al
+desplegar la aplicación, no puede corregir ni sus propios errores ni los cambios posteriores. \\
+
+Estos desafíos definen los requisitos de la propuesta. Debe aprender dónde ubicar cada operador a
+partir de mediciones de ejecuciones anteriores y de la ejecución en curso, sin suponer un modelo
+de costo; debe describir a los operadores de una forma que no dependa de la ubicación en que se
+midieron; y debe poder revisar la ubicación durante la ejecución, cambiándola solo cuando el
+beneficio esperado justifique el costo del reinicio. \\
+
+\subsection{Formulación del problema}
+\label{sec:dis-problema}
+
+Esta sección formaliza, para el caso de este trabajo, el problema de ubicación de operadores
+descrito en la Sección~\ref{sec:mt-sps}. \\
+
+Una aplicación se representa como un grafo dirigido de operadores, en el que los eventos fluyen
+desde las \textit{sources} hasta los \textit{sinks}. Cada operador se ejecuta como un conjunto de
+subtareas paralelas, y su paralelismo es el número de esas subtareas. El \textit{scheduler}
+agrupa las subtareas en conjuntos que ocupan cada uno un \textit{slot} de una máquina y contienen
+subtareas de uno o más operadores (Sección~\ref{sec:mt-sps}). En adelante, cada uno de esos
+conjuntos se denomina \emph{tarea}: es lo que el \textit{scheduler} ubica. Sea $U$ el conjunto de
+tareas de una aplicación y $K$ el conjunto de máquinas, cada una con $c_k$ \textit{slots} libres.
+Una ubicación es una función $x : U \to K$ que respeta la capacidad de cada máquina:
+\begin{equation}
+  \left| \{\, u \in U : x(u) = k \,\} \right| \le c_k \qquad \forall k \in K.
+  \label{eq:capacidad}
+\end{equation}
+El objetivo es encontrar una ubicación que reduzca la latencia sin disminuir el
+\textit{throughput} entregado $T(x)$, la fracción de la carga ofrecida que la aplicación procesa.
+Ambos objetivos están ligados: cuando una ubicación no alcanza a procesar la carga, el
+\textit{backpressure} frena las \textit{sources} y los eventos esperan antes de entrar al sistema, de modo
+que la latencia crece junto con la carga que no se entrega (Sección~\ref{sec:mt-sps}). Por eso el
+plan inicial busca maximizar $T(x)$, y el \textit{rescheduling} en línea considera además la
+latencia de forma explícita (Sección~\ref{sec:dis-bandit}). \\
+
+A diferencia de las formulaciones que minimizan una función de costo explícita, como la de
+Ecker et al.\ \cite{ecker2025latency}, aquí $T(x)$ no tiene una expresión conocida: depende de
+cuánto cuesta cada operador y de cuánto rinde en cada máquina, y ninguna de las dos cantidades se
+conoce de antemano. $T(x)$ solo puede observarse ejecutando la aplicación con la ubicación $x$.
+Por eso la propuesta aprende a ubicar a partir de mediciones de ejecuciones anteriores y de la
+ejecución en curso, en lugar de optimizar un modelo. \\
+
+Las máquinas pueden diferir en su capacidad de procesamiento, en la cantidad de \textit{slots} y
+en el ancho de banda de disco. Esta última dimensión no formaba parte del planteamiento inicial,
+que consideraba solo la capacidad de procesamiento. Se agregó durante la construcción del entorno
+experimental, por dos observaciones. Con máquinas que difieren solo en CPU, la máquina más rápida
+tiende a ser la mejor para todos los operadores, y una regla fija, como enviarle el trabajo más
+pesado, deja poco que aprender. En cambio, limitar el disco de una
+máquina redujo de forma marcada el rendimiento de los operadores que escriben su estado en disco,
+de modo que la mejor máquina pasa a depender del operador
+(Sección~\ref{sec:met-entorno-construccion}). En un clúster real, esta diferencia aparece cuando
+las máquinas tienen discos de distinto tipo o comparten el disco con otras cargas. \\
+
+Se supone conocido el orden de las máquinas según su capacidad de procesamiento, es decir, la CPU
+de que disponen para ejecutar subtareas, pero no el costo de cada operador ni cuánto rinde cada
+operador en cada máquina. Las máquinas se ordenan de la de mayor capacidad de procesamiento
+($k = 0$) a la de menor, y en adelante una máquina es \emph{más rápida} que otra si tiene mayor
+capacidad de procesamiento. \\
+
+\section{Arquitectura y módulos de la solución}
+\label{sec:dis-arquitectura}
+
+La propuesta separa la decisión de ubicación en dos preguntas: dónde ubicar cada tarea al
+desplegar la aplicación, y cuándo corregir esa ubicación durante la ejecución. Cada pregunta la
+responde un módulo distinto, y ambos se apoyan en un módulo de monitoreo común
+(Figura~\ref{fig:arquitectura}). Un cuarto módulo, el autoescalador, ajusta el paralelismo de la
+aplicación, de forma similar a como lo haría un SPS capaz de escalar de forma autónoma. No forma
+parte de la estrategia de ubicación: se incluye para evaluarla en condiciones en que el
+paralelismo cambia. \\
+
+\begin{figure}[!htb]
+  \centering
+  \input{fig-arquitectura}
+  \caption{Arquitectura de la propuesta. Los módulos se ejecutan fuera del SPS y le comunican
+    sus decisiones mediante un plan, que asigna una máquina a cada tarea; el
+    \textit{scheduler} lo aplica y las métricas de la aplicación cierran el ciclo.}
+  \label{fig:arquitectura}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Monitoreo.} Describe cada tarea con tres atributos discretos, calculados a partir
+    de las métricas de la aplicación en ejecución: si su carga es alta en comparación con la de la
+    tarea más costosa de la misma aplicación, si alguna de sus subtareas está saturada, y si
+    escribe intensamente en disco en comparación con la tarea que más escribe. La carga y la
+    saturación miden cosas distintas: la carga compara a una tarea con las demás de la aplicación,
+    mientras que la saturación indica que la tarea ya no alcanza a procesar lo que recibe. Se usan
+    categorías
+    relativas a la propia aplicación, y no el costo medido de cada tarea, porque ese costo cambia
+    según la máquina en que se mide: el mismo operador parece más liviano en una máquina que lo
+    frena que en una holgada (Sección~\ref{sec:dis-observacion}).
+  \item \textbf{Plan inicial: dónde ubicar.} Como el rendimiento de una ubicación no tiene una
+    expresión conocida y solo puede medirse ejecutándola (Sección~\ref{sec:dis-problema}), la
+    regla de ubicación no puede derivarse de un modelo: tiene que aprenderse de la experiencia.
+    Por eso este módulo usa aprendizaje por refuerzo, que aprende a decidir a partir del resultado
+    medido de sus decisiones anteriores. Al desplegar la aplicación, un agente entrenado
+    previamente recibe los atributos de cada tarea y propone una máquina para cada una. El agente
+    no conoce la aplicación: su política depende solo de los atributos de cada tarea y del espacio
+    libre de cada máquina, lo que le permite aplicarse a aplicaciones que no vio durante el
+    entrenamiento (Sección~\ref{sec:dis-sarsa}).
+  \item \textbf{\textit{Rescheduling} en línea: cuándo corregir.} Durante la ejecución, este
+    módulo mide periódicamente el \textit{throughput} entregado y la latencia, las dos métricas de
+    calidad de servicio que plantea la hipótesis: la primera indica si la aplicación sostiene la
+    carga, y la segunda, con qué demora entrega sus resultados. Con ellas decide si mantener la
+    ubicación actual o cambiarla. Aprende durante cada ejecución, sin entrenamiento previo, y su
+    función es corregir una ubicación deficiente, ya sea la del plan inicial o la que resulta de
+    un cambio de paralelismo (Sección~\ref{sec:dis-bandit}).
+  \item \textbf{Autoescalador común.} Ajusta el paralelismo del operador más costoso según la
+    carga proyectada. Es el mismo para todas las estrategias evaluadas, de modo que las
+    diferencias medidas se deben a la ubicación y no a la política de escalado
+    (Sección~\ref{sec:dis-autoescalador}).
+\end{itemize}
+
+Los módulos se comunican con el \textit{scheduler} del SPS mediante un \emph{plan}: la máquina
+asignada a cada tarea. El \textit{scheduler} aplica el plan cuando ubica la aplicación y lo valida
+antes de hacerlo: si el plan no cubre todas las tareas, nombra una máquina inexistente o excede los
+\textit{slots} libres, lo rechaza completo y usa una política de respaldo. Un plan aplicado a
+medias sería una ubicación que ningún módulo eligió. \\
+
+Los módulos descritos se ejecutan fuera del SPS. Esto reduce la modificación del
+\textit{scheduler} a dos componentes, uno que aplica el plan publicado y otro que permite reiniciar
+la aplicación sin cambiar su paralelismo, y permite cambiar la lógica de decisión sin modificar el
+sistema. \\
+
+\section{Módulo de monitoreo}
+\label{sec:dis-observacion}
+
+Los módulos de decisión necesitan saber qué operadores son costosos y en qué recurso. La medida
+más directa del costo de un operador es su utilización: la fracción del tiempo que sus subtareas
+pasan procesando datos, que el SPS reporta como tiempo ocupado, en milisegundos por segundo
+(Sección~\ref{sec:mt-sps}). Su valor absoluto no es confiable por dos razones. La primera es que
+varía entre ejecuciones de una misma ubicación, en una magnitud que puede superar la diferencia
+entre operadores (Sección~\ref{sec:implementacion}). La segunda es que tiene un techo: una
+subtarea no puede estar ocupada más de 1\,000 ms por segundo, de modo que un operador que justo
+alcanza a procesar su carga y uno que necesitaría el doble reportan el mismo valor. Por eso la
+propuesta describe cada tarea con tres atributos discretos, que se repiten entre ejecuciones
+aunque los valores absolutos no lo hagan:
+
+\begin{itemize}
+  \item \textbf{Carga} (alta o baja): la carga de una tarea es la suma de la utilización de sus
+    subtareas. Es alta si alcanza al menos la mitad de la carga de la tarea más costosa de la
+    misma aplicación, y baja en otro caso.
+  \item \textbf{Saturación}: una tarea está saturada si alguna de sus subtareas está ocupada al
+    menos 900 ms por segundo, es decir, el 90\% del tiempo, lo que en la práctica corresponde al
+    techo de lo que puede medirse. La carga compara a una tarea con las demás de la aplicación; la
+    saturación indica, en cambio, que la tarea ya no alcanza a procesar lo que recibe y que su
+    demanda real es mayor que la medida. Por eso una tarea saturada se considera de carga alta,
+    cualquiera sea su suma, y se ubica antes que las demás.
+  \item \textbf{Disco} (intensivo o no): se mide cuántos bytes por segundo escribe en disco cada
+    tarea al guardar su estado, y se compara con la tarea de la misma aplicación que más escribe.
+    Una tarea es intensiva en disco si escribe al menos la mitad que esa tarea y, además, más de
+    1~MB/s. Por ejemplo, si la tarea que más escribe lo hace a 8~MB/s, son intensivas las que
+    escriben 4~MB/s o más. El mínimo de 1~MB/s evita que, en una aplicación que casi
+    no escribe en disco, la tarea que más escribe se clasifique como intensiva solo porque las
+    demás escriben aún menos.
+\end{itemize}
+
+La carga se divide en dos niveles porque esa es la distinción que necesita la decisión principal
+de la propuesta: separar a los operadores que determinan el rendimiento de la aplicación de los
+demás. En las aplicaciones evaluadas, el perfilado mostró que cada una tiene un operador
+dominante, cuya ubicación cambia el rendimiento de la aplicación
+(Sección~\ref{sec:met-entorno-construccion} y Tabla~\ref{tab:consultas}), y dos niveles bastan
+para identificarlo; la
+saturación distingue además, para el orden en que se decide, a las tareas más exigentes. \\
+
+Más niveles son posibles y permitirían distinguir operadores de costo intermedio, a cambio de dos
+costos. El primero es de entrenamiento. Cada nivel adicional aumenta el número de estados (con
+tres niveles, en un 50\%; Sección~\ref{sec:dis-sarsa}), por lo que se necesitarían más episodios
+para reunir el mismo número de visitas por estado. El segundo es de estabilidad. Cada umbral
+adicional deja más tareas cerca de un límite, donde la variabilidad de la utilización entre
+ejecuciones puede cambiarlas de nivel, de modo que un mismo operador produciría estados
+distintos. Ese costo se justificaría en aplicaciones con varios operadores de costo comparable,
+donde la ubicación de los operadores intermedios también influye en el rendimiento. \\
+
+El cálculo sigue tres pasos. Primero, se mide la utilización y la escritura a disco de cada
+subtarea. Segundo, cada subtarea recibe el valor más alto entre las subtareas de su operador, de
+modo que los atributos describen al operador y no a la subtarea. Tercero, la carga y la escritura
+de una tarea son la suma de esos valores sobre sus subtareas, y la tarea está saturada si alguno
+de ellos alcanza el techo. El segundo paso usa el máximo y el tercero la suma porque responden a
+preguntas distintas: el máximo estima la demanda de un operador, y la suma, cuánto trabajo
+concentra una tarea que reúne subtareas de varios operadores. Dos subtareas de un mismo operador hacen el mismo
+tipo de trabajo, de modo que deberían tener un perfil parecido; cuando sus lecturas difieren, la
+más baja suele ser la de una subtarea frenada por su ubicación. Por ejemplo, una subtarea que
+recibe menos datos porque el \textit{backpressure} frena el flujo que le llega parece menos
+costosa de lo que es. Tomar el máximo evita clasificar al operador como liviano por esa lectura. \\
+
+\section{Plan inicial y \textit{rescheduling} en línea}
+\label{sec:dis-aprendizaje}
+
+Los dos módulos de decisión aprenden a partir de mediciones, pero responden a preguntas distintas
+y por eso usan técnicas distintas. El plan inicial decide dónde ubicar cada tarea al desplegar la
+aplicación, una decisión que se encadena tarea por tarea dentro de un plan, y se formula como un
+problema de aprendizaje por refuerzo. El \textit{rescheduling} en línea decide, durante la
+ejecución, si conviene cambiar la ubicación vigente, una pregunta que se repite sin transiciones
+entre estados, y se formula como un \textit{Multi-Armed Bandit}. Cada subsección presenta
+primero los fundamentos de la técnica y luego cómo se aplica en el módulo. \\
+
+\subsection{Plan inicial}
+\label{sec:dis-sarsa}
+
+\paragraph{Fundamentos: aprendizaje por refuerzo y SARSA.}
+\label{sec:mt-rl}
+\label{sec:mt-sarsa}
+
+En el aprendizaje por refuerzo, un agente aprende a tomar decisiones interactuando con un
+entorno \cite{sutton2018rl}. En cada paso $t$, el agente observa un estado $s_t$, elige una
+acción $a_t$, recibe una recompensa $r_{t+1}$ y el entorno pasa a un estado $s_{t+1}$. El
+problema se formaliza como un proceso de decisión de Markov (MDP), y el objetivo del agente es
+aprender una \emph{política}, una regla que asigna una acción a cada estado, que maximice la
+recompensa acumulada, en la que las recompensas futuras se descuentan por un factor
+$\gamma \in [0,1]$. \\
+
+Los métodos tabulares estiman el valor $Q(s,a)$ de tomar la acción $a$ en el estado $s$ y
+guardan una entrada por cada par estado--acción. Entre ellos, los métodos de \textit{temporal difference} (TD)
+actualizan cada estimación a partir de la recompensa observada y de la estimación del paso
+siguiente, sin esperar el final de la interacción ni conocer un modelo del entorno. \\
+
+SARSA es un método TD cuyo nombre proviene de la tupla que usa en cada
+actualización: el estado $s_t$, la acción $a_t$, la recompensa $r_{t+1}$, el estado siguiente
+$s_{t+1}$ y la acción $a_{t+1}$ que la política elige en él (\textit{State, Action, Reward, State,
+Action}). Después de cada transición, el valor se actualiza como
+\begin{equation}
+  Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma\, Q(s_{t+1}, a_{t+1})
+    - Q(s_t, a_t) \right]
+  \label{eq:sarsa}
+\end{equation}
+\cite[\S6.4]{sutton2018rl}. El término entre corchetes es el \emph{error TD}:
+la diferencia entre lo que el agente esperaba obtener al tomar $a_t$ en $s_t$, que es
+$Q(s_t, a_t)$, y una nueva estimación formada por la recompensa recibida, $r_{t+1}$, más el valor
+descontado de la decisión siguiente, $\gamma\, Q(s_{t+1}, a_{t+1})$. Si el resultado fue mejor de
+lo esperado, el error es positivo y el valor sube; si fue peor, baja. La tasa de aprendizaje
+$\alpha \in (0,1]$ determina qué fracción de ese error se corrige en cada actualización: con
+$\alpha$ pequeño la estimación cambia lentamente y promedia muchas observaciones, y con $\alpha$
+grande sigue de cerca las más recientes. El factor de descuento $\gamma$ determina cuánto
+importan las recompensas que llegan después de tomar una decisión. Con $\gamma = 0$, el valor
+de una acción considera solo la recompensa que se recibe inmediatamente después de tomarla. Con
+$\gamma = 1$, considera la suma de todas las recompensas hasta el final del episodio, sin
+importar cuántas decisiones después lleguen. \\
+
+Cuando la recompensa llega solo al final del episodio, la Ecuación~\eqref{eq:sarsa} la propaga
+lentamente: en cada episodio la recompensa actualiza únicamente la última decisión, y llega a las
+anteriores a través del valor de la decisión siguiente, retrocediendo una decisión por episodio.
+SARSA($\lambda$) acelera esa propagación con \textit{eligibility traces}
+\cite[\S12.7]{sutton2018rl}. Cada par estado--acción visitado en el episodio mantiene una traza
+$e(s,a)$, y el error TD de cada paso,
+\begin{equation}
+  \delta_t = r_{t+1} + \gamma\, Q(s_{t+1}, a_{t+1}) - Q(s_t, a_t),
+\end{equation}
+se aplica a todos los pares con traza, no solo al último:
+\begin{equation}
+  Q(s,a) \leftarrow Q(s,a) + \alpha\, \delta_t\, e(s,a).
+  \label{eq:sarsa-lambda}
+\end{equation}
+Con \textit{replacing traces}, antes de cada paso todas las trazas se multiplican por
+$\gamma\lambda$ y la del par visitado se fija en uno. Así, una recompensa que llega en el último
+paso de un episodio de $T$ decisiones corrige, en ese mismo episodio, la decisión del paso $t$ con
+un peso $(\gamma\lambda)^{T-1-t}$. Con $\lambda = 0$ se recupera la Ecuación~\eqref{eq:sarsa}, y
+con $\lambda = 1$ cada decisión se actualiza hacia la recompensa total del episodio, como en un
+método de Monte Carlo. \\
+
+\paragraph{Elección del algoritmo.}
+
+El plan inicial lo decide un agente tabular entrenado con SARSA($\lambda$). La elección tiene
+tres partes: un método tabular en lugar de uno con aproximación de funciones, una actualización
+\textit{on-policy} como la de SARSA en lugar de Q-learning, y el uso de \textit{eligibility
+traces}. Las dos primeras se justifican a continuación; la tercera depende de cómo se define el
+episodio y se explica en la formulación. En adelante, el agente y la estrategia que lo usa se
+denominan SARSA. \\
+
+Se eligió un método tabular, en lugar de uno con aproximación de funciones como las redes
+neuronales profundas, por tres razones. La primera es el costo de cada episodio. Una red neuronal
+no tiene una entrada separada por estado: aprende una función que generaliza entre estados, y
+ajustar sus parámetros requiere un gran número de interacciones con el entorno. DQN, el trabajo
+que popularizó el aprendizaje por refuerzo profundo, entrenó cada agente durante 50 millones de
+cuadros de un videojuego, el equivalente a 38 días de juego \cite{mnih2015human}. Esa escala es
+alcanzable en un simulador, pero no cuando cada episodio es una ejecución real de la aplicación,
+que entre cambiar la ubicación, esperar a que el sistema se estabilice y medir toma varios
+minutos. \\
+
+La segunda es que el tamaño del espacio de estados está acotado y depende de un parámetro
+conocido. Como el estado se construye con los atributos discretos del módulo de monitoreo
+(Ecuación~\eqref{eq:estado}), su tamaño no depende de las tasas de carga ni del costo absoluto de
+los operadores, sino del número de máquinas: con $|K|$ máquinas hay a lo sumo
+$4 \cdot 9^{|K|}$ estados, y en la práctica se visita solo una parte, porque el espacio libre de
+cada máquina y las tareas que ya tiene asignadas están relacionados. Cuando el número de máquinas
+es pequeño, una tabla puede guardar un valor por cada par estado--acción y reunir varias
+observaciones en los estados que se repiten con más frecuencia con pocas decenas de episodios.
+Como el espacio crece exponencialmente con el número de máquinas, en un clúster grande un método
+tabular puede dejar de ser adecuado. En ese caso, las máquinas de igual configuración podrían
+tratarse como una sola opción, de modo que la tabla crezca con el número de configuraciones
+distintas y no con el de máquinas, o podría recurrirse a aproximación de funciones. La tercera es que una tabla puede inspeccionarse:
+es posible leer qué aprendió el agente en cada estado y explicar cada decisión, lo que permite
+diagnosticar los casos en que la política falla. \\
+
+Entre los métodos TD tabulares, las dos opciones habituales son SARSA y
+Q-learning, que difieren solo en el valor hacia el que actualizan. Q-learning reemplaza
+$Q(s_{t+1}, a_{t+1})$ por $\max_a Q(s_{t+1}, a)$, el valor de la mejor acción del estado
+siguiente, aunque la política no la elija: es un método \textit{off-policy}, que aprende el valor
+de la política que siempre elige la mejor acción mientras ejecuta otra que explora. SARSA, en
+cambio, es \textit{on-policy}: actualiza hacia el valor de la acción que la política efectivamente
+toma, incluida su exploración \cite[\S6.5]{sutton2018rl}. \\
+
+La ventaja de Q-learning es que aprende directamente el valor de la política sin exploración, que
+es la que se usa al evaluar. En este problema tiene, sin embargo, dos desventajas. La primera es
+que tomar el máximo sobre estimaciones ruidosas tiende a sobreestimar el valor. Si las recompensas
+varían entre ejecuciones, la acción con mayor estimación suele ser la que tuvo una medición
+favorable por azar, y Q-learning, que actualiza siempre hacia ese máximo, propaga la
+sobreestimación a las decisiones anteriores. Este sesgo afecta a todo método que tome el máximo
+sobre sus estimaciones, incluido SARSA cuando su política es \textit{greedy}
+\cite[\S6.7]{sutton2018rl}; en SARSA, sin embargo, la actualización usa el valor de la acción que
+la política efectivamente elige, que durante el entrenamiento incluye la exploración, por lo que
+no apunta sistemáticamente al máximo. El sesgo es pertinente aquí porque el \textit{throughput} de
+una misma ubicación varía entre ejecuciones. La segunda es
+que, al aprender el valor de una política que no explora, Q-learning no considera el costo de las
+acciones exploratorias, que aquí son ejecuciones reales de la aplicación; SARSA, al aprender el
+valor de la política que ejecuta, tiende a evitar las acciones cuyo resultado es malo cuando se
+combinan con la exploración \cite[\S6.5]{sutton2018rl}. La desventaja de SARSA es que, mientras
+explora, el valor que aprende es el de la política con exploración y no el de la mejor. Por
+estas razones se eligió una actualización \textit{on-policy} como la de SARSA. Los dos algoritmos
+no se compararon experimentalmente, por lo que la elección se apoya en estas propiedades y no en
+una medición. \\
+
+\paragraph{Formulación como proceso de decisión.}
+
+Un episodio corresponde a ubicar una aplicación completa, y cada paso del episodio decide la
+máquina de una tarea. Las tareas se deciden en orden: primero las saturadas y luego las demás, de
+mayor a menor carga, de modo que las tareas más exigentes eligen mientras hay más espacio
+disponible. \\
+
+\textit{Estado.} El estado de la decisión sobre una tarea $u$ combina sus atributos y la
+situación del clúster en ese momento del plan:
+\begin{equation}
+  s = \big(\, L(u),\ d(u),\ f_0, \dots, f_{|K|-1},\ \min(h_0, 2), \dots,
+    \min(h_{|K|-1}, 2) \,\big),
+  \label{eq:estado}
+\end{equation}
+donde:
+\begin{itemize}
+  \item $L(u) \in \{\text{alta}, \text{baja}\}$ es la carga de la tarea y
+    $d(u) \in \{\text{sí}, \text{no}\}$ indica si es intensiva en disco
+    (Sección~\ref{sec:dis-observacion});
+  \item $f_k$ es el nivel de espacio libre de la máquina $k$: 2 si conserva al menos dos tercios
+    de los \textit{slots} que tenía libres al comenzar el plan, 1 si conserva menos y 0 si está
+    llena;
+  \item $h_k$ es el número de tareas de carga alta que el plan ya asignó a la máquina $k$,
+    truncado en dos.
+\end{itemize}
+El último componente permite distinguir una máquina con espacio libre que ya ejecuta dos
+operadores costosos de una que solo ejecuta operadores livianos, lo que el espacio libre por sí
+solo no captura. \\
+
+\textit{Acción.} La acción $a$ es la máquina, identificada por su posición $k$ en el
+orden de capacidad, elegida entre las que tienen \textit{slots} libres:
+$a \in A = \{\, k \in K : c_k > 0 \,\}$, donde $c_k$ son los \textit{slots} libres que quedan en
+la máquina $k$. Expresar la acción como posición y no como el nombre de una máquina permite
+aplicar la misma tabla a otro clúster con el mismo número de máquinas, ordenadas de la misma
+forma. \\
+
+\textit{Recompensa.} Un plan solo puede evaluarse después de aplicarlo, por lo que la recompensa
+es terminal: las decisiones intermedias del plan reciben $r = 0$ y la última recibe
+\begin{equation}
+  r_T = \frac{\mathit{rps}}{\nu} - 1,
+  \label{eq:recompensa}
+\end{equation}
+donde $\mathit{rps}$ es el \textit{throughput} entregado por las \textit{sources} con el plan aplicado y
+$\nu$ es la tasa pedida durante el entrenamiento. La recompensa es cero cuando el plan entrega
+toda la carga pedida y negativa cuando entrega menos. Dividir por la tasa la hace adimensional,
+de modo que su escala no depende de la aplicación. Como la referencia $\nu$ es fija, el valor
+que el agente estima no cambia a lo largo del entrenamiento, lo que es necesario para que la
+estimación converja. La recompensa considera únicamente el \textit{throughput}: la latencia no
+forma parte de ella y mejora solo como consecuencia de una mejor ubicación. \\
+
+\textit{Regla de actualización.} Un episodio es un plan: primero se decide la máquina de la tarea
+más exigente, luego la de la segunda, y así hasta la última, y solo entonces se aplica el plan y
+se mide la recompensa. El par siguiente $(s_{t+1}, a_{t+1})$ de cada decisión es la decisión
+siguiente del mismo plan, y la última decisión no tiene sucesor. Con la regla de un paso de la
+Ecuación~\eqref{eq:sarsa}, la recompensa del plan actualizaría solo su última decisión. La
+primera, que ubica a la tarea más exigente y es la que más influye en el rendimiento, la
+recibiría después de tantos episodios como decisiones tiene el plan, y como cada episodio es una
+ejecución real de la aplicación, ese número de episodios no es alcanzable. Con SARSA($\lambda$)
+(Ecuación~\eqref{eq:sarsa-lambda}), la recompensa alcanza a todas las decisiones del plan en el
+mismo episodio. Las actualizaciones se aplican en el orden de las decisiones una vez medida la
+recompensa; como esta existe solo al final del plan, el resultado es el mismo que si se aplicaran
+durante el episodio. \\
+
+Se usa $\gamma = 1$, porque el episodio es finito y no hay motivo para preferir las recompensas
+tempranas, y $\lambda = 0{,}9$, con lo que la recompensa llega a la primera decisión de un plan de
+ocho tareas con un peso de $0{,}9^7 \approx 0{,}48$. La tasa de aprendizaje de cada par es
+$\alpha = 1/N(s,a)$, donde $N(s,a)$ es el número de veces que se tomó la acción $a$ en el estado
+$s$. Con ella, el peso de cada nueva observación disminuye a medida que el par se visita, y los
+valores se estabilizan en lugar de seguir de cerca las últimas mediciones, que varían entre
+ejecuciones de una misma ubicación. Los valores de $\lambda$ y de la constante de exploración no se
+ajustaron mediante un estudio de sensibilidad. \\
+
+\paragraph{Exploración y uso de la tabla.}
+
+Durante el entrenamiento, la acción se elige con la regla UCB1 \cite{auer2002ucb}: una acción
+nunca probada en el estado se toma primero, y en otro caso se elige la que maximiza
+\begin{equation}
+  Q(s,a) + c \sqrt{\frac{\ln N(s)}{N(s,a)}},
+  \label{eq:ucb}
+\end{equation}
+donde $N(s,a)$ es el número de veces que se tomó $a$ en $s$, $N(s)$ la suma sobre las acciones y
+$c = 0{,}5$. El bono decrece a medida que una acción se prueba, de modo que una acción poco
+conocida puede superar a una conocida y mala. Se prefirió UCB a una exploración
+$\varepsilon$-\textit{greedy} porque, con esta última, los estados que aparecen tarde en el episodio se
+alcanzan cuando $\varepsilon$ ya decayó, y algunas acciones pueden no llegar a probarse en
+ellos. La diferencia está en cómo se reparte un mismo número de visitas. Con
+$\varepsilon$-\textit{greedy}, fuera de las exploraciones al azar el agente repite la acción de mayor
+valor entre las que ya probó, de modo que concentra las visitas en las primeras acciones
+conocidas: al terminar el entrenamiento, la tabla puede haber aprendido que una acción es mala
+sin haber probado lo suficiente ninguna alternativa, y al evaluar solo puede elegir la que
+conoce. UCB, en cambio, dirige las visitas hacia las acciones menos conocidas, de modo que cada
+acción del estado alcanza las visitas necesarias para compararla con las demás. La
+Sección~\ref{sec:sarsa-entrenamiento} compara ambas exploraciones sobre las mismas queries. \\
+
+Al evaluar, la tabla se usa sin exploración. En cada estado se elige la acción de mayor valor
+entre las que se probaron al menos tres veces. Si ninguna acción del estado alcanza ese mínimo, el
+agente generaliza a partir de estados parecidos. Para ello promedia, ponderando por visitas, los
+valores de todos los estados que coinciden con el actual en una parte de sus atributos. Primero
+ignora el espacio libre, luego las tareas de carga alta que ya tiene cada máquina y por último
+la carga de la tarea, hasta conservar solo el atributo de disco. Si tampoco así hay evidencia
+suficiente, ubica la tarea en la máquina más rápida con espacio, que es la decisión de una
+política sin información. Con una tabla vacía, el agente se comporta según esa regla, que
+corresponde al control \emph{SARSA sin entrenar} de la evaluación. \\
+
+El Algoritmo~\ref{alg:plan} resume la construcción del plan con la notación de las
+Ecuaciones~\eqref{eq:capacidad} y~\eqref{eq:estado}. La función \textsc{Elegir} corresponde a la
+regla de evaluación del párrafo anterior: primero la tabla, luego los estados parecidos y por
+último la máquina más rápida con espacio. Durante el entrenamiento, \textsc{Elegir} se reemplaza
+por la regla UCB1 de la Ecuación~\eqref{eq:ucb}. \\
+
+\begin{algorithm}[!htb]
+  \caption{Construcción del plan inicial con la tabla Q congelada.}
+  \label{alg:plan}
+  \begin{algorithmic}[1]
+    \Require tareas $U$, cada una con su carga $L(u)$, su saturación y su atributo de
+      disco $d(u)$; \textit{slots} libres $c_k$ de cada máquina $k \in K$; tabla $Q$ y número de visitas
+      $N$ de cada par estado--acción
+    \Ensure plan $x$, que asigna una máquina a cada tarea
+    \State ordenar $U$: primero las tareas saturadas, luego por carga decreciente
+    \State $c^0_k \gets c_k$ y $h_k \gets 0$ para cada máquina $k$ \Comment{$c^0_k$: \textit{slots} libres al
+      comenzar}
+    \For{cada tarea $u \in U$, en orden}
+      \State $A \gets \{\, k \in K : c_k > 0 \,\}$
+      \State $f_k \gets 0$ si $c_k = 0$; $2$ si $c_k \ge \tfrac{2}{3} c^0_k$; $1$ en otro caso
+      \State $s \gets (L(u), d(u), f_0, \dots, f_{|K|-1}, \min(h_0,2), \dots,
+        \min(h_{|K|-1},2))$
+      \State $a \gets \Call{Elegir}{s, A}$
+      \State $x(u) \gets a$; \quad $c_a \gets c_a - 1$
+      \If{$L(u) = \text{alta}$} $h_a \gets h_a + 1$ \EndIf
+    \EndFor
+    \State \Return $x$
+    \Statex
+    \Function{Elegir}{$s, A$}
+      \State $T \gets \{\, a \in A : N(s,a) \ge 3 \,\}$ \Comment{acciones con evidencia suficiente}
+      \If{$T \ne \emptyset$} \Return $\arg\max_{a \in T} Q(s,a)$ \EndIf
+      \For{cada nivel de generalización: ignorar $f$; ignorar $f$ y $h$; conservar solo $d$}
+        \State $\bar{Q}(a) \gets$ promedio de $Q(s', a)$, ponderado por $N(s', a)$, sobre los
+          estados $s'$ que coinciden con $s$ en los atributos conservados
+        \State $T \gets \{\, a \in A : \text{la suma de } N(s',a) \text{ es al menos } 3 \,\}$
+        \If{$T \ne \emptyset$} \Return $\arg\max_{a \in T} \bar{Q}(a)$ \EndIf
+      \EndFor
+      \State \Return $\min A$ \Comment{la máquina más rápida con espacio}
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+\paragraph{Entrenamiento.}
+\label{sec:dis-entrenamiento}
+
+La tabla se entrena sobre una aplicación, a una tasa de carga fija y sobre el mismo clúster en
+que se usará, hasta que la política converge. Cada episodio despliega la aplicación con
+un paralelismo mayor que el de evaluación, para que todas las máquinas queden disponibles, y la
+reescala al paralelismo de evaluación. En ese cambio de paralelismo el \textit{scheduler} aplica el plan
+del agente, y el \textit{throughput} se mide una vez que el sistema se estabiliza. Para que la tabla
+observe tareas con perfiles distintos, en la mitad de los episodios, elegidos al azar, el
+operador más costoso se fija en una sola subtarea, lo que cambia la carga de las tareas sin
+cambiar la tasa. \\
+
+Esta variación tiene un efecto secundario que conviene considerar al elegir los episodios: con
+una sola subtarea, el operador más costoso ocupa una sola tarea, y su ubicación produce estados
+que no aparecen con el paralelismo de evaluación. Si esos episodios son muchos, pueden diluir la
+evidencia de los estados que deciden la ubicación de ese operador en la evaluación. \\
+
+El entrenamiento termina con un criterio de convergencia sobre la política que se evalúa, y no
+sobre todos los valores de la tabla: muchos estados se visitan pocas veces y sus valores siguen
+cambiando sin alterar ninguna decisión. Después de cada episodio se calcula, sin exploración y con
+la función \textsc{Elegir} del Algoritmo~\ref{alg:plan}, el plan que la tabla aplicaría a cada
+orden de perfiles de tareas observado hasta ese momento. La política se considera convergida
+cuando esos planes no cambian durante $K = 8$ episodios consecutivos y los valores Q de sus pares
+estado--acción varían menos de $0{,}02$ en cada uno de esos episodios. Se exige además un mínimo
+de 30 episodios, para que el criterio no se cumpla antes de que la exploración haya probado las
+acciones de los estados frecuentes. El Algoritmo~\ref{alg:entrenamiento} resume el ciclo de
+entrenamiento. \\
+
+\begin{algorithm}[!htb]
+  \caption{Entrenamiento de la tabla Q sobre una aplicación con SARSA($\lambda$).}
+  \label{alg:entrenamiento}
+  \begin{algorithmic}[1]
+    \Require aplicación y tasa de entrenamiento $\nu$; parámetros $\gamma = 1$,
+      $\lambda = 0{,}9$, $c = 0{,}5$; criterio de convergencia $K = 8$, tolerancia $0{,}02$,
+      mínimo 30 episodios
+    \State $Q \gets$ tabla vacía; \quad $N \gets 0$
+    \State desplegar la aplicación, medir el perfil de cada tarea y construir el primer plan $x$
+      con el Algoritmo~\ref{alg:plan}, eligiendo con UCB1
+    \Repeat
+      \State con probabilidad $1/2$, fijar el operador más costoso en una subtarea
+      \State publicar $x$ y reescalar la aplicación al paralelismo de evaluación
+        \Comment{el \textit{scheduler} aplica $x$}
+      \State esperar la estabilización y medir el \textit{throughput} $\mathit{rps}$
+      \State $(s_t, a_t)_{t=0}^{T-1} \gets$ las decisiones de $x$, en orden; \quad
+        $e(s,a) \gets 0$ para todo par
+      \For{$t = 0, \dots, T-1$}
+        \State $r \gets \mathit{rps}/\nu - 1$ si $t = T-1$; $0$ en otro caso
+        \State $\delta \gets r - Q(s_t, a_t)$; \quad si $t < T-1$:
+          $\delta \gets \delta + \gamma\, Q(s_{t+1}, a_{t+1})$
+        \State $N(s_t, a_t) \gets N(s_t, a_t) + 1$
+        \State $e \gets \gamma\lambda\, e$; \quad $e(s_t, a_t) \gets 1$
+          \Comment{\textit{replacing traces}}
+        \For{cada par $(s,a)$ con $e(s,a) > 0$}
+          \State $Q(s,a) \gets Q(s,a) + \delta\, e(s,a) / N(s,a)$
+        \EndFor
+      \EndFor
+      \State medir el perfil de cada tarea y construir el plan siguiente $x$ con UCB1
+    \Until{los planes sin exploración no cambian en $K$ episodios, con $|\Delta Q| < 0{,}02$ y al
+      menos 30 episodios}
+  \end{algorithmic}
+\end{algorithm}
+
+
+\subsection{\textit{Rescheduling} en línea}
+\label{sec:dis-bandit}
+
+\paragraph{Fundamentos: \textit{Multi-Armed Bandit} (MAB).}
+\label{sec:mt-bandit}
+
+El problema del \textit{Multi-Armed Bandit} (MAB) es un caso particular del aprendizaje por
+refuerzo en que no hay transiciones entre estados: el agente elige repetidamente entre $k$
+alternativas, o brazos, cada una con una recompensa esperada desconocida, y debe maximizar la
+recompensa acumulada \cite[cap.~2]{sutton2018rl}. Su dificultad central es el equilibrio entre
+\emph{explorar}, es decir, probar brazos poco conocidos para estimar mejor su recompensa, y
+\emph{explotar}, es decir, elegir el brazo que hoy parece mejor. \\
+
+Una estrategia simple es $\varepsilon$-\textit{greedy}, que elige un brazo al azar con
+probabilidad $\varepsilon$ y el mejor conocido en otro caso. UCB1 \cite{auer2002ucb} reemplaza el
+azar por optimismo: elige el brazo que maximiza su recompensa media estimada más un bono que crece
+con el número total de decisiones y decrece con el número de veces que se eligió ese brazo,
+\begin{equation}
+  \bar{r}_a + c \sqrt{\frac{\ln N}{N_a}},
+  \label{eq:ucb1}
+\end{equation}
+donde $\bar{r}_a$ es la recompensa media observada del brazo $a$, $N_a$ el número de veces que se
+eligió, $N$ el número total de decisiones y $c$ una constante que regula cuánto se explora. La
+exploración se concentra así en los brazos de los que se sabe menos \cite[\S2.7]{sutton2018rl}, y
+la misma regla puede usarse para explorar dentro de cada estado de un método tabular. \\
+
+Cada técnica se comporta mejor en condiciones distintas. $\varepsilon$-\textit{greedy} es simple,
+no necesita llevar la cuenta de las visitas y, como su exploración al azar nunca se detiene, sigue
+probando todos los brazos indefinidamente, lo que es útil cuando las recompensas cambian con el
+tiempo. Su desventaja es que explora sin dirección: elige con la misma probabilidad un brazo ya
+conocido y malo que uno nunca probado, de modo que con pocas decisiones puede dejar brazos sin
+probar. UCB dirige la exploración hacia los brazos con menos evidencia y deja de explorar los que
+ya conoce, por lo que suele obtener más recompensa cuando el número de decisiones es pequeño. Sus
+desventajas son que, al depender del número acumulado de visitas, se adapta peor cuando las
+recompensas cambian con el tiempo, y que es más difícil de extender a problemas con muchos
+estados \cite[\S2.7]{sutton2018rl}. En este trabajo cada decisión es una ejecución real de la
+aplicación o un reinicio, por lo que el número de decisiones es pequeño. Por eso se usa UCB en el
+entrenamiento del plan inicial (Sección~\ref{sec:dis-sarsa}) y un bono de optimismo con la misma
+idea en el módulo de \textit{rescheduling}; para el cambio en el tiempo, este módulo hace que las
+mediciones antiguas pierdan peso gradualmente. \\
+
+\paragraph{Por qué un MAB.}
+
+El \textit{rescheduling} en línea plantea un problema distinto al del plan inicial. No hay una
+secuencia de decisiones que se encadenan dentro de un episodio, sino una pregunta que se repite
+durante la ejecución: de las ubicaciones posibles, ¿cuál entrega más a la tasa actual? Cada
+ubicación puede medirse directamente aplicándola, y lo que se aprende sobre ella vale mientras dure
+la ejecución. Ese es el problema de un MAB: elegir repetidamente entre alternativas cuyo
+rendimiento se conoce solo midiéndolas, equilibrando explorar alternativas poco conocidas y
+explotar la mejor conocida. No requiere modelar transiciones entre estados ni entrenamiento
+previo, lo que permite usarlo desde la primera ejecución de una aplicación nueva. \\
+
+El problema difiere del MAB clásico en dos aspectos. La recompensa de un brazo depende de la tasa
+ofrecida, que cambia durante la ejecución, y cambiar de brazo tiene un costo propio: aplicar otra
+ubicación exige reiniciar la aplicación desde su último \textit{checkpoint}, lo que interrumpe el
+procesamiento, obliga a reprocesar los eventos acumulados desde ese \textit{checkpoint} y requiere
+un tiempo de estabilización. Por eso el módulo es un MAB con recompensa dependiente de la tasa y
+con costo de cambio, y el costo de cambiar pesa en cada decisión tanto como la elección del
+brazo. En la evaluación, las estrategias que usan este módulo se identifican como estrategias
+\emph{con \textit{bandit}}. \\
+
+\paragraph{Brazos.}
+
+Un brazo es una distribución de las subtareas de los operadores pesados entre las máquinas; por
+ejemplo, \emph{una subtarea del operador más costoso en la máquina más rápida y otra en la
+segunda}. Un operador es pesado si su mayor tiempo ocupado observado alcanza la mitad del
+del operador más costoso y supera un umbral absoluto. Las tareas livianas se ubican con una
+regla fija en el espacio restante, de modo que no generan brazos, y las subtareas de un mismo
+operador se consideran intercambiables. Definir los brazos así reduce su número a unos pocos por
+aplicación. Si cada ubicación completa fuera un brazo, mover una tarea liviana, como un \textit{sink},
+crearía un brazo nuevo con bono de exploración, siempre habría algo sin medir y el MAB no
+convergería. \\
+
+\paragraph{Qué se aprende de cada brazo.}
+
+De cada brazo que se ejecutó se registran tres cantidades:
+\begin{itemize}
+  \item una \textbf{cota inferior de capacidad}: la mayor tasa ofrecida que entregó
+    completamente, es decir, al menos al 97\%;
+  \item una \textbf{estimación de capacidad}: lo que entregó cuando no alcanzó a procesar la
+    carga ofrecida;
+  \item la \textbf{latencia} observada en función de la tasa.
+\end{itemize}
+La capacidad se trata como una propiedad estable del brazo, que no depende de la tasa a la que
+se midió, de modo que una medición a una tasa informa la decisión a otra: el \textit{throughput}
+entregado esperado de un brazo con capacidad $C$ a la tasa $\nu$ es $\min(1, C/\nu)$.
+La latencia, en cambio, se predice en función de la tasa a partir de las observaciones del brazo.
+Ambas aproximaciones permiten usar el MAB con carga variable, en la que la tasa cambia entre una
+decisión y la siguiente, pero no se validaron cerca de la saturación, donde la capacidad
+efectiva puede degradarse y la latencia crecer de forma no lineal. Las mediciones antiguas pierden peso
+gradualmente, de modo que, si una máquina empieza a rendir menos, el MAB lo detecta. \\
+
+Una ventana de medición se descarta si es ambigua: si la aplicación entrega entre el 90\% y el
+97\% de la carga con una latencia normal, la falta puede deberse a la variabilidad de la medición
+y no a la capacidad del brazo, y no se usa para actualizarlo. \\
+
+\paragraph{Decisión.}
+
+Cada decisión considera solo un vecindario de la ubicación actual, y no todos los brazos posibles:
+\begin{itemize}
+  \item mantener la ubicación actual;
+  \item mover una subtarea de un operador pesado a otra máquina;
+  \item la propuesta del módulo de plan inicial para el estado observado;
+  \item el mejor brazo medido hasta el momento.
+\end{itemize}
+El número de candidatos crece linealmente con el número de subtareas pesadas. Para cada candidato
+se predice la recompensa a la tasa actual $\nu$:
+\begin{equation}
+  \hat{R}(a) = \min\!\left(1, \frac{C_a}{\nu}\right) - w \ln \frac{\ell_a}{1\,\mathrm{s}},
+  \label{eq:bandit}
+\end{equation}
+donde $C_a$ es la capacidad estimada del brazo, $\ell_a$ su latencia predicha y $w = 0{,}1$. Un
+brazo nunca ejecutado recibe el valor del brazo actual más un bono de optimismo, mayor si es la
+propuesta del plan inicial. La mitad de ese bono se escala según la capacidad de CPU de las
+máquinas que reciben las subtareas pesadas del brazo, de modo que, entre los brazos no medidos, el
+MAB prefiere los que llevan el trabajo pesado a las máquinas con más CPU. Esta suposición no
+considera el disco de cada máquina. Un brazo ejecutado que nunca se saturó recibe un bono menor por
+encima de la mayor tasa que sostuvo, porque su límite es desconocido. Se elige el candidato con
+mayor valor predicho menos un costo fijo por moverse, que representa el reinicio necesario para
+aplicar el cambio. Ese costo es de 0,01, un punto porcentual del \textit{throughput} esperado, y no
+se calibró a partir de mediciones del tiempo de recuperación ni de los eventos reprocesados. \\
+
+Tres reglas limitan la exploración. Primero, si la aplicación entrega la carga completa con
+latencia normal, solo se consideran brazos ya medidos: con la carga completa no hay nada que
+corregir, y probar un brazo nuevo cuesta un reinicio sin enseñar nada. Segundo, no se mueve un
+operador pesado a una máquina cuya CPU ya está limitada. Tercero, cada cambio se evalúa en la
+decisión siguiente contra el brazo que se dejó; si el cambio resultó peor, la pérdida queda
+asociada al tipo de movimiento (qué operador, desde qué máquina y hacia qué máquina) y se cobra a los
+candidatos que lo repitan. Además, un brazo nunca ejecutado queda acotado por uno medido que
+ubica las mismas subtareas en máquinas estrictamente mejores, de modo que el optimismo no
+contradiga lo ya medido. Esta regla solo se aplica entre dos máquinas cuando una no supera a la
+otra en ningún recurso; si una máquina tiene más CPU pero un disco más lento, ninguna de las dos es
+estrictamente mejor. \\
+
+El Algoritmo~\ref{alg:bandit} resume un ciclo de decisión del MAB. \\
+
+\begin{algorithm}[!htb]
+  \caption{Ciclo de decisión del MAB durante una ejecución.}
+  \label{alg:bandit}
+  \begin{algorithmic}[1]
+    \Require brazo actual $m$; registro de cada brazo medido (cota inferior de capacidad,
+      capacidad estimada, latencias); penalizaciones por tipo de movimiento
+    \While{la aplicación está en ejecución} \Comment{una vez por ventana de medición}
+      \State medir la tasa ofrecida $\nu$, el \textit{throughput} entregado $\rho$ y la latencia $\ell$
+      \If{la ventana no es ambigua}
+        \State actualizar el registro de $m$ con $(\nu, \rho, \ell)$
+        \If{el ciclo anterior cambió de brazo y $m$ rindió menos que el brazo que dejó}
+          \State aumentar la penalización de ese tipo de movimiento
+        \EndIf
+      \EndIf
+      \State $C \gets \{m\} \cup \text{vecinos}(m) \cup \{\text{propuesta del plan inicial},
+        \text{mejor brazo medido}\}$
+      \If{$\rho \ge 0{,}97$ y la latencia es normal}
+        \State quitar de $C$ los brazos nunca medidos
+      \EndIf
+      \State quitar de $C$ los brazos que mueven un operador pesado a una máquina con CPU
+        limitada
+      \State $a^* \gets \arg\max_{a \in C} \big[\hat{R}(a, \nu) + \text{bono}(a) -
+        \mathbf{1}[a \ne m]\,(\text{costo de mover} + \text{penalización}(m \to a))\big]$
+      \If{$a^* \ne m$}
+        \State publicar el plan de $a^*$, solicitar un \textit{checkpoint} y luego el reinicio
+        \State $m \gets a^*$; esperar la estabilización antes de la siguiente ventana
+      \EndIf
+    \EndWhile
+  \end{algorithmic}
+\end{algorithm}
+
+Si incluso la mejor capacidad conocida es menor que la tasa ofrecida, ninguna ubicación basta, y
+la corrección corresponde al autoescalador. \\
+
+\section{Autoescalador común}
+\label{sec:dis-autoescalador}
+
+Para evaluar la ubicación bajo reescalado, la propuesta incluye un autoescalador que ajusta el
+paralelismo del operador más costoso de la aplicación entre una y tres subtareas. El
+autoescalador es el mismo para todas las estrategias, de modo que las diferencias medidas se
+deben a la ubicación y no a la política de escalado. \\
+
+El autoescalador es proactivo: extrapola la tasa ofrecida 180 segundos hacia adelante a partir de
+la tendencia de las últimas mediciones, porque detectar una falta de capacidad y reescalar toma
+alrededor de dos minutos. La capacidad del operador se estima como lo hace DS2
+\cite{kalavri2018ds2}: la tasa que procesaría si estuviera ocupado todo el tiempo, igual a la
+tasa actual dividida por su fracción de tiempo ocupado. El autoescalador agrega una subtarea si
+la tasa proyectada supera el 90\% de la capacidad estimada, o si la aplicación no entregó la
+carga completa en dos mediciones seguidas; y quita una si, con una subtarea menos, la tasa
+proyectada quedaría bajo el 70\% de la capacidad, durante dos mediciones seguidas. Entre dos
+reescalados deben pasar al menos 240 segundos. \\
+
+Cuando el paralelismo cambia, cambian las tareas de la aplicación, y el SPS
+reinicia la aplicación para aplicar el nuevo paralelismo. En las estrategias del propio SPS, su
+\textit{scheduler} vuelve a ubicar todas las tareas con su política, sin considerar dónde estaban. En
+las estrategias de la propuesta, las tareas que ya existían conservan su máquina, y solo las
+nuevas se ubican con la política por defecto del \textit{scheduler}, sobre los \textit{slots} que quedan libres;
+al reducir el paralelismo, se retira la tarea sobrante y el resto no se mueve. El plan inicial
+no se recalcula para el nuevo paralelismo: decide la ubicación al desplegar la aplicación, y el
+reescalado solo agrega o retira tareas. En las estrategias con \textit{rescheduling} en línea, el MAB
+evalúa la ubicación que resulta del reescalado y la corrige si entrega menos de lo esperado; en
+las demás, esa ubicación se mantiene hasta el siguiente reescalado. \\
+
+\section{Implementación}
+\label{sec:implementacion}
+\label{cap:implementacion}
+
+
+Esta sección describe cómo se implementó sobre Apache Flink 2.3.0 la propuesta diseñada en las
+secciones anteriores. La implementación tiene tres partes: dos modificaciones al
+\textit{scheduler} de Flink, que aplican el plan y permiten reiniciar el \textit{job} para aplicarlo; los módulos
+de decisión, que se ejecutan fuera del clúster como controladores; y la versión de Nexmark con
+que se generó la carga. La sección cierra con los parámetros concretos del entrenamiento y con
+los enfoques que se exploraron durante el desarrollo y se descartaron. \\
+
+\subsection{Elección de Apache Flink}
+
+Se eligió Apache Flink \cite{carbone2015flink} por tres razones. La primera es su adopción. Flink
+es uno de los proyectos más activos de la Apache Software Foundation: en el año fiscal 2021 fue
+el segundo proyecto con más \textit{commits}, el segundo más visitado en GitHub y el de mayor actividad en
+su lista de usuarios \cite{asf2021report}. En la industria, proveedores de plataformas de datos
+han incorporado servicios administrados basados en Flink, como Confluent, que en 2023 adquirió
+una empresa dedicada a ofrecer Flink en la nube \cite{confluent2023immerok}. La segunda es que
+es la plataforma sobre la que se evalúan los trabajos más cercanos a este, como CAPSys
+\cite{wang2025capsys}, TATA \cite{huang2021tata}, CETSA \cite{li2023cetsa} y el \textit{scheduler} de
+Janßen et al.\ \cite{rener2018}, lo que permite situar los resultados respecto de ellos. La
+tercera es técnica: Flink es de código abierto, su \textit{scheduler} adaptativo decide la ubicación en un
+único punto, el asignador de \textit{slots}, que puede reemplazarse sin modificar el resto del sistema, y
+permite cambiar el paralelismo de un \textit{job} en ejecución, que es lo que requiere el autoescalador.
+Además, Flink gestiona por defecto el estado de los operadores: lo mantiene por clave en memoria
+o en disco local, toma \textit{checkpoints} consistentes de todo el \textit{job} y, al reanudarlo, redistribuye el
+estado entre las subtareas aunque el paralelismo haya cambiado \cite{carbone2017state}. Como
+cambiar la ubicación de un operador con estado exige detener el \textit{job} y reanudarlo desde su último
+\textit{checkpoint} (Sección~\ref{sec:mt-sps}), esto permite que la propuesta reubique operadores con
+estado sin implementar su propio mecanismo de migración del estado. \\
+
+\subsection{Arquitectura de Flink}
+
+Un clúster de Flink está formado por un \emph{JobManager}, el coordinador, y varios
+\emph{TaskManagers}, los trabajadores, cada uno con un número fijo de \textit{slots}. Los operadores de un
+\textit{job} pueden encadenarse para ejecutarse en un mismo hilo, y sus subtareas se agrupan según
+su \emph{slot sharing group}: el
+conjunto de subtareas que comparte un \textit{slot} se denomina \emph{slice}. El JobManager incluye un
+\textit{scheduler} adaptativo que, al recibir nuevos requisitos de recursos, detiene el \textit{job}, vuelve a
+ubicar sus \textit{slices} con el nuevo paralelismo y lo reanuda desde el último \textit{checkpoint}. Por defecto,
+el \textit{scheduler} empareja \textit{slices} y \textit{slots} libres en el orden en que los recorre; desde la
+incorporación del balanceo de tareas \cite{flink2023flip370}, puede configurarse además para
+repartir el número de subtareas por igual entre los TaskManagers. Ninguna de las dos políticas
+considera diferencias de capacidad entre los TaskManagers. Flink publica, para cada subtarea, las
+métricas \texttt{busyTimeMsPerSecond} y \texttt{backPressuredTimeMsPerSecond}, que corresponden
+al \textit{busy time} y al \textit{backpressured time} descritos en la Sección~\ref{sec:mt-sps}. \\
+
+El Algoritmo~\ref{alg:flink} resume cómo el \textit{scheduler} adaptativo asigna los \textit{slices} a los \textit{slots}
+libres en sus dos modos, según la implementación de Flink 2.3. Los modos difieren en dos pasos.
+Al formar los \textit{slices}, el modo por defecto pone la subtarea $i$ de cada operador en el \textit{slice} $i$,
+de modo que, si los operadores tienen paralelismos distintos, los primeros \textit{slices} reciben más
+subtareas; el balanceo de tareas reparte las subtareas en \textit{round robin} para que todos los \textit{slices}
+tengan un número similar. Al asignar los \textit{slices}, el modo por defecto los empareja con los \textit{slots}
+en el orden en que los recorre, y el balanceo de tareas elige cada vez el TaskManager con menos
+subtareas. En ambos, la capacidad de cada TaskManager no interviene. \\
+
+\begin{algorithm}[!htb]
+  \caption{Asignación de \textit{slices} a \textit{slots} en el \textit{scheduler} adaptativo de Flink.}
+  \label{alg:flink}
+  \begin{algorithmic}[1]
+    \Require subtareas del \textit{job} con su paralelismo; \textit{slots} libres $S$ de los TaskManagers
+    \Ensure asignación de cada \textit{slice} a un \textit{slot}
+    \Statex \textbf{Modo por defecto}
+    \For{cada \textit{slot sharing group}}
+      \State crear tantos \textit{slices} como el mayor paralelismo de sus operadores
+      \State asignar la subtarea $i$ de cada operador del grupo al \textit{slice} $i$
+    \EndFor
+    \For{cada \textit{slice} $g$, en orden}
+      \State asignar a $g$ el siguiente \textit{slot} de $S$ en el orden en que se recorre $S$
+    \EndFor
+    \Statex \textbf{Modo con balanceo de tareas} \cite{flink2023flip370}
+    \For{cada \textit{slot sharing group}}
+      \State crear tantos \textit{slices} como el mayor paralelismo de sus operadores
+      \State repartir las subtareas de cada operador entre los \textit{slices} en \textit{round robin},
+        continuando desde el \textit{slice} en que terminó el operador anterior
+    \EndFor
+    \State $n_t \gets 0$ para cada TaskManager $t$ \Comment{subtareas ya asignadas a $t$}
+    \For{cada \textit{slice} $g$, de mayor a menor número de subtareas}
+      \State $t^* \gets$ el TaskManager con \textit{slots} libres y menor $n_t$
+      \State asignar a $g$ un \textit{slot} libre de $t^*$; \quad $n_{t^*} \gets n_{t^*} + |g|$
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Correspondencia con el diseño}
+
+Los conceptos del diseño corresponden a los siguientes elementos de Flink:
+
+\begin{itemize}
+  \item Las \textbf{máquinas} son los TaskManagers, cada uno con un número fijo de \textit{slots}.
+  \item Las \textbf{tareas} son los \emph{slices} que forma el \textit{scheduler}
+    adaptativo al agrupar subtareas según su \textit{slot sharing group}. Cada etapa del \textit{job} se asigna a
+    su propio grupo, de modo que cada \textit{slice} contiene una subtarea de cada operador encadenado de
+    esa etapa, y una etapa con paralelismo dos ocupa dos \textit{slices}.
+  \item El \textbf{tiempo ocupado} de una subtarea es la métrica \texttt{busyTimeMsPerSecond},
+    cuyo techo es de 1\,000~ms/s. En las \textit{sources}, para las que Flink no la reporta, se usa el
+    tiempo que la propia \textit{source} pasa generando y emitiendo eventos. Sobre una misma ubicación, el
+    tiempo ocupado del operador de \textit{join} de una query varió entre 40 y 324~ms/s en ejecuciones
+    distintas, lo que motivó usarlo solo de forma relativa y discretizada
+    (Sección~\ref{sec:dis-observacion}).
+  \item La \textbf{escritura a disco} del estado es la tasa de bytes que escribe la compactación
+    de RocksDB, el \textit{backend} de estado utilizado.
+  \item El \textbf{reinicio} para aplicar un plan es el mismo camino que sigue un reescalado en
+    el \textit{scheduler} adaptativo: el \textit{job} se cancela, el grafo de ejecución se vuelve a crear, el
+    \textit{scheduler} ubica los \textit{slices} y el \textit{job} se reanuda desde el último \textit{checkpoint} completo.
+\end{itemize}
+
+\paragraph{\textit{Slot sharing} por etapa.} Por defecto, Flink pone todas las operaciones de un \textit{job} en un
+mismo \textit{slot sharing group}, de modo que cada \textit{slice} contiene una subtarea de cada operador del \textit{job}.
+Con esa configuración, todos los \textit{slices} tienen el mismo perfil, y ubicarlos en una máquina u otra
+solo cambia cuántos \textit{slices} recibe cada una: no es posible enviar el operador con estado a una
+máquina y las \textit{sources} a otra. Por eso, al igual que CAPSys, que desactiva el \textit{slot sharing} para
+que cada tarea se ubique de forma independiente \cite{wang2025capsys}, este trabajo lo
+restringe: cada etapa del \textit{job}, como una \textit{source} con sus filtros, el operador con estado o el \textit{sink},
+se asigna a su propio \textit{slot sharing group}. Así, cada \textit{slice} contiene subtareas de una sola etapa,
+su perfil refleja el de esa etapa (Sección~\ref{sec:dis-observacion}) y su ubicación puede
+decidirse según el recurso que la limita. A diferencia de CAPSys, que separa cada operador, aquí
+los operadores de una misma etapa siguen compartiendo \textit{slot}; como en Flink los \textit{slots} no aíslan
+recursos, esa agrupación no cambia la contención entre las subtareas, solo la granularidad con
+que se decide su ubicación \cite{wang2025capsys}. \\
+
+\subsection{Modificaciones al \textit{scheduler}}
+
+\paragraph{Asignador de \textit{slots}.} En el \textit{scheduler} adaptativo, la ubicación se decide en un único
+punto: el asignador de \textit{slots}, que recibe los \textit{slices} del \textit{job} y los \textit{slots} libres de cada
+TaskManager y empareja unos con otros. El asignador por defecto de Flink
+(Algoritmo~\ref{alg:flink}) no considera las diferencias entre TaskManagers. La modificación
+agrega un asignador nuevo, \texttt{ThesisSlotAssigner}, que lee en cada asignación la estrategia
+vigente desde un archivo. Así, la estrategia puede cambiarse entre ejecuciones sin reiniciar el
+JobManager. El archivo admite tres valores, que dan lugar a las estrategias de la evaluación:
+
+\begin{itemize}
+  \item \textbf{Flink por defecto} (valor \texttt{STOCK}): delega en el asignador que habría
+    usado Flink sin modificar.
+  \item \textbf{Balanceo de tareas de Flink} (valor \texttt{STOCK\_TASKS}): delega en el mismo
+    asignador, configurado con el balanceo por número de subtareas que ofrece el propio Flink
+    \cite{flink2023flip370}.
+  \item \textbf{Plan publicado} (valor \texttt{RL}): aplica el plan de los controladores. Lo usan
+    SARSA y SARSA con \textit{bandit}. Flink con \textit{bandit} parte con el valor \texttt{STOCK} y pasa a
+    \texttt{RL} cuando el MAB decide su primer cambio.
+\end{itemize}
+
+El asignador incluye además las estrategias de las fases anteriores del trabajo (\textit{round robin},
+LPT, colonias de hormigas y algoritmos genéticos, entre otras), que no forman parte de la
+evaluación final. \\
+
+El plan se publica en un archivo con una sección por número de \textit{slices}, de modo que un \textit{job} que
+cambia de paralelismo encuentra un plan para cada configuración. Cada sección asigna un
+TaskManager a cada subtarea, identificada por su operador y su índice. Se identifica por subtarea
+y no por \textit{slice} porque el orden de los \textit{slices} cambia entre ejecuciones del \textit{job}. Antes de aplicar
+un plan, el asignador lo valida: si falta alguna subtarea, si dos subtareas de un mismo \textit{slice}
+están asignadas a TaskManagers distintos, si se nombra un TaskManager desconocido o si se piden
+más \textit{slots} de los disponibles, rechaza el plan completo, ubica el \textit{job} con LPT con pesos iguales
+y registra el motivo. La única excepción es el plan que se publica antes de un reescalado: una
+sección marcada para ello puede nombrar solo las subtareas que ya existían, y el asignador ubica
+las restantes con la regla por defecto de Flink (Algoritmo~\ref{alg:flink}) sobre los \textit{slots} que
+quedan libres. Así, las subtareas en ejecución conservan su máquina y la nueva la ubica Flink
+(Sección~\ref{sec:dis-autoescalador}). Sin esta excepción, un reescalado en Flink reasigna todos
+los \textit{slices}: el asignador que devuelve cada subtarea al \textit{slot} donde estaba su estado solo se usa
+cuando está activada la recuperación local del estado, que está desactivada por defecto y en la
+configuración de la evaluación. Por eso, en las estrategias de Flink, cada reescalado vuelve a
+ubicar todo el \textit{job}. En cada asignación, el asignador escribe además en otro archivo la
+composición de cada \textit{slice} y los \textit{slots} libres de cada TaskManager, porque los \textit{slices} no se
+exponen en la API REST de Flink y los controladores los necesitan para decidir. \\
+
+\paragraph{Disparador de \textit{rescheduling}.} Flink no permite mover una subtarea en ejecución: para
+cambiar la ubicación es necesario reiniciar el \textit{job}. Sin modificaciones, el \textit{scheduler} adaptativo
+solo vuelve a ubicar el \textit{job} al reescalarlo. La segunda modificación, \texttt{ThesisReplanTrigger},
+permite reiniciarlo sin cambiar su paralelismo: el estado de ejecución del \textit{scheduler} revisa cada
+dos segundos un archivo de solicitud, y cuando aparece una solicitud nueva reinicia el \textit{job} con el
+mismo paralelismo. Al recrearse el grafo de ejecución, el asignador lee el plan vigente. Para
+reducir la cantidad de eventos que deben reprocesarse, el controlador solicita primero un
+\textit{checkpoint} y pide el reinicio una vez que este se completa. Una solicitud que ya existía cuando
+el JobManager arrancó se ignora, para que una solicitud de una ejecución anterior no reinicie un \textit{job}
+nuevo. \\
+
+\subsection{Controladores}
+
+Los módulos de decisión se implementaron como programas en Python que se ejecutan fuera del
+clúster de Kubernetes. Leen las métricas del \textit{job} desde la API REST de Flink y publican sus
+decisiones en un directorio compartido con el JobManager, montado desde el nodo de Kubernetes.
+Cada archivo se escribe primero con un nombre temporal y luego se renombra, para que el
+\textit{scheduler} nunca lea un plan escrito a medias.
+
+\begin{itemize}
+  \item \textbf{Agente SARSA} (\texttt{characterizer\_agent.py}). Implementa el módulo de plan
+    inicial. En el entrenamiento, observa cada episodio, calcula la recompensa, actualiza la
+    tabla y publica el plan del episodio siguiente. La tabla se guarda como un archivo JSON con
+    los valores y el número de visitas de cada par estado--acción.
+  \item \textbf{Monitor} (\texttt{plan\_bandit.py}). Implementa el módulo de monitoreo y el de
+    \textit{rescheduling} en línea. En la evaluación, aplica el plan inicial de la tabla congelada,
+    ejecuta el MAB y el autoescalador, y registra cada ventana de medición. Opera en tres
+    modos, uno por tipo de estrategia: solo medir (Flink por defecto y balanceo de tareas),
+    aplicar el plan de SARSA y luego solo medir, y aplicar el plan de SARSA y luego monitorear
+    con el MAB. Los tres modos usan el mismo ciclo de medición, de modo que todas las
+    estrategias se miden con las mismas ventanas.
+  \item \textbf{Autoescalador}. Forma parte del monitor y reescala mediante el \textit{endpoint} de
+    requisitos de recursos del \textit{scheduler} adaptativo, fijando el nuevo paralelismo del operador
+    escalado y conservando el de los demás. En las estrategias de la propuesta, antes de cada
+    reescalado publica la máquina en que se ejecuta cada subtarea que se mantiene, de modo que
+    solo la subtarea nueva se ubica con el asignador de Flink por defecto
+    (Sección~\ref{sec:dis-autoescalador}).
+\end{itemize}
+
+En el clúster de la evaluación, la regla del MAB que acota un brazo nunca ejecutado por uno
+medido en máquinas estrictamente mejores (Sección~\ref{sec:dis-bandit}) se aplica entre la
+máquina intermedia y la lenta, porque la lenta no supera a la intermedia en ningún recurso, y no
+entre la rápida y la intermedia, porque la rápida tiene el disco más lento. \\
+
+Un programa de orquestación ejecuta los experimentos: despliega la configuración, envía el \textit{job},
+lanza el monitor con la estrategia de cada ejecución, registra las métricas de cada ejecución y, al
+terminar, limpia el estado del clúster. Un segundo programa genera los reportes y las pruebas
+estadísticas a partir de esos registros. \\
+
+\subsection{Entrenamiento de las tablas}
+\label{sec:sarsa-entrenamiento}
+
+La query de entrenamiento se eligió en la fase de selección (Sección~\ref{sec:met-protocolo}) con
+tablas entrenadas en cada una de las cinco queries mediante una versión preliminar del agente,
+durante 30 episodios cada una. Esa versión usaba los mismos estados, acciones, exploración y
+recompensa basada en el \textit{throughput}, pero una regla de actualización en la que cada
+decisión recibía directamente la recompensa del plan. La tabla que se evalúa se entrenó después
+con SARSA($\lambda$) sobre la query seleccionada, Q3, a su tasa de evaluación
+($\nu = 40\,000$ eventos por segundo) y con el clúster de la evaluación, hasta cumplir el criterio
+de convergencia de la Sección~\ref{sec:dis-entrenamiento}. \\
+
+Cada episodio inicia el \textit{job} con un paralelismo mayor y lo reduce a dos subtareas por
+operador; el \textit{throughput} se mide durante cinco minutos, tras tres de estabilización. Entre
+reescalar, estabilizar y medir, cada episodio tomó alrededor de quince minutos. El criterio se
+cumplió por primera vez en el episodio 68, después de unas 20 horas de entrenamiento, y la tabla
+que se evalúa es la de ese episodio. El entrenamiento no se detuvo en ese momento porque la
+versión del criterio que se calculaba durante el entrenamiento comparaba los planes de una forma
+sensible al ruido de las mediciones, y no detectó la convergencia; el criterio se aplicó después
+sobre el registro del entrenamiento, que permite reconstruir la tabla en cualquier episodio
+(Sección~\ref{sec:met-entrenamiento}). El entrenamiento continuó hasta el episodio 88, y en ese
+tramo el criterio volvió a cumplirse en el episodio 83, con los mismos planes que en el 68, lo
+que indica que la política se mantuvo estable. La tabla visitó 147 estados, lo que confirma que el espacio de estados es lo
+bastante pequeño para un método tabular (Sección~\ref{sec:dis-sarsa}). La
+Figura~\ref{fig:sarsa-convergencia} muestra la evolución del entrenamiento. En el estado que
+decide la ubicación de un operador pesado e intensivo en disco con todas las máquinas libres, las
+tres acciones se probaron entre 6 y 10 veces, y la tabla prefiere la máquina intermedia
+($-$0,09) a la rápida ($-$0,15), cuyo disco está limitado, y a la lenta ($-$0,19). En el estado
+equivalente para un operador pesado sin disco, la máquina rápida ($-$0,20) fue la preferida
+durante casi todo el entrenamiento, aunque con un margen pequeño respecto de la lenta
+($-$0,22). \\
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/sarsa-convergencia.png}
+  \caption{Entrenamiento de la tabla con SARSA($\lambda$) sobre Q3. (a) y (b): valor Q de cada
+    máquina en los estados que deciden la ubicación de un operador pesado sin disco y con disco,
+    con todas las máquinas libres. (c): episodios consecutivos en que los planes sin exploración no
+    cambian y sus valores Q varían menos de 0,02; la línea discontinua marca el umbral de ocho
+    episodios, que se alcanzó en el episodio 68 (línea punteada). (d): \textit{throughput}
+    entregado respecto de la tasa pedida en cada episodio; en gris, los episodios con el
+    \textit{join} fijado en una subtarea, cuyo resultado está limitado por esa subtarea, y en negro,
+    la media móvil de los demás. Los episodios posteriores al 68 no forman parte de la tabla
+    evaluada; se muestran porque el criterio volvió a cumplirse en el episodio 83.}
+  \label{fig:sarsa-convergencia}
+\end{figure}
+
+El costo de cada episodio explica que el entrenamiento se haga sobre el sistema real con un
+método tabular. Los métodos de aprendizaje profundo requieren miles de episodios y por eso se
+entrenan en simulación \cite{ni2020,huang2021tata}; aquí cada episodio es una ejecución real de la
+aplicación, y los 68 episodios hasta la convergencia ocuparon cerca de 20 horas. El criterio de
+convergencia es empírico: indica que la política dejó de cambiar con la evidencia reunida, pero
+no garantiza que más episodios no la cambien. \\
+
+En la versión preliminar, las primeras tablas se entrenaron con exploración
+$\varepsilon$-\textit{greedy}, y para dos queries se
+volvieron a entrenar con UCB con la misma tasa, el mismo clúster y un número similar de visitas.
+La Tabla~\ref{tab:ucb-epsilon} compara ambas en el estado que decide la ubicación del \textit{join}, el
+operador dominante de ambas queries. Con $\varepsilon$-\textit{greedy}, las visitas se concentraron en la
+máquina rápida, y la tabla aprendió que esa acción era mala ($-$0,33
+en Q8), pero la intermedia y la lenta no alcanzaron las tres visitas que exige la regla de
+evaluación. Al evaluar, la tabla habría elegido la única acción suficientemente probada: la
+máquina rápida, cuyo disco está limitado. En Q3 ocurre lo mismo, aunque la intermedia ya tenía un
+valor mayor ($+$0,11 frente a $-$0,05) con solo dos visitas. Con UCB, en ambas queries cada
+máquina recibió entre dos y once visitas, la intermedia superó las tres y la tabla la eligió.
+Con un número similar de visitas totales, UCB recorrió además más estados: 87 frente a 40 en Q8,
+y 77 frente a 57 en Q3. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Exploración $\varepsilon$-\textit{greedy} frente a UCB en el entrenamiento de dos tablas, con la
+    misma query, tasa y clúster: estados visitados, visitas totales, visitas a cada máquina en el
+    estado que decide la ubicación del \textit{join} (todas las máquinas libres, \textit{join} intensivo en disco)
+    y máquina que la tabla elige al evaluar, con su valor Q. Al evaluar, solo se elige entre
+    acciones probadas al menos tres veces. Las tablas de Q3 se entrenaron a 30\,000 ev/s, antes de recalibrar
+    su tasa; la tabla evaluada se volvió a entrenar con UCB a 40\,000 ev/s (Tabla~\ref{tab:consultas}).}
+  \label{tab:ucb-epsilon}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rr ccc l}
+    \hline
+    & & & & \multicolumn{3}{c}{Visitas en el estado} & \\
+    Query & Exploración & Estados & Visitas & Rápida & Intermedia & Lenta & Elección al evaluar \\
+    \hline
+    Q8 (20\,000 ev/s) & $\varepsilon$-\textit{greedy} & 40 & 183 & 11 & 1  & 0 & rápida ($-$0,33) \\
+                      & UCB                  & 87 & 211 & 2  & 11 & 3 & intermedia ($+$0,25) \\
+    \hline
+    Q3 (30\,000 ev/s) & $\varepsilon$-\textit{greedy} & 57 & 208 & 15 & 2  & 1 & rápida ($-$0,05) \\
+                      & UCB                  & 77 & 209 & 3  & 7  & 4 & intermedia ($+$0,13) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+El efecto secundario de los episodios con una sola subtarea, descrito en la
+Sección~\ref{sec:dis-entrenamiento}, se observó en la tabla preliminar de Q5: esos episodios diluyeron la
+evidencia del estado que decide la ubicación del operador dominante con paralelismo dos, y la
+tabla aprendió a enviar una de sus subtareas a la máquina lenta. Este caso se analiza con los
+resultados (Sección~\ref{sec:res-seleccion}). \\
+
+\subsection{Generación de la carga}
+\label{sec:mt-nexmark}
+
+Nexmark es un \textit{benchmark} para SPS que modela un sitio de subastas
+en línea, al estilo de eBay \cite{tucker2008nexmark}. Su generador produce tres tipos de eventos,
+intercalados en una única secuencia: \emph{personas}, que se registran en el sitio para vender o
+pujar; \emph{subastas}, que una persona abre para un artículo, con una categoría, un precio de
+reserva y una hora de cierre; y \emph{pujas}, que una persona hace sobre una subasta abierta. Por
+cada 50 eventos, uno es una persona, tres son subastas y 46 son pujas, y las referencias entre
+eventos, como el vendedor de una subasta o la subasta de una puja, se derivan de la posición de
+cada evento en la secuencia, de modo que siempre apuntan a entidades que ya existen. \\
+
+Sobre estos eventos, el \textit{benchmark} define un conjunto de queries continuas que cubren las
+operaciones típicas de un SPS: filtros y transformaciones sin estado, \textit{joins} entre flujos,
+agregaciones en ventanas fijas, deslizantes y de sesión, y operadores que mantienen estado por
+clave. Apache Beam mantiene una implementación de referencia que extiende las queries
+originales \cite{beamnexmark}. \\
+
+Las queries se ejecutan sobre la implementación de Nexmark de DS2 \cite{kalavri2018ds2}, que
+usa el generador de eventos de Apache Beam. La implementación original se modificó en tres
+aspectos, necesarios para medir en este entorno:
+
+\begin{itemize}
+  \item \textbf{Secuencia común entre \textit{sources}.} El generador de Beam produce una única secuencia
+    de eventos en la que personas, subastas y pujas se intercalan, y las referencias entre ellos
+    se derivan de su posición en esa secuencia. Las queries que combinan personas y subastas
+    usan \textit{sources} separadas, y cada una mantenía su propio contador, lo que desalineaba las
+    referencias: el \textit{join} de Q8 dejaba de producir resultados después del segundo minuto. En la
+    versión usada, todas las \textit{sources} derivan su posición en la secuencia del reloj, de modo que
+    en cada instante todas están en el mismo punto, también después de un reinicio.
+  \item \textbf{Reloj monótono.} El reloj de WSL2 se corrige a saltos, lo que hacía que las
+    \textit{sources} perdieran entre 10\% y 29\% de los eventos. Las \textit{sources} leen el reloj del sistema una
+    vez al iniciar y luego avanzan con el reloj monótono, y publican su desfase respecto del
+    reloj del sistema, que el monitor usa para calcular la tasa ofrecida
+    (Sección~\ref{sec:met-metricas}).
+  \item \textbf{Medición en el \textit{job}.} Las \textit{sources} cuentan los eventos que emiten, y cada \textit{sink}
+    registra la latencia de cada resultado según la definición de la
+    Sección~\ref{sec:met-metricas}, publicando los percentiles p50 y p99 de los últimos 60
+    segundos como métricas de Flink. Si una \textit{source} se atrasa más de cinco segundos respecto de su
+    secuencia, descarta los eventos atrasados, lo que mantiene acotada la latencia bajo
+    saturación.
+\end{itemize}
+
+\subsection{Despliegue}
+
+Flink se despliega en Kubernetes con un JobManager y tres TaskManagers, cada uno en su propio
+\textit{pod}. La capacidad de CPU de cada TaskManager se limita mediante los límites de recursos de
+Kubernetes, y el ancho de banda de disco del TaskManager rápido se limita escribiendo en el
+archivo \texttt{io.max} de su grupo de control (cgroup v2). Los \textit{checkpoints} se almacenan en
+MinIO, un almacenamiento compatible con S3. El tiempo tras el cual Flink libera un \textit{slot} sin uso
+se aumentó a 24 horas, para que los tres TaskManagers sigan disponibles entre ejecuciones y el \textit{job}
+siempre encuentre el clúster completo. \\
+
+\subsection{Enfoques explorados durante el desarrollo}
+\label{sec:enfoques-explorados}
+
+La propuesta descrita es el resultado de varias iteraciones. Esta sección resume los enfoques
+que se exploraron y por qué se descartaron, porque explican varias decisiones de diseño. \\
+
+\begin{itemize}
+  \item \textbf{Selección en línea entre políticas sobre máquinas idénticas.} La primera versión
+    elegía durante la ejecución entre políticas de ubicación fijas de un \textit{scheduler} de
+    Kubernetes, sobre un clúster homogéneo. Un análisis con un modelo de costo mostró que, con
+    máquinas idénticas, una heurística de balanceo simple ya alcanza la mejor ubicación según ese
+    modelo, lo que llevó a construir el clúster heterogéneo
+    (Sección~\ref{sec:met-entorno-construccion}).
+  \item \textbf{Ubicación por un modelo de costo.} Se probaron asignadores clásicos, como LPT, y
+    metaheurísticas, como colonias de hormigas, que minimizaban un modelo de costo basado en el
+    desequilibrio de carga. El modelo no fue un buen predictor del \textit{throughput} medido: la diferencia entre la
+    mejor ubicación según el modelo y LPT fue de 1,6\% medida contra 15,6\% predicha, y la colonia
+    de hormigas y LPT no se distinguieron entre sí. Esto llevó a medir las ubicaciones en lugar de
+    predecirlas.
+  \item \textbf{Comunicación entre operadores.} Un término de costo que favorecía ubicar juntos
+    los operadores que se comunican no produjo diferencias en dos barridos. El término contaba
+    pares de operadores y no volumen de datos, por lo que este resultado no descarta el efecto de
+    la comunicación.
+  \item \textbf{Memoria como segunda dimensión de recurso.} Publicar la memoria disponible por
+    \textit{slot} como capacidad empeoró la ubicación. En las queries evaluadas, el recurso que
+    diferencia a las máquinas además de la CPU resultó ser el disco: limitar el disco de una
+    máquina redujo el \textit{throughput} de Q8 en 52\%, mientras que la memoria no tuvo efecto medible.
+  \item \textbf{El tiempo ocupado como peso de cada operador.} Usar el tiempo ocupado medido
+    como peso numérico de cada operador resultó inestable entre ejecuciones, por lo que LPT no pudo
+    usarlo; y, como carga en el estado de una versión anterior del agente, su techo de 1\,000
+    ms/s hizo que el operador más costoso pareciera más barato que una etapa de tres operadores
+    livianos, y el agente lo ubicó en la máquina lenta. De ahí los atributos discretos de la
+    Sección~\ref{sec:dis-observacion}.
+  \item \textbf{El agente como ajustador de pesos.} Una primera versión del agente declaraba un
+    costo por operador que LPT usaba para ubicar. Se reemplazó por un agente que decide la
+    ubicación directamente, porque el objetivo del trabajo es que la política aprendida sea la
+    política de ubicación.
+  \item \textbf{Exploración $\varepsilon$-\textit{greedy}.} Con una exploración $\varepsilon$-\textit{greedy}, los
+    estados que aparecían tarde en el episodio se alcanzaban cuando $\varepsilon$ ya había
+    decaído, y algunas acciones nunca llegaron a probarse en ellos; por eso se reemplazó por UCB
+    (Sección~\ref{sec:dis-sarsa} y Tabla~\ref{tab:ucb-epsilon}).
+  \item \textbf{Brazos como ubicaciones completas.} En una primera versión del MAB, cada
+    ubicación completa era un brazo: mover un \textit{sink} creaba un brazo nuevo con bono de
+    exploración, siempre había algo sin medir y el MAB no convergía. De ahí la definición de
+    brazos de la Sección~\ref{sec:dis-bandit}.
+\end{itemize}
+
+\section{Diseño experimental}
+\label{sec:dis-experimental}
+\label{cap:evaluacion}
+
+
+Esta sección describe cómo se evaluó la propuesta: los factores que se controlan, las queries y
+el protocolo, las métricas y el análisis estadístico, y el entorno computacional. Los resultados
+se presentan en el Capítulo~\ref{sec:res}, junto con las limitaciones y amenazas a la validez
+(Sección~\ref{sec:res-limitaciones}). \\
+ 
+La evaluación de una estrategia de \textit{scheduling} en un SPS requiere distinguir tres actividades: la
+evaluación de su rendimiento frente a una referencia, la atribución de ese rendimiento a cada uno
+de sus componentes y el diagnóstico de los mecanismos internos que lo explican. En este trabajo,
+un experimento controlado decide si una estrategia mejora una métrica frente a la referencia bajo
+condiciones idénticas; la comparación entre variantes de la propuesta (con y sin \textit{rescheduling} en
+línea y, en la fase de selección, frente a una tabla sin entrenar) aísla el aporte de cada módulo; y los registros de cada
+ejecución (ubicación aplicada, decisiones del módulo en línea y métricas por minuto) permiten
+explicar los resultados observados. \\
+
+\subsection{Ejecuciones y control de factores}
+\label{sec:met-diseno}
+
+Cada medición corresponde a una \emph{ejecución}: el despliegue completo de un \textit{job},
+definido por la tupla $(q, e, c, r)$, donde $q$ es la query, $e$ la estrategia de \textit{scheduling}, $c$ la
+condición de carga y $r$ la repetición. Cada ejecución parte de un estado limpio del clúster: sin
+\textit{jobs} en ejecución, sin solicitudes de \textit{rescheduling} pendientes y sin \textit{checkpoints} ni
+subidas parciales remanentes de ejecuciones anteriores en el almacenamiento de estado. \\
+
+Se controlan explícitamente cuatro factores:
+
+\begin{enumerate}
+  \item \textbf{Query}: cinco queries de Nexmark con perfiles de recursos distintos
+    (Sección~\ref{sec:met-consultas}).
+  \item \textbf{Patrón de carga}: tasa constante o sinusoidal.
+  \item \textbf{Reescalado}: paralelismo fijo, o un autoescalador común que ajusta entre una y
+    tres subtareas el paralelismo del operador más costoso de la query. El autoescalador es el
+    mismo para todas las estrategias, de modo que la comparación mide únicamente la ubicación.
+  \item \textbf{Estrategia de \textit{scheduling}}: el \textit{scheduler} por defecto de Flink, el
+    balanceo de tareas de Flink, el plan inicial de SARSA, el plan de SARSA con
+    \textit{rescheduling} en línea y el \textit{rescheduling} en línea sobre el plan por defecto de Flink.
+\end{enumerate}
+
+Dentro de un bloque experimental, todas las estrategias se ejecutan con la misma tasa de
+eventos, la misma tabla Q y la misma configuración del clúster. El entorno puede cambiar
+gradualmente a lo largo de horas de experimentos; para que ese cambio no favorezca a una
+estrategia, las ejecuciones se organizan en pasadas
+que alternan las estrategias, y el orden se rota entre pasadas, de modo que cada estrategia
+ocupa cada posición del orden aproximadamente el mismo número de veces. Las dos estrategias que
+usan la tabla de SARSA($\lambda$) son la excepción: se ejecutaron después de las demás, una vez
+entrenada la tabla, con el mismo protocolo, y por eso no se alternan con ellas en las mismas
+pasadas (Sección~\ref{sec:met-protocolo}). \\
+
+\subsection{Queries evaluadas}
+\label{sec:met-consultas}
+
+Las queries corresponden al conjunto utilizado por CAPSys \cite{wang2025capsys}: Q3, Q5, Q6, Q8
+y Q11 del \textit{benchmark} Nexmark (Sección~\ref{sec:mt-nexmark}), en las definiciones de la suite de
+Apache Beam \cite{beamnexmark}:
+
+\begin{itemize}
+  \item \textbf{Q3, sugerencia de artículos locales.} ¿Quiénes venden en ciertos estados de
+    Estados Unidos? Combina personas y subastas mediante un \textit{join} incremental con estado, sin
+    ventana.
+  \item \textbf{Q5, artículos más populares.} ¿Qué subastas recibieron más pujas en el último
+    período? Cuenta pujas por subasta en una ventana deslizante.
+  \item \textbf{Q6, precio promedio por vendedor.} ¿Cuál es el precio promedio de venta de cada
+    vendedor en sus últimas diez subastas cerradas? Determina la puja ganadora de cada subasta y
+    luego promedia por vendedor.
+  \item \textbf{Q8, monitoreo de nuevos usuarios.} ¿Quiénes se registraron y abrieron una subasta
+    en el último período? Combina personas y subastas mediante un \textit{join} en una ventana fija.
+  \item \textbf{Q11, sesiones de usuario.} ¿Cuántas pujas hizo cada usuario en cada sesión en que
+    estuvo activo? Agrupa las pujas en ventanas de sesión.
+\end{itemize}
+
+Se eligen porque cubren operadores con estado de distinto tipo (\textit{joins} con y sin ventana,
+ventanas deslizantes y de sesión) y porque el operador que limita el rendimiento de cada una es
+intensivo en un recurso distinto, como muestra el perfilado de operadores realizado sobre cada
+query (Tabla~\ref{tab:consultas}): en Q3 y Q8 el \textit{join} escribe intensamente su estado en
+disco, y en Q5, Q6 y Q11 el operador dominante está limitado por la CPU. Usar el mismo conjunto
+que CAPSys, un trabajo que aborda el mismo problema sobre Flink, evita además que la elección de
+las queries dependa de la propuesta. Los resultados no se comparan numéricamente con los de
+CAPSys, porque su clúster, sus tasas y su versión de Flink son distintos. \\
+
+\begin{table}[!htb]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Queries evaluadas, operador escalado en los experimentos con reescalado y tasas de
+    evaluación, en eventos por segundo.}
+  \label{tab:consultas}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xll rr@{}}
+    \hline
+    Query & Operador dominante & Recurso & Operador escalado
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\constante\end{tabular}
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\sinusoidal\end{tabular} \\
+    \hline
+    Q3  & \textit{join} con estado, sin ventana (TTL 60 s)          & disco & \texttt{q3-state-join}   & 40\,000 & 20\,000--50\,000 \\
+    Q5  & ventana deslizante (60 s, avance 1 s)            & CPU   & \texttt{hot-items-count} & 4\,000  & 2\,000--5\,000 \\
+    Q6  & \textit{join} de pujas ganadoras y promedio por vendedor  & CPU   & \texttt{q6-winning-bids} & 95\,000 & 47\,500--105\,000 \\
+    Q8  & \textit{join} en ventana fija de 10 s                     & disco & \texttt{new-users-join}  & 20\,000 & 10\,000--25\,000 \\
+    Q11 & ventana de sesión (gap 10 s)                     & CPU   & \texttt{q11-sessions}    & 95\,000 & 47\,500--118\,750 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Calibración de las tasas}
+\label{sec:met-calibracion}
+
+La tasa de eventos no puede tomarse de otro trabajo, porque la capacidad de procesamiento es
+una propiedad del clúster, de la query, del paralelismo y del \textit{backend} de estado. Una tasa
+heredada de una evaluación sobre un clúster de mayor tamaño deja al generador de carga sin
+capacidad para producirla, y las diferencias medidas reflejan entonces los límites del
+generador y no los de la ubicación. Por ello, al igual que CAPSys \cite{wang2025capsys}, la
+tasa se determinó empíricamente para cada query. \\
+
+El criterio de calibración es que la decisión de ubicación tenga un efecto observable: la tasa
+elegida debe ser una en que el mejor plan sostiene la carga ofrecida (entrega al menos el 95\%
+de ella) y un plan deficiente no la sostiene. A una tasa menor, cualquier plan entrega la
+totalidad de los eventos y las estrategias no se distinguen; a una tasa mayor, ningún plan la
+sostiene. La calibración no utiliza ninguna de las estrategias evaluadas, de modo que la tasa
+no se elige con el mismo método cuyo rendimiento se mide. \\
+
+Para medir la capacidad de cada plan se fijó el paralelismo en dos y se aplicaron, dentro de un
+mismo \textit{job} y por turnos, cuatro ubicaciones fijas del operador dominante: sus dos subtareas en
+la máquina rápida, una en la rápida y otra en la intermedia, ambas en la intermedia y ambas en
+la lenta. El resto de los operadores se mantuvo en una ubicación fija, de modo que solo cambia
+la ubicación del operador que limita el rendimiento. Estas cuatro ubicaciones recorren el rango
+de decisiones posibles para ese operador dada la cantidad de \textit{slots} de cada máquina, desde la
+que concentra el trabajo en la máquina de mayor capacidad hasta la que lo concentra en la de
+menor capacidad. Cada ubicación se midió durante dos minutos, tras dos minutos de
+estabilización, en al menos dos tasas por query. Si la tasa ofrecida es algo mayor que la que un
+plan puede procesar, ese plan entrega aproximadamente su capacidad. Por eso, una tasa
+moderadamente superior a la capacidad del mejor plan permite medir la de los cuatro planes en un
+mismo \textit{job}; a tasas mucho mayores, el sistema puede degradarse por debajo de su capacidad, por lo
+que se usaron tasas cercanas a ella. \\
+
+La sinusoide oscila entre la mitad de la tasa de calibración y un máximo que supera la
+capacidad del mejor plan a paralelismo dos, de modo que el tramo de carga máxima exige reescalar. En Q6 el
+máximo se mantuvo por debajo de los 110\,000 eventos por segundo, porque sobre ese valor el \textit{job}
+colapsa con cualquier ubicación. El período de la sinusoide es de 20 minutos: detectar la
+necesidad de reescalar, reescalar y estabilizar el sistema toma entre tres y cinco minutos, por
+lo que un período más corto no deja espacio para que el reescalado tenga efecto. \\
+
+\subsection{Protocolo en dos fases}
+\label{sec:met-protocolo}
+
+La evaluación se divide en dos fases con ejecuciones independientes, de modo que la selección de la
+tabla Q no influya en los resultados con que se evalúa. \\
+
+\textbf{Fase 1: selección de la query de entrenamiento.} Se entrenó una tabla Q por query, es
+decir, el conjunto de valores que SARSA aprende para cada par estado--acción, con la versión
+preliminar del agente (Sección~\ref{sec:sarsa-entrenamiento}). En el bloque G, cada tabla se
+evalúa sobre las cinco queries, junto con la tabla vacía como control, bajo carga constante: cada
+ejecución dura 16 minutos y se miden los últimos 10. Se seleccionó una única tabla para todas las
+queries mediante un criterio \textit{minimax} fijado antes de observar los resultados: en cada
+query, las tablas se ordenan por \textit{throughput} entregado, latencia p50 y
+\textit{backpressure}; la posición de una tabla en la query es el promedio de sus tres posiciones;
+y se elige la tabla cuya peor posición entre las cinco queries es la mejor. Se usan posiciones y
+no valores porque las queries operan a tasas de entre 4\,000 y 95\,000 eventos por segundo, y los
+valores absolutos harían que una sola query decidiera la selección. La tabla vacía participa del
+orden, pero no puede ser seleccionada. Este bloque se ejecutó con tres repeticiones por tabla y
+query, en lugar de cinco, por el tiempo disponible del clúster; dado que la fase 1 solo selecciona
+y no se prueban hipótesis sobre ella, cada tabla se juzga igualmente sobre quince
+ejecuciones. \\
+
+La tabla seleccionada fue la de Q3, y Q3 pasó a ser la query de entrenamiento de la tabla final,
+entrenada con SARSA($\lambda$) hasta converger (Sección~\ref{sec:sarsa-entrenamiento}). Como la
+selección se hizo con la regla preliminar, se verificó que no dependiera de ella: los
+entrenamientos de la fase 1 se recalcularon con SARSA($\lambda$) a partir de sus registros, con
+los mismos episodios y recompensas. Las tablas recalculadas de Q6, Q8 y Q11 producen los mismos
+planes que las originales, y la de Q3 coincide en la acción elegida en 72 de sus 77 estados. Este
+recálculo no equivale a entrenar con SARSA($\lambda$), porque los episodios se eligieron con la
+exploración de la regla preliminar, pero indica que ambas reglas aprenden preferencias
+similares a partir de la misma evidencia. \\
+
+\textbf{Fase 2: evaluación.} Con la tabla seleccionada se ejecutan, para cada query, tres
+bloques con cinco repeticiones por estrategia:
+
+\begin{itemize}
+  \item \textbf{Bloque C} (carga constante, sin reescalado): ejecuciones de 16 minutos, se miden los
+    últimos 10. Estrategias: Flink por defecto, balanceo de tareas de Flink, SARSA, Flink con
+    \textit{bandit} y SARSA con \textit{bandit}.
+  \item \textbf{Bloque V} (carga sinusoidal, sin reescalado): seis minutos de calentamiento
+    seguidos de un período completo de la sinusoide, que es el intervalo medido. Mismas
+    estrategias que el bloque C.
+  \item \textbf{Bloque R} (carga sinusoidal con reescalado): misma carga que el bloque V, con el
+    autoescalador común activo. Estrategias: Flink por defecto, balanceo de tareas de Flink,
+    SARSA, Flink con \textit{bandit} y SARSA con \textit{bandit}.
+\end{itemize}
+
+Las queries se evaluaron por separado, y el entorno se reinició entre queries. Las estrategias
+SARSA y SARSA con \textit{bandit} usan la tabla final, y sus ejecuciones se realizaron una vez
+terminado su entrenamiento, después de las de las demás estrategias. Siguen el mismo protocolo,
+con las mismas tasas, duraciones e intervalos medidos, pero no se alternan con las demás
+estrategias en las mismas pasadas. En ellas, además, el almacenamiento de estado y los
+TaskManagers se reiniciaron antes de cada bloque, porque en bloques consecutivos sin reinicio se
+observó que la entrega de una misma ubicación disminuía de una ejecución a la siguiente. En los
+bloques en que se ejecutaron las estrategias de Flink no se observó esa tendencia: una prueba de
+permutación sobre la pendiente de la entrega a lo largo de las pasadas, que reordena las pasadas
+dentro de cada estrategia, no tuvo $p < 0{,}05$ en ninguno de los 31 bloques. \\
+
+La Tabla~\ref{tab:met-volumen} resume el volumen de los experimentos que se reportan, sin contar
+las ejecuciones excluidas y repetidas, las de la versión preliminar del agente en la evaluación ni
+los experimentos de las etapas anteriores. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Volumen de los experimentos de entrenamiento, selección y evaluación. Las repeticiones
+    son por query; las ejecuciones y las horas suman las cinco queries.}
+  \label{tab:met-volumen}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X r r@{}}
+    \hline
+    Fase & Bloque & Configuración & Ejecuciones & Horas \\
+    \hline
+    Entrenamiento & preliminar                     & 5 tablas, 30 episodios        & ---  & 37,5 \\
+                  & SARSA($\lambda$)               & 1 tabla, 88 episodios         & ---  & 26,0 \\
+    Selección     & G (constante)                  & 6 tablas, 3 repeticiones      & 90   & 24,0 \\
+    Evaluación    & C (constante)                  & 5 estrategias, 5 repeticiones & 125  & 33,3 \\
+                  & V (variable)                   & 5 estrategias, 5 repeticiones & 125  & 54,2 \\
+                  & R (variable con reescalado)    & 5 estrategias, 5 repeticiones & 125  & 54,2 \\
+    \hline
+    Total         &                                &                               & 465  & 229,2 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Métricas}
+\label{sec:met-metricas}
+
+Se reportan tres métricas principales, que observan el mismo fenómeno, la saturación de un
+operador mal ubicado, desde tres puntos de vista distintos:
+
+\begin{itemize}
+  \item \textbf{\textit{Throughput} entregado}: los eventos emitidos por las \textit{sources} dividido por los
+    eventos que genera la carga, expresado como porcentaje de la tasa ofrecida. Indica si la
+    ubicación permite sostener la carga. Se mide en las \textit{sources} porque, ante el \textit{backpressure},
+    las \textit{sources} de Flink reducen su tasa de emisión, de modo que los eventos que la \textit{source} no
+    alcanza a emitir corresponden exactamente a la carga que el sistema no sostuvo. La medición
+    se corrige por la diferencia entre el reloj con que las \textit{sources} generan los eventos y el reloj
+    con que se calcula la tasa ofrecida; como las \textit{sources} vuelven a sincronizar su reloj cada vez
+    que el \textit{job} se reinicia, la diferencia se acumula por separado entre reinicios. Esta
+    métrica corresponde a la noción de \textit{throughput} sostenible usada en la evaluación de
+    SPS, y es el objetivo principal de trabajos como TATA
+    \cite{huang2021tata} y CAPSys \cite{wang2025capsys}.
+  \item \textbf{Latencia extremo a extremo}: cada evento lleva un \textit{timestamp} con la hora en que
+    se generó, y la latencia de un registro de salida es el tiempo entre ese \textit{timestamp} y el momento
+    en que el registro sale del \textit{job}. Cuando un registro de salida se produce a partir de varios eventos, se usa el
+    \textit{timestamp} del último que se necesitaba para producirlo: en los \textit{joins} (Q3 y Q8), el más tardío
+    de los dos eventos combinados; en las agregaciones, el cierre de la ventana (Q5), de la subasta
+    (Q6) o de la sesión (Q11). Así, la latencia mide la demora que agrega el sistema y no la
+    espera que impone la propia query. Como el \textit{timestamp} corresponde a la hora en que el evento
+    debía generarse, el tiempo que espera en una \textit{source} frenada por \textit{backpressure} también cuenta
+    como latencia. Esta definición corresponde a la latencia en tiempo de evento de Karimov et
+    al.~\cite{karimov2018benchmarking}, que asigna a cada registro de salida el mayor \textit{timestamp} de los
+    eventos que lo produjeron, para excluir el tiempo en que la ventana acumula datos, y que
+    cuenta el tiempo de espera de los eventos antes de entrar al sistema. Se calculan los percentiles p50 y p99 sobre los últimos 60 segundos en
+    el \textit{sink} más lento, y se promedian sobre el intervalo medido. Indica la calidad de servicio
+    percibida por el usuario, que es la métrica de los acuerdos de nivel de servicio.
+  \item \textbf{\textit{Backpressure} en las \textit{sources}}: el tiempo, en milisegundos por segundo, que las
+    \textit{sources} permanecen bloqueadas porque los operadores siguientes no aceptan más datos
+    (\texttt{backPressuredTimeMsPerSecond}), promediado sobre el intervalo medido. Indica la
+    saturación interna del sistema y aparece antes de que caiga el \textit{throughput}.
+\end{itemize}
+
+Bajo carga variable se reporta además el \textbf{\textit{throughput} en carga máxima}, calculado sobre los
+minutos en que la tasa ofrecida supera el 80\% de su máximo, porque es en ese tramo donde la
+ubicación determina si el sistema sostiene la carga. Con reescalado se reporta el
+\textbf{\textit{throughput} por subtarea} (el \textit{throughput} entregado dividido por el paralelismo medio del
+operador escalado) y el paralelismo medio, que miden la eficiencia en el uso de recursos. Estas
+métricas se reportan de forma descriptiva y no forman parte de las comparaciones declaradas. \\
+
+Como control de validez, en cada ejecución se registra la tasa de registros que reciben los \textit{sinks}
+durante el intervalo medido y se verifica que sigan recibiéndolos en los dos últimos minutos.
+Una ejecución cuyas \textit{sources} emiten pero cuya salida se detiene corresponde a un \textit{job} que no produce
+resultados, por lo que su \textit{throughput} entregado no debe interpretarse de forma aislada. Estas
+ejecuciones no se excluyen: la detención de la salida es una consecuencia de la ubicación evaluada, y
+se señala en el análisis. \\
+
+Se consideraron y descartaron dos alternativas. La primera fue usar el tiempo ocupado que
+reporta Flink (\texttt{busyTimeMsPerSecond}) como medida numérica del costo de cada operador,
+ya fuera como métrica de evaluación o como peso de cada operador para el \textit{scheduling}: sobre una
+misma ubicación, el operador de \textit{join} registró valores de 40, 184 y 324 ms/s en ejecuciones distintas,
+por lo que su valor absoluto no es una medida estable. Además, el tiempo ocupado confunde el
+uso de CPU con la espera en el acceso al estado \cite{schmitz2025justin}, y tiene un techo de
+1\,000 ms/s, de modo que un operador saturado no puede reportar cuánto más necesitaría. Por
+ello, la propuesta lo utiliza solo de forma relativa y discretizada: para identificar qué
+operadores son pesados respecto del más costoso del \textit{job} y cuáles están saturados
+(Sección~\ref{sec:dis-observacion}). El autoescalador común lo usa además para estimar la
+capacidad del operador escalado, como lo hace DS2 \cite{kalavri2018ds2}
+(Sección~\ref{sec:dis-autoescalador}). La segunda fue calcular el \textit{throughput} a partir del contador
+acumulado de registros de la API REST de Flink, que presenta saltos tras cada reinicio del \textit{job};
+se reemplazó por contadores propios de las \textit{sources}. \\
+
+\subsection{Análisis estadístico}
+\label{sec:met-estadistica}
+
+Las estrategias se comparan mediante una prueba de permutación exacta y bilateral sobre la
+diferencia de medias \cite{good2005permutation,ernst2004permutation}. La prueba parte de la
+hipótesis nula de que la estrategia no influye en la métrica: si así fuera, cualquier reparto de
+las ejecuciones observadas entre las dos estrategias sería igualmente probable. El valor $p$ es la
+fracción de todos los repartos posibles cuya diferencia de medias es, en valor absoluto, al
+menos tan grande como la observada. La prueba no supone una distribución de los datos, lo que
+la hace adecuada para muestras pequeñas y para mediciones de rendimiento, cuya distribución
+rara vez es normal \cite{hoefler2015scientific}. Con cinco ejecuciones por estrategia existen
+$\binom{10}{5} = 252$ repartos posibles, de modo que el menor valor $p$ alcanzable es
+$2/252 \approx 0{,}008$. \\
+
+En cada bloque no se comparan todos los pares de estrategias, sino un conjunto fijo de
+comparaciones, definido junto con el diseño del bloque y antes de ejecutarlo, en el que cada
+comparación responde a una de las preguntas de investigación.
+Fijar el conjunto evita elegir qué comparar a partir de los resultados, y determina el número
+de comparaciones sobre el que se corrige. Sobre ese conjunto se aplica la corrección de
+Bonferroni \cite{dunn1961multiple}, por separado para cada métrica: con cuatro comparaciones
+el umbral es $p < 0{,}0125$ y con tres, $p < 0{,}0167$. Las comparaciones de Flink con \textit{bandit} en el bloque V forman una familia separada, con su
+propia corrección. Las del balanceo de tareas de Flink, que responden a la PI~4, forman dos
+familias por bloque: frente a Flink por defecto, y frente a SARSA y SARSA con \textit{bandit}. En el
+bloque R, la primera incluye además la comparación de Flink con \textit{bandit} frente a Flink por
+defecto, y la segunda, la de SARSA con \textit{bandit} frente a Flink con \textit{bandit}. Se reportan también los valores
+$p < 0{,}05$ sin corregir, identificados como tales. \\
+
+Se excluyen del análisis dos tipos de ejecuciones, ambos ajenos a la estrategia evaluada: las que se
+realizaron con una versión anterior de una tabla Q, reemplazada al recalibrar la tasa de su
+query de entrenamiento, y aquellas en que el plan inicial no llegó a aplicarse por una falla de
+\textit{checkpoint}. Todas las exclusiones ocurrieron en la fase 1, y cada ejecución excluida se repitió; en la
+fase 2 no se excluyó ninguna ejecución. \\
+
+\subsection{Entorno computacional y reproducibilidad}
+\label{sec:met-entorno}
+
+Los experimentos se ejecutaron sobre Apache Flink 2.3.0, con las modificaciones descritas en la Sección~\ref{sec:implementacion}, desplegado en Kubernetes mediante minikube, en un único nodo
+ejecutado como contenedor Docker dentro de WSL2 sobre un computador personal
+(AMD Ryzen 5 3600, 6 núcleos y 16 GB). El nodo dispone de 7~GiB de memoria. \\
+
+El clúster de procesamiento está compuesto por tres TaskManagers, cada uno en su propio \textit{pod}, con
+capacidades deliberadamente distintas (Tabla~\ref{tab:taskmanagers}). La configuración sigue el
+diseño de TATA \cite{huang2021tata}, que evalúa sobre tres TaskManagers de 1, 2 y 4 núcleos, a
+la mitad de la escala. Las capacidades se redujeron respecto de una primera configuración de 4,
+2 y 1 núcleos porque, al ejecutarse cada subtarea en un único hilo, con esos valores los planes
+de ubicación se diferenciaban en apenas un 15\%; con 2, 1 y 0,5 núcleos la diferencia entre
+planes alcanza aproximadamente un factor de dos. La cantidad de \textit{slots} representa un recurso
+bueno pero escaso (la máquina rápida) frente a uno deficiente pero abundante (la lenta). El ancho de banda de
+disco de la máquina rápida se limitó a 5~MB/s de lectura y escritura para introducir una
+segunda dimensión de recurso: las queries con estado grande en disco compiten por E/S, una
+forma de contención identificada por CAPSys \cite{wang2025capsys}. Con este límite, el
+\textit{throughput} de Q8 cae un 52\% cuando su \textit{join} se ubica en esa máquina, de modo que la mejor máquina
+en CPU no es la mejor para todos los operadores. El valor no reproduce un dispositivo concreto: se
+eligió para que la diferencia fuera observable a las tasas del experimento. Representa una máquina
+cuyo almacenamiento es lento respecto de su CPU, una situación que ocurre en la nube cuando el
+ancho de banda del disco depende de su tamaño y no de la máquina: en Amazon EBS, un volumen de
+tipo \textit{Cold HDD} tiene un rendimiento base de 12~MiB/s por cada TiB de capacidad
+\cite{awsebshdd}, de modo que uno de 500~GiB sostiene unos 6~MiB/s, del orden del límite usado. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Configuración de los TaskManagers.}
+  \label{tab:taskmanagers}
+  \begin{tabular}{lccc}
+    \hline
+    Máquina (TaskManager) & CPU & \textit{Slots} & Disco \\
+    \hline
+    rápida (\texttt{fast})     & 2   & 2 & limitado a 5 MB/s \\
+    intermedia (\texttt{medium}) & 1   & 4 & sin límite \\
+    lenta (\texttt{slow})      & 0,5 & 6 & sin límite \\
+    \hline
+  \end{tabular}
+\end{table}
+
+El estado de los operadores se almacena en RocksDB. Los \textit{checkpoints} se toman cada 180 segundos,
+con garantía \emph{at-least-once}, sobre un almacenamiento compatible con S3 (MinIO). El
+\textit{scheduler} de Flink opera en modo adaptativo, que permite reescalar sin reenviar el \textit{job}, y
+cada etapa del \textit{job} ocupa su propio grupo de \textit{slots}. Los controladores de la propuesta se ejecutan
+fuera del clúster: obtienen las métricas mediante la API REST de Flink y comunican sus
+decisiones al \textit{scheduler} mediante archivos compartidos con el JobManager. \\
+
+Las queries se generan con la implementación de referencia de Nexmark de DS2
+\cite{kalavri2018ds2}, sobre el generador de eventos de Apache Beam. Para la reproducibilidad,
+cada experimento queda registrado por completo: la configuración de cada ejecución, la ubicación
+aplicada por el \textit{scheduler}, las decisiones del módulo en línea, las métricas por minuto y el
+reporte con todas las comparaciones, generado automáticamente a partir de los registros. \\

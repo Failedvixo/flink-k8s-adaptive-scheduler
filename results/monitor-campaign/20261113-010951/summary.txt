@@ -1,0 +1,17 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  V4       entrega  86.7%  latencia p50   4.6 s   92.2%  76.9%  98.2%  76.6%  89.3%
+  BANDIT   entrega  89.2%  latencia p50   4.0 s   74.1%  99.1%  94.3%  96.0%  82.8%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4        5     88.5%         4.5 s    6.4 s      0.8   92.1%  79.8%  98.6%  81.1%  90.7%
+BANDIT    5     91.3%         3.9 s    5.5 s      1.8   80.5%  99.3%  93.3%  96.9%  86.3%
+
+Comparaciones (por corrida; prueba de permutación):
+  BANDIT vs V4: entrega +3.2%  p=0.548  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 -12.7%  p=0.532  (n=5 vs 5)
+  BANDIT vs V4: latencia p99 -13.1%  p=0.627  (n=5 vs 5)
+  BANDIT vs V4: entrega últimos 20 min +3.0%  p=0.659  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 últimos 20 min -12.1%  p=0.627  (n=5 vs 5)

@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:11:24,153,3450,2243,0.6501,20048.0,hot-items-co mediumx2,hot-items-count,escalar,hot-items-count 2 -> 3 (+1 en fast),3,2243,,0.0,1.0,0.0,410.0,3445.0,-8831.5
+22:14:51,359,2195,2180,0.9934,2465.0,hot-items-co fastx1+mediumx2,hot-items-count,quedarse,,1,2243,,0.0,0.114,0.0,4.0,0.0,-10992.5
+22:16:08,437,2036,2005,0.985,2448.0,hot-items-co fastx1+mediumx2,hot-items-count,escalar,hot-items-count 3 -> 2 (el mejor medido con 2),1,2243,,0.0,0.119,0.0,3.0,0.0,-20213.5
+22:21:26,754,3531,2299,0.6512,20157.0,hot-items-co mediumx2,hot-items-count,escalar,hot-items-count 2 -> 3 (el mejor medido con 3),3,2265,,0.0,0.992,0.0,849.0,2800.0,-13037.0
+22:25:18,986,4836,3204,0.6625,19565.0,hot-items-co fastx1+mediumx2,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 13 s,4,3204,,0.011,1.0,0.0,761.0,3644.0,-13665.5
+22:28:05,1153,4769,4759,0.9978,2579.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,2,4769,cambio anterior -0.50,0.218,0.473,0.0,8.0,0.0,-14802.0
+22:29:22,1231,4412,4407,0.9989,2570.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,2,4769,,0.17,0.389,0.0,8.0,0.0,-20993.0
+22:30:43,1312,3911,3941,1.0,2516.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,2,4769,,0.122,0.28,0.0,7.0,0.0,-27278.5
+22:32:01,1389,3381,3420,1.0,2479.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,2,4769,,0.04,0.146,0.002,5.0,0.0,-36687.5
+22:33:15,1464,2845,2850,1.0,2486.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (el mejor medido con 2),2,4769,,0.008,0.09,0.0,5.0,0.0,-39822.0

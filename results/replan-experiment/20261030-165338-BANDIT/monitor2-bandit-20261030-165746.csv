@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+17:00:22,155,65792,64651,0.9827,2407.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 3 s,5,65792,,0.0,0.008,0.968,238.0,0.0,-15140.25
+17:03:12,326,91185,90095,0.988,2339.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,91185,cambio anterior -0.27,0.002,0.113,0.005,201.0,0.0,-15109.25
+17:04:32,406,99040,98720,0.9968,2399.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,99040,,0.006,0.18,0.042,211.0,0.0,-21831.75
+17:05:53,486,103641,103748,1.0,2389.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,103641,,0.0,0.22,0.008,214.0,0.0,-28328.0
+17:07:17,570,104090,104517,1.0,2353.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.008,0.161,0.034,208.0,0.0,-34824.0
+17:08:36,650,100550,101276,1.0,2374.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.003,0.061,0.005,192.0,0.0,-43946.25
+17:09:53,726,93627,94538,1.0,2353.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.0,0.1,0.005,174.0,0.0,-50056.0
+17:11:16,810,84053,84944,1.0,2364.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.005,0.155,0.008,154.0,0.0,-56388.75
+17:12:36,890,73373,74896,1.0,2343.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.0,0.066,0.0,130.0,0.0,-66089.75
+17:13:56,970,62978,63880,1.0,2353.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,104090,,0.002,0.061,0.002,111.0,0.0,-72637.75
+17:15:17,1050,54646,55162,1.0,2346.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (-1 en medium),2,104090,,0.0,0.032,0.0,99.0,0.0,-79174.75
+17:19:46,1320,61947,61176,0.9875,2372.0,q6-winning-b fastx1,q6-winning-bids,quedarse,,1,104090,,0.019,0.0,0.0,141.0,1180.0,-16857.75
+17:21:06,1399,72054,70529,0.9788,2400.0,q6-winning-b fastx1,q6-winning-bids,quedarse,,1,104090,,0.015,0.01,0.011,165.0,1180.0,-23666.5
+17:22:25,1479,82767,81802,0.9883,2383.0,q6-winning-b fastx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (el mejor medido con 2),1,104090,,0.028,0.0,0.006,186.0,1180.0,-30240.0

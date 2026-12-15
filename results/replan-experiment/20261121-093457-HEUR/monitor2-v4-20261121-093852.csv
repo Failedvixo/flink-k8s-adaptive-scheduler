@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:41:21,148,17751,17354,0.9776,8289.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,17751,,0.0,0.282,0.0,,,-6297.5
+09:42:49,236,20428,19978,0.9779,8147.0,Map fastx1+mediumx1,"Map, Source: auction-source, auction-watermarks",mover,plan inicial de v4; checkpoint 8 s,5,20428,,0.0,0.548,0.002,,,-9049.25
+09:45:37,404,24735,20329,0.8219,8361.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,20428,cambio anterior +0.18,0.0,0.893,0.052,,,-6780.0
+09:48:52,599,22491,22933,1.0,7649.0,new-users-jo mediumx2+slowx1,new-users-join,quedarse,solo mide,5,22491,,0.0,0.212,0.334,,,-5096.25
+09:50:08,675,20124,20590,1.0,7788.0,new-users-jo mediumx2+slowx1,new-users-join,escalar,new-users-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),5,22491,,0.0,0.267,0.332,,,-8945.5
+09:55:08,976,10550,10601,1.0,7816.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,4,22491,,0.0,0.098,0.0,,,-6674.5
+09:56:24,1051,10133,10062,0.993,7807.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),4,22491,,0.0,0.157,0.0,,,-9559.5
+10:01:30,1358,18078,17907,0.9905,7764.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,22491,,0.0,0.296,0.0,,,-8417.25
+10:02:45,1432,20707,20346,0.9825,8684.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,22491,,0.0,0.516,0.003,,,-11525.0
+10:04:01,1509,22927,22664,0.9885,8315.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,22927,,0.0,0.452,0.0,,,-14702.75
+10:05:19,1587,24446,20986,0.8585,8257.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,22491,,0.0,0.753,0.021,,,-17158.0

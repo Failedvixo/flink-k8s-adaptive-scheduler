@@ -1,0 +1,10 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  HEUR     entrega  82.9%  latencia p50   2.0 s   68.5%  89.2%  79.8%  83.5%  93.3%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+HEUR      5     83.4%         2.2 s    6.9 s      1.0   71.9%  87.2%  80.9%  82.7%  94.3%
+
+Comparaciones (por corrida; prueba de permutación):

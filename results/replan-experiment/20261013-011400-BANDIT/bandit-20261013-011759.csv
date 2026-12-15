@@ -1,0 +1,100 @@
+time,elapsed_s,context,offered,ratio,latency_ms,reward,placement,decision,why,candidates
+01:24:21,382,4500,4500,0.9968,5058.0,0.8347,bid-sourc@f q5-sink@f hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@s,mover,propuesta de v4,5
+01:28:45,646,4500,4500,0.9967,3060.0,0.8848,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@m q5-sink@m hot-items@f hot-items@s,mover,propuesta de v4,5
+01:35:26,1047,3000,3000,0.9966,2500.0,0.905,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@s q5-sink@s hot-items@m hot-items@s,mover,propuesta de v4,4
+01:39:46,1307,3000,3000,0.9968,2491.0,0.9055,bid-sourc@m q5-sink@s hot-items@f hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,4
+01:44:09,1570,3000,3000,0.9968,2484.0,0.9058,bid-sourc@m q5-sink@s hot-items@s hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,7
+01:48:27,1829,3000,3000,0.9969,2488.0,0.9057,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+01:52:44,2086,3000,3000,0.9967,2533.0,0.9037,bid-sourc@s q5-sink@s hot-items@s hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,10
+01:57:05,2346,3000,3000,0.9968,2502.0,0.9051,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,10
+02:06:00,2881,6000,6000,0.6518,13138.0,0.3942,bid-sourc@s q5-sink@s hot-items@s hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,propuesta de v4,12
+02:10:16,3137,6000,6000,0.6891,12930.0,0.4332,bid-sourc@f q5-sink@s hot-items@m hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,"mover Source: bid-source,  a slow",6
+02:14:35,3396,6000,6000,0.6187,13456.0,0.3587,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,"mover Source: bid-source,  a fast",10
+02:18:57,3658,6000,6000,0.7356,15661.0,0.4605,bid-sourc@f q5-sink@s hot-items@m hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,"intercambiar Source: bid-source,  con Sink: q5-sink en slow",6
+02:23:11,3913,6000,6000,0.7171,13773.0,0.4548,bid-sourc@s q5-sink@f hot-items@m hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,"intercambiar Source: bid-source,  con Sink: q5-sink en medium",9
+02:27:34,4175,6000,6000,0.6932,15233.0,0.4209,bid-sourc@m q5-sink@f hot-items@m hot-items@s bid-sourc@f q5-sink@s hot-items@m hot-items@m,mover,el mejor medido en este contexto,11
+02:36:31,4712,4500,4500,1.0,3184.0,0.8842,bid-sourc@s q5-sink@f hot-items@m hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,mover hot-items-count a slow,5
+02:40:55,4976,4500,4500,0.8647,13964.0,0.601,bid-sourc@s q5-sink@f hot-items@s hot-items@s bid-sourc@f q5-sink@m hot-items@m hot-items@m,mover,el mejor medido en este contexto,16
+02:45:17,5238,4500,4500,0.9967,2616.0,0.9005,bid-sourc@m q5-sink@s hot-items@f hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,propuesta de v4,5
+02:49:39,5500,4500,4500,0.9967,2992.0,0.8871,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@s q5-sink@s hot-items@m hot-items@s,mover,intercambiar hot-items-count con Source: bid-so en slow,4
+02:54:00,5761,4500,4500,0.8857,14760.0,0.6165,bid-sourc@m q5-sink@s hot-items@s hot-items@s bid-sourc@s q5-sink@s hot-items@m hot-items@s,mover,el mejor medido en este contexto,11
+02:58:26,6027,4500,4500,0.9967,2758.0,0.8952,bid-sourc@m q5-sink@s hot-items@f hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,5
+03:07:22,6563,3000,3000,0.9965,2532.0,0.9036,bid-sourc@m q5-sink@s hot-items@s hot-items@s bid-sourc@m q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,7
+03:11:46,6827,3000,3000,0.7127,19572.0,0.4153,bid-sourc@m q5-sink@s hot-items@s hot-items@s bid-sourc@m q5-sink@m hot-items@s hot-items@m,mover,el mejor medido en este contexto,8
+03:16:01,7082,3000,3000,0.9966,2475.0,0.906,bid-sourc@m q5-sink@s hot-items@m hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en slow,8
+03:20:21,7342,3000,3000,0.9967,2491.0,0.9054,bid-sourc@m q5-sink@m hot-items@s hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,8
+03:24:42,7604,3000,3000,0.9965,2524.0,0.9039,bid-sourc@s q5-sink@m hot-items@m hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,9
+03:28:58,7859,3000,3000,0.9969,2543.0,0.9036,bid-sourc@s q5-sink@m hot-items@s hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a fast,10
+03:35:35,8257,6000,6000,0.8229,12577.0,0.5697,bid-sourc@s q5-sink@m hot-items@f hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,"mover Source: bid-source,  a medium",8
+03:40:03,8524,6000,6000,0.8134,11991.0,0.565,bid-sourc@m q5-sink@m hot-items@f hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,"intercambiar Source: bid-source,  con hot-items-max en slow",8
+03:44:20,8781,6000,6000,0.8005,12842.0,0.5452,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,6
+03:48:35,9036,6000,6000,0.764,12044.0,0.5151,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@s,mover,"intercambiar Source: bid-source,  con Sink: q5-sink en medium",8
+03:53:00,9301,6000,6000,0.7828,12558.0,0.5297,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@s,mover,el mejor medido en este contexto,11
+03:57:22,9563,6000,6000,0.7391,12842.0,0.4838,bid-sourc@m q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@s,mover,"intercambiar Source: bid-source,  con hot-items-max en slow",8
+04:06:21,10102,4500,4500,0.9967,2561.0,0.9027,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,5
+04:10:41,10362,4500,4500,0.8929,12119.0,0.6434,bid-sourc@s q5-sink@m hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a fast,8
+04:15:00,10621,4500,4500,0.9966,2868.0,0.8912,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en slow,5
+04:19:23,10884,4500,4500,0.881,13958.0,0.6174,bid-sourc@f q5-sink@m hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,9
+04:23:41,11142,4500,4500,0.9967,2761.0,0.8952,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en medium,5
+04:28:04,11405,4500,4500,0.9966,2626.0,0.9001,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+04:36:59,11940,3000,3000,0.9968,2518.0,0.9044,bid-sourc@s q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a medium,10
+04:41:16,12197,3000,3000,0.997,2500.0,0.9053,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en slow,9
+04:45:40,12461,3000,3000,0.9968,2520.0,0.9044,bid-sourc@m q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en fast,8
+04:50:03,12724,3000,3000,0.9968,2551.0,0.9031,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,6
+04:54:28,12989,3000,3000,0.9966,2530.0,0.9038,bid-sourc@m q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,8
+04:58:47,13249,3000,3000,0.9967,2500.0,0.9051,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,9
+05:05:25,13646,6000,6000,0.6658,14936.0,0.3954,bid-sourc@s q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,13
+05:09:43,13905,6000,6000,0.7735,13793.0,0.5111,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,"intercambiar Source: bid-source,  con Sink: q5-sink en medium",6
+05:14:08,14169,6000,6000,0.778,11981.0,0.5297,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,"mover Source: bid-source,  a slow",9
+05:18:29,14430,6000,6000,0.7863,12565.0,0.5332,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en slow,9
+05:22:55,14696,6000,6000,0.6593,12638.0,0.4057,bid-sourc@s q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en fast,12
+05:27:16,14957,6000,6000,0.797,12856.0,0.5416,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a medium,9
+05:36:30,15511,4500,4500,0.9967,2616.0,0.9005,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+05:40:56,15777,4500,4500,0.916,11663.0,0.6704,bid-sourc@s q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a medium,12
+05:45:19,16040,4500,4500,0.9966,2535.0,0.9036,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en slow,8
+05:49:44,16305,4500,4500,0.929,14053.0,0.6647,bid-sourc@m q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,13
+05:54:02,16563,4500,4500,0.9965,3526.0,0.8705,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a fast,9
+05:58:14,16815,4500,4500,0.9968,3320.0,0.8768,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,7
+06:06:45,17327,3000,3000,0.9968,2485.0,0.9057,bid-sourc@s q5-sink@f hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,propuesta de v4,9
+06:10:59,17580,3000,3000,0.9965,2469.0,0.9061,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,mover hot-items-count a slow,4
+06:15:12,17833,3000,3000,0.9967,2517.0,0.9044,bid-sourc@m q5-sink@s hot-items@s hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,7
+06:19:25,18087,3000,3000,0.9968,2468.0,0.9064,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+06:23:39,18340,3000,3000,0.9966,2519.0,0.9042,bid-sourc@s q5-sink@s hot-items@s hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,intercambiar hot-items-count con hot-items-max en medium,9
+06:27:52,18593,3000,3000,0.9968,2517.0,0.9045,bid-sourc@s q5-sink@s hot-items@m hot-items@s bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,mover hot-items-count a slow,10
+06:36:23,19104,6000,6000,0.6036,15426.0,0.33,bid-sourc@s q5-sink@s hot-items@s hot-items@s bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,el mejor medido en este contexto,16
+06:40:37,19358,6000,6000,0.7496,14578.0,0.4816,bid-sourc@s q5-sink@m hot-items@f hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,propuesta de v4,9
+06:44:50,19612,6000,6000,0.7245,12705.0,0.4703,bid-sourc@f q5-sink@s hot-items@m hot-items@m bid-sourc@f q5-sink@s hot-items@m hot-items@m,mover,el mejor medido en este contexto,7
+06:49:05,19866,6000,6000,0.7557,12327.0,0.5045,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a medium,8
+06:53:19,20120,6000,6000,0.8187,12588.0,0.5654,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,"intercambiar Source: bid-source,  con hot-items-max en medium",10
+06:57:32,20374,6000,6000,0.7276,12142.0,0.4779,bid-sourc@m q5-sink@s hot-items@m hot-items@s bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,14
+07:06:04,20885,4500,4500,0.9967,2750.0,0.8955,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,9
+07:10:18,21139,4500,4500,0.9209,11642.0,0.6754,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@s hot-items@m,mover,el mejor medido en este contexto,10
+07:14:31,21392,4500,4500,0.9966,2664.0,0.8986,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+07:18:45,21646,4500,4500,0.8961,11798.0,0.6493,bid-sourc@s q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en fast,11
+07:22:59,21900,4500,4500,0.9968,2823.0,0.893,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en slow,7
+07:27:12,22153,4500,4500,0.8956,14254.0,0.6299,bid-sourc@f q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,el mejor medido en este contexto,15
+07:35:43,22664,3000,3000,0.9968,2500.0,0.9051,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en fast,9
+07:39:56,22917,3000,3000,0.9966,2628.0,0.9,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,quedarse,quedarse,6
+07:42:05,23046,3000,3000,0.9968,2552.0,0.9031,bid-sourc@s q5-sink@m hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,6
+07:46:18,23299,3000,3000,0.9966,2569.0,0.9023,bid-sourc@s q5-sink@m hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,quedarse,quedarse,8
+07:48:27,23429,3000,3000,0.9966,2503.0,0.9049,bid-sourc@s q5-sink@m hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@f hot-items@m,mover,mover hot-items-count a slow,8
+07:52:40,23682,3000,3000,0.7343,14979.0,0.4636,bid-sourc@s q5-sink@m hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@s hot-items@m,mover,el mejor medido en este contexto,7
+07:56:55,23936,3000,3000,0.9968,2513.0,0.9046,bid-sourc@s q5-sink@s hot-items@m hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,mover hot-items-count a fast,8
+08:05:27,24449,6000,6000,0.7633,12935.0,0.5073,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,el mejor medido en este contexto,11
+08:09:37,24698,6000,6000,0.7652,12204.0,0.5151,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,"mover Source: bid-source,  a fast",10
+08:13:51,24952,6000,6000,0.7519,12454.0,0.4997,bid-sourc@f q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,"mover Source: bid-source,  a slow",11
+08:18:05,25206,6000,6000,0.8506,13751.0,0.5885,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,mover hot-items-count a slow,10
+08:22:19,25460,6000,6000,0.6609,12767.0,0.4062,bid-sourc@s q5-sink@s hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,mover hot-items-count a fast,9
+08:26:29,25710,6000,6000,0.8245,12007.0,0.5759,bid-sourc@s q5-sink@s hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en slow,10
+08:35:00,26221,4500,4500,0.9416,11723.0,0.6955,bid-sourc@s q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,mover hot-items-count a fast,11
+08:39:16,26477,4500,4500,0.9967,2607.0,0.9009,bid-sourc@s q5-sink@f hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en slow,8
+08:43:28,26729,4500,4500,0.8595,14204.0,0.5942,bid-sourc@f q5-sink@f hot-items@s hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,el mejor medido en este contexto,11
+08:47:40,26981,4500,4500,0.9968,2742.0,0.8959,bid-sourc@s q5-sink@f hot-items@f hot-items@m bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,intercambiar hot-items-count con hot-items-max en medium,8
+08:51:55,27236,4500,4500,0.9967,3471.0,0.8722,bid-sourc@s q5-sink@f hot-items@m hot-items@f bid-sourc@s q5-sink@m hot-items@m hot-items@m,quedarse,quedarse,6
+08:54:05,27366,4500,4500,0.9966,2738.0,0.8959,bid-sourc@s q5-sink@f hot-items@m hot-items@f bid-sourc@s q5-sink@m hot-items@m hot-items@m,mover,propuesta de v4,6
+08:58:21,27622,4500,4500,0.9969,2657.0,0.8992,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,quedarse,quedarse,5
+09:07:04,28145,3000,3000,0.997,2588.0,0.9019,bid-sourc@m q5-sink@s hot-items@f hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,intercambiar hot-items-count con Sink: q5-sink en slow,6
+09:11:16,28397,3000,3000,0.9967,2550.0,0.9031,bid-sourc@m q5-sink@f hot-items@s hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,quedarse,quedarse,8
+09:13:27,28529,3000,3000,0.9965,2583.0,0.9016,bid-sourc@m q5-sink@f hot-items@s hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,intercambiar hot-items-count con Source: bid-so en medium,8
+09:17:45,28786,3000,3000,0.9968,2480.0,0.9059,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,quedarse,quedarse,8
+09:19:56,28917,3000,3000,0.9968,2494.0,0.9054,bid-sourc@s q5-sink@f hot-items@m hot-items@m bid-sourc@m q5-sink@s hot-items@f hot-items@m,mover,mover hot-items-count a slow,9

@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:07:09,195,104429,8334,0.0798,121413.0,q6-winning-b slowx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 41 s,4,8334,,0.0,0.0,1.0,149280.0,69291.0,-0.25
+04:09:55,362,86726,72133,0.8317,2363.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,72133,cambio anterior -1.13,0.0,0.806,0.0,158.0,124140.0,-0.5
+04:13:00,547,60666,61845,1.0,2359.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,6,72133,,0.0,0.148,0.322,109.0,0.0,0.0
+04:14:15,622,52743,53952,1.0,2374.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,72133,,0.0,0.086,0.254,98.0,0.0,0.0
+04:18:58,905,58516,56920,0.9727,2348.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,3,72133,,0.0,0.324,0.0,132.0,0.0,-0.25
+04:20:12,979,68149,65965,0.9679,2384.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,3,72133,,0.0,0.675,0.005,157.0,0.0,-0.5
+04:21:27,1053,78984,78066,0.9884,2396.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,78984,,0.0,0.921,0.01,179.0,0.0,0.0
+04:25:03,1270,102925,102315,0.9941,2407.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,6,102925,,0.0,0.467,0.96,212.0,0.0,-0.75
+04:26:19,1345,104479,95253,0.9117,8187.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,5,95253,,0.0,0.235,1.0,13196.0,16506.0,-0.75
+04:27:34,1421,101736,86768,0.8529,7758.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,5,91859,,0.0,0.201,1.0,10075.0,37372.0,-0.75
+04:28:49,1496,95002,92186,0.9704,6514.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,5,95002,,0.0,0.193,0.979,5663.0,42427.0,0.0
+04:30:04,1571,85478,91889,1.0,2389.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,solo mide,6,95002,,0.0,0.458,0.732,157.0,42427.0,-0.5

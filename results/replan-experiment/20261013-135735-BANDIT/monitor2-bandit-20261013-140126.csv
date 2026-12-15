@@ -1,0 +1,8 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity
+14:05:26,240,4776,4657,0.975,9314.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4,4,4776
+14:09:45,499,5498,4923,0.8953,13002.0,bid-source mediumx1+slowx1; hot-items-co fastx2,"Source: bid-source, bid-watermarks|hot-items-count",mover,propuesta de SARSA (nunca medido),7,4923
+14:14:05,759,5922,4276,0.7219,12986.0,bid-source fastx2; hot-items-co mediumx2,"Source: bid-source, bid-watermarks|hot-items-count",mover,"mover un Source: bid-source, bid- de fast a slow (nunca medido)",5,4923
+14:18:16,1010,5961,4338,0.7277,12454.0,bid-source fastx1+slowx1; hot-items-co mediumx2,"Source: bid-source, bid-watermarks|hot-items-count",mover,"mover un Source: bid-source, bid- de fast a slow (nunca medido)",8,4923
+14:22:32,1267,5619,4226,0.7521,14758.0,bid-source slowx2; hot-items-co mediumx2,"Source: bid-source, bid-watermarks|hot-items-count",mover,"mover un Source: bid-source, bid- de slow a medium (nunca medido)",7,4923
+14:26:49,1523,4956,4254,0.8583,13654.0,bid-source mediumx1+slowx1; hot-items-co mediumx2,"Source: bid-source, bid-watermarks|hot-items-count",mover,propuesta de SARSA (nunca medido),9,4923
+14:31:07,1782,4101,4154,1.0,2509.0,bid-source fastx1+mediumx1; hot-items-co fastx1+mediumx1,"Source: bid-source, bid-watermarks|hot-items-count",mover,"mover un Source: bid-source, bid- de fast a slow (nunca medido)",8,4923

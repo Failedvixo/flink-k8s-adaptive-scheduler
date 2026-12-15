@@ -175,7 +175,7 @@ def fake_decide(agent, per_slice, free, *a, **k):
 ca.decide = fake_decide
 
 
-def publish(plans, node):
+def publish(plans, node, **_kw):
     W.plans.update(plans)
     return True, None
 

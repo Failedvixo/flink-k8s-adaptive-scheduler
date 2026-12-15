@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:35:44,145,95000,94994,0.9999,2254.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.126,0.0,205.0,0.0,-14078.5
+23:36:55,216,95000,94994,0.9999,2277.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.156,0.002,206.0,0.0,-19589.0
+23:38:09,290,95000,95022,1.0,2276.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.132,0.0,205.0,0.0,-24925.0
+23:39:18,359,95000,94980,0.9998,2282.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.156,0.0,208.0,0.0,-28841.0
+23:40:32,433,95000,94980,0.9998,2307.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.14,0.0,207.0,0.0,-33672.5
+23:41:45,506,95000,95052,1.0,2277.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.162,0.0,208.0,0.0,-38690.5
+23:42:58,579,95000,94966,0.9996,2286.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.144,0.0,206.0,0.0,-43696.0
+23:44:09,650,95000,94990,0.9999,2279.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.139,0.0,205.0,0.0,-48546.5
+23:45:22,723,95000,95004,1.0,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.17,0.0,206.0,0.0,-53336.0
+23:46:33,794,95000,94965,0.9996,2283.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.138,0.0,205.0,0.0,-55750.0
+23:47:45,866,95000,95017,1.0,2284.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.104,0.0,205.0,0.0,-58183.0
+23:48:58,939,95000,94971,0.9997,2269.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.142,0.0,205.0,0.0,-64184.0
+23:50:11,1012,95000,95020,1.0,2281.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.106,0.0,206.0,0.0,-69254.0

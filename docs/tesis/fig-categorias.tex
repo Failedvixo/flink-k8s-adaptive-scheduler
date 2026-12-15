@@ -1,0 +1,50 @@
+% Figura de la categorización de algoritmos de scheduling (marco teórico, fig:AA).
+% Mismo estilo que fig-arquitectura.tex. Requiere en el preámbulo:
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta,fit,backgrounds}
+% Se incluye con \input{fig-categorias} dentro del entorno figure.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    caja/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm, inner sep=4pt},
+    raiz/.style={caja, fill=gray!10, text width=4.2cm},
+    rama/.style={caja, fill=white, text width=3.4cm},
+    hoja/.style={caja, fill=blue!6, text width=2.3cm, minimum height=1.2cm},
+    ejemplo/.style={font=\footnotesize, align=center, text width=2.3cm, anchor=north},
+    linea/.style={thick},
+  ]
+
+  % ---- Raíz ----
+  \node[raiz] (root) at (0, 0) {\textbf{Algoritmos de scheduling}};
+
+  % ---- Ramas: momento en que se decide ----
+  \node[rama] (est) at (-4.2, -2.0) {\textbf{Estáticos}\\ (antes de la ejecución)};
+  \node[rama] (din) at ( 4.2, -2.0) {\textbf{Dinámicos}\\ (durante la ejecución)};
+
+  % ---- Hojas: lógica de decisión ----
+  \foreach \lado/\x in {est/-4.2, din/4.2} {
+    \node[hoja] (\lado-h)  at (\x-2.8, -4.2) {\textbf{Heurísticos}\\ (H)};
+    \node[hoja] (\lado-mh) at (\x,     -4.2) {\textbf{Meta-}\\ \textbf{heurísticos} (MH)};
+    \node[hoja] (\lado-ar) at (\x+2.8, -4.2) {\textbf{Aprendizaje por}\\ \textbf{refuerzo} (AR)};
+  }
+
+  % ---- Conexiones en árbol (codos) ----
+  \foreach \hijo in {est, din} {
+    \draw[linea] (root.south) -- ++(0, -0.5) -| (\hijo.north);
+  }
+  \foreach \lado in {est, din} {
+    \foreach \hoja in {h, mh, ar} {
+      \draw[linea] (\lado.south) -- ++(0, -0.55) -| (\lado-\hoja.north);
+    }
+  }
+
+  % ---- Trabajos revisados en cada categoría ----
+  \node[ejemplo] at ([yshift=-0.25cm]est-h.south)  {HEFT, CPOP, ETF \cite{staticsurvey2015}\\ HLFET \cite{adam1974list}\\ FOE, GAB \cite{yoshiro1986}};
+  \node[ejemplo] at ([yshift=-0.25cm]est-mh.south) {GA-VNS, VNS-SA \cite{molla2014}\\ Janßen et al.\ \cite{rener2018}};
+  \node[ejemplo] at ([yshift=-0.25cm]est-ar.south) {GA + Q-learning \cite{StaticRLGen2007}\\ STUN \cite{stun2022}};
+  \node[ejemplo] at ([yshift=-0.25cm]din-h.south)  {Aniello et al.\ \cite{aniello2013adaptive}};
+  \node[ejemplo] at ([yshift=-0.25cm]din-mh.south) {MDVMA \cite{DeafallahMF2021}\\ GWOA \cite{DSFarinaz2019}};
+  \node[ejemplo] at ([yshift=-0.25cm]din-ar.south) {TD-Scheduler \cite{zhang1995}\\ DeepRM \cite{mao2016}\\ Decima \cite{mao2019learning}};
+
+\end{tikzpicture}%
+}

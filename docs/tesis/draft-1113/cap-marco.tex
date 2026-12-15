@@ -1,0 +1,339 @@
+% Marco teórico y estado del arte — capítulo para la plantilla UDP (\input{cap-marco}).
+
+\chapter{Marco teórico y estado del arte}
+\label{sec:marco}
+\label{sec:sota}
+
+En este capítulo se presentan los conceptos necesarios para comprender el problema abordado y
+se revisan las soluciones existentes. La primera parte describe la arquitectura de un SPS
+distribuido (Sección~\ref{sec:mt-sps}). La segunda revisa el estado del arte en algoritmos de
+\textit{scheduling}, primero en general y luego en su aplicación al \textit{stream processing}
+(Sección~\ref{sec:sota-sched}), y cierra con una síntesis de la brecha que aborda este trabajo
+(Sección~\ref{sec:sota-sintesis}). \\
+
+\section{Arquitectura de un SPS distribuido}
+\label{sec:mt-sps}
+
+Los SPS de segunda generación, como Apache Flink, Apache Storm o Google Dataflow, comparten una
+arquitectura común \cite{fragkoulis2024survey}, que se resume en la Figura~\ref{fig:sps}. Un
+proceso coordinador recibe las
+aplicaciones, decide dónde se ejecuta cada parte, coordina la tolerancia a fallas y recupera la
+aplicación ante errores; un conjunto de procesos trabajadores, distribuidos en las máquinas del
+clúster, ejecuta el procesamiento. Cada trabajador ofrece una cantidad fija de \textit{slots},
+entre los que el coordinador reparte el trabajo. Las secciones siguientes describen cada
+elemento de la figura. \\
+
+\begin{figure}[!htb]
+  \centering
+  \input{fig-sps}
+  \caption{Arquitectura de un SPS distribuido. El coordinador ubica las subtareas de una
+    aplicación (una \textit{source}, un filtro y una ventana con paralelismo dos, y un \textit{sink} con
+    paralelismo uno) en los \textit{slots} de los trabajadores, y el estado de los operadores se respalda
+    periódicamente en un almacenamiento externo. Las subtareas de la ventana, que guarda estado,
+    se destacan en color.}
+  \label{fig:sps}
+\end{figure}
+
+\subsection{Operadores, subtareas y paralelismo}
+
+Una aplicación, o \emph{job}, se describe como el grafo de operadores presentado en el
+Capítulo~\ref{sec:intro}. Cada operador se ejecuta como un
+conjunto de \emph{subtareas} paralelas, y su \emph{paralelismo} es el número de esas subtareas;
+en la aplicación de la Figura~\ref{fig:sps}, la \textit{source}, el filtro y la ventana tienen
+paralelismo dos, y el \textit{sink}, uno. Los eventos se reparten entre las subtareas según una clave, de modo que todos los
+eventos con la misma clave llegan a la misma subtarea. Los operadores consecutivos que no
+requieren redistribuir los datos, como la \textit{source} y el filtro del ejemplo, pueden encadenarse y
+ejecutarse en un único hilo, y subtareas de operadores distintos pueden compartir un \textit{slot}. Por
+eso, lo que el \textit{scheduler} ubica no es el operador sino el conjunto de subtareas que ocupa cada
+\textit{slot}, que en el resto de este trabajo se denomina \emph{tarea}: en la Figura~\ref{fig:sps}, un \textit{slot} del trabajador~1 contiene la
+primera subtarea de la \textit{source} y la del filtro. \\
+
+\subsection{\textit{Scheduling} de operadores}
+
+El \textit{scheduler} del coordinador decide qué \textit{slot}, y por lo tanto qué máquina, recibe cada conjunto
+de subtareas. Esta decisión se toma al desplegar el \textit{job} y se repite cuando cambia su
+paralelismo, ya sea por un reescalado manual o por un mecanismo de elasticidad. En el ejemplo de
+la Figura~\ref{fig:sps}, el \textit{scheduler} repartió las dos subtareas de la ventana entre los
+trabajadores~1 y~2 y dejó libre el trabajador~3; si las máquinas tuvieran capacidades distintas,
+esa misma decisión podría dejar el operador más costoso en la máquina menos capaz. \\
+
+El problema de ubicación de operadores consiste en asignar los operadores de una aplicación de
+\textit{stream processing} a los recursos de cómputo disponibles de modo que la asignación cumpla ciertos
+criterios \cite{ecker2025latency}. Cada recurso ofrece capacidades, como poder de procesamiento,
+memoria o ancho de banda, que determinan qué asignaciones son válidas; cuando todos los recursos
+tienen las mismas capacidades el problema es homogéneo, y cuando difieren, heterogéneo. Sobre
+esas capacidades se definen restricciones, que toda asignación válida debe cumplir, y una función
+objetivo, como maximizar el \textit{throughput} o minimizar el uso de recursos. Con $M$ operadores y $N$
+recursos existen $O(N^M)$ asignaciones posibles, y el problema es NP-difícil en general
+\cite{nardelli2019efficient,ecker2025latency}. Las formulaciones exactas, como la programación
+lineal entera de Cardellini et al.\ \cite{cardellini2016optimal}, se vuelven impracticables a
+medida que crecen la aplicación y la infraestructura, por lo que en la práctica el problema se
+resuelve con heurísticas que obtienen soluciones cercanas al óptimo en tiempos aceptables
+\cite{nardelli2019efficient,peng2015rstorm,li2023cetsa}. \\
+
+\subsection{Operadores con y sin estado}
+
+Los operadores sin estado, como los filtros o las transformaciones evento a evento, producen su
+salida a partir de cada evento por separado y no guardan información entre un evento y el
+siguiente. Los operadores con estado, como los \textit{joins}, las agregaciones en ventanas o los conteos
+por clave, deben recordar los eventos anteriores para producir su resultado. Por ejemplo, un \textit{join} guarda los
+eventos de un flujo hasta que llega su pareja del otro, y una ventana acumula los eventos hasta
+que se cierra. El estado puede mantenerse en memoria o en disco local; en este último caso suele
+almacenarse en estructuras LSM, como RocksDB, cuyas compactaciones periódicas generan escrituras
+a disco proporcionales al volumen de estado que se actualiza. Para tolerar fallas, el SPS toma
+periódicamente \emph{checkpoints}: instantáneas consistentes del estado de todos los operadores,
+que se guardan en un almacenamiento externo (Figura~\ref{fig:sps}) y desde las que el \textit{job} se
+reanuda tras una falla, un reescalado o un reinicio \cite{carbone2017state}. \\
+
+La distinción entre ambos tipos de operador condiciona tanto la adaptación del sistema como el
+\textit{scheduling}. Un operador sin estado puede replicarse, moverse o reiniciarse en otra máquina sin
+más costo que redirigir sus eventos, porque cualquiera de sus subtareas puede procesar cualquier
+evento. En un operador con estado, en cambio, cada subtarea es dueña de la parte del estado que
+corresponde a sus claves. Cambiar su paralelismo exige redistribuir el estado entre las nuevas
+subtareas, y moverlo de máquina exige trasladar su estado \cite{roger2019survey,fragkoulis2024survey}.
+En los SPS basados en \textit{checkpoints}, ambas operaciones suelen realizarse deteniendo el \textit{job} y
+reanudándolo desde el último \textit{checkpoint} con la nueva configuración \cite{carbone2017state}, lo
+que interrumpe el procesamiento durante el reinicio. \\
+
+Esto tiene dos consecuencias. La primera es que un mecanismo de adaptación debe comparar el
+beneficio de cada cambio con el costo de aplicarlo: cambiar la ubicación de un operador con
+estado no es gratis, y un mecanismo que cambia con demasiada frecuencia puede perder más de lo
+que gana. La segunda es que la ubicación inicial de los operadores con estado pesa más que la de
+los operadores sin estado, porque corregirla después es costoso. Además, el estado agrega
+recursos que pueden limitar al operador: uno que mantiene un estado grande puede quedar limitado
+por la memoria o por el disco, y no solo por la CPU \cite{wang2025capsys}. \\
+
+\subsection{\textit{Backpressure}}
+
+El \textit{backpressure} es el mecanismo con que el SPS enfrenta el dinamismo del tráfico. Cuando la tasa
+de llegada supera, aunque sea por un momento, la capacidad de un operador, el sistema puede
+acumular los eventos excedentes, lo que agota la memoria si la sobrecarga se prolonga;
+descartarlos, lo que sacrifica la exactitud de los resultados; o frenar a quien los envía
+\cite{fragkoulis2024survey}. Con \textit{backpressure}, el SPS opta por lo último: los \textit{buffers} de entrada
+del operador sobrecargado se llenan, los operadores anteriores deben esperar para enviarle más
+datos, y esa espera se propaga hacia atrás hasta las \textit{sources}, que reducen su tasa de emisión. Así, el sistema absorbe aumentos transitorios de
+la carga sin perder eventos, a cambio de que estos esperen más antes de ser procesados. Si la
+sobrecarga persiste, el \textit{backpressure} no la resuelve, solo la hace visible: corregirla requiere
+más recursos o una mejor ubicación. \\
+
+Dos medidas describen este fenómeno en cada subtarea: el tiempo que pasa procesando
+(\emph{busy time}) y el tiempo que pasa bloqueada esperando a los operadores siguientes
+(\emph{backpressured time}), ambos expresados en milisegundos por segundo. \\
+
+
+
+\section{Estado del arte: algoritmos de \textit{scheduling}}
+\label{sec:sota-sched}
+
+\subsection{Categorías de algoritmos de \textit{scheduling}}
+
+Dada la diversidad de estrategias existentes, conviene organizarlas antes de revisar las que se
+aplican al \textit{stream processing}. Esta clasificación permite identificar las fortalezas y
+debilidades de cada enfoque y los contextos en que resulta adecuado. \\
+
+Dentro de las categorías de algoritmos de \textit{scheduling} existen dos ramas principales, definidas por el momento en que se toma la decisión de asignar los recursos a las tareas correspondientes: los algoritmos estáticos y los dinámicos. \\
+
+Los algoritmos estáticos deciden la asignación completa antes de iniciar la ejecución y no la
+modifican mientras esta transcurre. La información que usan para decidir varía de un algoritmo
+a otro. Algunos no necesitan conocer nada de las tareas: \textit{round robin}, por ejemplo, las asigna a
+los recursos en un orden cíclico fijo, y FCFS (\emph{first come, first served}) las atiende en el
+orden en que llegan \cite{patil2017}. Otros requieren estimaciones previas del tiempo de
+ejecución de cada tarea, de sus dependencias o de la capacidad de cada recurso, como los
+algoritmos de \textit{list scheduling} que se describen más adelante. En todos los casos, la decisión se
+basa únicamente en lo que se sabe antes de ejecutar, por lo que su calidad depende de que esa
+información sea correcta y de que las condiciones no cambien durante la ejecución. A cambio,
+tienen un bajo \textit{overhead} en tiempo de ejecución: al no requerir cálculos adicionales ni
+\textit{rescheduling} durante la operación, el consumo de recursos computacionales para la toma de
+decisiones es mínimo. Esto los hace especialmente eficientes en entornos deterministas o con
+poca variabilidad, como el \textit{batch processing}, donde se acumula un conjunto completo de trabajos
+antes de procesarlos. \\
+
+En contraste, los algoritmos dinámicos están diseñados para entornos donde el estado de las tareas y del sistema cambia constantemente. A diferencia de los enfoques estáticos, estos algoritmos toman decisiones durante el tiempo de ejecución, evaluando la situación actual del sistema cada vez que llega una nueva tarea. Esto les permite adaptarse a condiciones cambiantes e incluso modificar o interrumpir tareas en curso si es necesario. Aunque ofrecen una mayor flexibilidad, esta capacidad de adaptación conlleva un mayor \textit{overhead} computacional debido al costo de tomar decisiones en tiempo real las cuales no necesariamente son óptimas. \\
+
+A partir de estos dos enfoques temporales (estático y dinámico), se pueden desarrollar distintos tipos de algoritmos según su lógica interna de decisión: heurísticos (H), metaheurísticos (MH) y algoritmos basados en aprendizaje por refuerzo (AR). La Figura \ref{fig:AA} muestra una propuesta de cómo se organiza esta jerarquía de algoritmos de \textit{scheduling}. \\
+
+\begin{figure}[!htb]
+  \centering
+  \input{fig-categorias}
+  \caption{Propuesta de categorización de algoritmos de \textit{scheduling}, según el momento en que se
+    decide la asignación y la lógica de decisión, con los trabajos revisados en cada categoría.}
+  \label{fig:AA}
+\end{figure}
+
+Esta categorización toma como base los trabajos de Patil y Aeloor \cite{patil2017}, que clasifican los algoritmos de \textit{scheduling} principalmente en dos categorías, estáticos y dinámicos, y de Kumar et al.\ \cite{kumar2019}, que clasifican los esquemas de \textit{scheduling} en tres categorías: heurísticos, metaheurísticos e híbridos. En este caso, la categoría híbrida se incluye en la metaheurística y se reemplaza por la de aprendizaje por refuerzo. Los esquemas híbridos suelen combinar estrategias de exploración y explotación de distintos algoritmos metaheurísticos, pero el enfoque de la solución sigue siendo el mismo; el aprendizaje por refuerzo, en cambio, decide a partir de lo aprendido en la interacción con el sistema, por lo que se trata como una categoría propia.\\
+
+\subsection{Algoritmos estáticos}
+Los algoritmos estáticos heurísticos aplican reglas o métodos aproximados para asignar tareas a recursos antes del inicio de la ejecución. Las reglas más simples, como \textit{round robin}, no usan información de las tareas; las más elaboradas, como \textit{Heterogeneous Earliest Finish Time} (HEFT), \textit{Critical-Path-on-a-Processor} (CPOP) o \textit{Earliest Task First} (ETF) \cite{staticsurvey2015}, ordenan y asignan las tareas a partir de estimaciones de su duración y de sus dependencias. Estas heurísticas no garantizan una solución óptima, pero están diseñadas para ofrecer soluciones lo suficientemente buenas en un tiempo computacional reducido, lo que las hace adecuadas para sistemas donde la predictibilidad es alta y se requiere rapidez en la generación del plan. \\
+
+Un ejemplo clásico es el trabajo de Adam, Chandy y Dickson \cite{adam1974list}, donde se desarrolla el algoritmo HLFET (\textit{Highest Level First with Estimated Times}), el cual modela el programa como un grafo de precedencia, donde los nodos representan tareas y los pesos corresponden a los tiempos de ejecución estimados. Utiliza un algoritmo de \textit{list scheduling} que asigna prioridad según el nivel de cada tarea (longitud del camino más largo hasta el final) y selecciona primero las de mayor prioridad. En su evaluación, usando 22 grafos reales y grafos generados aleatoriamente sobre sistemas con 2 a 10 procesadores, HLFET logró obtener tiempos de ejecución casi óptimos, con desviaciones menores al 5\% respecto a la solución óptima. Sin embargo, la comparación con el óptimo solo fue posible en grafos pequeños, porque calcularlo
+resulta computacionalmente inviable en grafos grandes. Además, HLFET depende de disponer de
+estimaciones confiables del tiempo de cada tarea antes de la ejecución.
+\\
+
+Por otro lado, se tiene el trabajo de Ikura y Gimple \cite{yoshiro1986}, que modela el \textit{scheduling} en una máquina de procesamiento por lotes, donde múltiples tareas pueden ejecutarse simultáneamente en un mismo lote con tiempo de procesamiento constante. Propone dos algoritmos: FOE (\textit{First-Only-Empty}), que llena todos los lotes al máximo salvo el primero para minimizar el número de lotes, y GAB (\textit{Greedy-Adjusted-Bunching}), que combina un procedimiento \textit{greedy} y ajustes iterativos para cumplir con fechas de vencimiento y garantizar una finalización mínima. En su evaluación, FOE logra complejidad $O(n)$ y GAB $O(n^2)$, siendo ambos eficientes bajo las condiciones asumidas. Sin embargo, el enfoque no permite \emph{preemption}, es decir, interrumpir una tarea en ejecución para dar paso a otra y reanudarla más tarde; además, asume tiempos de procesamiento constantes y requiere que las fechas de vencimiento crezcan junto con los tiempos de liberación, lo que limita su aplicabilidad en escenarios más generales.\\
+
+Dentro de otra categoría se tienen los algoritmos estáticos metaheurísticos. Estos son métodos de \textit{scheduling} que, a partir de la información disponible antes de la ejecución, emplean técnicas de búsqueda avanzadas e inspiradas en procesos naturales o matemáticos para encontrar soluciones de alta calidad al problema de asignación de tareas. A diferencia de las heurísticas, las metaheurísticas no se basan en reglas fijas, sino que exploran de manera más amplia el espacio de soluciones para evitar caer en óptimos locales y pueden ser utilizadas en distintos casos debido a que no son soluciones específicas. No obstante, cuando se aplican de manera estática presentan varios problemas particulares: suelen implicar un alto costo computacional en la fase inicial de búsqueda, lo que puede ser ineficiente si el sistema requiere tiempos de respuesta inmediatos; además, no garantizan optimalidad global, ya que su naturaleza probabilística y exploratoria solo permite obtener soluciones cercanas al óptimo; finalmente, su desempeño depende fuertemente de la calibración de parámetros (número de iteraciones, tasas de cruce o mutación, factores de convergencia, etc.), lo que dificulta su aplicación práctica si no se cuenta con un ajuste cuidadoso. \\
+
+En esta categoría se encuentra el trabajo de Molla-Alizadeh-Zavardehi, Tavakkoli-Moghaddam y Hosseinzadeh Lotfi \cite{molla2014}, el cual propone un modelo matemático para el \textit{scheduling} de trabajos en una máquina de procesamiento por lotes único (SBPM) considerando fechas de entrega difusas. Cada lote agrupa varios trabajos, y el tiempo de procesamiento del lote está definido por el trabajo de mayor duración. El objetivo principal es minimizar la tardanza ponderada total bajo incertidumbre en las fechas de entrega. Para resolver este problema NP-difícil, los autores combinan tres metaheurísticas. La primera es un algoritmo genético (GA), que mantiene una población de soluciones y genera nuevas combinando y alterando las mejores. La segunda es \textit{Variable Neighborhood Search} (VNS), una búsqueda local que parte de una solución y explora su vecindario, es decir, las soluciones que se obtienen con un cambio pequeño, como intercambiar dos trabajos de lugar; cuando un vecindario deja de producir mejoras, VNS cambia a otro tipo de cambio, lo que le permite salir de los óptimos locales de un vecindario particular. La tercera es \textit{Simulated Annealing} (SA), que, inspirado en el enfriamiento controlado de los metales, acepta soluciones peores que la actual con una probabilidad que disminuye a medida que avanza la búsqueda: al comienzo explora libremente y al final solo acepta mejoras. Con ellas, los autores construyen dos algoritmos híbridos:
+
+\begin{itemize}
+    \item GA-VNS, que usa el algoritmo genético para explorar globalmente el espacio de soluciones y VNS para refinar localmente cada solución, aplicando vecindarios de intercambio (\textit{swap}), inserción (\textit{insertion}) e inversión (\textit{inversion}) de trabajos.
+    \item VNS-SA, que usa VNS como búsqueda principal y la regla de aceptación de SA para escapar de óptimos locales, aceptando ocasionalmente soluciones peores.
+\end{itemize}
+
+En sus experimentos sobre 60 instancias generadas aleatoriamente, con tamaños de problemas de hasta $200$ trabajos y fechas de entrega difusas, GA-VNS obtuvo el mejor desempeño global, logrando desviaciones relativas (RPD) de solo $0.22$ frente a valores superiores a $0.4$ en otros algoritmos. Sin embargo, el enfoque presenta limitaciones: está diseñado para una sola máquina, depende fuertemente de la calibración de parámetros y no aborda escenarios con incertidumbre más compleja ni múltiples objetivos.\\ %agregar mas trabajos metaheuristicos (como renner2018)
+
+En el ámbito del \textit{stream processing}, Janßen et al.\ \cite{rener2018} aplican metaheurísticas de
+búsqueda local a la ubicación estática de tareas sobre recursos heterogéneos; este trabajo se
+describe en la Sección~\ref{sec:sisp}. \\
+
+Finalmente, los algoritmos estáticos con aprendizaje por refuerzo utilizan técnicas de \textit{Reinforcement Learning} (RL) para aprender una política de \textit{scheduling} a partir de simulaciones o experiencias previas, asumiendo que el entorno es conocido y no cambia durante la ejecución. En este contexto, el agente se entrena antes del tiempo de ejecución para aprender cómo asignar eficientemente tareas a recursos. Dentro de esta categoría se encuentra el trabajo de Moghimi Najafabadi et al.\ \cite{StaticRLGen2007}, que propone un algoritmo de \textit{scheduling} estático en sistemas multiprocesador que combina un algoritmo genético y aprendizaje por refuerzo. El algoritmo genético divide el problema en subproblemas independientes mediante cromosomas binarios y operadores de cruce y mutación, mientras que cada subproblema se resuelve usando Q-learning para asignar tareas a procesadores minimizando el \textit{makespan}. En evaluaciones sobre conjuntos estándar con topologías conocidas, el método supera a otros enfoques basados en algoritmos genéticos, aunque los autores reconocen que no garantiza optimalidad global y presenta convergencia más lenta en grafos complejos, lo que limita su aplicabilidad a entornos estáticos. \\
+
+Aunque no es un algoritmo de asignación de tareas, STUN \cite{stun2022} muestra cómo el
+aprendizaje por refuerzo puede ajustar un \textit{scheduler} existente antes de la ejecución: utiliza
+Q-learning, junto con un filtrado adaptativo de parámetros, para configurar las políticas y los
+parámetros del \textit{scheduler} del kernel de Linux para una carga estática. En evaluaciones con
+Hackbench, Sysbench y una aplicación de detección de rostros, logra mejoras de hasta 27,7\% en
+\textit{micro-benchmarks}, 22,4\% en cuadros por segundo y 256\% en entornos multinúcleo. Su alcance se
+limita a cargas estáticas y a ajustar parámetros, sin decidir dónde se ejecuta cada tarea. \\
+
+\subsection{Algoritmos dinámicos}
+En el caso de los algoritmos dinámicos primero se tienen aquellos algoritmos dinámicos heurísticos, los cuales son estrategias de \textit{scheduling} que asignan tareas a recursos en tiempo de ejecución, basándose en reglas simples o criterios predefinidos, sin necesidad de conocer previamente toda la información del sistema. Estos algoritmos toman decisiones de forma reactiva, evaluando el estado actual del sistema como la carga de los recursos, la llegada de nuevas tareas o las prioridades dinámicas y aplicando una heurística para determinar la asignación más adecuada en ese momento. Un ejemplo es el trabajo de Aniello et al.\ \cite{aniello2013adaptive}, que propone dos
+\textit{schedulers} para Apache Storm. El primero, fuera de línea, decide la ubicación antes de la
+ejecución a partir de la estructura de la topología. El segundo, en línea, monitorea el
+desempeño de la aplicación durante la ejecución y la vuelve a ubicar cuando corresponde. En su
+evaluación, ambos producen ubicaciones con un rendimiento significativamente mejor que las del
+\textit{scheduler} por defecto de Storm. Al decidir a partir de la estructura y del desempeño observado de
+la topología, sin embargo, no consideran diferencias de capacidad entre las máquinas. \\ %buscar más trabajos heuristicos
+
+
+Por otro lado, se tienen los algoritmos dinámicos metaheurísticos. Estos son métodos de \textit{scheduling} que, al igual que en su contraparte estática, aplican técnicas de búsqueda avanzada e inspiradas en procesos naturales o matemáticos para asignar tareas a recursos en tiempo de ejecución, adaptándose a un entorno cambiante y potencialmente no determinista. Estos algoritmos evalúan y reevalúan continuamente el estado del sistema (como la carga actual, nuevas tareas entrantes, cambios en la disponibilidad de recursos, etc.) para generar soluciones en línea.\\
+
+Dentro de esta línea, Alsadie \cite{DeafallahMF2021} propone un \textit{framework} metaheurístico basado en NSGA-II para la asignación dinámica de máquinas virtuales y el \textit{scheduling} optimizado de tareas en centros de datos en la nube. El algoritmo formula el problema como una optimización multiobjetivo, considerando simultáneamente el consumo energético, el \textit{makespan} y el costo. Para evaluar su rendimiento, se utilizó CloudSim 5.0 con escenarios basados en el \textit{benchmark} HCSP y \textit{datasets} sintéticos que incluyen distintos niveles de heterogeneidad y consistencia entre tareas y recursos. Los resultados muestran que MDVMA supera a algoritmos de referencia como ABC, WOA y PSO, logrando reducciones de hasta 55.8\% en consumo energético, 15\% en \textit{makespan} y 15.6\% en costo. Aunque demuestra mejoras significativas, el enfoque se valida únicamente en simulación y no considera dependencias entre tareas, lo que limita su aplicabilidad en flujos de trabajo complejos.\\
+
+Hemasian-Etefagh y Safi-Esfahani \cite{DSFarinaz2019} presentan GWOA, un \textit{scheduler} dinámico para \textit{cloud computing} basado en una mejora del \textit{Whale Optimization Algorithm} (WOA). Introduce un agrupamiento adaptativo de la población, dividiéndola en $\delta$ grupos según su \textit{fitness} y seleccionando miembros aleatorios de cada grupo para la fase de \textit{encircle-prey}, lo que mejora el equilibrio entre exploración y explotación y evita la convergencia prematura.
+Implementado en CloudSim con el \textit{dataset} LCG, GWOA logra mejoras significativas frente a WOA, CWOA, PSO y BAT, reduciendo el tiempo de ejecución hasta un 24.54\%, el tiempo de respuesta hasta un 81.21\% e incrementando el \textit{throughput}. Sin embargo, los autores señalan limitaciones: el modelo considera solo tareas independientes, depende de la correcta configuración de parámetros y no evalúa escenarios con flujos DAG complejos. \\
+
+Finalmente, también se tienen los algoritmos dinámicos con aprendizaje por refuerzo, que utilizan técnicas de RL para tomar decisiones de asignación de tareas a recursos en tiempo de ejecución, adaptándose a entornos dinámicos y parcialmente observables. En este enfoque, un agente aprende una política de \textit{scheduling} mediante la interacción continua con el sistema, observando su estado actual (por ejemplo, la carga de los nodos, la llegada de nuevas tareas o la latencia acumulada), tomando acciones (asignaciones) y recibiendo recompensas en función del desempeño alcanzado. \\
+
+A diferencia de los enfoques estáticos, en los algoritmos dinámicos con RL el modelo sigue aprendiendo o ajustando su comportamiento durante la ejecución, lo que le permite adaptarse a cambios en el entorno, a patrones no anticipados o a condiciones no vistas durante el entrenamiento. Esto los hace especialmente útiles en sistemas complejos o altamente variables como cloud o IoT.
+Para este caso se tiene el trabajo de Zhang y Dietterich \cite{zhang1995}, donde proponen TD-Scheduler, el cual representa el cronograma como un espacio de estados y utiliza aprendizaje por refuerzo con TD($\lambda$) para entrenar una red neuronal que aprende una función heurística para seleccionar acciones y minimizar el \textit{Resource Dilation Factor} (RDF). En su evaluación, el \textit{scheduler} aprendido supera al método de reparación iterativa con \textit{simulated
+annealing}, el mejor conocido para el \textit{scheduling} de las cargas de los transbordadores espaciales de la
+NASA: sobre 50 problemas de pequeña escala, con el mismo tiempo de cómputo, obtiene un RDF de
+1,320 frente a 1,371, una mejora de 3,9\%, y la ventaja se mantiene en problemas más grandes y
+en los problemas reales de la NASA, aunque fue entrenado solo con problemas pequeños. \\
+
+
+También se tiene el trabajo de Mao et al.\ \cite{mao2016}, que propone DeepRM para formular el \textit{scheduling} multirecurso como un problema de aprendizaje por refuerzo profundo. Representa el estado del clúster como imágenes que incluyen la ocupación futura de CPU y memoria, y utiliza una red neuronal entrenada con \textit{Policy Gradient} para seleccionar los trabajos a ejecutar. En simulaciones con cargas entre 10\% y 190\%, DeepRM logra menor slowdown promedio que heurísticas como Tetris o SJF, aprendiendo estrategias como reservar recursos para trabajos cortos. Sin embargo, asume un modelo simplificado: no considera localidad de datos, dependencias entre tareas, \textit{preemption} ni fragmentación entre máquinas. \\
+
+Siguiendo en la misma línea, Mao et al.\ \cite{mao2019learning} proponen Decima, que representa el \textit{job} como un grafo DAG donde cada nodo es una etapa de procesamiento y las aristas definen dependencias. Utiliza \textit{Graph Neural Networks} para extraer características del DAG y un modelo de aprendizaje por refuerzo profundo que, dado el estado del clúster y los atributos de cada tarea, decide qué etapa ejecutar y cuántos ejecutores asignar dinámicamente. Evaluado sobre Apache Spark en un clúster de 25 nodos con queries TPC-H, y en simulación con trazas reales de Alibaba, mejora el tiempo promedio de finalización de los \textit{jobs} en al menos un 21\% respecto de
+heurísticas ajustadas manualmente, y hasta en un factor de dos en los períodos de alta carga del
+clúster. Sin embargo, sufre sensibilidad a cambios drásticos en la carga de trabajo y requiere entrenamiento intensivo en escenarios representativos. \\
+
+
+\subsection{\textit{Scheduling} en \textit{stream processing}}\label{sec:sisp}
+Una vez realizada la categorización general de los algoritmos de \textit{scheduling}, es necesario centrar la atención en aquellos aplicados específicamente al ámbito del \textit{stream processing}, donde la asignación eficiente de recursos debe responder a entornos altamente dinámicos y topologías complejas. A lo largo de los últimos años, las propuestas han evolucionado desde enfoques heurísticos deterministas hacia técnicas basadas en metaheurísticas y, más recientemente, en aprendizaje por refuerzo e incluso aprendizaje por refuerzo profundo (Deep RL), cada uno con fortalezas y limitaciones particulares que son importantes para contrastar.\\
+
+Uno de los primeros trabajos relevantes es el de Liu et al.\ \cite{dynamicSP2016}, que introduce el algoritmo DAS (\textit{Dynamic Assignment Scheduling}) para \textit{stream processing} masivo en tiempo real generado por servicios de Internet móvil. Este modelo abstrae el sistema como un grafo acíclico dirigido y utiliza programación dinámica para seleccionar, en cada instante, la ruta óptima de procesamiento. En simulaciones con PetriNet, DAS logra reducir el tiempo de respuesta y la sobrecarga por cambios de contexto frente a algoritmos como SAMR. Sin embargo, sus resultados evidencian que, a medida que la topología del sistema escala, el rendimiento disminuye debido a la creciente complejidad de las rutas calculadas, mostrando así las limitaciones de los enfoques deterministas en escenarios de gran escala.\\
+
+Una línea complementaria aborda la ubicación de operadores como un problema de optimización exacto. Cardellini et al.\ \cite{cardellini2016optimal} observan que las políticas de ubicación existentes difieren en sus supuestos y objetivos, lo que dificulta compararlas, y proponen un modelo general que formula la ubicación óptima de aplicaciones de \textit{stream processing} como un problema de programación lineal entera (ILP), considerando explícitamente la heterogeneidad de los recursos de cómputo y de red. El modelo se implementó como un \textit{scheduler} para Apache Storm y sirve, además, como referencia óptima para evaluar heurísticas. Posteriormente, los mismos autores extendieron la formulación en ODRP \cite{cardellini2017odrp}, que decide de forma conjunta el grado de replicación de cada operador y su ubicación. No obstante, dado que el problema es NP-difícil, el tiempo de resolución de estas formulaciones crece rápidamente con el tamaño de la aplicación y de la infraestructura. Por ello, Nardelli et al.\ \cite{nardelli2019efficient} proponen un conjunto de heurísticas, tanto basadas en el modelo como independientes de él, que obtienen ubicaciones cercanas al óptimo en tiempos de cómputo factibles para infraestructuras de mayor escala.\\
+
+En el contexto específico de Apache Flink, Li et al.\ \cite{li2023cetsa} proponen dos algoritmos de \textit{scheduling} orientados a reducir el costo de ejecución en la nube sobre un clúster de máquinas virtuales heterogéneas en capacidad y costo. El primero, CETSA, obtiene en tiempo de ejecución la información de costo de cada nodo, los ordena según su prioridad y asigna cada subtarea al nodo de mayor prioridad que satisface sus requerimientos de recursos. El segundo, LBA-CE, incorpora además el balance de carga, combinando el costo por tupla procesada con una medida de ocupación de cada nodo para priorizar aquellos con mejor relación entre ambos. Dado que ambos deciden a partir del estado medido del clúster al momento de la asignación, corresponden a algoritmos dinámicos heurísticos. En su evaluación con cargas de HiBench (WordCount y FixWindow) sobre un clúster de 12 máquinas virtuales de tres tipos, CETSA y LBA-CE reducen el costo de ejecución en un 37,9\% y un 20,2\% en promedio, respectivamente, y la desviación de carga del clúster en un 23,1\% y un 24,6\%, respecto del algoritmo de \textit{scheduling} de referencia. Sin embargo, los propios resultados muestran que CETSA, al asignar las tareas de forma demasiado concentrada, provoca acumulación de datos en algunos nodos, lo que se traduce en tiempos de ejecución levemente mayores que los de una asignación \textit{round robin} y en una mayor tasa de violaciones de SLA. LBA-CE, en cambio, mantiene tasas de violación de SLA comparables a las de \textit{round robin} y el menor tiempo de ejecución entre las estrategias evaluadas en WordCount. \\
+
+Más recientemente, Wang et al.\ presentan CAPSys \cite{wang2025capsys}, un mecanismo de ubicación de tareas para Apache Flink consciente de la contención de recursos. CAPSys clasifica las tareas según su uso intensivo de cómputo, de entrada/salida o de red, y las distribuye entre los nodos de forma de equilibrar cada tipo de demanda y evitar que tareas que compiten por el mismo recurso queden en la misma máquina. En su evaluación sobre queries de \textit{stream processing} con estado, entre ellas \textit{joins} y ventanas sobre RocksDB, CAPSys alcanza mayor \textit{throughput} y menor \textit{backpressure} que las estrategias de ubicación de Flink, y mejora hasta seis veces el rendimiento respecto de ODRP, calculando la ubicación en un tiempo varios órdenes de magnitud menor. Sin embargo, su evaluación se realiza sobre un clúster de máquinas idénticas, y la clasificación de las tareas depende de un perfilado previo de los operadores, por lo que la heterogeneidad de las máquinas no forma parte del problema que resuelve. \\
+
+Como alternativa a las heurísticas, cuya calidad depende de reglas y modelos de costo diseñados a mano, varios autores han propuesto metaheurísticas que exploran el espacio de soluciones de manera más amplia. Janßen et al.\ \cite{rener2018} extienden el \textit{scheduler} de Apache Flink y modelan la colocación de tareas de un grafo de flujo de datos sobre una topología de red geodistribuida y heterogénea, utilizando una función objetivo que combina la latencia extremo a extremo, la congestión de ancho de banda y el ajuste entre los requerimientos de cómputo de las tareas y la capacidad de los nodos. Para optimizarla comparan metaheurísticas como \textit{Steepest Descent} y \textit{Tabu Search} con métodos constructivos como \textit{Highest Level First} y \textit{Top Down}. En su evaluación, realizada sobre una aplicación IoT de detección de incendios en un entorno emulado con GNS3 y nodos heterogéneos, las metaheurísticas reducen la latencia extremo a extremo hasta en un 50\% respecto de los métodos constructivos. Sin embargo, la ubicación se calcula una única vez antes de la ejecución, por lo que corresponde a un enfoque estático que no considera fluctuaciones de la red ni cambios en la tasa de ingesta. \\
+
+En una línea similar, Kim et al.\ \cite{MetaCompSp2022} comparan \textit{Genetic Algorithm} (GA), \textit{Ant Colony Optimization} (ACO) y \textit{Grey Wolf Optimization} (GWO) para la asignación de tareas en SPSs distribuidos modelados como grafos DAG, evaluando topologías representativas como Word Count, ETL y Statistical Summarization. Entre ellas, GWO consigue la mayor reducción de latencia, con mejoras de hasta un 34\% respecto de \textit{round robin}, mientras que ACO y GA logran resultados intermedios. A pesar de su rendimiento prometedor, el estudio se realiza únicamente en entornos simulados, lo que limita la extrapolación de sus beneficios a sistemas reales. \\
+
+Avanzando hacia la validación en sistemas reales, Farrokh et al.\ \cite{SPAnt2022} presentan SP-Ant, un \textit{scheduler} diseñado e implementado directamente sobre Apache Storm y evaluado en un clúster heterogéneo de máquinas virtuales con distinto número de núcleos. SP-Ant combina un paso previo de \textit{bin-packing}, que ubica los operadores con mayor comunicación entre sí en el mismo nodo para reducir la latencia entre nodos, con ACO para asignar el resto de los operadores. Las feromonas se actualizan con la retroalimentación obtenida durante la ejecución, de modo que el \textit{scheduler} reajusta la ubicación de un subconjunto de operadores a medida que observa el desempeño. En su evaluación experimental, SP-Ant logra reducir el tiempo de respuesta hasta en un 50\% respecto de R-Storm \cite{peng2015rstorm}. Sin embargo, depende de un umbral fijo ($T_c$) para decidir qué operadores agrupar, y su adaptación se limita a la ubicación: no ajusta el grado de paralelismo de los operadores, lo que compromete su capacidad para manejar fluctuaciones bruscas de carga. \\
+
+Ecker et al.\ \cite{ecker2025latency} abordan la ubicación de operadores en el \textit{compute
+continuum}, el conjunto de recursos que va desde dispositivos en el borde de la red hasta la nube.
+Formulan la ubicación como un problema de minimización de costo que combina la mayor latencia de red
+acumulada entre las \textit{sources} y los \textit{sinks}, el número de nodos usados y la fracción de
+conexiones y de eventos entre operadores que no comparten nodo, sujeto a las capacidades de CPU y
+memoria de cada nodo. Las latencias entre nodos se estiman de forma descentralizada con un modelo de
+resortes en un espacio de coordenadas, y el problema se resuelve con tres heurísticas: \textit{hill
+climbing}, un sistema de hormigas y una combinación de ambas, que se ejecutan periódicamente durante
+la ejecución, cada 30 segundos y solo si el sistema cambió. Los nodos son heterogéneos en CPU y
+memoria, pero sus capacidades se configuran a mano, y el costo de CPU de cada operador se obtiene de
+la fracción del tiempo en que está ocupado multiplicada por la capacidad configurada del nodo. La
+propuesta se implementó sobre Apache Storm y se evaluó en una red emulada de 11 contenedores Docker
+con 1,5, 1 y 0,3 núcleos, ejecutada sobre un solo computador, con 12 topologías sintéticas. Frente
+al \textit{scheduler} por defecto de Storm, multiplicó el \textit{throughput} por alrededor de dos, y
+frente a su \textit{scheduler} consciente de recursos la combinación de heurísticas obtuvo entre un 1\%
+y un 3\% más de \textit{throughput} y redujo la latencia mínima en al menos un 22\%, con una latencia
+promedio similar. El trabajo corrige la ubicación en línea y considera recursos heterogéneos, pero
+optimiza un modelo de costo centrado en la red y la \textit{co-location} de operadores, con capacidades declaradas de
+antemano, y no considera el disco como recurso. \\
+
+Los algoritmos basados en aprendizaje por refuerzo aprenden una política de \textit{scheduling} a partir
+de la interacción con el sistema: en cada paso observan su estado, eligen una acción y reciben
+una recompensa según el resultado \cite{sutton2018rl}. En el contexto del \textit{stream processing},
+conviene distinguir dos familias según cómo representan el valor de cada decisión. La primera lo hace de forma explícita, mediante tablas o aproximaciones lineales sobre un espacio de estados discretizado; estos métodos requieren pocas interacciones para aprender y producen políticas interpretables, siempre que el estado pueda describirse con pocas variables. La segunda, el aprendizaje por refuerzo profundo (Deep RL), reemplaza esa representación por redes neuronales capaces de manejar estados grandes o estructurados, como los grafos de operadores, a cambio de un costo de entrenamiento considerablemente mayor. \\
+
+La primera familia se ha aplicado principalmente al control de la elasticidad. Heinze et al.\ \cite{heinze2014autoscaling} comparan estrategias de autoescalado para sistemas de \textit{stream processing}, contrastando reglas basadas en umbrales con políticas aprendidas mediante aprendizaje por refuerzo. Cardellini et al.\ \cite{cardellini2018modelbased} proponen un enfoque de aprendizaje por refuerzo basado en modelo para decidir en tiempo de ejecución el grado de paralelismo de los operadores. Russo Russo et al.\ \cite{russorusso2019heterogeneous} extienden esta línea a infraestructuras heterogéneas, señalando que la mayoría de las políticas de elasticidad suponen recursos homogéneos. Formulan el control de la elasticidad sobre recursos heterogéneos como un proceso de decisión de Markov (MDP), cuyo espacio de estados crece rápidamente, y muestran cómo la aproximación lineal de funciones y la técnica de \textit{Tile Coding} permiten calcular políticas eficientemente en tiempo de ejecución, integrándolas con algoritmos de aprendizaje por refuerzo para manejar la incertidumbre en los parámetros del sistema. Su evaluación numérica muestra mejoras en precisión y velocidad de convergencia respecto de métodos estándar. Sin embargo, estos trabajos deciden cuántas réplicas ejecutar y sobre qué tipo de recurso, pero no la ubicación de cada subtarea sobre las máquinas disponibles, y su evaluación se realiza mayoritariamente mediante simulación. \\
+
+La segunda familia ha abordado directamente la asignación de tareas. Li et al.\ \cite{ModelFree2018} desarrollan DRL-Scheduler, un \textit{framework} \textit{model-free} basado en Deep RL con arquitectura actor-crítico, que genera asignaciones continuas de hilos a máquinas y utiliza un optimizador MIQP para seleccionar las mejores acciones discretas. El modelo se valida en un clúster real de 11 nodos ejecutando Apache Storm, logrando reducir el tiempo promedio de procesamiento en un 33,5\% respecto del \textit{scheduler} por defecto y en un 14\% frente al mejor método basado en modelos, y mostrando capacidad de adaptación frente a variaciones en la carga de trabajo con un \textit{overhead} mínimo de monitoreo.\\
+
+Posteriormente, Ni et al.\ \cite{ni2020} proponen un modelo codificador-decodificador entrenado con Deep RL que utiliza \textit{Graph Convolutional Networks} (GCN) para aprender representaciones de los grafos de tareas y asignar operadores, maximizando el \textit{throughput} y minimizando la latencia entre nodos. En experimentos simulados con un conjunto de 3.150 grafos evaluados en CEPSim, logran mejoras promedio del 12\% en \textit{throughput} y superan a heurísticas clásicas como METIS en un 76\% de los casos. No obstante, este enfoque supone un número fijo de recursos homogéneos y requiere reentrenamiento al enfrentar grafos significativamente distintos de los usados en el entrenamiento.\\
+
+Para abordar esta limitación, Huang et al.\ presentan TATA \cite{huang2021tata}, que extiende el modelo de Ni et al.\ a recursos heterogéneos. TATA representa tanto el grafo de tareas como el grafo de recursos mediante GCN y utiliza un decodificador recurrente con mecanismo de atención para asignar cada tarea a un \textit{slot}. Para evitar el costo de desplegar cada ubicación durante el entrenamiento, los autores proponen un estimador de \textit{throughput} que, a partir del costo de CPU declarado de cada tarea y de la capacidad de cada \textit{slot}, aproxima el \textit{throughput} con una desviación absoluta promedio de 6,7\% respecto del valor real. Integrado en Apache Flink y evaluado sobre un clúster de tres TaskManagers con 1, 2 y 4 núcleos, TATA aumenta el \textit{throughput} en un 64\%, 42\% y 29\% en promedio respecto del \textit{scheduler} por defecto de Flink, de Storm y del método de Ni et al., respectivamente. Sin embargo, la ubicación se decide una única vez al desplegar la aplicación, el modelo de recursos considera únicamente la CPU y la memoria, y el entrenamiento depende de que el costo de cada tarea sea conocido de antemano.\\
+
+\section{Síntesis}
+\label{sec:sota-sintesis}
+ 
+Lo que más distingue a las propuestas revisadas es la información que suponen disponible al
+momento de decidir. Las formulaciones exactas, las heurísticas y las metaheurísticas
+\cite{cardellini2016optimal,nardelli2019efficient,li2023cetsa,rener2018,SPAnt2022,ecker2025latency}
+optimizan un modelo de costo. Varias de ellas consideran recursos heterogéneos, pero necesitan
+saber de antemano cuánto cuesta cada operador o cuánto rinde cada máquina, y la ubicación que
+entregan es tan buena como ese modelo. CAPSys \cite{wang2025capsys} es la que más se acerca a
+tener en cuenta el recurso que limita a cada tarea, pero lo obtiene de un perfilado previo y lo
+evalúa sobre máquinas idénticas. \\
+ 
+Los enfoques de aprendizaje por refuerzo profundo \cite{ModelFree2018,ni2020,huang2021tata}
+prescinden del modelo de costo, pero necesitan tantos episodios que se entrenan sobre un
+simulador o sobre un estimador del \textit{throughput} \cite{ni2020,huang2021tata}, y en su mayoría
+deciden la ubicación una sola vez. Los que usan aprendizaje por refuerzo sin redes profundas, y
+por lo tanto aprenden con menos interacciones, se han aplicado a decidir cuántas réplicas
+ejecutar y no dónde ubicarlas
+\cite{heinze2014autoscaling,cardellini2018modelbased,russorusso2019heterogeneous}. \\
+ 
+Por último, son pocos los trabajos que corrigen la ubicación mientras la aplicación se ejecuta.
+Aniello et al.\ \cite{aniello2013adaptive} lo hacen a partir del desempeño observado, pero sin
+distinguir la capacidad de cada máquina; SP-Ant \cite{SPAnt2022} y Ecker et al.\
+\cite{ecker2025latency} ajustan la ubicación a partir de retroalimentación medida o de cambios en
+el sistema, pero siguen optimizando un modelo de costo definido de antemano.
+
+
+%\chapter{Discusión y Brechas Identificadas}
+%\input{tabla_algoritmos}
+
+%El análisis realizado sobre los distintos enfoques de scheduling aplicados a sistemas de procesamiento de flujos de datos permite identificar tendencias claras en las líneas de investigación actuales, así como limitaciones comunes que abren espacio para nuevas propuestas. \\
+
+%\section{Tendencias actuales en scheduling para stream processing}
+
+%En los últimos años, se observa una evolución significativa en las técnicas aplicadas al scheduling en entornos de stream processing. Inicialmente, los algoritmos heurísticos y metaheurísticos dominaban el campo, ofreciendo soluciones rápidas para problemas bien definidos. Ejemplos como SP-Ant\cite{SPAnt2022}, basado en Ant Colony Optimization, y GWO\cite{MetaCompSp2022}, fundamentado en Grey Wolf Optimization, lograron mejoras de hasta 50\% y 34\% en la latencia promedio, respectivamente, respecto a schedulers tradicionales.\\
+
+%De forma paralela, la incorporación de técnicas de aprendizaje por refuerzo profundo (Deep RL) ha permitido modelar escenarios complejos y dinámicos, como en DeepRM\cite{mao2016}, Decima\cite{mao2019learning} o DRL-Scheduler\cite{ModelFree2018}. Estos enfoques alcanzan mejoras sustanciales en métricas como throughput, slowdown promedio y tiempo de finalización. Por ejemplo, Decima logra reducir el tiempo promedio de ejecución en un 43\% respecto a heurísticas optimizadas, mientras que DRL-Scheduler mejora en un 33.5\% el tiempo de procesamiento promedio en Apache Storm.\\
+
+%Finalmente, se observa un creciente interés por frameworks híbridos que combinan metaheurísticas y aprendizaje reforzado, buscando aprovechar la exploración eficiente de las primeras y la capacidad de adaptación en línea de los segundos.
+
+%\section{Limitaciones comunes de los trabajos analizados}
+
+%A pesar de los avances identificados, persisten limitaciones importantes que afectan la aplicabilidad real de los enfoques actuales. Una de las más relevantes es la suposición de entornos estáticos. Muchos algoritmos, incluso los metaheurísticos aplicados sobre plataformas como Flink \cite{DSFarinaz2019} o SP-Ant\cite{SPAnt2022}, asumen que la topología del sistema y la tasa de ingestión de datos permanecen constantes. Sin embargo, en escenarios reales, las condiciones de red, la disponibilidad de recursos y los patrones de datos suelen ser altamente dinámicos y no deterministas, lo que limita la efectividad de estas soluciones en producción.\\
+
+%Otro desafío importante se encuentra en los altos costos de entrenamiento y convergencia de los modelos basados en aprendizaje por refuerzo profundo. Enfoques como Decima o DRL-Scheduler requieren un entrenamiento intensivo sobre datasets representativos, lo que introduce dos problemas fundamentales: el elevado costo computacional necesario para lograr una convergencia estable y la baja capacidad de generalización cuando las cargas de trabajo difieren significativamente de los datos utilizados en el entrenamiento.\\
+
+%Además, muchos de los trabajos revisados presentan limitaciones en cuanto a escalabilidad. La validación de sus propuestas suele realizarse en entornos controlados o con clusters pequeños, típicamente de 11 a 25 nodos, lo que reduce la confianza en su desempeño en sistemas distribuidos a gran escala, especialmente en arquitecturas heterogéneas.\\
+
+%Por último, la mayoría de los algoritmos prioriza la optimización de métricas individuales. Mientras algunos se centran en reducir la latencia\cite{MetaCompSp2022}, otros buscan maximizar el throughput\cite{ni2020} o disminuir el consumo energético \cite{DeafallahMF2021}. No obstante, los entornos reales de stream processing requieren soluciones capaces de abordar múltiples objetivos de forma simultánea, como balance de carga, tolerancia a fallos, latencia baja y alto throughput, algo que pocas propuestas logran cubrir de manera integral.
+
+%\section{Oportunidades y brechas de investigación}
+
+%El panorama descrito anteriormente revela oportunidades claras para avanzar en nuevas líneas de investigación. Una de ellas es el desarrollo de enfoques híbridos de scheduling dinámico que combinen las capacidades exploratorias de las metaheurísticas con la adaptabilidad en línea del aprendizaje por refuerzo profundo. Este tipo de integración permitiría generar soluciones de alta calidad, capaces de aprender y ajustarse en tiempo real a condiciones cambiantes, sin depender de reentrenamientos costosos cada vez que la carga o la topología del sistema varíen. \\
+
+%Otra brecha importante se encuentra en la optimización multiobjetivo. Actualmente, no existen frameworks consolidados que logren equilibrar simultáneamente métricas clave como latencia, throughput, consumo energético y tolerancia a fallos. Este vacío representa una oportunidad para diseñar modelos más robustos que se adapten a las necesidades de los sistemas distribuidos modernos. \\
+%

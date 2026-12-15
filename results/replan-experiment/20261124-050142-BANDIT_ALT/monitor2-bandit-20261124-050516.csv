@@ -1,0 +1,10 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+05:07:36,140,114297,73182,0.6403,9320.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,73182,,0.0,1.0,0.0,18759.0,122818.0,-0.5
+05:08:44,208,106634,72738,0.6821,8673.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,73005,,0.0,1.0,0.0,14370.0,170575.0,-1.0
+05:13:41,505,57650,58722,1.0,2274.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,,1,73005,,0.0,0.011,0.037,110.0,0.0,-1.0
+05:14:50,574,50724,51529,1.0,2285.0,q11-sessions mediumx2+slowx1,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,73005,,0.0,0.008,0.024,102.0,0.0,-1.0
+05:19:41,865,68292,65700,0.962,2722.0,q11-sessions mediumx2,q11-sessions,quedarse,,1,73005,,0.0,0.936,0.0,680.0,0.0,0.0
+05:20:50,934,80468,74127,0.9212,7615.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,73454,,0.0,1.0,0.0,12031.0,6602.0,-0.5
+05:25:49,1234,117892,96806,0.8211,7918.0,q11-sessions mediumx2+slowx1,q11-sessions,mover,mover un q11-sessions de slow a fast (nunca medido); checkpoint 2 s,3,96806,,0.0,0.963,0.621,14749.0,50325.0,-555.0
+05:28:39,1403,108346,102068,0.9421,7457.0,q11-sessions fastx1+mediumx2,q11-sessions,mover,mover un q11-sessions de medium a fast (nunca medido); checkpoint 2 s,4,102068,cambio anterior -0.02,0.0,1.0,0.0,12474.0,18161.0,-403.5
+05:31:22,1566,80285,82393,1.0,2270.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,102068,cambio anterior -0.12,0.0,0.006,0.0,153.0,0.0,-1525.5

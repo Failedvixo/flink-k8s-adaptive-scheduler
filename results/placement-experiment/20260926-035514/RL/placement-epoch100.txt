@@ -1,0 +1,8 @@
+slice 0 -> tm-1-slow  load=23.0  Map, Source: person-source, person-watermarks
+slice 1 -> tm-1-slow  load=0.0  Sink: q8-sink
+slice 2 -> tm-1-slow  load=588.0  new-users-join
+slice 3 -> tm-1-slow  load=1075.0  SATURADO  Map, Source: auction-source, auction-watermarks
+slice 4 -> tm-1-slow  load=44.0  Map, Source: person-source, person-watermarks
+slice 5 -> tm-1-slow  load=0.0  Sink: q8-sink
+slice 6 -> tm-3-fast  load=649.0  new-users-join
+slice 7 -> tm-3-fast  load=1088.0  SATURADO  Map, Source: auction-source, auction-watermarks

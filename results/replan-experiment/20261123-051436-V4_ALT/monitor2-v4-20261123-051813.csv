@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+05:20:34,142,95000,80425,0.8466,8005.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,80425,,0.0,1.0,0.0,13384.0,32134.0,-2205.0
+05:21:44,211,95000,78631,0.8277,7951.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79708,,0.0,1.0,0.008,12329.0,57248.0,-3992.5
+05:22:54,281,95000,78970,0.8313,7939.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79413,,0.0,1.0,0.0,12205.0,82135.0,-5326.0
+05:24:04,351,95000,78422,0.8255,7987.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79017,,0.0,0.995,0.0,12361.0,106981.0,-6721.0
+05:25:13,421,95000,77601,0.8169,7980.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,78450,,0.0,1.0,0.0,12435.0,132952.0,-7340.5
+05:26:23,491,95000,78420,0.8255,7968.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,78438,,0.0,1.0,0.0,13196.0,153743.0,-9139.0
+05:27:33,560,95000,78900,0.8305,7943.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,78623,,0.0,0.998,0.0,12314.0,179421.0,-10290.5
+05:28:42,629,95000,78538,0.8267,7943.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,78589,,0.0,1.0,0.0,11761.0,204499.0,-11400.0
+05:29:52,699,95000,79396,0.8357,7898.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,78912,,0.0,1.0,0.0,12752.0,226623.0,-12493.0
+05:31:01,769,95000,79452,0.8363,7910.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79128,,0.0,1.0,0.0,11967.0,250573.0,-13550.0
+05:32:11,838,95000,79653,0.8385,7891.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79338,,0.0,1.0,0.0,12162.0,275111.0,-14080.5
+05:33:20,908,95000,79548,0.8373,8030.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79422,,0.0,1.0,0.0,12464.0,298540.0,-15418.0
+05:34:30,977,95000,78622,0.8276,7880.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,79102,,0.0,1.0,0.0,11953.0,320001.0,-16554.5

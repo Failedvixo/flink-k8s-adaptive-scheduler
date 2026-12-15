@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:06:45,170,49722,43396,0.8728,405.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 13 s,5,43396,,0.0,0.351,0.856,,,-7009.0
+13:09:31,336,42701,43684,1.0,4713.0,q3-state-joi mediumx2,q3-state-join,escalar,q3-state-join 2 -> 3 (bandit: +1 en fast),3,43396,cambio anterior +0.25,0.0,0.993,0.0,,,-8154.25
+13:12:51,536,27828,29297,1.0,164.0,q3-state-joi fastx1+mediumx2,q3-state-join,quedarse,el bandit decide solo al reescalar,5,43396,,0.0,0.058,0.0,,,-6575.0
+13:14:08,614,23589,23855,1.0,154.0,q3-state-joi fastx1+mediumx2,q3-state-join,escalar,q3-state-join 3 -> 2 (bandit: -1 en medium),5,43396,,0.003,0.113,0.0,,,-10424.75
+13:16:52,778,20401,20151,0.9877,158.0,q3-state-joi fastx1+mediumx2,q3-state-join,quedarse,el bandit decide solo al reescalar,5,43396,,0.0,0.068,0.0,,,-17646.25
+13:18:07,853,22999,5643,0.2453,184.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,el bandit decide solo al reescalar,5,43396,,0.003,0.089,0.0,,,-1694.5
+13:19:36,941,27928,27267,0.9764,153.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,el bandit decide solo al reescalar,5,43396,,0.0,0.042,0.0,,,-5271.0
+13:20:52,1018,33077,31054,0.9388,154.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 1 (bandit: -1 en medium),5,43396,,0.016,0.091,0.0,,,-8315.5
+13:23:48,1193,45584,12559,0.2755,7372.0,q3-state-joi fastx1,q3-state-join,quedarse,el bandit decide solo al reescalar,3,43396,,0.062,0.0,0.0,,,-8451.5
+13:25:01,1267,48556,18080,0.3724,10176.0,q3-state-joi fastx1,q3-state-join,escalar,q3-state-join 1 -> 2 (bandit: +1 en medium),3,43396,,0.064,0.0,0.0,,,-11804.75
+13:28:30,1475,46306,43644,0.9425,174.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,el bandit decide solo al reescalar,5,43396,,0.029,0.218,0.0,,,-7216.5
+13:29:45,1551,41964,39710,0.9463,4742.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 3 (bandit: +1 en medium),5,43396,,0.038,0.199,0.0,,,-11236.0

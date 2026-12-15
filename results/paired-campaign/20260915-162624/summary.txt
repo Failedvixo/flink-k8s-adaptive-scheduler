@@ -1,0 +1,26 @@
+
+Estrato analizado: slices=8  (12 episodios de 21 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  LPT              6       30225      4252       33612       26838
+  STOCK            6       29149      4072       26094       32204
+  STOCK vs LPT: -3.6%  p=0.6533
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  LPT              6         193        84         132         255
+  STOCK            6         236        76         295         177
+  STOCK vs LPT: +21.9%  p=0.3922
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  LPT              6       10720      1062       10077       11363
+  STOCK            6       13468      5226       16129       10806
+  STOCK vs LPT: +25.6%  p=0.1933
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

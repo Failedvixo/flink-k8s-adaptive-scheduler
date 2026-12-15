@@ -1,0 +1,32 @@
+\begin{table}[!htb]
+  \centering
+  \caption{Aprendizaje de SARSA en el entrenamiento de cada tabla, por bloques de diez episodios: throughput entregado medio de los episodios con el operador dominante en dos subtareas, y valor Q de ubicar el operador dominante en cada máquina (con todas las máquinas libres) al final del bloque. Entre paréntesis, el número de visitas al final del entrenamiento; en negrita, la máquina que elige la tabla al evaluar. Disco: si el operador dominante aparece como intensivo en disco en ese estado.}
+  \label{tab:sarsa-q}
+  \small
+  \begin{tabular}{lcl r rrr}
+    \hline
+    & & & Throughput & \multicolumn{3}{c}{Valor Q al final del bloque} \\
+    Tabla & Disco & Episodios & entregado (\%) & Rápida & Intermedia & Lenta \\
+    \hline
+    Q3 & sí & 1--10 & 80 & $-$0,11 & $-$0,01 & $-$0,02 \\
+     &  & 11--20 & 86 & $-$0,11 & +0,17 & $-$0,02 \\
+     &  & 21--30 & 88 & $-$0,08 (3) & \textbf{+0,17 (4)} & $-$0,04 (3) \\
+    \hline
+    Q8 & sí & 1--10 & 79 & $-$0,32 & +0,00 & $-$0,17 \\
+     &  & 11--20 & 62 & $-$0,32 & +0,00 & $-$0,14 \\
+     &  & 21--30 & 98 & $-$0,32 (2) & \textbf{+0,25 (11)} & $-$0,14 (3) \\
+    \hline
+    Q5 & no & 1--10 & 88 & $-$0,03 & +0,19 & $-$0,02 \\
+     &  & 11--20 & 96 & $-$0,03 & +0,24 & +0,06 \\
+     &  & 21--30 & 71 & $-$0,01 (5) & $-$0,01 (10) & \textbf{+0,03 (5)} \\
+    \hline
+    Q6 & no & 1--10 & 92 & $-$0,15 & $-$0,00 & $-$0,24 \\
+     &  & 11--20 & 92 & $-$0,01 & $-$0,43 & $-$0,44 \\
+     &  & 21--30 & 87 & \textbf{+0,26 (17)} & $-$0,37 (7) & $-$0,44 (4) \\
+    \hline
+    Q11 & no & 1--10 & 92 & +0,00 & +0,01 & +0,09 \\
+     &  & 11--20 & 99 & +0,02 & +0,06 & +0,01 \\
+     &  & 21--30 & 82 & $-$0,12 (10) & \textbf{$-$0,04 (8)} & $-$0,26 (10) \\
+    \hline
+  \end{tabular}
+\end{table}

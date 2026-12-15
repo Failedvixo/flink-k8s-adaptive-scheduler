@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+00:45:18,185,4791,1017,0.2123,41956.0,hot-items-co slowx2,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 32 s,3,1017,,0.0,0.0,0.99,2784.0,10070.0,-9430.0
+00:48:17,364,4741,2034,0.4291,19567.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 10 s,4,2034,cambio anterior -0.29,0.002,0.0,1.0,869.0,7761.0,-5667.0
+00:51:02,529,3600,3629,1.0,2627.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,cambio anterior -0.64,0.333,0.0,0.0,6.0,0.0,-7231.0
+00:52:17,604,3056,3097,1.0,2526.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.135,0.0,0.0,4.0,0.0,-11285.5
+00:53:30,677,2581,2574,0.9971,2531.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.086,0.0,0.0,3.0,0.0,-15334.0
+00:54:47,754,2225,2229,1.0,2496.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.024,0.0,0.002,3.0,0.0,-19354.5
+00:56:02,829,2046,2017,0.9859,2447.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.018,0.0,0.0,3.0,0.0,-25298.5
+00:57:17,904,2060,2010,0.9759,2443.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.019,0.0,0.0,3.0,0.0,-29458.5
+00:58:29,977,2262,2186,0.9664,2476.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.04,0.0,0.0,5.0,0.0,-33710.5
+00:59:45,1052,2625,2532,0.9649,2476.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.116,0.0,0.0,5.0,0.0,-38330.5
+01:01:03,1130,3122,3005,0.9625,2552.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.23,0.0,0.01,6.0,0.0,-43132.0
+01:02:19,1206,3658,3536,0.9668,2787.0,hot-items-co fastx2,hot-items-count,quedarse,,2,3600,,0.639,0.0,0.0,8.0,0.0,-50274.0
+01:03:32,1279,4180,4099,0.9808,7122.0,hot-items-co fastx2,hot-items-count,quedarse,,2,4180,,0.97,0.0,0.0,367.0,0.0,-54637.5
+01:05:03,1370,4606,3622,0.7865,14703.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a medium (nunca medido); checkpoint 9 s,3,3622,,0.926,0.0,0.0,691.0,1685.0,-58028.0
+01:08:04,1551,4797,4582,0.9551,10471.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido); checkpoint 8 s,4,4582,cambio anterior -0.16,0.104,0.98,0.0,316.0,0.0,-9313.5

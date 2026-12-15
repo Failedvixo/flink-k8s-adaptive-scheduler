@@ -1,0 +1,26 @@
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+STOCK     5     52.7%        24.6 s   30.2 s      0.0   46.1%  49.3%  49.4%  95.4%  23.4%
+RR        5     55.9%        20.7 s   25.9 s      0.0   44.2%  44.1%  46.0%  47.1%  97.9%
+V4        5     67.4%        17.4 s   21.7 s      0.6   48.7%  48.7%  48.3%  96.1%  95.3%
+BANDIT    5     87.1%         7.7 s   12.8 s      2.6   88.2%  81.8%  83.8%  93.4%  88.2%
+
+Comparaciones (por corrida; prueba de permutación):
+  RR vs STOCK: entrega +6.0%  p=0.921  (n=5 vs 5)
+  RR vs STOCK: latencia p50 -16.0%  p=0.563  (n=5 vs 5)
+  RR vs STOCK: latencia p99 -14.2%  p=0.619  (n=5 vs 5)
+  V4 vs STOCK: entrega +27.9%  p=0.381  (n=5 vs 5)
+  V4 vs STOCK: latencia p50 -29.5%  p=0.230  (n=5 vs 5)
+  V4 vs STOCK: latencia p99 -28.2%  p=0.286  (n=5 vs 5)
+  BANDIT vs STOCK: entrega +65.2%  p=0.048  (n=5 vs 5)
+  BANDIT vs STOCK: latencia p50 -68.7%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: latencia p99 -57.8%  p=0.016  (n=5 vs 5)
+  V4 vs RR: entrega +20.7%  p=0.246  (n=5 vs 5)
+  V4 vs RR: latencia p50 -16.0%  p=0.619  (n=5 vs 5)
+  V4 vs RR: latencia p99 -16.2%  p=0.563  (n=5 vs 5)
+  BANDIT vs RR: entrega +55.9%  p=0.048  (n=5 vs 5)
+  BANDIT vs RR: latencia p50 -62.7%  p=0.048  (n=5 vs 5)
+  BANDIT vs RR: latencia p99 -50.8%  p=0.048  (n=5 vs 5)
+  BANDIT vs V4: entrega +29.2%  p=0.167  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 -55.6%  p=0.024  (n=5 vs 5)
+  BANDIT vs V4: latencia p99 -41.3%  p=0.095  (n=5 vs 5)

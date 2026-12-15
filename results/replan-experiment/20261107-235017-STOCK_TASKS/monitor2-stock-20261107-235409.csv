@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:56:33,145,95000,79323,0.835,8162.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,79323,,0.0,0.0,1.0,12881.0,36421.0,-11149.5
+23:57:47,219,95000,77687,0.8178,7906.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,78668,,0.0,0.0,1.0,12790.0,59904.0,-19650.5
+23:59:01,292,95000,79574,0.8376,7935.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,79031,,0.0,0.0,1.0,12589.0,84987.0,-25311.5
+00:00:15,366,95000,78054,0.8216,7886.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,78640,,0.0,0.0,1.0,11539.0,107395.0,-30962.0
+00:01:28,440,95000,76406,0.8043,7940.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,77746,,0.0,0.0,1.0,13393.0,137586.0,-36502.5
+00:02:40,511,95000,77893,0.8199,7921.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,77805,,0.0,0.0,1.0,11771.0,157733.0,-41840.5
+00:03:53,584,95000,79455,0.8364,8058.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,78465,,0.0,0.0,1.0,13057.0,187288.0,-47306.5
+00:05:07,658,95000,76545,0.8057,7993.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,77697,,0.0,0.0,1.0,12894.0,208574.0,-52592.5
+00:06:23,734,95000,78809,0.8296,7999.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,78142,,0.0,0.0,1.0,12746.0,235146.0,-57908.0
+00:07:37,808,95000,78788,0.8293,8166.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,78400,,0.0,0.0,1.0,13502.0,261776.0,-63144.0
+00:08:50,882,95000,76592,0.8062,8406.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,77677,,0.0,0.0,1.0,13162.0,288987.0,-68619.5
+00:10:01,952,95000,74346,0.7826,8266.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,76345,,0.0,0.0,0.997,11968.0,317610.0,-75072.5
+00:11:15,1026,95000,77627,0.8171,7876.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,5,76858,,0.0,0.0,1.0,11352.0,339782.0,-81538.5

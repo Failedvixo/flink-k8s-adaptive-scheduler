@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:18:43,142,4000,3957,0.9893,3872.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.302,0.0,7.0,0.0,11125.5
+10:19:51,210,4000,3955,0.9889,3469.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.002,0.291,0.0,7.0,0.0,18502.0
+10:20:58,278,4000,3957,0.9891,3323.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.0,0.313,0.0,8.0,0.0,23461.0
+10:22:06,345,4000,3958,0.9894,3481.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.0,0.335,0.0,7.0,0.0,28420.0
+10:23:13,412,4000,3956,0.9891,3147.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.306,0.0,8.0,0.0,34552.0
+10:24:21,480,4000,3956,0.9889,4123.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.0,0.32,0.0,8.0,0.0,39265.5
+10:25:26,545,4000,3956,0.989,5082.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.324,0.0,7.0,0.0,44225.0
+10:26:39,618,4000,3955,0.9889,3222.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.0,0.294,0.0,8.0,0.0,51481.5
+10:27:47,686,4000,3955,0.9888,3549.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.298,0.0,8.0,0.0,56228.5
+10:28:53,752,4000,3956,0.989,4809.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.32,0.0,8.0,0.0,61120.0
+10:30:01,820,4000,3956,0.9891,3444.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.002,0.306,0.0,7.0,0.0,68360.0
+10:31:08,888,4000,3957,0.9892,6280.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.002,0.337,0.0,8.0,0.0,73208.5
+10:32:16,956,4000,3956,0.9889,2924.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.003,0.309,0.0,7.0,0.0,77796.5
+10:33:24,1023,4000,3957,0.9893,3115.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4000,,0.0,0.301,0.0,8.0,0.0,85780.0

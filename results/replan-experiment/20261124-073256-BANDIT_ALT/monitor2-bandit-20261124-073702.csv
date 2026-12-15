@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+07:39:45,163,13696,13355,0.9751,8821.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 13 s,3,13696,,0.0,0.0,0.632,,,-2866.25
+07:42:33,331,20588,19941,0.9686,7995.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,13696,,0.0,0.102,0.55,,,-3677.75
+07:43:47,405,22848,21603,0.9455,8803.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,13696,,0.0,0.398,0.815,,,-5134.0
+07:45:04,482,24383,22274,0.9135,9059.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,13696,,0.002,0.206,0.886,,,-6612.75
+07:46:22,560,24872,24692,0.9928,10627.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,24872,cambio anterior -0.29,0.0,0.214,0.785,,,-8489.5
+07:48:03,661,23991,19845,0.8272,7715.0,new-users-jo mediumx1+slowx1,new-users-join,mover,mover un new-users-join de slow a fast (nunca medido); checkpoint 5 s,4,19845,,0.0,0.144,0.741,,,-10375.75
+07:50:51,830,18252,18846,1.0,8766.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,19845,cambio anterior -0.00,0.007,0.118,0.063,,,-3909.25
+07:52:33,931,15185,14284,0.9407,9137.0,new-users-jo fastx1+mediumx1,new-users-join,mover,el mejor medido (aguanta >= 13696); checkpoint 14 s,3,19845,,0.035,0.122,0.051,,,-5492.75
+07:55:21,1099,10378,10471,1.0,8013.0,new-users-jo slowx2,new-users-join,quedarse,,2,19845,cambio anterior -0.01,0.0,0.0,0.392,,,-3961.25
+07:56:34,1172,10176,10083,0.9909,8294.0,new-users-jo slowx2,new-users-join,quedarse,,2,19845,,0.0,0.0,0.499,,,-5447.75
+07:57:47,1246,10991,10831,0.9855,8266.0,new-users-jo slowx2,new-users-join,quedarse,,2,19845,,0.0,0.0,0.475,,,-6978.75
+07:59:01,1319,12712,12448,0.9793,8695.0,new-users-jo slowx2,new-users-join,quedarse,,2,19845,,0.0,0.0,0.708,,,-9101.75
+08:00:37,1415,15112,12305,0.8143,14710.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,propuesta de SARSA (nunca medido); checkpoint 17 s,7,19845,,0.0,0.0,1.0,,,-10846.5
+08:03:32,1590,22259,21899,0.9838,10369.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,22259,cambio anterior -0.47,0.0,0.464,0.0,,,-4289.5

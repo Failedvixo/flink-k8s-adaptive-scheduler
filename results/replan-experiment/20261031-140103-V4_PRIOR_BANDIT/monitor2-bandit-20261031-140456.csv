@@ -1,0 +1,10 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:07:21,146,116280,76170,0.6551,8520.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,76170,,0.0,1.0,0.0,18074.0,117383.0,-11732.0
+14:08:36,220,110541,74696,0.6757,8357.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (+1 en fast),3,75580,,0.0,1.0,0.0,16364.0,165988.0,-20498.5
+14:13:48,532,58188,59433,1.0,2280.0,q11-sessions fastx1+mediumx2,q11-sessions,quedarse,,1,75580,,0.0,0.034,0.0,110.0,0.0,-9769.5
+14:15:02,606,51195,51890,1.0,2269.0,q11-sessions fastx1+mediumx2,q11-sessions,escalar,q11-sessions 3 -> 2 (el mejor medido con 2),1,75580,,0.0,0.015,0.0,102.0,0.0,-14469.5
+14:20:12,917,71275,69232,0.9713,2601.0,q11-sessions mediumx2,q11-sessions,quedarse,,1,75580,,0.0,0.956,0.0,2627.0,0.0,-11474.5
+14:21:26,991,83491,74526,0.8926,7759.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (el mejor medido con 3),3,75159,,0.0,1.0,0.0,12976.0,10300.0,-16748.0
+14:26:50,1314,117875,107997,0.9162,7679.0,q11-sessions fastx1+mediumx2,q11-sessions,mover,mover un q11-sessions de medium a fast (nunca medido); checkpoint 3 s,4,107997,,0.0,0.998,0.052,13823.0,16747.0,-9933.0
+14:29:35,1479,100785,102420,1.0,2273.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,107997,cambio anterior -0.08,0.003,0.019,0.005,199.0,0.0,-8556.0
+14:30:50,1554,88509,90490,1.0,2278.0,q11-sessions fastx2+mediumx1,q11-sessions,escalar,q11-sessions 3 -> 2 (el mejor medido con 2),2,107997,,0.003,0.019,0.008,168.0,0.0,-10765.5

@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+03:48:53,152,106361,78176,0.735,8147.0,q11-sessions mediumx2,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,3,78176,,0.0,1.0,0.0,13833.0,90960.0,-0.5
+03:51:34,313,77554,79710,1.0,2239.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,78176,cambio anterior -0.13,0.0,0.02,0.0,146.0,0.0,-1.0
+03:52:43,382,65848,66853,1.0,2264.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,78176,,0.0,0.013,0.0,122.0,0.0,-1.0
+03:53:52,451,56191,57656,1.0,2261.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,78176,,0.0,0.008,0.0,109.0,0.0,-1.0
+03:55:00,520,50072,50302,1.0,2254.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,78176,,0.0,0.005,0.0,103.0,0.0,-434.5
+03:56:09,588,48103,47792,0.9935,2297.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),2,78176,,0.0,0.002,0.0,106.0,0.0,-435.0
+04:00:32,852,77192,74191,0.9611,3512.0,q11-sessions mediumx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),1,78176,,0.0,0.852,0.0,8013.0,0.0,-427.0
+04:03:42,1042,108090,77782,0.7196,8404.0,q11-sessions mediumx2,q11-sessions,mover,mover un q11-sessions de medium a fast (aguanta >= 77554); checkpoint 2 s,3,78018,,0.0,1.0,0.0,18045.0,72071.0,-1.0
+04:06:24,1203,117975,118445,1.0,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,cambio anterior -0.47,0.0,0.171,0.0,253.0,0.0,-0.5
+04:07:33,1272,114463,115492,1.0,2270.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.208,0.0,236.0,0.0,-1.0
+04:08:42,1342,106905,108160,1.0,2272.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.111,0.0,212.0,0.0,-1.0
+04:09:51,1410,96277,98529,1.0,2281.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.055,0.0,186.0,0.0,-0.5
+04:11:00,1479,83950,85523,1.0,2293.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.028,0.0,157.0,0.0,-1.0
+04:12:09,1548,71518,72278,1.0,2275.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.018,0.0,131.0,0.0,-1.0
+04:13:18,1617,60583,61949,1.0,2273.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117975,,0.0,0.008,0.0,115.0,0.0,-1.0

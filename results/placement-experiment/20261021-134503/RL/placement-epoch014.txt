@@ -1,0 +1,7 @@
+slice 0 -> tm-1-slow  load=0.0  disco=0.0MB/s  Sink: q3-sink
+slice 1 -> tm-1-slow  load=16.0  disco=0.0MB/s  Source: person-source, person-filter
+slice 2 -> tm-3-fast  load=687.0  disco=2.9MB/s  q3-state-join
+slice 3 -> tm-1-slow  load=72.0  disco=0.0MB/s  Source: auction-source, auction-filter
+slice 4 -> tm-1-slow  load=0.0  disco=0.0MB/s  Sink: q3-sink
+slice 5 -> tm-2-medium  load=16.0  disco=0.0MB/s  Source: person-source, person-filter
+slice 6 -> tm-1-slow  load=72.0  disco=0.0MB/s  Source: auction-source, auction-filter

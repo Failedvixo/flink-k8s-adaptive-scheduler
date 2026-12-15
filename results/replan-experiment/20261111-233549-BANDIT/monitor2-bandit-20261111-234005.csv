@@ -1,0 +1,8 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:43:02,177,86995,8272,0.0951,,q6-winning-b slowx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 27 s,4,8272,,0.0,0.0,1.0,78339.0,97226.0,-5818.5
+23:45:58,353,104220,72196,0.6927,2349.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),5,72196,cambio anterior -0.61,0.008,0.349,0.003,212.0,138655.0,-13390.5
+23:51:10,665,91127,8250,0.0905,80562.0,q6-winning-b slowx3,q6-winning-bids,mover,"propuesta de SARSA (nunca medido); ! checkpoint manual falló (el checkpoint no terminó a tiempo), replan inmediato",4,72196,,0.0,0.0,1.0,187083.0,266893.0,-10324.0
+23:54:04,840,55270,55715,1.0,2381.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,,1,72196,cambio anterior -1.20,0.0,0.034,0.194,102.0,0.0,-13939.25
+23:55:25,920,49688,49910,1.0,2399.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (Flink coloca),1,72196,,0.0,0.051,0.189,96.0,0.0,-19680.0
+00:00:33,1228,69151,22891,0.331,24020.0,q6-winning-b slowx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),5,72196,,0.0,0.0,1.0,36104.0,115971.0,-13093.25
+00:05:28,1523,102670,18391,0.1791,30923.0,q6-winning-b mediumx1+slowx2,q6-winning-bids,mover,propuesta de SARSA (nunca medido); checkpoint 10 s,5,72196,,0.0,0.044,1.0,61257.0,221134.0,-10653.25

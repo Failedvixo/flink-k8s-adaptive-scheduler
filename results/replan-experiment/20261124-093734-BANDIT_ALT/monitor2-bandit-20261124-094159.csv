@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:44:44,165,23607,14311,0.6062,23351.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 13 s,4,14311,,0.0,0.002,1.0,,,-6000.0
+09:47:35,337,24216,23745,0.9806,8753.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24216,cambio anterior -0.49,0.0,0.614,0.002,,,-7086.5
+09:48:51,412,22628,23324,1.0,8293.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24216,,0.0,0.47,0.005,,,-10323.25
+09:50:04,486,20269,20850,1.0,8557.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24216,,0.0,0.253,0.0,,,-11930.25
+09:51:19,561,17577,18218,1.0,8376.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),1,24216,,0.0,0.353,0.0,,,-14475.5
+09:54:09,731,11984,12094,1.0,7797.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24216,,0.0,0.132,0.002,,,-19493.25
+09:56:57,898,10331,10189,0.9863,7535.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.097,0.007,,,-5821.5
+09:58:10,972,11436,11177,0.9773,7411.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.138,0.002,,,-8247.5
+09:59:23,1044,13356,12993,0.9728,8005.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.183,0.0,,,-10611.25
+10:00:36,1118,15798,15421,0.9761,7740.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.255,0.0,,,-13216.25
+10:01:55,1196,18539,18113,0.977,7719.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.276,0.0,,,-17148.5
+10:03:11,1272,21317,21083,0.989,8232.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.415,0.0,,,-20155.75
+10:04:23,1344,23326,23112,0.9908,7992.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24216,,0.0,0.562,0.0,,,-23078.0
+10:05:45,1427,24551,24392,0.9935,11233.0,new-users-jo mediumx1,new-users-join,quedarse,,1,24551,,0.0,0.528,0.0,,,-25993.75
+10:07:02,1503,24800,21068,0.8495,9302.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,24216,,0.0,0.768,0.0,,,-28148.75

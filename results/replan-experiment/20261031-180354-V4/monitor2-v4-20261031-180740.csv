@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:10:22,162,95154,69004,0.7252,8406.0,q11-sessions mediumx2,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,3,69004,,0.0,1.0,0.0,11294.0,78729.0,-12452.0
+18:13:11,331,64072,64767,1.0,2268.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,69004,cambio anterior -0.13,0.0,0.01,0.0,118.0,0.0,-14401.5
+18:14:26,406,55040,56034,1.0,2263.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (plan de v4 para 1),5,69004,,0.0,0.008,0.0,106.0,0.0,-20167.5
+18:19:40,720,65634,64528,0.9832,2330.0,q11-sessions mediumx1,q11-sessions,quedarse,solo mide,3,69004,,0.0,0.675,0.0,388.0,0.0,-11907.0
+18:20:54,794,77383,68572,0.8861,7854.0,q11-sessions mediumx1,q11-sessions,escalar,q11-sessions 1 -> 2 (plan de v4 para 2),3,69004,,0.0,0.97,0.0,11421.0,10920.0,-17939.0
+18:26:12,1113,118034,118312,1.0,2303.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.483,0.0,253.0,0.0,-16033.0
+18:27:27,1188,116524,117272,1.0,2295.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.499,0.0,245.0,0.0,-22628.5
+18:28:42,1263,110815,111965,1.0,2283.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.271,0.0,224.0,0.0,-29274.0
+18:29:54,1334,101725,102614,1.0,2276.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.212,0.0,200.0,0.0,-35475.5
+18:31:08,1408,90398,91753,1.0,2287.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.002,0.057,0.0,171.0,0.0,-41350.5
+18:32:22,1482,78015,78969,1.0,2257.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.05,0.002,144.0,0.0,-46680.0
+18:33:39,1559,65773,66837,1.0,2277.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118034,,0.0,0.016,0.0,123.0,0.0,-51843.5
+18:34:54,1634,56591,56896,1.0,2258.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (plan de v4 para 1),5,118034,,0.0,0.005,0.0,108.0,0.0,-61565.0

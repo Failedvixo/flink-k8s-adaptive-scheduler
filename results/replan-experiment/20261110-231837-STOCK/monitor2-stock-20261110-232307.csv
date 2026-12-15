@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:25:29,141,49302,38444,0.7798,7014.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,38444,,0.0,0.064,1.0,,,-8904.0
+23:29:00,353,44630,43049,0.9646,212.0,auction-sour fastx1+slowx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,9,38444,,0.002,0.016,0.874,,,-8475.0
+23:30:17,429,39847,40514,1.0,207.0,auction-sour fastx1+slowx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,9,39847,,0.029,0.073,0.642,,,-13360.0
+23:31:31,503,34537,35289,1.0,166.0,auction-sour fastx1+slowx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,9,39847,,0.0,0.016,0.406,,,-16413.25
+23:32:46,579,29110,29569,1.0,148.0,auction-sour fastx1+slowx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",escalar,q3-state-join 3 -> 2 (Flink coloca),9,39847,,0.011,0.018,0.304,,,-19298.25
+23:35:49,761,20380,20413,1.0,155.0,auction-sour mediumx1+slowx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,9,39847,,0.0,0.018,0.204,,,-5849.0
+23:37:02,835,20693,20398,0.9858,187.0,auction-sour mediumx1+slowx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",escalar,q3-state-join 2 -> 1 (Flink coloca),9,39847,,0.0,0.069,0.23,,,-8787.75
+23:39:47,1000,27828,27088,0.9734,217.0,auction-sour mediumx1+slowx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,9,39847,,0.0,0.064,0.525,,,-16406.25
+23:42:30,1163,40782,34923,0.8563,5409.0,auction-sour mediumx2; q3-state-joi mediumx1,"Source: auction-source, auction-filter|q3-state-join",escalar,q3-state-join 1 -> 2 (Flink coloca),5,39847,,0.0,0.998,0.0,,,-6190.25
+23:46:29,1402,49702,34524,0.6946,8192.0,auction-sour mediumx1+slowx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",quedarse,solo mide,10,39847,,0.0,0.039,0.982,,,-7883.0
+23:47:44,1477,48276,21448,0.4443,8618.0,auction-sour mediumx1+slowx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|q3-state-join",escalar,q3-state-join 2 -> 3 (Flink coloca),10,39847,,0.0,0.082,0.989,,,-10921.5

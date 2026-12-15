@@ -1,0 +1,142 @@
+% Sección: Conclusiones. Va después de "Resultados y discusión" y antes de la bibliografía.
+
+\section{Conclusiones}
+\label{cap:conclusiones}
+
+Este trabajo abordó el problema de ubicar los operadores de una aplicación de stream processing
+sobre un clúster heterogéneo cuando el costo de cada operador y su rendimiento en cada máquina
+no se conocen de antemano. Para ello se diseñó una estrategia de scheduling en dos niveles: un
+agente SARSA que decide la ubicación inicial a partir de atributos discretos medidos de cada
+operador, y un bandit que verifica y corrige esa ubicación durante la ejecución. Ambos se
+implementaron sobre Apache Flink 2.3, modificando su scheduler para aplicar planes de ubicación
+externos y reubicar un job sin cambiar su paralelismo, y se evaluaron con cinco queries de
+Nexmark sobre un clúster emulado de tres máquinas con capacidades distintas, bajo carga
+constante, carga variable y carga variable con reescalado. \\
+
+\subsection{Respuesta a las preguntas de investigación}
+\label{sec:conc-pi}
+
+La primera pregunta (PI~1) era en qué medida el plan inicial de SARSA mejora el throughput
+entregado, la latencia y el backpressure respecto del scheduler por defecto de Flink. El plan de
+SARSA redujo la latencia p50 y el backpressure en las cinco queries y en las tres condiciones
+de carga, y aumentó el throughput entregado en todas ellas. Bajo carga constante, la latencia
+bajó entre 46\% y 96\% y el throughput pasó de entre 31\% y 67\% a entre 93\% y 100\% de la tasa
+ofrecida. La reducción de latencia fue significativa, después de corregir por comparaciones
+múltiples, en 9 de las 15 combinaciones de query y condición de carga. Con reescalado, el
+autoescalador compensa en parte una ubicación deficiente y las diferencias de throughput se
+reducen, pero las de latencia y backpressure se mantienen amplias. \\
+
+La segunda pregunta (PI~2) era si el rescheduling en línea mejora un plan inicial que ya es
+bueno y si corrige uno deficiente. Sobre el plan de SARSA, el bandit no mejoró el resultado de forma
+significativa en ninguna query, y en Q3 y Q5 lo empeoró de forma significativa, porque cada cambio de ubicación
+reinicia el job. Sobre el plan de Flink, el bandit corrigió la ubicación en las tres queries
+limitadas por la CPU, con aumentos de throughput de entre 39\% y 227\% y reducciones de latencia
+de entre 62\% y 97\%, y bajo carga constante y variable alcanzó el mismo resultado que
+partiendo del plan de SARSA. En las
+queries limitadas por el disco no encontró por sí solo una ubicación mejor. Este resultado
+está ligado a la estabilidad de los escenarios evaluados: con una carga estacionaria y máquinas
+que no cambian su capacidad, la mejor ubicación es la misma durante todo el run, y un plan
+inicial correcto no deja nada que corregir. El bandit resulta
+útil como mecanismo de corrección cuando el plan inicial falla, y no como un componente que se
+sume siempre al plan inicial. \\
+
+La tercera pregunta (PI~3) era si una tabla Q entrenada sobre una query generaliza a
+queries con perfiles de recursos distintos. La respuesta depende de la tabla. La tabla
+entrenada sobre Q3 se aplicó a las otras cuatro queries y entregó más que la tabla sin entrenar
+en tres de ellas, y su plan es el que se evaluó en la fase~2. En cambio, las tablas entrenadas
+sobre una query limitada por la CPU fallaron en las queries limitadas por el disco, y al
+revés: una tabla aprende dónde rinde el operador dominante de su query, y esa ubicación
+cambia cuando el recurso que lo limita es otro. \\
+
+La cuarta pregunta (PI~4) era cómo se compara la propuesta con el balanceo de tareas que ofrece
+el propio Flink. SARSA entregó más throughput que el balanceo de tareas en 14 de las 15
+combinaciones y tuvo menor latencia en 13, con diferencias mayores en las queries limitadas
+por la CPU. Pocas de esas diferencias son significativas, porque el balanceo de tareas ubica bien
+al operador dominante en algunos runs y mal en otros: reparte el número de tareas entre las
+máquinas sin distinguir cuál es el operador costoso. SARSA, que sí lo distingue, lo ubicó de
+forma consistente. \\
+
+\subsection{Hipótesis}
+\label{sec:conc-hipotesis}
+
+La hipótesis planteaba que una estrategia de scheduling adaptativa basada en aprendizaje por
+refuerzo, que aborde conjuntamente la ubicación de los operadores y las decisiones de
+rescheduling, puede reducir la latencia y las violaciones de los acuerdos de nivel de servicio
+frente a las estrategias heurísticas de scheduling convencionales, manteniendo niveles
+comparables de throughput y de utilización de recursos. En este trabajo, la calidad de servicio
+se midió mediante la latencia extremo a extremo (Sección~\ref{sec:met-metricas}). \\
+
+Frente al scheduler por defecto de Flink, los resultados sostienen la hipótesis: la latencia
+bajó en todas las combinaciones, el throughput no solo se mantuvo sino que aumentó, y en el
+bloque con reescalado SARSA operó con menos subtareas que Flink, es decir, con menos recursos.
+Frente al balanceo de tareas de Flink, la sostienen parcialmente: la propuesta fue mejor en la
+mayoría de los casos, pero la diferencia es significativa en pocos. Respecto de la decisión
+conjunta, los resultados muestran que la combinación de los dos niveles no siempre es mejor que
+el plan inicial solo: el rescheduling aporta cuando el plan de partida es deficiente y tiene un
+costo cuando ya es bueno. \\
+
+\subsection{Cumplimiento de los objetivos}
+\label{sec:conc-objetivos}
+
+El objetivo general era diseñar, implementar y evaluar una estrategia de scheduling adaptativa
+basada en aprendizaje por refuerzo para la ubicación de operadores en un SPS sobre un clúster
+heterogéneo. Los objetivos específicos se abordaron como sigue:
+
+\begin{enumerate}
+  \item El análisis del estado del arte y del scheduler de Flink
+    (Sección~\ref{sec:marco}) identificó que las propuestas existentes dependen de un modelo de
+    costo conocido de antemano o de un número de episodios que solo es alcanzable en simulación,
+    y que el scheduler de Flink no considera diferencias de capacidad entre máquinas.
+  \item Se diseñó un agente SARSA que decide la ubicación inicial a partir de atributos
+    discretos y relativos de cada operador, sin un modelo de costo, y que se entrena con 30
+    episodios ejecutados sobre el sistema real (Sección~\ref{sec:dis-sarsa}).
+  \item Se diseñó un mecanismo de rescheduling en línea basado en un bandit, cuyo conocimiento
+    sobre cada ubicación no depende de la tasa de carga (Sección~\ref{sec:dis-bandit}).
+  \item Ambos componentes se implementaron sobre Apache Flink 2.3, con un asignador de slots que
+    aplica planes externos y un disparador que reubica el job sin cambiar su paralelismo
+    (Sección~\ref{sec:implementacion}).
+  \item La propuesta se evaluó con cinco queries de Nexmark bajo tres condiciones de carga,
+    frente al scheduler por defecto de Flink y su balanceo de tareas, mediante pruebas de
+    permutación corregidas por comparaciones múltiples (Sección~\ref{cap:resultados}).
+\end{enumerate}
+
+\subsection{Limitaciones}
+\label{sec:conc-limitaciones}
+
+Los resultados deben leerse dentro de los límites del montaje experimental. El clúster es una
+emulación de tres máquinas sobre un único computador, con una máquina por clase, de modo que no
+se evaluó cómo se comporta la propuesta con más máquinas o más clases, donde el espacio de
+estados de la tabla crece. Cada estrategia se evaluó con cinco runs por query y condición, lo
+que limita la potencia de las pruebas: un solo run atípico de la referencia basta para que una
+diferencia grande no sea significativa. La recompensa con que se entrenaron las tablas considera
+solo el throughput, por lo que la reducción de latencia es una consecuencia de una mejor
+ubicación y no un objetivo optimizado directamente. Por último, la carga de Nexmark es
+estacionaria: no se evaluaron cambios en la distribución de claves, la aparición de otros jobs ni
+la degradación de una máquina durante la ejecución, que son los escenarios en que el
+rescheduling en línea podría aportar más. \\
+
+\subsection{Trabajo futuro}
+\label{sec:conc-futuro}
+
+Los resultados sugieren varias líneas de continuación. La primera es restringir la exploración
+del bandit. En las queries en que la mejor ubicación conocida entrega poco menos que la carga
+completa, el bandit siguió explorando y cada cambio reinició el job. Un criterio de detención
+relativo a la mejor ubicación medida, en lugar de un umbral fijo de entrega, podría evitar ese
+costo sin perder la capacidad de corregir un plan deficiente. \\
+
+La segunda es distinguir el paralelismo en el estado del agente. La tabla entrenada sobre Q5
+falló en su propia query porque los episodios con paralelismo uno y dos comparten el estado
+que decide la ubicación del operador dominante. Incluir el paralelismo del operador en el estado,
+o entrenar solo con el paralelismo de evaluación, separaría esa evidencia. Del mismo modo, una
+recompensa que combine throughput y latencia permitiría optimizar directamente la métrica de
+calidad de servicio que plantea la hipótesis, en lugar de obtener su mejora como consecuencia de
+una mejor ubicación. \\
+
+Por último, la propuesta debería evaluarse sobre un clúster físico de mayor escala, con varias
+máquinas por clase y más clases, lo que pondría a prueba la generalización de la tabla y el
+tamaño de su espacio de estados, y en escenarios no estacionarios, como cambios en la
+distribución de claves o la degradación de una máquina, donde la mejor ubicación cambia durante
+el run y el rescheduling en línea tendría algo que corregir. También podría combinarse con el
+balanceo de tareas de Flink, que ya evita en parte la máquina con menos capacidad: usarlo para
+los operadores livianos y reservar la decisión del agente para el operador dominante reduciría
+el número de decisiones que el agente debe aprender. \\

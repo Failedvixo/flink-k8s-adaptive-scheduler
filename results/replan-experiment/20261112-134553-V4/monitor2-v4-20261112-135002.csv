@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:52:28,147,29500,29861,1.0,178.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,29500,,0.0,0.044,0.412,,,-8641.25
+13:53:43,221,24999,25142,1.0,163.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,29500,,0.0,0.093,0.351,,,-12758.75
+13:54:59,297,21737,21866,1.0,170.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),5,29500,,0.0,0.02,0.138,,,-17559.25
+13:59:06,544,25573,24022,0.9393,1355.0,q3-state-joi slowx1,q3-state-join,escalar,q3-state-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,29500,,0.0,0.0,0.947,,,-9483.5
+14:02:35,753,40816,22526,0.5519,8820.0,q3-state-joi slowx2,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,1.0,,,-9305.0
+14:03:47,825,45231,21877,0.4837,8814.0,q3-state-joi slowx2,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,29500,,0.0,0.0,1.0,,,-14108.5
+14:06:37,995,49736,23189,0.4662,10130.0,q3-state-joi slowx2,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,1.0,,,-23347.25
+14:09:25,1163,43057,30370,0.7054,8717.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,30370,,0.0,0.0,1.0,,,-7662.25
+14:10:40,1238,38140,23934,0.6275,7641.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,1.0,,,-13332.75
+14:11:56,1314,32733,24756,0.7563,6068.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,1.0,,,-17897.75
+14:13:12,1390,27533,22435,0.8148,445.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,0.721,,,-22347.75
+14:14:29,1467,23369,23032,0.9856,229.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.005,0.621,,,-27074.75
+14:15:45,1544,20929,21140,1.0,905.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,0.596,,,-34555.5
+14:16:59,1617,20289,20388,1.0,184.0,q3-state-joi slowx3,q3-state-join,quedarse,solo mide,4,29500,,0.0,0.0,0.439,,,-39467.75

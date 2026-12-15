@@ -1,0 +1,57 @@
+
+Estrato analizado: slices=8  (18 episodios de 18 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT              6       20072      7638    15749    15885    23273    34224    13941    17361
+  RL               6       34888      4331    36354    36018    38368    26310    37014    35261
+  STOCK            6       24892      6913    32959    14771    30419    23142    28291    19770
+  RL vs LPT: +73.8%  p=0.0041  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +73.8%  p=0.0032  <- este es el que vale
+  STOCK vs LPT: +24.0%  p=0.2761  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +24.0%  p=0.2716  <- este es el que vale
+  STOCK vs RL: -28.7%  p=0.0179  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -28.7%  p=0.0173  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT              6         656       108      726      709      626      451      735      692
+  RL               6         449        70      389      458      394      578      418      455
+  STOCK            6         582        70      523      692      527      543      559      647
+  RL vs LPT: -31.7%  p=0.0080  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -31.7%  p=0.0087  <- este es el que vale
+  STOCK vs LPT: -11.4%  p=0.1887  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -11.4%  p=0.1861  <- este es el que vale
+  STOCK vs RL: +29.7%  p=0.0108  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +29.7%  p=0.0108  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT              6       27416      9201    38170    28615    21870    14112    36977    24753
+  RL               6       13981      3155    12481    13069    13015    20393    12628    12302
+  STOCK            6       21782      5694    16335    31702    18044    21361    18478    24772
+  RL vs LPT: -49.0%  p=0.0047  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -49.0%  p=0.0043  <- este es el que vale
+  STOCK vs LPT: -20.6%  p=0.2269  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -20.6%  p=0.2251  <- este es el que vale
+  STOCK vs RL: +55.8%  p=0.0089  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +55.8%  p=0.0087  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT              6       20264     11381    11454    10229    26012    40492    17609    15787
+  RL               6       40202      9829    48138    36525    38699    23087    49420    45343
+  STOCK            6       27141     13699    43137     6109    41076    23817    27463    21242
+  RL vs LPT: +98.4%  p=0.0164  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +98.4%  p=0.0141  <- este es el que vale
+  STOCK vs LPT: +33.9%  p=0.3454  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +33.9%  p=0.3496  <- este es el que vale
+  STOCK vs RL: -32.5%  p=0.0950  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -32.5%  p=0.0952  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

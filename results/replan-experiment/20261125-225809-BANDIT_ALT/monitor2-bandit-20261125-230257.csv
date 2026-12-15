@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:07:03,246,48993,12539,0.2559,5353.0,q3-state-joi fastx2,q3-state-join,mover,"plan inicial de v4; ! checkpoint manual falló (el checkpoint no terminó a tiempo), replan inmediato",4,12539,,0.462,0.018,0.007,,,-16726.75
+23:10:03,426,41065,41305,1.0,411.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,41065,cambio anterior -0.95,0.0,0.804,0.0,,,-13587.25
+23:11:19,502,35809,32504,0.9077,184.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,41065,,0.0,0.587,0.0,,,-21670.25
+23:12:33,576,30666,31989,1.0,174.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.172,0.0,,,-28513.5
+23:13:50,653,26005,26028,1.0,176.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.363,0.0,,,-35035.25
+23:15:30,753,21568,21606,1.0,168.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.159,0.0,,,-44646.75
+23:16:46,829,20312,20181,0.9936,177.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.049,0.0,,,-51102.75
+23:18:00,902,20869,20563,0.9853,148.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.176,0.0,,,-57600.5
+23:19:13,976,23168,22862,0.9868,133.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.1,0.0,,,-64104.0
+23:20:58,1081,26819,26540,0.9896,186.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41065,,0.0,0.39,0.0,,,-73571.0
+23:22:35,1178,33922,30151,0.8888,142.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 15 s,3,30151,,0.0,0.405,0.0,,,-80740.5
+23:26:14,1397,49136,44123,0.898,5880.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,"mover un q3-state-join de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 38 s",4,44123,cambio anterior +0.05,0.057,0.636,0.0,,,-15720.75
+23:29:12,1575,44824,45247,1.0,520.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,3,44824,cambio anterior -0.26,0.0,0.109,0.727,,,-16361.25

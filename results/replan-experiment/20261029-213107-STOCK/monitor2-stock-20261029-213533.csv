@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:38:01,148,95000,36825,0.3876,20210.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,36825,,0.0,0.057,1.0,34504.0,188974.0,-2737.0
+21:39:16,223,95000,19671,0.2071,40051.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,29963,,0.0,0.06,0.998,53570.0,294356.0,-3929.25
+21:40:35,301,95000,14044,0.1478,71955.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,23595,,0.0,0.076,0.992,148538.0,421721.0,-5135.75
+21:41:50,377,95000,11704,0.1232,32606.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,18839,,0.0,0.236,0.91,58682.0,578735.0,-6707.0
+21:43:06,453,95000,23852,0.2511,22378.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,20844,,0.0,0.075,1.0,32004.0,662249.0,-7915.0
+21:44:22,528,95000,20912,0.2201,33417.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,20872,,0.0,0.047,1.0,62675.0,806258.0,-9727.25
+21:45:36,603,95000,15117,0.1591,46061.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,18570,,0.0,0.085,1.0,87503.0,911050.0,-10794.75
+21:46:52,679,95000,26370,0.2776,15523.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,21690,,0.0,0.05,1.0,25371.0,1036338.0,-12347.0
+21:48:08,754,95000,27035,0.2846,24912.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,23828,,0.0,0.051,0.822,45249.0,1071715.0,-13497.0
+21:49:23,830,95000,4463,0.047,116672.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,16082,,0.0,0.053,1.0,223071.0,1284740.0,-15816.0
+21:50:40,906,95000,5182,0.0545,,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,11722,,0.0,0.007,1.0,223071.0,1284740.0,-15816.0
+21:51:56,982,95000,8606,0.0906,47158.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,10476,,0.0,0.216,0.582,86431.0,1553459.0,-19258.25

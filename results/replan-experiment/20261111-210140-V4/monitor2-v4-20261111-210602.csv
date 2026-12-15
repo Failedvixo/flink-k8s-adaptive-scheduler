@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:08:35,153,99040,100884,1.0,2437.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 2 s,3,99040,,0.0,0.985,0.01,189.0,0.0,-17093.25
+21:11:27,325,76472,77559,1.0,2371.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,cambio anterior -0.00,0.005,0.214,0.013,134.0,0.0,-17399.25
+21:12:47,405,65792,66703,1.0,2376.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,,0.0,0.066,0.005,118.0,0.0,-24014.0
+21:14:08,486,56651,57577,1.0,2377.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,,0.0,0.019,0.0,103.0,0.0,-31356.5
+21:15:23,562,50252,50439,1.0,2371.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,,0.002,0.033,0.017,97.0,0.0,-32065.5
+21:16:42,640,48018,47781,0.9951,2337.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,,0.0,0.024,0.0,99.0,0.0,-36579.0
+21:18:00,718,49807,49234,0.9885,2383.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,99040,,0.0,0.016,0.0,110.0,0.0,-41310.0
+21:19:18,796,55413,54170,0.9776,2363.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (Flink coloca),5,99040,,0.0,0.034,0.019,127.0,0.0,-46259.0
+21:24:24,1102,99778,6853,0.0687,82671.0,q6-winning-b slowx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (Flink coloca),3,99040,,0.0,0.0,1.0,104113.0,91085.0,-8025.0
+21:28:11,1329,100007,3626,0.0363,25159.0,q6-winning-b fastx1+slowx1,q6-winning-bids,quedarse,solo mide,6,99040,,0.01,0.0,0.939,201273.0,274188.0,-11801.0
+21:29:27,1405,92798,17741,0.1912,45731.0,q6-winning-b fastx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),6,99040,,0.005,0.0,0.798,99768.0,400542.0,-17144.25
+21:32:22,1581,67589,47836,0.7078,2364.0,q6-winning-b fastx1+mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,7,99040,,0.0,0.007,0.359,119.0,102039.0,-13826.5

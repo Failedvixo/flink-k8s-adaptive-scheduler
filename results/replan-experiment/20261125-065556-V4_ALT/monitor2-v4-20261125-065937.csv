@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+07:02:07,151,92189,79454,0.8619,8179.0,q11-sessions fastx1+slowx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,6,79454,,0.0,0.0,1.0,13437.0,18174.0,-3981.5
+07:04:51,314,115384,75319,0.6528,9242.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,79454,cambio anterior +0.05,0.0,1.0,0.0,22133.0,108753.0,-1812.0
+07:07:52,495,113177,92186,0.8145,8013.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,solo mide,5,92186,,0.0,0.571,0.985,13901.0,58872.0,-3074.5
+07:09:02,565,104813,90577,0.8642,7524.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,solo mide,5,91542,,0.0,0.704,0.956,11473.0,75003.0,-4480.5
+07:10:13,637,93598,92552,0.9888,5860.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,solo mide,5,93598,,0.0,0.731,0.982,1998.0,77348.0,-5990.5
+07:11:24,707,81200,89087,1.0,2306.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,solo mide,6,93598,,0.0,0.152,0.368,149.0,77348.0,-7510.0
+07:12:36,780,68960,71209,1.0,2291.0,q11-sessions mediumx2+slowx1,q11-sessions,quedarse,solo mide,6,93598,,0.0,0.073,0.227,129.0,77348.0,-10205.0
+07:13:48,851,58360,60291,1.0,2275.0,q11-sessions mediumx2+slowx1,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,93598,,0.0,0.013,0.062,110.0,77348.0,-12046.0
+07:17:06,1049,49597,48824,0.9844,2302.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,4,93598,,0.0,0.047,0.0,117.0,0.0,-4643.5
+07:18:16,1119,55276,54240,0.9813,2276.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),4,93598,,0.0,0.173,0.0,137.0,0.0,-5415.0
+07:23:17,1420,105100,78350,0.7455,8398.0,q11-sessions mediumx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,93598,,0.0,0.98,0.0,17497.0,63795.0,-1824.0
+07:26:22,1605,118070,65888,0.558,10127.0,q11-sessions mediumx1+slowx1,q11-sessions,quedarse,solo mide,5,93598,,0.0,0.097,1.0,21681.0,152851.0,-3371.5

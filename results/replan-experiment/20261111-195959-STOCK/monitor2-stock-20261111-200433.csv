@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:07:02,149,4940,4492,0.9094,11157.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (Flink coloca),5,,,0.084,0.997,0.0,445.0,493.0,-12466.5
+20:10:23,351,3951,2780,0.7036,21124.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2780,,0.003,0.303,1.0,415.0,2974.0,-13991.0
+20:11:38,425,3415,3079,0.9015,19326.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2780,,0.0,0.266,1.0,173.0,3246.0,-20239.0
+20:12:55,503,2905,2998,1.0,14922.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2905,,0.003,0.189,0.981,3.0,3246.0,-26510.5
+20:14:10,577,2458,2470,1.0,2607.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2905,,0.0,0.052,0.532,3.0,3246.0,-32937.0
+20:15:31,658,2161,2142,0.9913,2572.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2905,,0.0,0.021,0.472,3.0,3246.0,-42663.0
+20:16:48,736,2029,2001,0.9862,2541.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2905,,0.002,0.025,0.326,3.0,3246.0,-48551.5
+20:18:06,813,2106,2057,0.9767,2540.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,escalar,hot-items-count 3 -> 2 (Flink coloca),7,2905,,0.0,0.051,0.459,3.0,3246.0,-54676.5
+20:20:55,982,2863,2778,0.9704,6179.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,2905,,0.002,0.164,1.0,7.0,3246.0,-70901.0
+20:23:48,1156,4531,4423,0.9763,5985.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (Flink coloca),5,4531,,0.065,0.982,0.0,175.0,0.0,-12004.5
+20:27:18,1365,4915,2835,0.5768,23331.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,4531,,0.011,0.283,1.0,716.0,5182.0,-12757.0
+20:28:35,1443,4671,2880,0.6166,22757.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,4531,,0.007,0.204,1.0,901.0,8142.0,-22447.5
+20:29:53,1520,4266,2851,0.6682,22634.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,4531,,0.01,0.232,1.0,459.0,9611.0,-28911.0
+20:31:11,1598,3757,2719,0.7236,21448.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,solo mide,7,4531,,0.005,0.279,1.0,474.0,11045.0,-35378.5

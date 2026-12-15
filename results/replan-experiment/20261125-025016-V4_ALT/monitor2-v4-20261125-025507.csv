@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+02:58:30,203,21455,14692,0.6848,144.0,q3-state-joi fastx2,q3-state-join,mover,plan inicial de v4; checkpoint 43 s,4,14692,,0.003,0.0,0.0,,,-14140.0
+03:01:19,372,34807,34219,0.9831,167.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,34807,cambio anterior -0.55,0.0,0.196,0.495,,,-12575.75
+03:02:33,446,40466,37924,0.9372,2945.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,37924,,0.0,0.213,0.787,,,-14749.25
+03:07:38,751,48090,49306,1.0,182.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,solo mide,7,48090,,0.003,0.178,0.583,,,-0.75
+03:08:50,824,44667,40918,0.9161,272.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,solo mide,7,48090,,0.022,0.16,0.487,,,-0.75
+03:10:03,896,39814,38879,0.9765,160.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,solo mide,7,48090,,0.008,0.044,0.328,,,-0.5
+03:11:31,984,34344,34897,1.0,148.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),7,48090,,0.007,0.052,0.169,,,-0.25
+03:14:20,1153,22443,22943,1.0,142.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,48090,,0.0,0.016,0.144,,,-0.75
+03:15:31,1224,20490,20627,1.0,149.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,48090,,0.0,0.052,0.186,,,-0.75
+03:16:42,1295,20518,20218,0.9854,155.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),5,48090,,0.0,0.003,0.281,,,-0.5
+03:20:24,1517,31820,30489,0.9582,157.0,q3-state-joi mediumx1,q3-state-join,quedarse,solo mide,3,48090,,0.0,0.389,0.0,,,-0.5
+03:21:34,1588,37269,35533,0.9534,704.0,q3-state-joi mediumx1,q3-state-join,escalar,q3-state-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,48090,,0.0,0.666,0.0,,,-0.25

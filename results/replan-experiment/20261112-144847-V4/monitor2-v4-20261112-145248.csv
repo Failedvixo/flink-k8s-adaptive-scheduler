@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:55:18,150,10453,10518,1.0,7822.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10453,,0.0,0.0,0.385,,,-5701.0
+14:56:31,223,10147,9994,0.985,7802.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10453,,0.0,0.0,0.495,,,-10762.25
+14:57:46,298,10832,10675,0.9854,7934.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10832,,0.0,0.0,0.465,,,-14158.75
+14:59:00,372,12425,12152,0.9781,8927.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,12425,,0.0,0.0,0.576,,,-17766.0
+15:00:36,469,14770,13286,0.8995,13181.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 14 s,4,13286,,0.0,0.0,0.959,,,-21787.5
+15:03:21,633,22019,21532,0.9779,8273.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,22019,cambio anterior -0.42,0.0,0.621,0.0,,,-6994.5
+15:04:40,712,23851,18166,0.7616,11919.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),7,22019,,0.0,0.879,0.0,,,-12400.5
+15:09:56,1029,20586,21146,1.0,7873.0,Map fastx1+mediumx1; new-users-jo mediumx2+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,9,22019,,0.0,0.196,0.292,,,-11811.5
+15:11:14,1106,17943,18325,1.0,7807.0,Map fastx1+mediumx1; new-users-jo mediumx2+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),9,22019,,0.0,0.237,0.256,,,-16240.25
+15:16:27,1419,10136,10063,0.9928,7580.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,22019,,0.0,0.134,0.0,,,-11323.0
+15:17:43,1496,10762,10582,0.9833,7858.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),8,22019,,0.0,0.181,0.0,,,-15841.25

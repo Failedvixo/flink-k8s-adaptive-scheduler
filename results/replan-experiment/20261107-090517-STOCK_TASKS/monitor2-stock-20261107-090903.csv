@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:11:34,151,16576,16898,1.0,8020.0,(sin pesados),,quedarse,solo mide,1,16576,,0.0,0.254,0.01,,,-2797.5
+09:12:47,224,13930,14182,1.0,7618.0,(sin pesados),,escalar,new-users-join 2 -> 1 (Flink coloca),1,16576,,0.0,0.175,0.0,,,-3836.25
+09:17:35,512,10879,10655,0.9795,9100.0,(sin pesados),,quedarse,solo mide,1,16576,,0.0,0.204,0.008,,,-2840.75
+09:18:50,587,12509,12042,0.9626,8599.0,(sin pesados),,quedarse,solo mide,1,16576,,0.0,0.251,0.002,,,-3997.75
+09:20:32,688,15056,14027,0.9316,8239.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,16576,,0.0,0.639,0.02,,,-5795.25
+09:21:51,768,18919,15844,0.8374,8768.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (Flink coloca),3,16576,,0.0,0.551,0.008,,,-7600.75
+09:26:52,1069,24696,24966,1.0,8703.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24696,,0.0,0.598,0.02,,,-3486.5
+09:28:06,1143,23598,22032,0.9336,8290.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24696,,0.0,0.702,0.031,,,-4845.75
+09:29:19,1216,21644,21798,1.0,8261.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24696,,0.0,0.372,0.011,,,-6225.5
+09:30:33,1290,19090,19518,1.0,10593.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24696,,0.0,0.368,0.007,,,-7852.75
+09:31:47,1363,16347,16858,1.0,7754.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (Flink coloca),3,24696,,0.0,0.176,0.0,,,-9231.75
+09:36:08,1624,10125,10058,0.9933,7535.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24696,,0.0,0.178,0.002,,,-3364.75

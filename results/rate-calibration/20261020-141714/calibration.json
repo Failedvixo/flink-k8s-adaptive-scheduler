@@ -1,0 +1,35 @@
+{
+  "query": "q3",
+  "submit_par": 3,
+  "slot_sharing": "PER_STAGE",
+  "warmup_s": 660,
+  "window_s": 60,
+  "tolerance": 0.95,
+  "sustained_rate": 10000,
+  "steps": [
+    {
+      "rate": 5000,
+      "source_out_rps": 4999.083333333333,
+      "ratio": 1.0,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 10000,
+      "source_out_rps": 10003.175,
+      "ratio": 1.0,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 15000,
+      "source_out_rps": 12629.15,
+      "ratio": 0.842,
+      "backpressure_ms_s": 583.5,
+      "busy_ms_s": NaN,
+      "sustained": false
+    }
+  ]
+}

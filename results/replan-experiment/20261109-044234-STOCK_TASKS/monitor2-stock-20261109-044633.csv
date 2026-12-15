@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:48:57,144,44372,44917,1.0,159.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,44372,,0.037,0.077,0.081,,,-1772.25
+04:50:09,216,39595,36589,0.9241,5909.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.044,0.13,0.038,,,-2769.5
+04:51:21,288,34112,30993,0.9085,226.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.031,0.049,0.037,,,-3271.0
+04:52:32,359,28895,30112,1.0,139.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.003,0.021,0.0,,,-4735.25
+04:53:44,431,24464,24324,0.9943,165.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.01,0.049,0.031,,,-5785.75
+04:54:56,502,21436,21742,1.0,155.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.0,0.023,0.0,,,-6862.75
+04:56:08,575,20258,20194,0.9968,145.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 1 (Flink coloca),5,36589,,0.002,0.036,0.002,,,-7942.5
+04:58:53,740,24931,24195,0.9705,179.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,36589,,0.0,0.02,0.002,,,-9834.25
+05:01:59,926,38929,20973,0.5387,6775.0,q3-state-joi fastx1,q3-state-join,escalar,q3-state-join 1 -> 2 (Flink coloca),3,36589,,0.03,0.0,0.0,,,-1824.5
+05:06:06,1173,49744,46176,0.9283,4068.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,40424,,0.039,0.125,0.228,,,-2394.25
+05:10:05,1412,39922,40822,1.0,195.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,40424,,0.0,0.071,0.7,,,-3224.25
+05:11:18,1485,34498,35416,1.0,165.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,40424,,0.0,0.133,0.344,,,-4510.5
+05:12:32,1559,29144,30132,1.0,144.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,40424,,0.0,0.036,0.142,,,-5929.25
+05:13:45,1632,24573,24899,1.0,144.0,q3-state-joi mediumx2+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (Flink coloca),5,40424,,0.0,0.086,0.119,,,-8162.75

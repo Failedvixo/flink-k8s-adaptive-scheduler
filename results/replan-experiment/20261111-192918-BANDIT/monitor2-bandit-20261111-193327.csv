@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+19:36:07,160,2038,2009,0.9857,2533.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4; checkpoint 2 s,3,2038,,0.0,0.535,0.0,4.0,0.0,-14327.0
+19:38:53,326,2464,2378,0.9652,2399.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2038,,0.0,0.166,0.0,5.0,0.0,-14606.0
+19:40:10,403,2908,2803,0.964,2505.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2038,,0.015,0.329,0.0,6.0,0.0,-20485.5
+19:41:27,479,3431,3350,0.9764,2649.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,3431,cambio anterior -0.23,0.026,0.543,0.0,7.0,0.0,-26465.0
+19:42:47,560,3973,3889,0.9788,3241.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (Flink coloca),1,3973,,0.032,0.778,0.0,8.0,0.0,-32507.5
+19:45:53,746,4847,4392,0.9063,12407.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 9 s,4,4392,,0.079,0.96,0.0,919.0,678.0,-47650.5
+19:49:06,939,4565,2708,0.5931,22359.0,hot-items-co mediumx2+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 14 s,3,4392,cambio anterior +0.48,0.0,0.738,1.0,775.0,4833.0,-12537.0
+19:51:55,1108,3273,3273,0.9999,6457.0,hot-items-co fastx1+mediumx2,hot-items-count,quedarse,,2,4392,cambio anterior -0.30,0.003,0.883,0.0,6.0,0.0,-15984.0
+19:53:12,1185,2757,2768,1.0,2554.0,hot-items-co fastx1+mediumx2,hot-items-count,quedarse,,2,4392,,0.0,0.402,0.0,4.0,0.0,-21766.5
+19:54:28,1261,2341,2353,1.0,2507.0,hot-items-co fastx1+mediumx2,hot-items-count,quedarse,,2,4392,,0.0,0.238,0.0,4.0,0.0,-27094.5
+19:55:49,1342,2087,2080,0.9966,2464.0,hot-items-co fastx1+mediumx2,hot-items-count,escalar,hot-items-count 3 -> 2 (Flink coloca),2,4392,,0.0,0.173,0.0,4.0,0.0,-32954.5
+19:58:42,1515,2233,2176,0.9744,2451.0,hot-items-co fastx1+mediumx2,hot-items-count,quedarse,,2,4392,,0.0,0.255,0.0,5.0,0.0,-48584.0

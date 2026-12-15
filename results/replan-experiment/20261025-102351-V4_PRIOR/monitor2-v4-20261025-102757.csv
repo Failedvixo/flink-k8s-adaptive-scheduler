@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:30:29,152,95000,67467,0.7102,8931.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,67467,,0.0,1.0,0.0,15697.0,78268.0,-5667.0
+10:31:40,224,95000,66181,0.6966,8869.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66953,,0.0,1.0,0.0,15613.0,118749.0,-8537.0
+10:32:52,295,95000,67191,0.7073,8882.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,67048,,0.0,1.0,0.0,16242.0,163582.0,-12851.0
+10:34:04,367,95000,66286,0.6978,8877.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66743,,0.0,1.0,0.0,13929.0,207523.0,-15730.0
+10:35:15,439,95000,65701,0.6916,8957.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66326,,0.0,1.0,0.0,14330.0,250235.0,-18721.5
+10:36:28,511,95000,65537,0.6899,8892.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66011,,0.0,1.0,0.0,16094.0,295262.0,-22008.5
+10:37:38,581,95000,64647,0.6805,8883.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65465,,0.0,1.0,0.0,15594.0,334590.0,-23506.5
+10:38:49,653,95000,65576,0.6903,8667.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65510,,0.0,1.0,0.0,14258.0,376346.0,-27921.0
+10:40:01,724,95000,67206,0.7074,8902.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66188,,0.0,1.0,0.0,15123.0,423006.0,-30823.5
+10:41:12,796,95000,65649,0.691,8891.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65972,,0.0,1.0,0.0,15100.0,466784.0,-33761.5
+10:42:24,867,95000,65725,0.6918,8852.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65873,,0.0,1.0,0.0,15061.0,507010.0,-36666.0
+10:43:37,941,95000,66685,0.7019,8780.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66198,,0.0,0.997,0.0,15130.0,551684.0,-39665.5
+10:44:49,1013,95000,66460,0.6996,8674.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66303,,0.0,1.0,0.0,13430.0,594289.0,-43692.5

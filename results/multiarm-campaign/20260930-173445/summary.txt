@@ -1,0 +1,37 @@
+
+Estrato analizado: slices=8  (12 episodios de 12 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT_ORACLE       6       38297      1498    37735    36863    39185    40706    38487    36806
+  RL               6       35109      3601    32521    37429    38759    38002    34359    29585
+  RL vs LPT_ORACLE: -8.3%  p=0.0808  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -8.3%  p=0.0801  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT_ORACLE       6         328        56      292      395      313      256      315      395
+  RL               6         538        38      549      524      476      538      544      594
+  RL vs LPT_ORACLE: +64.1%  p=0.0018  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +64.1%  p=0.0022  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT_ORACLE       6       10476      1704     9068    13036     9761     8832    10072    12090
+  RL               6       13030      2075    14861    11389    10536    11618    14464    15312
+  RL vs LPT_ORACLE: +24.4%  p=0.0498  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): +24.4%  p=0.0487  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F
+  ----------------------------------------------------------------------------------------------
+  LPT_ORACLE       6       43437      5763    32695    44223    43614    48369    43216    48503
+  RL               6       39262      3638    35266    39058    43362    43651    38680    35555
+  RL vs LPT_ORACLE: -9.6%  p=0.1743  (por episodio: NO citar)
+  POR JOB (n=6 vs 6): -9.6%  p=0.1775  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

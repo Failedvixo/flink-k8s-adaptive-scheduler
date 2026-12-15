@@ -15,7 +15,7 @@ distribuido (Sección~\ref{sec:mt-sps}), el aprendizaje por refuerzo
 (Sección~\ref{sec:mt-rl}) y el benchmark con que se evalúa (Sección~\ref{sec:mt-nexmark}).
 Luego revisa el estado del arte en algoritmos de scheduling, primero en general y después en su
 aplicación al stream processing, y cierra con una síntesis de la brecha que aborda este trabajo
-(Sección~\ref{sec:sota-sintesis}).
+(Sección~\ref{sec:sota-sintesis}). \\
 
 \subsection{Arquitectura de un SPS distribuido}
 \label{sec:mt-sps}
@@ -25,7 +25,7 @@ arquitectura común \cite{fragkoulis2024survey}. Un proceso coordinador recibe l
 decide dónde se ejecuta cada parte, coordina la tolerancia a fallas y recupera la aplicación
 ante errores; un conjunto de procesos trabajadores, distribuidos en las máquinas del clúster,
 ejecuta el procesamiento. Cada trabajador ofrece una cantidad fija de \emph{slots}, que son la
-unidad en que el coordinador reparte el trabajo.
+unidad en que el coordinador reparte el trabajo. \\
 
 \paragraph{Operadores, subtareas y paralelismo.} Una aplicación, o \emph{job}, se describe como
 un grafo de operadores: fuentes, transformaciones, joins, agregaciones en ventanas y sinks. Cada
@@ -35,13 +35,13 @@ modo que todos los eventos con la misma clave llegan a la misma subtarea. Los op
 consecutivos que no requieren redistribuir los datos pueden encadenarse en una misma tarea, que
 se ejecuta en un único hilo, y subtareas de operadores distintos pueden compartir un slot. Por
 eso, la unidad que el scheduler ubica no es el operador sino el conjunto de subtareas que ocupa
-cada slot.
+cada slot. \\
 
 \paragraph{Scheduling de operadores.} El scheduler del coordinador decide qué slot, y por lo
 tanto qué máquina, recibe cada conjunto de subtareas. Esta decisión se toma al desplegar el job
 y se repite cuando cambia su paralelismo, ya sea por un reescalado manual o por un mecanismo de
 elasticidad. Como una subtarea con estado no puede trasladarse de máquina mientras se ejecuta,
-cambiar la ubicación requiere detener el job y reanudarlo desde su último estado guardado.
+cambiar la ubicación requiere detener el job y reanudarlo desde su último estado guardado. \\
 
 \paragraph{Estado y checkpoints.} Los operadores con estado, como joins y ventanas, guardan
 información entre eventos. El estado puede mantenerse en memoria o en disco local; en este último
@@ -49,14 +49,14 @@ caso suele almacenarse en estructuras LSM, como RocksDB, cuyas compactaciones pe
 escrituras a disco proporcionales al volumen de estado que se actualiza. Para tolerar fallas, el
 SPS toma periódicamente \emph{checkpoints}: instantáneas consistentes del estado de todos los
 operadores, que se guardan en un almacenamiento externo y desde las que el job se reanuda tras
-una falla, un reescalado o un reinicio \cite{carbone2017state}.
+una falla, un reescalado o un reinicio \cite{carbone2017state}. \\
 
 \paragraph{Backpressure.} Cuando un operador no alcanza a procesar los eventos que recibe, sus
 buffers de entrada se llenan y los operadores anteriores deben esperar para enviarle más datos.
 Esa espera se propaga hacia atrás hasta las fuentes, que reducen su tasa de emisión
 \cite{fragkoulis2024survey}. Dos medidas describen este fenómeno en cada subtarea: el tiempo que
 pasa procesando (\emph{busy time}) y el tiempo que pasa bloqueada esperando a los operadores
-siguientes (\emph{backpressured time}), ambos expresados en milisegundos por segundo.
+siguientes (\emph{backpressured time}), ambos expresados en milisegundos por segundo. \\
 
 \subsection{Aprendizaje por refuerzo}
 \label{sec:mt-rl}
@@ -67,7 +67,7 @@ acción $a_t$, recibe una recompensa $r_{t+1}$ y el entorno pasa a un estado $s_
 problema se formaliza como un proceso de decisión de Markov (MDP), y el objetivo del agente es
 aprender una \emph{política}, una regla que asigna una acción a cada estado, que maximice la
 recompensa acumulada, en la que las recompensas futuras se descuentan por un factor
-$\gamma \in [0,1]$.
+$\gamma \in [0,1]$. \\
 
 \subsubsection{Métodos tabulares y SARSA}
 \label{sec:mt-sarsa}
@@ -75,7 +75,7 @@ $\gamma \in [0,1]$.
 Los métodos tabulares estiman el valor $Q(s,a)$ de tomar la acción $a$ en el estado $s$ y
 guardan una entrada por cada par estado--acción. Entre ellos, los métodos de diferencia temporal
 actualizan cada estimación a partir de la recompensa observada y de la estimación del paso
-siguiente, sin esperar el final de la interacción ni conocer un modelo del entorno.
+siguiente, sin esperar el final de la interacción ni conocer un modelo del entorno. \\
 
 SARSA es un método de diferencia temporal cuyo nombre proviene de la tupla que usa en cada
 actualización: el estado $s_t$, la acción $a_t$, la recompensa $r_{t+1}$, el estado siguiente
@@ -91,7 +91,7 @@ donde $\alpha$ es la tasa de aprendizaje \cite[\S6.4]{sutton2018rl}. SARSA es un
 incluida su exploración. Q-learning, en cambio, es \emph{off-policy}: actualiza hacia el valor de
 la mejor acción del estado siguiente, aunque la política no la elija. Por eso SARSA aprende el
 valor de la política que ejecuta y tiende a evitar acciones cuyo resultado es malo cuando se
-combinan con exploración \cite[\S6.5]{sutton2018rl}.
+combinan con exploración \cite[\S6.5]{sutton2018rl}. \\
 
 \subsubsection{Bandits multibrazo}
 \label{sec:mt-bandit}
@@ -101,7 +101,7 @@ el agente elige repetidamente entre $k$ alternativas, o brazos, cada una con una
 esperada desconocida, y debe maximizar la recompensa acumulada \cite[cap.~2]{sutton2018rl}. Su
 dificultad central es el equilibrio entre \emph{explorar}, es decir, probar brazos poco conocidos
 para estimar mejor su recompensa, y \emph{explotar}, es decir, elegir el brazo que hoy parece
-mejor.
+mejor. \\
 
 Una estrategia simple es $\varepsilon$-greedy, que elige un brazo al azar con probabilidad
 $\varepsilon$ y el mejor conocido en otro caso. UCB1 \cite{auer2002ucb} reemplaza el azar por
@@ -113,22 +113,22 @@ número total de decisiones y decrece con el número de veces que se eligió ese
 \end{equation}
 de modo que la exploración se concentra en los brazos de los que se sabe menos
 \cite[\S2.7]{sutton2018rl}. La misma regla puede usarse para explorar dentro de cada estado de un
-método tabular.
+método tabular. \\
 
 \subsection{El benchmark Nexmark}
 \label{sec:mt-nexmark}
 
-Nexmark es un benchmark para sistemas de procesamiento de flujos que modela un sitio de subastas
+Nexmark es un benchmark para SPS que modela un sitio de subastas
 en línea, al estilo de eBay \cite{tucker2008nexmark}. Su generador produce tres tipos de eventos,
 intercalados en una única secuencia: \emph{personas}, que se registran en el sitio para vender o
 pujar; \emph{subastas}, que una persona abre para un artículo, con una categoría, un precio de
 reserva y una hora de cierre; y \emph{pujas}, que una persona hace sobre una subasta abierta. Por
 cada 50 eventos, uno es una persona, tres son subastas y 46 son pujas, y las referencias entre
 eventos, como el vendedor de una subasta o la subasta de una puja, se derivan de la posición de
-cada evento en la secuencia, de modo que siempre apuntan a entidades que ya existen.
+cada evento en la secuencia, de modo que siempre apuntan a entidades que ya existen. \\
 
-Sobre estos eventos, el benchmark define un conjunto de consultas continuas que cubren las
+Sobre estos eventos, el benchmark define un conjunto de queries continuas que cubren las
 operaciones típicas de un SPS: filtros y transformaciones sin estado, joins entre flujos,
 agregaciones en ventanas fijas, deslizantes y de sesión, y operadores que mantienen estado por
-clave. Apache Beam mantiene una implementación de referencia que extiende las consultas
-originales \cite{beamnexmark}.
+clave. Apache Beam mantiene una implementación de referencia que extiende las queries
+originales \cite{beamnexmark}. \\

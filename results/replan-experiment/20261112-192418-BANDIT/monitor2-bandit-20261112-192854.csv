@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+19:31:42,168,17500,13105,0.7488,13137.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 13 s,4,13105,,0.0,0.0,1.0,,,-16486.75
+19:34:33,339,11378,11512,1.0,8077.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13105,cambio anterior -0.05,0.0,0.163,0.0,,,-16685.75
+19:35:51,417,10311,10338,1.0,7662.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),1,13105,,0.0,0.188,0.0,,,-23073.0
+19:41:13,739,17172,16711,0.9731,8167.0,new-users-jo mediumx1,new-users-join,quedarse,,1,17172,,0.0,0.337,0.0,,,-12950.5
+19:42:38,824,19814,19431,0.9807,10439.0,new-users-jo mediumx1,new-users-join,quedarse,,1,19814,,0.0,0.667,0.0,,,-22262.5
+19:43:56,902,22383,21898,0.9783,9130.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),1,22383,,0.0,0.697,0.0,,,-28756.0
+19:47:57,1143,24034,24775,1.0,8039.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,2,24034,,0.0,0.197,0.6,,,-16733.75
+19:49:21,1227,22325,21764,0.9749,14349.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,2,24034,,0.0,0.333,0.805,,,-23427.25
+19:50:40,1306,19757,19713,0.9978,7787.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,3,24034,,0.0,0.111,0.434,,,-30235.25
+19:52:02,1388,16960,17221,1.0,7559.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,3,24034,,0.0,0.124,0.37,,,-37108.75
+19:53:21,1467,14383,14696,1.0,7886.0,new-users-jo mediumx1+slowx1,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,24034,,0.0,0.072,0.225,,,-47501.25

@@ -1,0 +1,17 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  STOCK_TASKS entrega  70.7%  latencia p50  14.2 s   63.9%  69.5%  76.0%  73.3%  71.0%
+  STOCK_BANDIT entrega  87.9%  latencia p50   6.4 s   88.7%  91.8%  87.6%  84.8%  86.4%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+STOCK_TASKS  5     70.4%        14.6 s   20.8 s      0.0   62.3%  63.5%  78.4%  79.1%  68.5%
+STOCK_BANDIT  5     82.7%         9.0 s   16.0 s      1.4   79.0%  91.2%  78.2%  80.3%  84.8%
+
+Comparaciones (por corrida; prueba de permutación):
+  STOCK_BANDIT vs STOCK_TASKS: entrega +17.5%  p=0.040  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK_TASKS: latencia p50 -38.5%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK_TASKS: latencia p99 -23.2%  p=0.040  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK_TASKS: entrega últimos 20 min +24.2%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK_TASKS: latencia p50 últimos 20 min -54.6%  p=0.008  (n=5 vs 5)

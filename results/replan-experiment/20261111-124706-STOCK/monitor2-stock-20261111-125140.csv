@@ -1,0 +1,19 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+12:54:07,147,2331,2310,0.9909,16018.0,hot-items-co mediumx2,hot-items-count,escalar,hot-items-count 2 -> 3 (Flink coloca),3,2331,,0.0,1.0,0.0,78.0,0.0,-4515.5
+12:57:25,345,2132,2075,0.9736,2509.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2331,,0.0,0.163,0.478,4.0,0.0,-5414.5
+12:58:39,420,2423,2342,0.9667,2994.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2331,,0.0,0.389,0.826,5.0,0.0,-8100.0
+12:59:54,495,2869,2758,0.9615,4893.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2331,,0.0,0.66,0.947,6.0,0.0,-11090.0
+13:01:09,569,3404,3082,0.9055,14401.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,3082,,0.0,0.871,0.984,553.0,305.0,-13715.5
+13:02:24,644,3956,3144,0.7949,15813.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,5,3107,,0.0,0.992,1.0,720.0,1587.0,-16567.5
+13:03:40,720,4439,2929,0.6598,19990.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,3036,,0.0,0.767,1.0,916.0,4470.0,-19928.5
+13:04:55,795,4796,2737,0.5706,20446.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2916,,0.0,0.821,1.0,946.0,7642.0,-23255.5
+13:06:10,870,4963,2814,0.567,20175.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2875,,0.0,0.77,1.0,942.0,10957.0,-26118.5
+13:07:25,946,4926,2669,0.5417,21245.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2793,,0.0,0.699,1.0,1178.0,14163.0,-29456.5
+13:08:40,1020,4690,2862,0.6102,15225.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2820,,0.0,0.992,0.982,606.0,16861.0,-32258.5
+13:09:55,1095,4284,3070,0.7166,18992.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,5,2920,,0.0,0.803,0.997,693.0,18636.0,-35025.0
+13:11:10,1170,3776,2707,0.7169,17871.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2835,,0.0,0.81,0.994,494.0,19909.0,-38338.5
+13:12:25,1246,3224,2871,0.8907,12195.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2849,,0.0,0.947,1.0,4.0,20313.0,-41774.5
+13:13:40,1320,2713,2853,1.0,5431.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2849,,0.0,0.378,0.803,4.0,20313.0,-44661.0
+13:14:54,1395,2307,2299,0.9966,2534.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2849,,0.0,0.183,0.377,4.0,20313.0,-47581.5
+13:16:09,1469,2075,2051,0.9883,2515.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,solo mide,6,2849,,0.0,0.138,0.352,4.0,20313.0,-50387.0
+13:17:24,1544,2036,1993,0.979,2555.0,hot-items-co mediumx2+slowx1,hot-items-count,escalar,hot-items-count 3 -> 2 (Flink coloca),6,2849,,0.0,0.15,0.447,4.0,20313.0,-53544.0

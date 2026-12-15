@@ -1,0 +1,567 @@
+{
+  "jid": "b2bf2ea0b63c1d0914288fa573cd1478",
+  "application-id": "b2bf2ea0b63c1d0914288fa573cd1478",
+  "name": "Nexmark-Q8[ssg=PER_STAGE]",
+  "isStoppable": false,
+  "state": "RUNNING",
+  "job-type": "STREAMING",
+  "schedulerType": "Adaptive",
+  "start-time": 1788386681810,
+  "end-time": -1,
+  "duration": 140412,
+  "maxParallelism": 120,
+  "now": 1788386822222,
+  "timestamps": {
+    "FINISHED": 0,
+    "CREATED": 1788386694187,
+    "RUNNING": 1788386694349,
+    "CANCELED": 0,
+    "RECONCILING": 0,
+    "FAILED": 0,
+    "CANCELLING": 0,
+    "FAILING": 0,
+    "RESTARTING": 0,
+    "INITIALIZING": 1788386681810,
+    "SUSPENDED": 0
+  },
+  "vertices": [
+    {
+      "id": "fd284ac709e9399fee261d8743ff1dcc",
+      "slotSharingGroupId": "7655ae5c8d125e613c339c4babd10ba7",
+      "name": "Source: nexmark-source",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694351,
+      "end-time": -1,
+      "duration": 127871,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 229376,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 3262,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 0,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "4b1a828c6066b037ae50b0be25eee9b3",
+      "slotSharingGroupId": "7655ae5c8d125e613c339c4babd10ba7",
+      "name": "Timestamps/Watermarks",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694417,
+      "end-time": -1,
+      "duration": 127805,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 65540,
+        "read-bytes-complete": true,
+        "write-bytes": 32768,
+        "write-bytes-complete": true,
+        "read-records": 764,
+        "read-records-complete": true,
+        "write-records": 764,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 35,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "85fb242f62b477bf967e6175da7250c7",
+      "slotSharingGroupId": "04a88d5bf8757027b26b5278e1f6d624",
+      "name": "filter-persons",
+      "maxParallelism": 120,
+      "parallelism": 3,
+      "status": "RUNNING",
+      "start-time": 1788386694418,
+      "end-time": -1,
+      "duration": 127804,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 3,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 0,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "0efd7a10add621d722c6d33b81534d20",
+      "slotSharingGroupId": "04a88d5bf8757027b26b5278e1f6d624",
+      "name": "project-person",
+      "maxParallelism": 120,
+      "parallelism": 3,
+      "status": "RUNNING",
+      "start-time": 1788386694427,
+      "end-time": -1,
+      "duration": 127795,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 3,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 0,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "767701c4cf09e16d27cbc0a33511356a",
+      "slotSharingGroupId": "04a88d5bf8757027b26b5278e1f6d624",
+      "name": "Map",
+      "maxParallelism": 120,
+      "parallelism": 3,
+      "status": "RUNNING",
+      "start-time": 1788386694427,
+      "end-time": -1,
+      "duration": 127795,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 3,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 0,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "078fb204d75ed2ca3eeedaff8b6ab1b1",
+      "slotSharingGroupId": "044b94884b5ab9c1dadded5cb8b57723",
+      "name": "filter-auctions",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694428,
+      "end-time": -1,
+      "duration": 127794,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 163844,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 2034,
+        "read-records-complete": true,
+        "write-records": 117,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 36,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "80f303663a06bc1a945ba89c3fa3ff23",
+      "slotSharingGroupId": "044b94884b5ab9c1dadded5cb8b57723",
+      "name": "project-auction",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694429,
+      "end-time": -1,
+      "duration": 127793,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 1578,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 14,
+        "read-records-complete": true,
+        "write-records": 14,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 73,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "c7c21d50742b1f414d7c10577349f679",
+      "slotSharingGroupId": "044b94884b5ab9c1dadded5cb8b57723",
+      "name": "Map",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694430,
+      "end-time": -1,
+      "duration": 127792,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 4,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 2,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "cf781b7e29887bc42626415736da0038",
+      "slotSharingGroupId": "31e36a5d2c5c6a946161a0556faed7bf",
+      "name": "new-users-join",
+      "maxParallelism": 120,
+      "parallelism": 2,
+      "status": "RUNNING",
+      "start-time": 1788386694430,
+      "end-time": -1,
+      "duration": 127792,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 2,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 0,
+        "accumulated-busy-time": "NaN"
+      }
+    },
+    {
+      "id": "ec6fcb5a4044c9b28f2cf9c2be6d9835",
+      "slotSharingGroupId": "7be53d2637abf9c147a7d1a2b1b5b5b1",
+      "name": "Sink: q8-sink",
+      "maxParallelism": 120,
+      "parallelism": 3,
+      "status": "RUNNING",
+      "start-time": 1788386694431,
+      "end-time": -1,
+      "duration": 127791,
+      "tasks": {
+        "SCHEDULED": 0,
+        "CANCELED": 0,
+        "INITIALIZING": 0,
+        "FAILED": 0,
+        "RECONCILING": 0,
+        "RUNNING": 3,
+        "FINISHED": 0,
+        "CREATED": 0,
+        "DEPLOYING": 0,
+        "CANCELING": 0
+      },
+      "metrics": {
+        "read-bytes": 4,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 369,
+        "accumulated-busy-time": "NaN"
+      }
+    }
+  ],
+  "status-counts": {
+    "SCHEDULED": 0,
+    "CANCELED": 0,
+    "INITIALIZING": 0,
+    "FAILED": 0,
+    "RECONCILING": 0,
+    "RUNNING": 10,
+    "FINISHED": 0,
+    "CREATED": 0,
+    "DEPLOYING": 0,
+    "CANCELING": 0
+  },
+  "plan": {
+    "jid": "b2bf2ea0b63c1d0914288fa573cd1478",
+    "name": "Nexmark-Q8[ssg=PER_STAGE]",
+    "type": "STREAMING",
+    "nodes": [
+      {
+        "id": "fd284ac709e9399fee261d8743ff1dcc",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "Source: nexmark-source<br/>",
+        "optimizer_properties": {}
+      },
+      {
+        "id": "4b1a828c6066b037ae50b0be25eee9b3",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "Timestamps/Watermarks<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "fd284ac709e9399fee261d8743ff1dcc",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "85fb242f62b477bf967e6175da7250c7",
+        "operator": "",
+        "parallelism": 3,
+        "operator_strategy": "",
+        "description": "filter-persons<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "4b1a828c6066b037ae50b0be25eee9b3",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "REBALANCE"
+          }
+        ]
+      },
+      {
+        "id": "0efd7a10add621d722c6d33b81534d20",
+        "operator": "",
+        "parallelism": 3,
+        "operator_strategy": "",
+        "description": "project-person<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "85fb242f62b477bf967e6175da7250c7",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "767701c4cf09e16d27cbc0a33511356a",
+        "operator": "",
+        "parallelism": 3,
+        "operator_strategy": "",
+        "description": "Map<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "0efd7a10add621d722c6d33b81534d20",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "078fb204d75ed2ca3eeedaff8b6ab1b1",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "filter-auctions<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "4b1a828c6066b037ae50b0be25eee9b3",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "80f303663a06bc1a945ba89c3fa3ff23",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "project-auction<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "078fb204d75ed2ca3eeedaff8b6ab1b1",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "c7c21d50742b1f414d7c10577349f679",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "Map<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "80f303663a06bc1a945ba89c3fa3ff23",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "FORWARD"
+          }
+        ]
+      },
+      {
+        "id": "cf781b7e29887bc42626415736da0038",
+        "operator": "",
+        "parallelism": 2,
+        "operator_strategy": "",
+        "description": "Window(TumblingEventTimeWindows(10000), EventTimeTrigger, CoGroupWindowFunction)<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "767701c4cf09e16d27cbc0a33511356a",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "HASH"
+          },
+          {
+            "id": "c7c21d50742b1f414d7c10577349f679",
+            "num": 1,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "HASH"
+          }
+        ]
+      },
+      {
+        "id": "ec6fcb5a4044c9b28f2cf9c2be6d9835",
+        "operator": "",
+        "parallelism": 3,
+        "operator_strategy": "",
+        "description": "Sink: q8-sink<br/>",
+        "optimizer_properties": {},
+        "inputs": [
+          {
+            "id": "cf781b7e29887bc42626415736da0038",
+            "num": 0,
+            "exchange": "pipelined_bounded",
+            "ship_strategy": "REBALANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "pending-operators": 0
+}

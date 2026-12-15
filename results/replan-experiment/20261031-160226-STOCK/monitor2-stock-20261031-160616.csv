@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:08:45,149,108219,71926,0.6646,8881.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (Flink coloca),3,71926,,0.0,0.998,0.0,15099.0,101125.0,-12440.0
+16:12:05,349,75585,72250,0.9559,7447.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,71926,,0.0,1.0,0.0,6322.0,11977.0,-15244.0
+16:13:20,424,63848,68813,1.0,2390.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,71926,,0.0,0.463,0.0,121.0,11977.0,-21419.5
+16:14:36,500,54778,56647,1.0,2271.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,71926,,0.0,0.094,0.0,106.0,11977.0,-27511.5
+16:15:54,578,49412,49581,1.0,2283.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 3 -> 2 (Flink coloca),3,71926,,0.0,0.031,0.0,101.0,11977.0,-35871.0
+16:18:43,747,53354,52410,0.9823,2267.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,71926,,0.0,0.149,0.0,130.0,11977.0,-48873.5
+16:21:59,943,89408,74106,0.8288,8386.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (Flink coloca),3,72798,,0.0,1.0,0.0,15031.0,28156.0,-16306.5
+16:25:22,1145,116357,69464,0.597,9801.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,71464,,0.0,1.0,0.0,23737.0,131291.0,-12996.0
+16:26:37,1221,118054,69571,0.5893,9623.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,70707,,0.0,1.0,0.0,20589.0,200165.0,-19561.5
+16:27:50,1294,115321,70724,0.6133,9423.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,70714,,0.0,1.0,0.0,20068.0,262503.0,-26191.0
+16:29:06,1370,108930,69996,0.6426,8918.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,70427,,0.0,1.0,0.0,16840.0,319405.0,-36221.0
+16:30:22,1445,98757,68710,0.6958,8308.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,69740,,0.0,1.0,0.002,12649.0,359534.0,-42281.0
+16:31:36,1520,86599,69757,0.8055,8036.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,69747,,0.0,1.0,0.0,10398.0,380824.0,-47540.5
+16:32:51,1595,74071,69180,0.934,7122.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,69520,,0.0,1.0,0.0,3098.0,385761.0,-53282.0

@@ -1,0 +1,9 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:18:03,144,22331,22027,0.9864,175.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,22331,,0.0,0.026,0.432,,,-12911.5
+15:19:56,258,25851,25148,0.9728,141.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 33 s,6,25851,,0.0,0.104,0.263,,,-18423.25
+15:22:47,429,41411,33325,0.8047,1402.0,q3-state-joi fastx2,q3-state-join,escalar,q3-state-join 2 -> 3 (+1 en medium),4,33325,cambio anterior +0.21,0.445,0.0,0.0,,,-12627.0
+15:28:22,764,49078,46946,0.9566,1107.0,q3-state-joi fastx2+mediumx1,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 60 s,4,46946,,0.569,0.082,0.0,,,-11542.5
+15:31:14,936,35502,35927,1.0,148.0,q3-state-joi fastx1+mediumx2,q3-state-join,quedarse,,2,46946,cambio anterior -0.20,0.0,0.119,0.0,,,-11380.5
+15:32:33,1015,30083,30793,1.0,158.0,q3-state-joi fastx1+mediumx2,q3-state-join,escalar,q3-state-join 3 -> 2 (el mejor medido con 2),2,46946,,0.002,0.149,0.0,,,-17132.0
+15:37:57,1339,22055,21648,0.9815,178.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,2,46946,,0.0,0.018,0.339,,,-13543.75
+15:39:13,1415,25493,24305,0.9534,199.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (-1 en slow),2,46946,,0.0,0.093,0.471,,,-18993.5

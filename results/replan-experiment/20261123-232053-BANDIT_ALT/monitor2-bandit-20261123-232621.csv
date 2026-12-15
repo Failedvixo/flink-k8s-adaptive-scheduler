@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:28:48,146,45684,3751,0.0821,8231.0,q3-state-joi fastx2,q3-state-join,quedarse,plan inicial de v4 ya aplicado,3,3751,,0.455,0.002,0.025,,,-13945.5
+23:30:04,223,41271,24677,0.5979,9016.0,q3-state-joi fastx2,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,12121,,0.7,0.0,0.002,,,-19321.0
+23:35:24,542,22401,14669,0.6548,158.0,q3-state-joi fastx2+slowx1,q3-state-join,mover,mover un q3-state-join de slow a medium (nunca medido); checkpoint 38 s,4,14669,,0.002,0.0,0.059,,,-13819.0
+23:38:14,713,22818,22421,0.9826,154.0,q3-state-joi fastx2+mediumx1,q3-state-join,quedarse,,2,22818,cambio anterior -0.34,0.0,0.013,0.0,,,-11464.5
+23:40:08,827,26677,23137,0.8673,164.0,q3-state-joi fastx2+mediumx1,q3-state-join,mover,propuesta de SARSA (nunca medido); checkpoint 32 s,5,23137,,0.014,0.069,0.009,,,-17316.25
+23:43:22,1021,42163,28970,0.6871,9159.0,q3-state-joi slowx3,q3-state-join,mover,propuesta de SARSA (nunca medido); checkpoint 17 s,5,28970,cambio anterior +0.27,0.0,0.0,1.0,,,-11535.75
+23:46:11,1190,49700,49175,0.9894,4275.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,,1,49700,cambio anterior -0.48,0.0,0.784,0.381,,,-14165.0
+23:47:45,1283,49032,45258,0.923,5623.0,q3-state-joi mediumx2+slowx1,q3-state-join,mover,mover un q3-state-join de slow a fast (nunca medido); checkpoint 12 s,4,45258,,0.0,0.912,0.496,,,-19850.5
+23:50:34,1452,38513,39381,1.0,134.0,q3-state-joi fastx1+mediumx2,q3-state-join,quedarse,,3,45258,cambio anterior -0.36,0.0,0.133,0.0,,,-11419.25
+23:51:51,1529,33036,33578,1.0,191.0,q3-state-joi fastx1+mediumx2,q3-state-join,escalar,q3-state-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),3,45258,,0.017,0.393,0.0,,,-16963.0

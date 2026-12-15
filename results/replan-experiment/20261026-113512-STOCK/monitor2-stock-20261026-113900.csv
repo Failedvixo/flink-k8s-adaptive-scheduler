@@ -1,0 +1,21 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:41:26,146,17886,11650,0.6513,19545.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,11650,,0.0,0.0,1.0,,,-6370.0
+11:42:41,222,20603,10296,0.4997,24814.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,11108,,0.0,0.0,0.997,,,-10819.5
+11:43:57,298,22845,10401,0.4553,24451.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,10825,,0.0,0.0,1.0,,,-14229.5
+11:45:13,374,24337,9370,0.385,31517.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,10243,,0.0,0.0,1.0,,,-17694.75
+11:46:31,451,24873,7499,0.3015,32401.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,9145,,0.0,0.0,1.0,,,-21515.75
+11:47:45,525,24369,9856,0.4044,29383.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,9430,,0.0,0.0,1.0,,,-26210.75
+11:49:00,600,22898,9390,0.4101,41834.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,9414,,0.0,0.0,0.962,,,-29482.5
+11:50:16,676,20672,7925,0.3833,22428.0,new-users-jo slowx2,new-users-join,quedarse,solo mide,4,8818,,0.0,0.0,1.0,,,-33265.5
+11:51:32,753,17982,10199,0.5672,15849.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,10199,,0.0,0.0,1.0,,,-36820.5
+11:52:49,829,15223,10742,0.7056,14843.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,10416,,0.0,0.0,1.0,,,-40459.75
+11:54:04,905,12833,11656,0.9083,9544.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,10416,,0.0,0.0,1.0,,,-45156.0
+11:55:19,979,11058,11253,1.0,8192.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11058,,0.0,0.0,0.692,,,-48348.0
+11:56:36,1056,10194,10222,1.0,7921.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11058,,0.0,0.0,0.489,,,-51560.25
+11:57:52,1132,10372,10198,0.9832,10816.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11058,,0.0,0.0,0.677,,,-54787.0
+11:59:08,1208,11538,11252,0.9752,8802.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11538,,0.0,0.0,0.917,,,-59775.0
+12:00:23,1284,13552,12341,0.9107,16012.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,12341,,0.0,0.0,1.0,,,-63113.25
+12:01:40,1360,16119,10655,0.661,16468.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11667,,0.0,0.0,0.995,,,-66902.75
+12:02:56,1436,18957,10759,0.5676,33379.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,11304,,0.0,0.0,1.0,,,-69471.5
+12:04:10,1510,21483,8740,0.4068,24580.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,10278,,0.0,0.0,1.0,,,-73708.25
+12:05:27,1588,23507,8199,0.3488,25726.0,Map fastx1+slowx1; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,9447,,0.0,0.0,1.0,,,-77034.0

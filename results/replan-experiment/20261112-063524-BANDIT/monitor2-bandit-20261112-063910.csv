@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+06:42:01,171,80086,14030,0.1752,33116.0,q6-winning-b slowx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 18 s,4,14030,,0.0,0.0,1.0,51801.0,128684.0,-2990.0
+06:44:51,341,102010,92214,0.904,8147.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,14030,,0.0,1.0,0.008,13545.0,47923.0,-3834.25
+06:48:08,538,100160,84528,0.8439,7425.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,mover,mover un q6-winning-bids de slow a fast (nunca medido); checkpoint 4 s,4,84528,,0.0,0.183,1.0,8623.0,44596.0,-1377.0
+06:51:00,710,78025,79876,1.0,2382.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,2,84528,cambio anterior -0.11,0.0,0.295,0.0,138.0,2199.0,-3292.75
+06:52:16,786,67095,67983,1.0,2378.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,2,84528,,0.002,0.283,0.005,120.0,2199.0,-4613.5
+06:53:34,864,57448,58656,1.0,2361.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),2,84528,,0.0,0.152,0.0,106.0,2199.0,-5957.25
+06:57:07,1077,49164,48667,0.9899,2376.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,84528,,0.0,0.334,0.0,107.0,954.0,-3479.25
+06:58:23,1153,54232,53121,0.9795,2371.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,84528,,0.0,0.405,0.003,123.0,954.0,-4886.75
+06:59:39,1229,62504,60817,0.973,2379.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,84528,,0.0,0.758,0.0,144.0,954.0,-7333.5
+07:00:55,1305,72854,71723,0.9845,2385.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),1,84528,,0.0,0.781,0.018,216.0,954.0,-9077.5
+07:03:45,1475,95490,94545,0.9901,2462.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,95490,,0.0,0.998,0.021,206.0,954.0,-13363.5
+07:06:26,1637,104448,104722,1.0,2362.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,2,104448,,0.0,0.724,0.0,210.0,0.0,-4232.5

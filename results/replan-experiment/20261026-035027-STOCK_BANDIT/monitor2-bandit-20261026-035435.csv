@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+03:57:01,146,20000,19995,0.9998,8124.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,,0.0,0.52,0.036,,,-0.75
+03:58:15,220,20000,19689,0.9844,13811.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,,0.0,0.538,0.033,,,-0.25
+03:59:28,293,20000,18073,0.9036,16190.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,,0.0,0.907,0.088,,,-0.5
+04:00:54,379,20000,17914,0.8957,8102.0,Map mediumx1+slowx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de slow a fast (nunca medido); checkpoint 7 s",6,20000,,0.0,0.569,0.021,,,-0.25
+04:03:41,545,20000,19065,0.9532,12699.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,20000,,0.0,0.716,0.024,,,-0.75
+04:04:54,619,20000,19994,0.9997,8006.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,20000,cambio anterior -0.11,0.0,0.551,0.002,,,-1.0
+04:06:07,692,20000,20056,1.0,8157.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,20000,,0.0,0.395,0.0,,,-0.75
+04:07:39,784,20000,19357,0.9678,19364.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de medium a fast (nunca medido); checkpoint 7 s",7,20000,,0.0,0.494,0.012,,,-0.75
+04:10:23,948,20000,19464,0.9732,8100.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,20000,cambio anterior -0.04,0.0,0.281,0.0,,,-0.25
+04:11:36,1021,20000,19947,0.9973,8154.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,20000,,0.0,0.373,0.002,,,-0.25

@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:45:46,164,24647,10484,0.4254,30230.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 11 s,4,10484,,0.0,0.0,1.0,,,-7241.25
+13:48:35,333,23053,23688,1.0,8412.0,new-users-jo mediumx2,new-users-join,quedarse,,1,23053,cambio anterior -0.67,0.0,0.496,0.0,,,-9111.0
+13:50:07,425,20777,17796,0.8566,8271.0,new-users-jo mediumx2,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 7 s,3,17796,,0.0,0.676,0.0,,,-12784.0
+13:52:57,595,13883,14242,1.0,7516.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,cambio anterior -0.01,0.003,0.07,0.003,,,-10293.75
+13:54:13,671,11763,11955,1.0,7711.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.01,0.131,0.005,,,-14323.5
+13:55:27,745,10484,10497,1.0,7650.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.0,0.051,0.0,,,-19228.75
+13:56:45,823,10150,10059,0.991,7838.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.011,0.062,0.002,,,-24446.25
+13:58:06,904,10886,10633,0.9767,7543.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.0,0.046,0.0,,,-29683.25
+13:59:23,981,12487,12224,0.979,7390.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.002,0.129,0.015,,,-37634.25
+14:00:41,1059,14825,14498,0.978,8643.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.011,0.163,0.038,,,-43028.5
+14:02:08,1146,17558,17444,0.9935,7858.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17796,,0.013,0.241,0.044,,,-47356.25
+14:03:37,1235,20740,19675,0.9487,16295.0,new-users-jo fastx1+mediumx1,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 0 s,5,19675,,0.043,0.357,0.057,,,-55327.5
+14:07:49,1487,24867,11413,0.459,33810.0,new-users-jo fastx2,new-users-join,mover,"mover un new-users-join de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 78 s",3,19675,cambio anterior +0.46,0.214,0.066,0.128,,,-11677.5

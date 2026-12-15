@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:33:50,146,24725,3892,0.1574,225.0,q3-state-joi fastx2,q3-state-join,quedarse,plan inicial de v4 ya aplicado,3,3892,,0.097,0.0,0.003,,,-13284.75
+22:35:06,222,21595,21801,1.0,187.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,21595,,0.011,0.0,0.0,,,-19319.75
+22:36:22,299,20306,19384,0.9546,149.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,21595,,0.03,0.012,0.0,,,-26216.5
+22:37:35,372,20891,19955,0.9552,129.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,21595,,0.0,0.0,0.007,,,-32727.25
+22:38:49,445,23274,22946,0.9859,120.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,23274,,0.002,0.0,0.0,,,-39185.5
+22:41:06,583,27103,23246,0.8577,314.0,q3-state-joi fastx2,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 54 s,3,23246,,0.283,0.0,0.0,,,-46708.25
+22:43:52,749,45614,45015,0.9869,1684.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,45614,cambio anterior -0.27,0.029,0.31,0.02,,,-11878.25
+22:45:55,872,48548,40184,0.8277,4514.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 42 s,5,40184,,0.035,0.236,0.0,,,-17300.75
+22:48:42,1038,45825,44070,0.9617,5706.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,44070,cambio anterior -0.01,0.0,1.0,0.0,,,-13202.5
+22:49:57,1114,41618,40155,0.9648,759.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,42504,,0.0,0.799,0.002,,,-18635.0
+22:51:11,1187,36503,38601,1.0,156.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,42504,,0.0,0.257,0.0,,,-23972.0
+22:52:26,1262,31220,31695,1.0,161.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,42504,,0.0,0.354,0.003,,,-28884.25
+22:53:41,1338,26497,26989,1.0,154.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,42504,,0.0,0.178,0.0,,,-36049.0
+22:55:14,1431,22785,22859,1.0,151.0,q3-state-joi mediumx2,q3-state-join,mover,propuesta de SARSA (capacidad 23246); checkpoint 15 s,3,42504,,0.0,0.066,0.0,,,-40836.5
+22:58:03,1599,22338,19966,0.8938,150.0,q3-state-joi fastx2,q3-state-join,quedarse,,4,42504,cambio anterior -0.01,0.005,0.0,0.0,,,-12033.5

@@ -1,0 +1,12 @@
+slices=8
+tm tm-1-slow 6
+tm tm-2-medium 4
+tm tm-3-fast 2
+slice 0 0d545af0d074beebbc861381c6b1cbc3:0 5929b116dd6ab9db964aef5563ca500c:0
+slice 1 f1a98403fed1fa221f50c17d63ddfa9d:0
+slice 2 8de396d97e9337ec45fbc0c32d5bf6b4:0
+slice 3 4c8d357eebc0465b2b2b9e5586cb9891:0
+slice 4 0d545af0d074beebbc861381c6b1cbc3:1 5929b116dd6ab9db964aef5563ca500c:1
+slice 5 f1a98403fed1fa221f50c17d63ddfa9d:1
+slice 6 8de396d97e9337ec45fbc0c32d5bf6b4:1
+slice 7 4c8d357eebc0465b2b2b9e5586cb9891:1

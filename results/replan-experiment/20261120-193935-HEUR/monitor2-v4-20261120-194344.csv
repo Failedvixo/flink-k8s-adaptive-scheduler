@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+19:46:56,192,40000,39590,0.9897,1922.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,plan inicial de v4; checkpoint 31 s,5,40000,,0.036,0.122,0.015,,,-12264.25
+19:49:49,365,40000,40043,1.0,150.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,cambio anterior -0.26,0.0,0.378,0.0,,,-12896.75
+19:51:05,440,40000,39753,0.9938,144.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.438,0.0,,,-18763.75
+19:52:21,516,40000,40391,1.0,138.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.248,0.0,,,-24629.25
+19:53:36,592,40000,39811,0.9953,154.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.451,0.008,,,-29960.75
+19:54:56,672,40000,38678,0.9669,158.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.587,0.005,,,-35827.75
+19:56:16,752,40000,40304,1.0,159.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.477,0.003,,,-43071.25
+19:57:31,827,40000,36799,0.92,342.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.771,0.002,,,-48446.0
+19:58:47,903,40000,41045,1.0,492.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.453,0.007,,,-57245.0
+20:00:04,980,40000,36907,0.9227,3411.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,40000,,0.0,0.877,0.003,,,-63111.5

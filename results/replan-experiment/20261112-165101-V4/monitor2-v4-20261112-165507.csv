@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:57:37,149,10662,10503,0.9851,8345.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10662,,0.0,0.0,0.383,,,-15292.5
+16:59:06,239,12131,11952,0.9853,8408.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 6 s,4,12131,,0.0,0.0,0.676,,,-21031.75
+17:01:59,411,19088,18757,0.9827,8284.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,19088,cambio anterior -0.19,0.0,0.4,0.0,,,-9120.5
+17:03:16,489,21625,20862,0.9647,16303.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,19088,,0.0,0.848,0.0,,,-13374.25
+17:04:33,565,23604,22003,0.9322,8781.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,19088,,0.0,0.661,0.0,,,-17885.75
+17:08:28,801,23309,23561,1.0,8237.0,new-users-jo mediumx2+slowx1,new-users-join,quedarse,solo mide,5,23309,,0.0,0.265,0.31,,,-12343.0
+17:09:46,878,21200,21528,1.0,7695.0,new-users-jo mediumx2+slowx1,new-users-join,escalar,new-users-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),5,23309,,0.0,0.357,0.361,,,-16884.25
+17:15:11,1203,10588,10687,1.0,7792.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,23309,,0.0,0.105,0.0,,,-9946.75
+17:16:24,1277,10129,10055,0.9927,7681.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,23309,,0.0,0.155,0.0,,,-11811.75
+17:21:31,1583,17982,17712,0.985,7912.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,23309,,0.0,0.362,0.0,,,-11409.0

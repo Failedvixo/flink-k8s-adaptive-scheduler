@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:17:24,149,10524,10372,0.9856,8168.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10524,,0.0,0.0,0.458,,,-12223.0
+18:18:55,240,11904,11529,0.9685,7829.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 9 s,4,10524,,0.0,0.0,0.792,,,-17142.25
+18:21:50,415,18538,18370,0.991,8376.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,18538,cambio anterior +0.01,0.002,0.429,0.0,,,-13302.0
+18:23:09,494,21264,20503,0.9642,9676.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,7,18538,,0.0,0.845,0.0,,,-17015.75
+18:24:25,570,23265,23647,1.0,9287.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,23265,,0.0,0.715,0.0,,,-25491.25
+18:25:46,651,24543,21712,0.8846,21080.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 3 (plan de v4 para 3),7,21712,,0.0,0.759,0.0,,,-29478.75
+18:28:38,823,23739,24177,1.0,8061.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,23739,,0.0,0.599,0.0,,,-42163.75
+18:31:35,1000,16941,17437,1.0,7631.0,Map fastx1+mediumx1; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,7,23739,,0.0,0.243,0.0,,,-12849.5
+18:32:57,1082,14295,14501,1.0,7899.0,Map fastx1+mediumx1; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (plan de v4 para 2),7,23739,,0.0,0.256,0.0,,,-18102.0
+18:38:17,1402,11431,11273,0.9863,8398.0,Map mediumx2; new-users-jo fastx1+mediumx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,7,23739,,0.0,0.093,0.0,,,-13351.75
+18:39:35,1480,13392,13108,0.9788,8735.0,Map mediumx2; new-users-jo fastx1+mediumx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 1 (plan de v4 para 1),7,23739,,0.015,0.13,0.0,,,-18894.25

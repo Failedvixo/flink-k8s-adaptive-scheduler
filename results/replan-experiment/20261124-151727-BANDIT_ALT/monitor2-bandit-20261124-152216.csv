@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:25:04,168,100961,23733,0.2351,34805.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 15 s,5,23733,,0.0,0.186,0.913,99298.0,193481.0,-10967.25
+15:27:59,342,100989,106016,1.0,2398.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,100989,cambio anterior -1.03,0.0,0.987,0.011,196.0,39163.0,-12951.5
+15:31:13,537,77654,82646,1.0,2374.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,,1,100989,,0.0,0.099,0.848,138.0,4830.0,-12677.25
+15:32:30,613,67028,67846,1.0,2371.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,,1,100989,,0.0,0.107,0.479,118.0,4830.0,-17635.25
+15:33:46,689,57843,58699,1.0,2366.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,,1,100989,,0.0,0.032,0.26,103.0,4830.0,-22314.0
+15:35:07,771,51055,51568,1.0,2358.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,100989,,0.0,0.043,0.355,96.0,4830.0,-26779.25
+15:38:00,943,49807,48988,0.9836,2378.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,quedarse,,1,100989,,0.0,0.056,0.326,109.0,4830.0,-40597.0
+15:40:52,1116,72123,70740,0.9808,2352.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,100989,,0.0,0.367,0.0,163.0,328.0,-10831.25
+15:42:10,1193,82914,80937,0.9761,2370.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,100989,,0.0,0.85,0.023,186.0,328.0,-15419.0
+15:43:25,1269,92437,92323,0.9988,2362.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,100989,,0.0,0.975,0.002,201.0,328.0,-20342.25
+15:47:39,1522,102762,75057,0.7304,8710.0,q6-winning-b mediumx2+slowx1,q6-winning-bids,mover,mover un q6-winning-bids de slow a medium (nunca medido); checkpoint 4 s,4,100989,,0.0,0.072,0.99,15176.0,86892.0,-12734.0

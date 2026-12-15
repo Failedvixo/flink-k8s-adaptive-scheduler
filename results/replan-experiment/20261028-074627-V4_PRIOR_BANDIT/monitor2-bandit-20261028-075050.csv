@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+07:53:36,166,2618,2254,0.8609,19620.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4; checkpoint 13 s,3,2254,,0.0,0.997,0.0,234.0,949.0,-7407.5
+07:56:20,330,2026,1993,0.9835,2478.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2254,cambio anterior -0.19,0.0,0.077,0.0,4.0,0.0,-7948.5
+07:57:34,404,2141,2083,0.9728,2513.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2254,,0.003,0.105,0.0,5.0,0.0,-11019.5
+07:58:48,478,2442,2379,0.9742,2501.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2442,,0.0,0.188,0.0,5.0,0.0,-14081.0
+08:00:04,554,2893,2803,0.9689,2493.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2442,,0.008,0.33,0.0,6.0,0.0,-17035.5
+08:01:18,628,3427,3303,0.9639,2566.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,2442,,0.016,0.509,0.0,7.0,0.0,-19994.5
+08:02:32,702,3956,3828,0.9677,2945.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (+1 en fast),1,2442,,0.054,0.724,0.0,8.0,0.0,-24448.5
+08:05:53,903,4964,4905,0.988,2784.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.431,0.469,0.0,10.0,487.0,-7450.0
+08:07:09,979,4922,4898,0.9953,2727.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.365,0.537,0.0,9.0,487.0,-10479.5
+08:08:24,1054,4679,4701,1.0,2650.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.297,0.414,0.0,8.0,487.0,-13560.0
+08:09:41,1132,4264,4274,1.0,2518.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.118,0.342,0.0,7.0,487.0,-16656.0
+08:10:57,1207,3746,3797,1.0,2550.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.073,0.215,0.0,5.0,487.0,-21365.5
+08:12:12,1282,3194,3258,1.0,2523.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4964,,0.019,0.132,0.0,4.0,487.0,-24566.5
+08:13:27,1357,2691,2696,1.0,2510.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (el mejor medido con 2),1,4964,,0.008,0.077,0.0,4.0,487.0,-27775.0

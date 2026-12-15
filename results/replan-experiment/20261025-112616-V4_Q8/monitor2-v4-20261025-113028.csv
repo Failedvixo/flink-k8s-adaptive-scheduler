@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:32:56,148,95000,73757,0.7764,8148.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,73757,,0.0,1.0,0.0,13319.0,53453.0,-6460.0
+11:34:08,220,95000,72534,0.7635,8090.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73268,,0.0,1.0,0.0,13051.0,88181.0,-9682.0
+11:35:19,291,95000,72291,0.761,8157.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72877,,0.0,1.0,0.0,13085.0,120714.0,-13200.0
+11:36:29,362,95000,72696,0.7652,8145.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72805,,0.0,1.0,0.0,13224.0,156200.0,-16338.0
+11:37:40,432,95000,71916,0.757,8153.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72449,,0.0,0.993,0.0,13196.0,186138.0,-17952.5
+11:38:49,501,95000,72519,0.7634,8258.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72477,,0.0,0.998,0.0,13084.0,224628.0,-18885.5
+11:40:01,573,95000,71941,0.7573,8090.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72263,,0.0,0.995,0.0,13005.0,257472.0,-20637.0
+11:41:10,642,95000,72451,0.7626,8226.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72338,,0.0,1.0,0.0,13601.0,289512.0,-23456.5
+11:42:20,712,95000,73287,0.7714,8137.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72718,,0.0,1.0,0.0,13965.0,320388.0,-25937.5
+11:43:31,783,95000,72781,0.7661,8098.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72743,,0.0,0.998,0.0,13289.0,354263.0,-28097.0
+11:44:42,854,95000,73071,0.7692,8121.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72874,,0.0,1.0,0.0,14223.0,387735.0,-30218.0
+11:45:53,925,95000,71785,0.7556,8280.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72438,,0.0,1.0,0.0,14344.0,424100.0,-32361.0
+11:47:03,996,95000,71785,0.7556,8063.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,72177,,0.0,1.0,0.0,12693.0,457027.0,-34528.0

@@ -1,0 +1,10 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  STOCK_BANDIT entrega  69.5%  latencia p50  15.7 s   62.3%  64.5%  71.8%  76.7%  72.2%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+STOCK_BANDIT  5     69.5%        15.5 s   21.9 s      3.6   63.4%  66.8%  69.5%  80.2%  67.9%
+
+Comparaciones (por corrida; prueba de permutación):

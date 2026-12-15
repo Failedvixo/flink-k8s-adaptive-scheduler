@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:51:31,221,39224,10837,0.2763,6429.0,q3-state-joi fastx2,q3-state-join,mover,plan inicial de v4; checkpoint 62 s,3,10837,,0.342,0.0,0.0,,,-9565.0
+21:54:18,387,23058,23314,1.0,167.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,23058,cambio anterior -0.90,0.0,0.018,0.0,,,-10069.25
+21:55:33,463,20742,20752,1.0,181.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,23058,,0.002,0.056,0.0,,,-15043.5
+21:56:49,539,20351,20151,0.9902,160.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,23058,,0.0,0.026,0.0,,,-19972.0
+21:58:02,611,21847,21367,0.978,184.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,23058,,0.0,0.012,0.0,,,-26175.5
+21:59:17,686,24973,23973,0.9599,167.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,23058,,0.01,0.087,0.0,,,-32439.25
+22:00:32,762,29506,28859,0.9781,162.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,29506,,0.003,0.082,0.0,,,-37754.5
+22:01:48,837,34769,34256,0.9853,151.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,34769,,0.01,0.111,0.0,,,-42924.0
+22:03:01,910,39957,36434,0.9118,214.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,34769,,0.031,0.152,0.0,,,-48251.0
+22:04:19,989,44662,44313,0.9922,269.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,44662,,0.036,0.206,0.003,,,-53656.25
+22:06:07,1096,48010,42242,0.8798,2624.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de fast a slow (nunca medido); checkpoint 29 s,5,42242,,0.027,0.235,0.0,,,-59030.25
+22:09:16,1286,44772,40707,0.9092,4154.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,mover un q3-state-join de slow a fast (capacidad 42242); checkpoint 11 s,4,42242,cambio anterior +0.21,0.0,0.198,0.902,,,-11106.25
+22:12:04,1453,31787,32590,1.0,166.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,3,42242,cambio anterior -0.32,0.013,0.041,0.0,,,-13403.25
+22:13:16,1526,26874,27327,1.0,148.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,3,42242,,0.01,0.072,0.0,,,-18858.25
+22:14:32,1601,23084,23268,1.0,155.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,3,42242,,0.0,0.021,0.0,,,-24316.75

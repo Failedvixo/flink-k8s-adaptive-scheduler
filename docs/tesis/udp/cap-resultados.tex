@@ -1,0 +1,393 @@
+% Resultados y discusión — capítulo para la plantilla UDP (\input{cap-resultados}).
+
+\chapter{Resultados y discusión}
+\label{sec:res}
+
+Este capítulo presenta primero la selección de la tabla Q y su generalización entre queries
+(fase~1, PI~3), y luego la evaluación de la fase~2: el plan inicial de SARSA frente al scheduler
+por defecto de Flink (PI~1), el aporte del rescheduling en línea (PI~2) y la comparación con el
+balanceo de tareas de Flink (PI~4). Cierra con una discusión de los resultados frente a la
+hipótesis. \\
+
+Salvo que se indique otra cosa, cada cifra es el promedio de cinco runs. El throughput entregado
+se expresa como porcentaje de la tasa ofrecida y se mide en el intervalo definido para cada
+bloque (Sección~\ref{sec:met-metricas}). Las tablas complementarias, con otras métricas por estrategia y las comparaciones
+estadísticas, se presentan en el Anexo~\ref{anx:comparaciones}. Las queries se agrupan según el recurso que limita a
+su operador dominante (Tabla~\ref{tab:consultas}): Q3 y Q8 están limitadas por el disco, y Q5,
+Q6 y Q11, por la CPU. \\
+
+\section{Selección de la tabla Q y generalización entre queries (PI~3)}
+\label{sec:res-seleccion}
+
+La Figura~\ref{fig:res-fase1} muestra el throughput entregado por cada tabla en cada query
+durante el bloque G. La tabla entrenada sobre Q3 obtuvo la mejor peor posición entre las cinco
+queries (2,33) y fue la seleccionada; también tuvo el mayor throughput medio, 94,2\%. Fue la
+única tabla que superó el 80\% en todas las queries, con un mínimo de 82\% en Q5. \\
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/fase1-entrega.png}
+  \caption{Throughput entregado por cada tabla SARSA en cada query durante el bloque G
+    (fase~1). Cada celda es el promedio de tres runs; el recuadro marca la tabla evaluada en su
+    propia query.}
+  \label{fig:res-fase1}
+\end{figure}
+
+La matriz muestra que entrenar sobre una query no garantiza la mejor tabla para esa misma
+query, ni una tabla que se transfiera a las demás: 
+
+\begin{itemize}
+  \item \textbf{Tablas que no se transfieren entre recursos.} La tabla de Q11, una query
+    limitada por la CPU, entrega 99\% en Q5 y 92\% en Q6, pero 53\% en Q3 y 54\% en Q8, las dos
+    queries limitadas por el disco. La tabla de Q8 muestra el patrón inverso: 93\% en Q3 y
+    46\% en Q6. Una tabla aprende dónde rinde el operador dominante de su query, y esa
+    ubicación no es la misma cuando el recurso que lo limita es otro.
+  \item \textbf{Una tabla deficiente en su propia query.} La tabla de Q5 entrega 47\% en Q5,
+    menos que la tabla sin entrenar (54\%). Es el efecto de los episodios con paralelismo uno
+    descrito en la Sección~\ref{sec:dis-sarsa}: diluyeron la evidencia del estado que decide la
+    ubicación del operador dominante con paralelismo dos.
+  \item \textbf{La regla sin entrenar.} La tabla vacía, que ubica cada unidad en la máquina más
+    rápida con espacio, entrega 100\% en Q6, la única query en que ninguna tabla entrenada la
+    supera. A la tasa de Q6 solo falla la ubicación que usa la máquina lenta
+    (Sección~\ref{sec:met-amenazas}), y la regla sin entrenar no la usa para el operador
+    dominante, que se ubica primero.
+\end{itemize}
+
+En la fase~2, la tabla de Q3 se evalúa en su propia query y en otras cuatro en que no se
+entrenó. Los resultados de las secciones siguientes en Q5, Q6, Q8 y Q11 corresponden, por lo
+tanto, a una tabla transferida. Frente a la tabla sin entrenar, la tabla de Q3 entregó más en
+cuatro de las cinco queries del bloque G: 96\% frente a 81\% en Q3, 82\% frente a 54\% en Q5,
+99\% frente a 82\% en Q8 y 100\% frente a 80\% en Q11. La excepción fue Q6, con 94\% frente a
+100\%. Como la fase~1 solo selecciona, estas diferencias no se someten a pruebas estadísticas
+(Sección~\ref{sec:met-consultas}). \\
+
+\section{Plan inicial de SARSA frente a Flink por defecto (PI~1)}
+\label{sec:res-pi1}
+
+Las Tablas~\ref{tab:res-entrega}, \ref{tab:res-latencia} y \ref{tab:res-backpressure} resumen
+el throughput entregado, la latencia p50 y el backpressure de cada estrategia, y las
+Figuras~\ref{fig:res-entrega}, \ref{fig:res-latencia} y \ref{fig:res-backpressure} muestran cada
+run. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Throughput entregado (\% de la tasa ofrecida), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-entrega}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 63,8 & 67,0 & 34,3 & 30,6 & 57,1 \\
+    Balanceo de tareas de Flink    & 89,4 & 82,3 & 69,8 & 76,4 & 84,6 \\
+    SARSA                          & 93,1 & 97,3 & 98,1 & 97,0 & 100,0 \\
+    SARSA con bandit               & 80,6 & 93,5 & 90,4 & 97,8 & 100,2 \\
+    Flink con bandit               & 67,7 & 77,3 & 97,1 & 100,2 & 100,4 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 78,4 & 78,7 & 51,9 & 46,1 & 71,4 \\
+    Balanceo de tareas de Flink    & 89,2 & 86,2 & 64,8 & 91,0 & 79,8 \\
+    SARSA                          & 91,1 & 96,5 & 92,5 & 92,2 & 99,8 \\
+    SARSA con bandit               & 77,1 & 86,3 & 81,7 & 94,8 & 99,2 \\
+    Flink con bandit               & 72,5 & 75,1 & 82,9 & 95,1 & 99,1 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 80,3 & 78,2 & 53,7 & 49,3 & 77,9 \\
+    Balanceo de tareas de Flink    & 78,1 & 92,0 & 76,2 & 73,9 & 87,1 \\
+    SARSA                          & 84,4 & 89,8 & 94,9 & 99,7 & 95,9 \\
+    SARSA con bandit               & 86,7 & 90,0 & 92,5 & 92,2 & 94,6 \\
+    Flink con bandit               & 75,7 & 81,2 & 93,1 & 76,2 & 94,0 \\
+    SARSA sin entrenar con bandit  & 75,6 & 85,6 & 95,6 & 96,7 & 93,6 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Latencia p50 extremo a extremo (s), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-latencia}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 7,6 & 16,9 & 34,9 & 96,0 & 10,1 \\
+    Balanceo de tareas de Flink    & 2,7 & 12,7 & 14,5 & 11,5 & 6,1 \\
+    SARSA                          & 1,7 & 9,1 & 9,6 & 4,1 & 2,3 \\
+    SARSA con bandit               & 3,0 & 10,5 & 10,0 & 3,4 & 2,3 \\
+    Flink con bandit               & 5,5 & 14,6 & 7,4 & 2,5 & 2,3 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 3,5 & 12,9 & 23,9 & 38,1 & 7,3 \\
+    Balanceo de tareas de Flink    & 1,4 & 11,4 & 19,6 & 5,8 & 5,7 \\
+    SARSA                          & 1,8 & 9,3 & 6,6 & 5,5 & 2,6 \\
+    SARSA con bandit               & 2,8 & 12,1 & 8,7 & 3,4 & 2,5 \\
+    Flink con bandit               & 4,7 & 15,7 & 9,0 & 3,1 & 2,5 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 3,6 & 14,4 & 26,4 & 42,4 & 7,6 \\
+    Balanceo de tareas de Flink    & 3,3 & 9,7 & 14,2 & 19,4 & 4,7 \\
+    SARSA                          & 1,3 & 12,4 & 4,8 & 2,8 & 4,3 \\
+    SARSA con bandit               & 1,7 & 11,1 & 5,3 & 4,7 & 4,6 \\
+    Flink con bandit               & 2,9 & 12,1 & 6,4 & 10,4 & 3,5 \\
+    SARSA sin entrenar con bandit  & 2,1 & 13,6 & 3,9 & 3,1 & 5,1 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Backpressure en las fuentes (ms/s), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-backpressure}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 854 & 600 & 933 & 704 & 999 \\
+    Balanceo de tareas de Flink    & 540 & 392 & 601 & 266 & 603 \\
+    SARSA                          & 419 & 216 & 630 & 262 & 5 \\
+    SARSA con bandit               & 492 & 270 & 481 & 180 & 17 \\
+    Flink con bandit               & 682 & 526 & 343 & 77 & 6 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 449 & 367 & 914 & 511 & 641 \\
+    Balanceo de tareas de Flink    & 319 & 267 & 733 & 95 & 551 \\
+    SARSA                          & 308 & 238 & 335 & 112 & 159 \\
+    SARSA con bandit               & 364 & 246 & 364 & 76 & 66 \\
+    Flink con bandit               & 424 & 335 & 311 & 73 & 44 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 491 & 352 & 844 & 513 & 649 \\
+    Balanceo de tareas de Flink    & 405 & 194 & 537 & 263 & 351 \\
+    SARSA                          & 270 & 222 & 115 & 35 & 136 \\
+    SARSA con bandit               & 285 & 261 & 124 & 109 & 188 \\
+    Flink con bandit               & 418 & 303 & 139 & 253 & 250 \\
+    SARSA sin entrenar con bandit  & 354 & 282 & 41 & 68 & 223 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-entrega.png}
+  \caption{Throughput entregado por cada run (puntos) y su promedio (trazo), por bloque, query
+    y estrategia.}
+  \label{fig:res-entrega}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-latencia.png}
+  \caption{Latencia p50 extremo a extremo por run, en escala logarítmica, con la misma
+    disposición de la Figura~\ref{fig:res-entrega}.}
+  \label{fig:res-latencia}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-backpressure.png}
+  \caption{Backpressure en las fuentes por run, con la misma disposición de la
+    Figura~\ref{fig:res-entrega}.}
+  \label{fig:res-backpressure}
+\end{figure}
+
+Bajo carga constante, el plan de SARSA redujo la latencia p50 respecto de Flink por defecto en
+las cinco queries, entre 46\% y 96\% (Tabla~\ref{tab:res-latencia}): de 7,6 a 1,7~s en Q3, de
+16,9 a 9,1~s en Q8, de 34,9 a 9,6~s en Q5, de 96,0 a 4,1~s en Q6 y de 10,1 a 2,3~s en Q11. El
+backpressure en las fuentes bajó en las cinco, entre 33\% y 99\% (Tabla~\ref{tab:res-backpressure}),
+y el throughput entregado subió de entre 31\% y 67\% a entre 93\% y 100\% de la tasa ofrecida. En
+Q3, Q5, Q8 y Q11 las tres métricas superan el umbral corregido. En Q6, las diferencias son las
+mayores de todas ($-$96\% de latencia y +217\% de throughput), pero no lo superan: uno de los
+cinco runs de Flink partió de una ubicación que no usaba la máquina lenta y entregó 99\% con
+2,4~s de latencia, mientras los otros cuatro entregaron entre 3\% y 22\% con latencias de entre
+51 y 251~s (Figuras~\ref{fig:res-entrega} y~\ref{fig:res-latencia}). Con cinco runs por
+estrategia, un run así basta para que la prueba no alcance el umbral. \\
+
+Las tres métricas describen el mismo fenómeno. Cuando el operador dominante queda en una máquina
+que no alcanza a procesar la carga, sus buffers se llenan, el backpressure se propaga hasta las
+fuentes y estas dejan de emitir. Los eventos que esperan en las fuentes cuentan como latencia
+(Sección~\ref{sec:met-metricas}), por lo que la latencia crece junto con la carga que no se
+entrega. En Q11, por ejemplo, las fuentes con Flink por defecto pasaron 999~ms de cada segundo
+bloqueadas, y con SARSA, 5~ms. Hay dos casos en que la relación no es directa. En Q5, SARSA
+entregó 98\% de la carga con un backpressure de 630~ms/s: las fuentes esperan buena parte del
+tiempo, pero alcanzan la tasa ofrecida, lo que indica que el job opera cerca de su capacidad. En
+Q8, la latencia de todas las estrategias se mantiene sobre 9~s, incluso cuando entregan cerca
+del 100\%: el join emite sus resultados al cerrar cada ventana de 10~s, y el evento más tardío de
+un par puede haber llegado al comienzo de la ventana. Esa parte de la latencia la impone la
+query y no la ubicación, por lo que las diferencias de latencia en Q8 son menores que en las
+demás queries. \\
+
+Bajo carga variable, la latencia de SARSA volvió a ser menor que la de Flink en las cinco
+queries. Las reducciones de latencia y de backpressure superan el umbral corregido en Q5
+($-$72\% y $-$63\%), Q6 ($-$86\% y $-$78\%) y Q8 ($-$28\% y $-$35\%), junto con el throughput. En
+Q11 la dirección es la misma ($-$65\% de latencia, $-$75\% de backpressure y +40\% de throughput),
+con $p < 0{,}05$ sin corregir; nuevamente, un run de Flink entregó 101\%. En Q3, las diferencias
+($-$50\% de latencia y +16\% de throughput) no son significativas. El intervalo medido incluye el
+tramo bajo de la sinusoide, en el que cualquier ubicación sostiene la carga: en los minutos de
+carga máxima la diferencia de throughput es mayor, 84\% frente a 65\%. \\
+
+En el bloque R, el autoescalador común agrega subtareas cuando el operador se satura, lo que
+compensa en parte una ubicación deficiente: las diferencias de throughput se reducen y ninguna
+supera el umbral corregido, aunque SARSA entrega más en las cinco queries. La latencia y el
+backpressure, en cambio, siguen mostrando diferencias amplias. SARSA redujo la latencia en Q3
+(de 3,6 a 1,3~s), Q5 (de 26,4 a 4,8~s), Q6 (de 42,4 a 2,8~s) y Q11 (de 7,6 a 4,3~s), y el
+backpressure entre 45\% y 93\% en esas cuatro queries. Las reducciones superan el umbral
+corregido en Q3 y Q11, en ambas métricas, y en el backpressure de Q5; en Q5 y Q6 las demás
+tienen $p < 0{,}05$ sin corregir. En Q8 ninguna diferencia es significativa, y la latencia
+($-$14\%) queda acotada por la ventana del join. El reescalado recupera throughput, pero mientras
+el autoescalador detecta la saturación y reescala, los eventos esperan en las fuentes, y esa
+espera queda en la latencia. \\
+
+\section{Rescheduling en línea con el bandit (PI~2)}
+\label{sec:res-pi2}
+
+La PI~2 se descompone en tres comparaciones: si el bandit mejora un
+plan que ya es bueno (SARSA con bandit frente a SARSA), si corrige uno deficiente (Flink con
+bandit frente a Flink por defecto) y si el plan de partida de SARSA le aporta al bandit (SARSA
+con bandit frente a Flink con bandit). \\
+
+Sobre un plan que ya es bueno, el bandit no mejoró el resultado y en algunos casos lo empeoró.
+SARSA con bandit nunca
+entregó significativamente más que SARSA. En Q3 y Q5 entregó significativamente menos bajo carga
+constante y variable: $-$13\% y $-$15\% en Q3, y $-$8\% y $-$12\% en Q5, con aumentos de latencia
+de 77\% (Q3, bloque C) y 33\% (Q5, bloque V). La pérdida acompaña al número de cambios: en el
+bloque C, SARSA con bandit cambió la ubicación 3,4 veces por run en promedio en Q3 y 3,2 en Q5,
+frente a 0,4 y 1,0 de SARSA solo, que corresponden a aplicar su plan inicial. Cada cambio
+reinicia el job desde el último checkpoint y reprocesa los eventos acumulados desde entonces. En
+Q3, además, la mejor ubicación conocida entrega alrededor de 93\%, bajo el 97\% con que el bandit
+considera sostenida la carga, por lo que el bandit sigue explorando aunque el plan ya sea bueno
+(Sección~\ref{sec:dis-bandit}). En Q11, donde el plan de SARSA entrega 100\%, el bandit cambió la
+ubicación 0,4 veces por run y no tuvo costo. En los escenarios evaluados, la mejor ubicación no
+cambia durante el run: la carga de Nexmark es estacionaria, las máquinas mantienen su capacidad
+y, bajo carga variable, el orden entre ubicaciones no depende de la tasa. Una vez que el plan
+inicial ubica bien al operador dominante, el bandit no tiene nada que corregir, y cada
+exploración solo puede costar. \\
+
+Sobre un plan deficiente, el bandit corrigió la ubicación en las queries de CPU. Partiendo del
+plan de Flink, el bandit aumentó el throughput entre 39\% y 227\% en Q5, Q6 y Q11 bajo carga
+constante y variable, con diferencias que superan el umbral corregido salvo en Q11 bajo carga
+variable. La latencia bajó entre 62\% y 97\%, y el backpressure entre 63\% y 99\%: en Q11 bajo
+carga constante, por ejemplo, las fuentes pasaron de estar bloqueadas 999~ms de cada segundo a
+6~ms, y la latencia, de 10,1 a 2,3~s. En esas queries, Flink con bandit alcanzó a SARSA con bandit: las diferencias entre
+ambas están entre $-$7\% y 0\%. En las queries de disco, en cambio, el bandit no corrigió el
+plan de Flink: entre $-$8\% y +15\% en Q3 y Q8, sin diferencias significativas, y en general
+terminó con una subtarea del join en la máquina rápida, cuyo disco está limitado. Partir del plan
+de SARSA, que en Q3 y Q8 ubica el join fuera de la máquina rápida, le dio al bandit una ventaja
+de +19\% (significativa) y +21\% ($p < 0{,}05$ sin corregir) bajo carga constante. \\
+
+Con reescalado, ninguna diferencia de throughput del bandit supera el umbral corregido en el
+bloque R. Flink con bandit entregó más que Flink por defecto en Q5 (+73\%, $p < 0{,}05$ sin
+corregir), Q11 (+21\%, $p = 0{,}071$) y Q6 (+55\%, $p = 0{,}12$), y no en las queries de
+disco. En latencia, en cambio, la corrección sí supera el umbral en Q5 ($-$76\%, con $-$84\% de
+backpressure) y en Q11 ($-$54\%). En Q6, sin embargo, quedó 21\% por debajo de SARSA con bandit: en cuatro de sus cinco runs,
+la ubicación más frecuente durante el intervalo medido tenía una subtarea del operador dominante
+en la máquina lenta. SARSA sin
+entrenar con bandit, que parte de ubicar el trabajo pesado en la máquina más rápida, entregó lo
+mismo que SARSA con bandit en las queries de CPU (entre $-$5\% y +1\% de diferencia), y menos
+en las de disco: 75,6\% frente a 86,7\% en Q3 ($p = 0{,}040$ sin corregir) y 85,6\% frente a
+90,0\% en Q8. \\
+
+\section{Comparación con el balanceo de tareas de Flink (PI~4)}
+\label{sec:res-pi4}
+
+El balanceo de tareas de Flink entregó más que Flink por defecto en todas las queries bajo
+carga constante, entre +23\% y +150\% (Tabla~\ref{tab:res-entrega}), y quedó por debajo de SARSA
+en casi todos los casos. \\
+
+SARSA entregó más que el balanceo de tareas en 14 de las 15 combinaciones de bloque y query.
+La excepción es Q8 con reescalado ($-$2\%, $p = 0{,}58$). Las diferencias son en general
+mayores en las queries de CPU (hasta +43\% en Q5) que en las de disco (entre $-$2\% y +18\%).
+Las que superan el umbral corregido se concentran en tres casos: Q5 con reescalado, en las tres
+métricas; Q11 bajo carga variable, en throughput; y Q5 bajo carga variable, en backpressure. \\
+
+En latencia, SARSA fue más rápida que el balanceo de tareas en 13 de las 15 combinaciones, con
+reducciones de hasta 85\% (Q6 con reescalado, de 19,4 a 2,8~s). Las mayores se dan en las
+queries de CPU: en Q5, la latencia del balanceo fue de 14,5, 19,6 y 14,2~s en los tres bloques,
+frente a 9,6, 6,6 y 4,8~s de SARSA. Las dos excepciones son Q3 bajo carga variable (1,8 frente a
+1,4~s) y Q8 con reescalado (12,4 frente a 9,7~s), las mismas combinaciones en que el throughput
+de ambas estrategias es parecido. El backpressure sigue el mismo patrón: el balanceo deja a las
+fuentes bloqueadas más tiempo que SARSA en 12 de las 15 combinaciones, con diferencias de hasta
+99\% en Q11 bajo carga constante (603 frente a 5~ms/s). \\
+
+La causa de que diferencias de hasta 41\% no sean significativas está en la variabilidad entre los
+runs del balanceo de tareas (Figura~\ref{fig:res-entrega}). El balanceo reparte
+el número de tareas por igual entre las máquinas, sin distinguir qué slice contiene al operador
+dominante, y la máquina que recibe ese slice cambia entre runs. La Tabla~\ref{tab:res-balanceo}, en el
+Anexo~\ref{anx:comparaciones}, lo muestra para los bloques sin reescalado. SARSA ubicó el operador dominante en la máquina
+rápida y la intermedia en Q5 y Q11, fuera de la máquina lenta en Q6, y fuera de la máquina
+rápida en Q3 y Q8. Cuando el balanceo coincidió con esa ubicación, entregó lo mismo que SARSA.
+Cuando dejó una subtarea en la máquina lenta, o, en Q5, ninguna en la rápida, entregó entre 29\%
+y 82\%. Con cinco runs, dos o tres runs de cada tipo producen una varianza que la prueba no logra
+separar de la diferencia entre medias. \\
+
+En Q3, el balanceo ubicó una subtarea del join en la máquina rápida en todos los runs, junto
+con la intermedia o con la lenta, y entregó entre 82\% y 95\%, cerca de SARSA. A la tasa de Q3,
+la segunda subtarea del join cambia poco el throughput, lo que explica que las diferencias con
+SARSA sean las menores de las cinco queries (+4\% y +2\%). \\
+
+En Q3, SARSA con bandit entregó significativamente menos que el balanceo de tareas bajo carga
+constante ($-$10\%) y variable ($-$14\%, con +96\% de latencia). Es el mismo costo de exploración
+descrito en la Sección~\ref{sec:res-pi2}: en esa query el bandit cambia la ubicación varias
+veces por run y no encuentra una mejor que la que ya tenía. \\
+
+\section{Discusión}
+\label{sec:res-discusion}
+
+La hipótesis plantea que una estrategia de scheduling
+adaptativa basada en aprendizaje por refuerzo puede reducir la latencia frente a las estrategias
+heurísticas de scheduling convencionales, manteniendo niveles comparables de throughput y de
+utilización de recursos. Frente al scheduler por defecto de Flink, el plan de SARSA redujo la
+latencia p50 en las cinco queries y en los tres bloques. La reducción superó el umbral
+corregido en 9 de las 15 combinaciones de bloque y query, tuvo $p < 0{,}05$ sin corregir en
+otras cuatro y no fue significativa en dos. El backpressure en las fuentes, que mide cuánto tiempo el sistema no
+acepta los eventos que llegan, también bajó en las 15 combinaciones. El
+throughput no solo se mantuvo: aumentó en todas las combinaciones. Frente al balanceo de tareas
+de Flink, la latencia de SARSA fue menor en 13 de las 15 combinaciones, pero la diferencia solo
+superó el umbral corregido en Q5 con reescalado. La evidencia sostiene la hipótesis frente al
+scheduler por defecto y la sostiene parcialmente frente al balanceo de tareas, cuya desventaja
+aparece en parte de los runs y no en todos. \\
+
+En cuanto a la utilización de recursos, en el bloque R el autoescalador común decide cuántas
+subtareas ejecuta el operador dominante, por lo que el paralelismo medio refleja cuántos recursos
+usa cada estrategia. SARSA operó con menos subtareas que Flink por defecto en las cinco
+queries: 2,31 frente a 2,73 en Q3, 1,78 frente a 2,23 en Q8, 2,54 frente a 3,00 en Q5, 1,97
+frente a 2,72 en Q6 y 1,98 frente a 2,61 en Q11, mientras entregaba más throughput. Una
+explicación es que, con una ubicación deficiente, el operador se satura antes y el autoescalador
+agrega subtareas que no alcanzan a compensarla. \\
+
+La diferencia entre las estrategias se reduce a
+dónde queda el operador dominante. Las heurísticas de Flink no distinguen ese operador: el
+scheduler por defecto llena las máquinas en el orden en que las recorre, y el balanceo de tareas
+reparte el número de tareas sin considerar su costo. En este clúster, el balanceo evita en parte
+la máquina lenta, porque es la que tiene más slots, pero ubica bien al operador dominante solo en
+algunos runs. SARSA lo ubica de forma consistente, con una dispersión entre runs de entre 0,3 y
+7,1 puntos de throughput en el bloque C, frente a entre 4,5 y 32,8 del balanceo de tareas. Que la
+mejor ubicación dependa del recurso que limita al operador se observa en la fase~1: las tablas
+entrenadas en una query de CPU fallan en las de disco y viceversa, y la regla de enviar el
+trabajo pesado a la máquina más rápida, correcta en las queries de CPU, es la equivocada en las
+de disco. \\
+
+En cuanto al rescheduling en línea, el bandit corrige una ubicación deficiente cuando la
+corrección consiste en llevar el operador dominante a la máquina más rápida, como en las
+queries de CPU, pero no encontró por sí solo la ubicación de las queries de disco. Sobre un
+plan que ya es bueno no aportó, y cuando explora tiene un costo: cada cambio reinicia el job. El
+resultado sugiere que el bandit es útil como mecanismo de corrección cuando el plan inicial
+falla, y que su exploración debería restringirse cuando el plan entrega cerca de lo esperado. \\
+
+Estos resultados tienen limitaciones. Con cinco runs por estrategia, el menor valor $p$ alcanzable es 0,008, y un solo run atípico de la
+referencia basta para que una diferencia grande no supere el umbral corregido, como ocurrió en
+Q6 y Q11 frente a Flink por defecto. Todos los experimentos se ejecutaron sobre un clúster
+emulado de tres máquinas (Sección~\ref{sec:met-amenazas}). \\

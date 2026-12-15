@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+07:35:01,148,21493,21642,1.0,165.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21493,,0.0,0.023,0.124,,,-9498.0
+07:36:17,224,20283,20173,0.9945,156.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21493,,0.0,0.073,0.239,,,-16808.0
+07:37:32,299,21048,20630,0.9801,146.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21493,,0.0,0.028,0.144,,,-21680.75
+07:38:48,375,23700,23059,0.9729,135.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23700,,0.0,0.062,0.166,,,-27012.0
+07:40:05,452,27837,27536,0.9892,158.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,27837,,0.0,0.189,0.281,,,-32602.25
+07:41:19,525,33305,32486,0.9754,209.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,33305,,0.0,0.151,0.534,,,-34203.5
+07:42:33,600,38627,37772,0.9779,543.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,38627,,0.0,0.246,0.83,,,-38207.25
+07:43:49,676,43566,42253,0.9698,1655.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (plan de v4 para 3),5,42253,,0.0,0.281,0.792,,,-42395.0
+07:48:03,930,47583,49943,1.0,185.0,q3-state-joi mediumx3,q3-state-join,quedarse,solo mide,3,47583,,0.0,0.718,0.003,,,-10237.5
+07:49:16,1003,43826,42640,0.9729,4975.0,q3-state-joi mediumx3,q3-state-join,quedarse,solo mide,3,47583,,0.0,0.782,0.008,,,-11201.0
+07:50:32,1079,38889,39215,1.0,150.0,q3-state-joi mediumx3,q3-state-join,quedarse,solo mide,3,47583,,0.0,0.381,0.0,,,-14912.25
+07:51:50,1157,33383,34118,1.0,152.0,q3-state-joi mediumx3,q3-state-join,quedarse,solo mide,4,47583,,0.0,0.29,0.0,,,-18656.5
+07:53:07,1234,28140,28778,1.0,160.0,q3-state-joi mediumx3,q3-state-join,escalar,q3-state-join 3 -> 2 (plan de v4 para 2),4,47583,,0.0,0.18,0.0,,,-25308.75
+07:57:38,1505,21652,21230,0.9805,152.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,solo mide,5,47583,,0.0,0.026,0.0,,,-7951.75
+07:58:54,1581,24664,23937,0.9705,154.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 1 (plan de v4 para 1),5,47583,,0.01,0.15,0.02,,,-14503.75

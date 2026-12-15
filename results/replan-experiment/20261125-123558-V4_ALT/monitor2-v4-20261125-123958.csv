@@ -1,0 +1,17 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+12:42:41,164,20231,15088,0.7458,17229.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 10 s,4,15088,,0.0,0.0,0.993,,,-5220.0
+12:45:29,332,24656,22906,0.929,8863.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,4,15088,,0.0,0.612,0.002,,,-7855.25
+12:46:44,406,24805,24825,1.0,8044.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24805,cambio anterior -0.47,0.0,0.62,0.0,,,-10658.75
+12:47:57,479,23942,23557,0.9839,8273.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24805,,0.0,0.685,0.0,,,-13723.0
+12:49:14,557,22213,21939,0.9876,8287.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24805,,0.0,0.506,0.003,,,-16609.5
+12:50:28,630,19705,20398,1.0,7969.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24805,,0.0,0.305,0.0,,,-18861.5
+12:51:41,704,16999,17500,1.0,7919.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,24805,,0.0,0.179,0.0,,,-22382.5
+12:52:56,778,14379,14805,1.0,7619.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,24805,,0.0,0.18,0.0,,,-24979.75
+12:58:04,1087,11278,10989,0.9744,7735.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.132,0.0,,,-8735.5
+12:59:17,1159,13135,13006,0.9902,7741.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.229,0.0,,,-11477.25
+13:00:31,1233,15574,15305,0.9827,7627.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.212,0.0,,,-14331.5
+13:01:45,1308,18290,18120,0.9907,8478.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.372,0.0,,,-17272.5
+13:03:00,1382,20934,20753,0.9914,8465.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.436,0.0,,,-20225.25
+13:04:17,1459,23028,22918,0.9953,7660.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.502,0.0,,,-24772.5
+13:05:33,1536,24484,22175,0.9057,8955.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24805,,0.0,0.802,0.0,,,-28064.0
+13:06:48,1610,24859,24624,0.9905,8507.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24859,,0.0,0.521,0.0,,,-31133.75

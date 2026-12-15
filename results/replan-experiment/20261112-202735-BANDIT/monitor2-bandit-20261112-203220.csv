@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:35:07,166,2164,2132,0.9854,12858.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,plan inicial de v4; checkpoint 11 s,5,2164,,0.0,0.159,1.0,26.0,0.0,-4636.0
+20:37:56,335,2209,2141,0.969,2432.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2164,,0.0,0.158,0.0,5.0,0.0,-12091.5
+20:39:12,412,2549,2471,0.9691,2545.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2164,,0.005,0.269,0.0,5.0,0.0,-17594.5
+20:40:28,488,3023,2916,0.9646,2545.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2164,,0.018,0.399,0.0,6.0,0.0,-23193.5
+20:41:47,567,3542,3441,0.9714,2546.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3542,cambio anterior -0.52,0.023,0.51,0.0,8.0,0.0,-31656.0
+20:43:04,643,4085,3987,0.976,2742.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,4085,,0.043,0.815,0.0,8.0,0.0,-37090.0
+20:48:05,944,4828,2672,0.5534,20748.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 13 s,5,4085,,0.003,0.239,1.0,838.0,5336.0,-11232.0
+20:51:13,1133,3677,3371,0.9167,17065.0,hot-items-co fastx1+mediumx2,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 12 s,4,4085,cambio anterior -0.21,0.01,1.0,0.0,345.0,688.0,-9949.5
+20:54:01,1301,2402,2405,1.0,2455.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,3,4085,cambio anterior -0.19,0.003,0.025,0.0,4.0,0.0,-13491.0
+20:55:18,1378,2122,2114,0.9961,2440.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (se mantiene; Flink coloca lo nuevo),3,4085,,0.002,0.027,0.0,4.0,0.0,-19027.5

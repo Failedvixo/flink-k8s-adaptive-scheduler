@@ -1,0 +1,7 @@
+slice 0 -> tm-3-fast  load=1028.0  disco=0.0MB/s  SATURADO  Source: person-source, person-filter
+slice 1 -> tm-2-medium  load=24.0  disco=0.0MB/s  Sink: q3-sink
+slice 2 -> tm-2-medium  load=1000.0  disco=2.8MB/s  SATURADO  q3-state-join
+slice 3 -> tm-2-medium  load=1035.0  disco=0.0MB/s  SATURADO  Source: auction-source, auction-filter
+slice 4 -> tm-3-fast  load=1028.0  disco=0.0MB/s  SATURADO  Source: person-source, person-filter
+slice 5 -> tm-2-medium  load=24.0  disco=0.0MB/s  Sink: q3-sink
+slice 6 -> tm-1-slow  load=1035.0  disco=0.0MB/s  SATURADO  Source: auction-source, auction-filter

@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:36:31,152,48084,47717,0.9924,2385.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 2 s,5,48084,,0.0,0.006,0.507,100.0,0.0,-0.5
+04:39:26,327,60914,59439,0.9758,2347.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,mover,mover un q6-winning-bids de fast a slow (aguanta >= 48084); checkpoint 3 s,2,60914,cambio anterior +0.01,0.0,0.021,0.0,138.0,0.0,-0.5
+04:42:12,494,85617,46486,0.543,13260.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,60914,cambio anterior +0.52,0.0,0.061,0.984,24055.0,121489.0,-0.5
+04:46:38,759,103688,15344,0.148,50777.0,q6-winning-b mediumx1+slowx2,q6-winning-bids,mover,propuesta de SARSA (nunca medido); checkpoint 71 s,5,60914,,0.0,0.043,0.97,117782.0,210987.0,-0.75
+04:49:25,927,90705,94753,1.0,2403.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,cambio anterior -1.14,0.0,0.994,0.005,265.0,16491.0,-0.75
+04:50:41,1002,80307,81416,1.0,2383.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,,0.0,0.906,0.027,143.0,16491.0,-0.75
+04:51:56,1077,69291,70830,1.0,2385.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,,0.0,0.785,0.003,123.0,16491.0,-1.0
+04:53:11,1152,59334,60456,1.0,2404.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,,0.0,0.636,0.008,105.0,16491.0,-0.5
+04:54:26,1227,51878,52191,1.0,2397.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,,0.0,0.419,0.0,98.0,16491.0,-0.75
+04:55:41,1303,48250,48272,1.0,2377.0,q6-winning-b mediumx3,q6-winning-bids,quedarse,,1,90705,,0.0,0.346,0.011,96.0,16491.0,-0.75
+04:56:57,1378,48885,48160,0.9852,2378.0,q6-winning-b mediumx3,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,90705,,0.0,0.195,0.0,106.0,16491.0,-1.0

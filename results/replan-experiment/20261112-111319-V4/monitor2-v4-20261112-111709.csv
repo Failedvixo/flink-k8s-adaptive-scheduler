@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:19:34,145,27431,26658,0.9718,443.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,27431,,0.0,0.059,0.516,,,-8719.75
+11:20:51,223,32465,32054,0.9873,224.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,32465,,0.0,0.265,0.597,,,-12158.75
+11:22:10,301,38590,38241,0.9909,198.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,38590,,0.0,0.184,0.551,,,-15602.25
+11:23:25,376,43479,42072,0.9676,4187.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,42072,,0.0,0.561,0.739,,,-19042.5
+11:26:09,541,49602,39899,0.8044,305.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,41203,,0.0,0.324,0.817,,,-27865.25
+11:29:21,732,43411,41245,0.9501,5406.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,6,41245,,0.0,0.053,1.0,,,-7575.75
+11:30:36,808,38215,33156,0.8676,727.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,6,41203,,0.0,0.135,0.877,,,-10998.75
+11:31:51,883,32847,34561,1.0,176.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,41203,,0.0,0.07,0.417,,,-16162.25
+11:33:27,978,27698,28465,1.0,184.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,41203,,0.0,0.029,0.288,,,-19611.5
+11:34:39,1051,22718,22452,0.9883,180.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,41203,,0.0,0.013,0.242,,,-24820.75
+11:35:54,1126,20617,20597,0.999,162.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,6,41203,,0.0,0.013,0.126,,,-28365.75
+11:37:10,1201,20444,20220,0.9891,164.0,q3-state-joi mediumx1+slowx2,q3-state-join,escalar,q3-state-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,41203,,0.0,0.036,0.204,,,-32133.25
+11:42:10,1501,39188,38636,0.9859,146.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,41203,,0.0,0.096,0.532,,,-9205.5
+11:43:25,1576,43911,41796,0.9518,3139.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,41440,,0.0,0.33,0.806,,,-12794.75

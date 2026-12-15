@@ -1,0 +1,10 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:01:56,151,40000,40086,1.0,1233.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,40000,,0.0,0.423,0.119,,,3395.0
+15:03:10,225,40000,36308,0.9077,1191.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,40000,,0.0,0.82,0.209,,,4580.5
+15:04:28,303,40000,41355,1.0,1721.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,40000,,0.0,0.654,0.099,,,5984.25
+15:05:43,378,40000,37873,0.9468,2230.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,40000,,0.0,0.77,0.225,,,7341.25
+15:07:10,465,40000,33212,0.8303,6004.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 10 s,3,33212,,0.0,0.869,0.127,,,8644.25
+15:09:52,627,40000,39409,0.9852,504.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,40000,cambio anterior -0.33,0.011,0.206,0.052,,,3452.75
+15:11:46,741,40000,34568,0.8642,6469.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 38 s,5,34568,,0.031,0.254,0.083,,,4896.75
+15:14:28,903,40000,34591,0.8648,217.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,34591,cambio anterior -0.28,0.189,0.002,0.018,,,3585.0
+15:16:13,1008,40000,24178,0.6045,9488.0,q3-state-joi fastx2,q3-state-join,mover,"mover un q3-state-join de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 29 s",3,34568,,0.148,0.0,0.0,,,4882.5

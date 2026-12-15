@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+07:32:59,150,65297,66813,1.0,2290.0,q11-sessions fastx1+slowx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,65297,,0.0,0.003,0.307,123.0,0.0,-4136.0
+07:35:44,315,48427,48338,0.9982,2232.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,65297,cambio anterior -0.00,0.0,0.0,0.0,104.0,0.0,-4824.5
+07:36:55,386,48976,48429,0.9888,2235.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,65297,,0.002,0.002,0.0,113.0,0.0,-6834.5
+07:41:54,685,90944,88843,0.9769,2412.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,90944,,0.003,0.0,0.0,1429.0,0.0,-4667.0
+07:45:02,873,115951,77150,0.6654,8944.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,6,90944,,0.0,0.0,1.0,20854.0,105568.0,-4520.0
+07:46:12,944,118147,78801,0.667,8543.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),6,90944,,0.0,0.0,0.989,18866.0,167212.0,-6361.5
+07:51:11,1243,82850,55295,0.6674,8999.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,90944,,0.0,0.0,1.0,10920.0,89603.0,-4126.0
+07:52:23,1314,70403,55691,0.791,7964.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,90944,,0.002,0.0,1.0,7027.0,105134.0,-5957.0
+07:53:35,1386,59616,58193,0.9761,6589.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,90944,,0.0,0.0,0.977,113.0,107094.0,-7781.0
+07:54:46,1457,52003,55146,1.0,2287.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,90944,,0.0,0.0,0.305,273.0,107094.0,-10728.0
+07:55:57,1528,48314,48406,1.0,2265.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,90944,,0.0,0.0,0.235,105.0,107094.0,-12661.0
+07:57:08,1599,49171,48580,0.988,2261.0,q11-sessions fastx1+slowx2,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,90944,,0.0,0.0,0.371,115.0,107094.0,-14614.0

@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:52:55,156,64026,65320,1.0,2369.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 3 s,6,64026,,0.0,0.092,0.574,113.0,615.0,-11425.75
+16:55:44,325,48449,48597,1.0,2365.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,64026,cambio anterior -0.00,0.003,0.003,0.011,96.0,0.0,-9197.0
+16:57:03,404,48581,47924,0.9865,2356.0,q6-winning-b fastx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,64026,,0.019,0.002,0.008,104.0,0.0,-13953.0
+17:02:19,720,84629,83495,0.9866,2357.0,q6-winning-b fastx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,84629,,0.016,0.006,0.01,188.0,0.0,-10057.5
+17:05:39,920,103857,103837,0.9998,2391.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,103857,,0.003,0.383,0.002,215.0,0.0,-9951.5
+17:06:57,998,104056,104547,1.0,2351.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.006,0.375,0.019,204.0,0.0,-14517.25
+17:08:15,1076,100114,100813,1.0,2374.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.0,0.198,0.0,191.0,0.0,-19031.75
+17:09:29,1150,92687,94207,1.0,2353.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.005,0.306,0.032,2956.0,0.0,-20898.25
+17:10:46,1227,83349,85924,1.0,2368.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.0,0.135,0.002,150.0,0.0,-25322.25
+17:12:04,1305,72637,73580,1.0,2356.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.002,0.088,0.0,130.0,0.0,-30688.5
+17:13:22,1383,62452,63380,1.0,2364.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.0,0.066,0.021,111.0,0.0,-35457.25
+17:14:38,1458,54338,54877,1.0,2349.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104056,,0.0,0.03,0.0,102.0,0.0,-40349.5
+17:15:56,1536,49281,49546,1.0,2363.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (se mantiene; Flink coloca lo nuevo),5,104056,,0.002,0.053,0.021,95.0,0.0,-44405.75

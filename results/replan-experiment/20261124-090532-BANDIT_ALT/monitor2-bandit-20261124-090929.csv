@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:12:03,154,16081,15680,0.9751,8115.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 8 s,4,16081,,0.0,0.0,0.864,,,-5828.5
+09:14:47,318,10845,10881,1.0,7721.0,new-users-jo mediumx2,new-users-join,quedarse,,1,16081,cambio anterior -0.00,0.0,0.1,0.0,,,-5227.75
+09:16:02,393,10144,10104,0.996,7921.0,new-users-jo mediumx2,new-users-join,quedarse,,1,16081,,0.0,0.127,0.0,,,-7866.25
+09:17:16,467,10472,10313,0.9849,7973.0,new-users-jo mediumx2,new-users-join,quedarse,,1,16081,,0.0,0.088,0.0,,,-10190.75
+09:18:31,543,11833,11539,0.9752,7980.0,new-users-jo mediumx2,new-users-join,quedarse,,1,16081,,0.0,0.245,0.0,,,-12347.75
+09:19:45,616,13898,13535,0.9738,7868.0,new-users-jo mediumx2,new-users-join,quedarse,,1,16081,,0.0,0.181,0.0,,,-15555.0
+09:20:59,690,16499,16052,0.9729,8219.0,new-users-jo mediumx2,new-users-join,quedarse,,2,16499,,0.0,0.217,0.0,,,-17550.5
+09:22:12,764,19296,18764,0.9724,8125.0,new-users-jo mediumx2,new-users-join,quedarse,,1,19296,,0.0,0.424,0.0,,,-18987.25
+09:23:28,839,21819,21522,0.9863,7894.0,new-users-jo mediumx2,new-users-join,quedarse,,1,21819,,0.0,0.365,0.0,,,-21005.5
+09:25:09,940,23684,23514,0.9929,21831.0,new-users-jo mediumx2,new-users-join,quedarse,,1,23684,,0.0,0.606,0.0,,,-24355.5
+09:26:50,1042,24864,18889,0.7597,8459.0,new-users-jo mediumx2,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 21 s,3,18889,,0.0,0.728,0.0,,,-25825.25
+09:30:22,1254,21120,18656,0.8834,9061.0,new-users-jo fastx1+mediumx1,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 44 s,5,18889,cambio anterior +0.00,0.042,0.199,0.139,,,-5011.0
+09:33:16,1427,13042,12263,0.9403,8557.0,new-users-jo fastx2,new-users-join,quedarse,,3,18889,,0.127,0.0,0.098,,,-4829.75
+09:34:31,1503,11173,11380,1.0,8080.0,new-users-jo fastx2,new-users-join,quedarse,,2,18889,cambio anterior -0.01,0.06,0.0,0.034,,,-7215.75
+09:36:23,1615,10235,8402,0.8209,7915.0,new-users-jo fastx2,new-users-join,mover,el mejor medido (aguanta >= 16081); checkpoint 33 s,5,18889,,0.07,0.0,0.061,,,-10800.5

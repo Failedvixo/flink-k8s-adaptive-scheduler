@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:31:11,164,3650,2276,0.6235,18900.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4; checkpoint 11 s,3,2276,,0.0,1.0,0.0,554.0,4037.0,-6208.0
+18:34:01,334,2367,2388,1.0,2486.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,cambio anterior -0.24,0.0,0.137,0.0,3.0,0.0,-6129.5
+18:35:14,408,2102,2101,0.9997,2495.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,,0.003,0.072,0.0,3.0,0.0,-8585.0
+18:36:28,481,2028,1993,0.9829,2475.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,,0.0,0.083,0.0,3.0,0.0,-11229.0
+18:37:42,555,2158,2098,0.9722,2473.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,,0.003,0.093,0.0,4.0,0.0,-13593.5
+18:38:57,630,2474,2385,0.964,2497.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,,0.0,0.167,0.0,5.0,0.0,-16088.5
+18:40:10,704,2932,2818,0.9611,2498.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2367,,0.011,0.386,0.0,7.0,0.0,-18603.0
+18:41:23,776,3454,3334,0.9655,2624.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,2367,,0.023,0.525,0.0,8.0,0.0,-22408.5
+18:42:37,850,3988,3869,0.9699,3495.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,2367,,0.051,0.905,0.0,9.0,0.0,-24989.5
+18:44:04,938,4466,4166,0.9329,11926.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 7 s,4,4166,,0.072,0.933,0.002,653.0,150.0,-27556.0
+18:47:05,1118,4947,3217,0.6502,14653.0,hot-items-co fastx2,hot-items-count,mover,"mover un hot-items-count de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 9 s",4,4166,cambio anterior +0.27,0.912,0.0,0.0,728.0,3757.0,-5297.5
+18:50:05,1298,4131,2065,0.4998,19389.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (capacidad 4166); checkpoint 10 s,4,4166,cambio anterior +0.31,0.003,0.0,1.0,907.0,6481.0,-6669.5
+18:52:50,1463,2780,2809,1.0,2551.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,4,4166,cambio anterior -0.46,0.003,0.163,0.0,4.0,0.0,-5373.0
+18:54:04,1537,2356,2378,1.0,2458.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,4,4166,,0.002,0.118,0.0,4.0,0.0,-7983.5
+18:55:17,1610,2102,2088,0.9934,2447.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,4,4166,,0.0,0.069,0.0,4.0,0.0,-11916.0

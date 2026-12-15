@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:52:41,161,66615,67306,1.0,2384.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 5 s,3,66615,,0.0,0.568,0.0,117.0,92.0,-12094.5
+11:55:33,333,48864,48909,1.0,2358.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,66615,cambio anterior -0.00,0.0,0.04,0.0,96.0,0.0,-9284.0
+11:56:49,410,48266,47803,0.9904,2349.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,66615,,0.0,0.032,0.005,101.0,0.0,-14055.25
+11:58:08,488,51539,50854,0.9867,2355.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,66615,,0.0,0.034,0.01,116.0,0.0,-21242.25
+11:59:27,567,58536,57096,0.9754,2346.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,66615,,0.0,0.056,0.005,136.0,0.0,-26065.25
+12:00:59,659,68159,67297,0.9874,2364.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,mover,mover un q6-winning-bids de fast a medium (aguanta >= 66615); checkpoint 6 s,2,68159,,0.0,0.043,0.0,155.0,0.0,-33300.25
+12:03:52,832,96166,95395,0.992,5057.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (+1 en fast),2,96166,cambio anterior -0.03,0.0,1.0,0.014,9835.0,5453.0,-12418.5
+12:07:26,1046,102959,105788,1.0,2386.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,102959,,0.0,0.783,0.014,201.0,43463.0,-13115.0
+12:08:57,1138,97524,90901,0.9321,4792.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,mover,mover un q6-winning-bids de medium a fast (nunca medido); checkpoint 3 s,4,96166,,0.01,0.703,0.014,183.0,57166.0,-18275.25
+12:11:51,1311,71980,73618,1.0,2347.0,q6-winning-b fastx2+mediumx1,q6-winning-bids,quedarse,,2,96166,cambio anterior -0.05,0.003,0.011,0.003,128.0,2294.0,-11605.75
+12:13:10,1391,61752,62679,1.0,2358.0,q6-winning-b fastx2+mediumx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (el mejor medido con 2),2,96166,,0.005,0.022,0.029,109.0,2294.0,-16823.5

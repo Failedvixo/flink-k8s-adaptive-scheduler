@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:54:51,148,21665,21759,1.0,171.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21665,,0.0,0.018,0.117,,,-7376.0
+22:56:03,221,20289,20215,0.9963,165.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21665,,0.0,0.078,0.165,,,-9541.5
+22:57:18,295,20906,20642,0.9874,149.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21665,,0.0,0.018,0.086,,,-11379.75
+22:58:31,369,23610,23128,0.9796,152.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23610,,0.0,0.089,0.194,,,-13233.25
+22:59:44,442,27761,27110,0.9765,151.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,27761,,0.0,0.044,0.266,,,-15224.0
+23:00:58,516,32960,32170,0.976,150.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,32960,,0.0,0.062,0.364,,,-17349.75
+23:02:27,605,38479,36999,0.9615,2370.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 10 s,5,36999,,0.0,0.364,0.66,,,-19466.5
+23:05:14,772,49000,48566,0.9911,3205.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,49000,cambio anterior -0.21,0.0,0.847,0.0,,,-6334.5
+23:06:28,846,49715,33208,0.668,3102.0,q3-state-joi mediumx2,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),3,36999,,0.0,0.979,0.0,,,-9146.25
+23:09:14,1011,43254,43629,1.0,371.0,auction-sour mediumx1+slowx1; person-sourc fastx1+mediumx1; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|Source: person-source, person-filter|q3-state-join",quedarse,,1,43254,,0.003,0.485,0.007,,,-0.5
+23:11:56,1174,31746,32421,1.0,168.0,auction-sour mediumx1+slowx1; person-sourc fastx1+mediumx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|Source: person-source, person-filter|q3-state-join",quedarse,,1,43254,,0.0,0.024,0.162,,,-6698.5
+23:13:11,1249,26746,27165,1.0,160.0,auction-sour mediumx1+slowx1; person-sourc fastx1+mediumx1; q3-state-joi fastx1+mediumx1+slowx1,"Source: auction-source, auction-filter|Source: person-source, person-filter|q3-state-join",escalar,q3-state-join 3 -> 2 (Flink coloca),1,43254,,0.01,0.066,0.176,,,-9385.75
+23:18:31,1568,23866,23273,0.9752,139.0,auction-sour mediumx1+slowx1; person-sourc fastx2; q3-state-joi mediumx1+slowx1,"Source: auction-source, auction-filter|Source: person-source, person-filter|q3-state-join",quedarse,,2,43254,,0.0,0.01,0.224,,,-7018.75

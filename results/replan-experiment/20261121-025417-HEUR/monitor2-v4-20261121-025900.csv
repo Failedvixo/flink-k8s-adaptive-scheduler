@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+03:01:31,151,35888,34702,0.967,2078.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,,,0.033,0.0,0.617,,,-14336.0
+03:03:25,265,41161,36278,0.8814,842.0,q3-state-joi fastx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 26 s,6,36278,,0.05,0.002,0.669,,,-21498.25
+03:06:16,436,49711,48992,0.9855,1512.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,49711,cambio anterior -0.20,0.0,0.74,0.042,,,-14339.75
+03:07:37,517,48893,49538,1.0,159.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,49711,,0.0,0.562,0.031,,,-21509.0
+03:08:54,594,46293,46506,1.0,3113.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,49711,,0.0,0.69,0.034,,,-32252.5
+03:10:08,668,42235,38824,0.9192,5980.0,q3-state-joi mediumx2,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,38824,,0.0,0.861,0.007,,,-39423.5
+03:13:09,848,27680,26745,0.9663,167.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,38824,,0.0,0.045,0.137,,,-17296.25
+03:14:19,919,23241,23512,1.0,160.0,q3-state-joi mediumx2+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,38824,,0.0,0.088,0.135,,,-16741.25
+03:19:34,1234,28200,27268,0.9669,153.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,4,38824,,0.0,0.148,0.0,,,-0.25
+03:20:46,1305,33497,31730,0.9473,165.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,4,38824,,0.0,0.56,0.007,,,-0.75
+03:21:57,1376,38929,38102,0.9787,148.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,4,38929,,0.0,0.46,0.015,,,-0.5
+03:23:08,1448,43826,27687,0.6318,4190.0,q3-state-joi mediumx2,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,36278,,0.0,0.927,0.008,,,-0.5
+03:25:52,1612,49714,49960,1.0,3920.0,q3-state-joi mediumx2,q3-state-join,quedarse,solo mide,3,49714,,0.0,0.79,0.01,,,-0.25

@@ -1,0 +1,4 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+01:56:57,152,10271,10149,0.9881,7626.0,(sin pesados),,quedarse,solo mide,1,10271,,0.0,0.0,0.201,,,-11733.75
+01:58:18,233,11266,10851,0.9632,7980.0,(sin pesados),,escalar,new-users-join 2 -> 1 (Flink coloca),1,10271,,0.013,0.0,0.342,,,-19800.25
+02:01:09,403,16251,15345,0.9442,15606.0,new-users-jo fastx1+slowx1,new-users-join,quedarse,solo mide,5,15345,,0.027,0.0,0.705,,,-32266.25

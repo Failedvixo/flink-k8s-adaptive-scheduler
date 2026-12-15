@@ -1168,6 +1168,13 @@ for ARM in $ARMS; do
           echo "  ! job is $JOB_STATE at rep $rep — stopping this arm" | tee -a "$DRIVER_LOG"
           break
       fi
+      # CONVERGED (2026-11-21): the agent wrote converged.txt and exited with its final table;
+      # stop here instead of reading its exit as a crash below.
+      if [ -f "$CELL_DIR/converged.txt" ]; then
+          echo "  agente convergido antes de la rep $rep: $(head -1 "$CELL_DIR/converged.txt")" \
+              | tee -a "$DRIVER_LOG"
+          break
+      fi
       # A DEAD AGENT STOPS THE ARM (2026-10-02). The agent crashed at its second measured epoch
       # (a zero baseline) and this loop measured four more repetitions with nobody publishing
       # plans — an hour and a half of episodes that looked like training and were not. The

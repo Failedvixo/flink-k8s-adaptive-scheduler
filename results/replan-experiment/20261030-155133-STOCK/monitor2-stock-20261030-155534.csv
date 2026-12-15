@@ -1,0 +1,18 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:58:04,151,51771,51065,0.9864,2379.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,51771,,0.0,0.01,0.613,117.0,0.0,-15025.75
+15:59:24,230,58777,57252,0.9741,2402.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,58777,,0.0,0.021,0.783,136.0,0.0,-21139.75
+16:00:47,313,68874,67601,0.9815,2472.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),5,68874,,0.0,0.014,0.965,1129.0,0.0,-27390.0
+16:04:58,564,101795,18973,0.1864,33924.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,18973,,0.0,0.015,1.0,69087.0,160359.0,-10944.75
+16:06:17,643,104416,7155,0.0685,106871.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,14246,,0.0,0.035,1.0,248604.0,385887.0,-19571.25
+16:07:36,722,102812,6120,0.0595,140789.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,10996,,0.0,0.0,1.0,248604.0,385887.0,-20244.0
+16:08:58,805,96421,20,0.0002,,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,6605,,0.0,0.0,1.0,248604.0,385887.0,-20244.0
+16:10:18,884,86780,0,0.0,,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,3963,,0.0,0.051,1.0,248604.0,385887.0,-20244.0
+16:11:37,964,78098,4244,0.0543,304770.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,4075,,0.0,0.015,0.998,566606.0,665564.0,-38631.0
+16:13:06,1053,66205,6262,0.0946,,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,4950,,0.0,0.003,1.0,566606.0,943664.0,-46031.25
+16:14:26,1132,56924,30,0.0005,165107.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,2982,,0.0,0.046,1.0,566606.0,943664.0,-52182.5
+16:15:46,1212,50681,4495,0.0887,201962.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,3587,,0.0,0.481,1.0,563161.0,1059412.0,-58890.5
+16:17:09,1296,48089,7268,0.1511,8151.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,5060,,0.0,0.029,1.0,1823.0,1238411.0,-72066.5
+16:18:27,1374,49208,47301,0.9612,2460.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,5060,,0.0,0.005,0.954,438.0,1238411.0,-81603.0
+16:19:47,1454,54217,51822,0.9558,5331.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,23765,,0.0,0.0,0.998,6073.0,1238411.0,-87598.75
+16:21:09,1536,62649,50831,0.8114,9770.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,34591,,0.0,0.003,1.0,11913.0,1267118.0,-93069.25
+16:22:30,1616,73080,39247,0.537,12861.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,36453,,0.0,0.037,1.0,21566.0,1325454.0,-100534.5

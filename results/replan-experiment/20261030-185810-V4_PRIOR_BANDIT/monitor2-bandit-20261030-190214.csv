@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+19:04:52,158,100816,66637,0.661,10165.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 4 s,5,66637,,0.0,0.071,1.0,19530.0,85984.0,-11131.0
+19:07:46,333,101857,102796,1.0,2392.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,cambio anterior -0.49,0.002,0.299,0.0,197.0,5660.0,-13623.5
+19:09:04,410,95527,96460,1.0,2377.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,,0.002,0.265,0.019,180.0,5660.0,-18214.0
+19:10:20,487,86720,88013,1.0,2371.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,,0.0,0.118,0.0,159.0,5660.0,-23846.0
+19:11:39,565,76176,77645,1.0,2378.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,,0.002,0.117,0.035,136.0,5660.0,-28072.0
+19:12:56,642,65375,66860,1.0,2362.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,,0.0,0.043,0.0,115.0,5660.0,-30763.0
+19:14:14,720,56392,56749,1.0,2344.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,101857,,0.0,0.029,0.0,101.0,5660.0,-35798.5
+19:15:30,796,50407,50551,1.0,2352.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (-1 en medium),2,101857,,0.0,0.032,0.025,98.0,5660.0,-41085.5
+19:20:37,1104,69803,68940,0.9876,2404.0,q6-winning-b fastx1,q6-winning-bids,quedarse,,1,101857,,0.015,0.0,0.0,160.0,0.0,-12091.5
+19:21:53,1179,80158,79090,0.9867,2379.0,q6-winning-b fastx1,q6-winning-bids,quedarse,,1,101857,,0.027,0.0,0.01,183.0,0.0,-17557.0
+19:23:11,1257,90109,88845,0.986,2377.0,q6-winning-b fastx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (el mejor medido con 2),1,101857,,0.024,0.0,0.01,199.0,0.0,-22995.25
+19:27:21,1507,103145,103661,1.0,2376.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,103145,,0.005,0.443,0.01,202.0,13182.0,-12909.5
+19:28:40,1587,98003,98786,1.0,2343.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,103145,,0.008,0.224,0.023,185.0,13182.0,-18509.0

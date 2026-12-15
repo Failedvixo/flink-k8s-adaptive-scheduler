@@ -1,0 +1,19 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:16:04,145,10147,10104,0.9957,8531.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10147,,0.0,0.0,0.395,,,-9872.0
+14:17:25,226,10472,10267,0.9804,9148.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10472,,0.0,0.0,0.569,,,-16410.0
+14:18:54,315,11735,11591,0.9877,9132.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 9 s,3,11735,,0.0,0.0,0.717,,,-23383.0
+14:21:47,488,18423,17812,0.9669,8259.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,11735,,0.0,0.263,0.478,,,-14198.5
+14:23:13,574,21048,20625,0.9799,8805.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,21048,cambio anterior -0.29,0.0,0.253,0.814,,,-20036.75
+14:24:38,659,23366,21681,0.9279,17451.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,21681,,0.0,0.251,0.974,,,-27287.25
+14:25:56,737,24652,18787,0.7621,14255.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,20523,,0.0,0.297,0.997,,,-32794.5
+14:27:15,816,24799,21835,0.8805,15313.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,21048,,0.002,0.469,0.872,,,-38521.25
+14:28:33,894,23935,19659,0.8214,9317.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,20493,,0.0,0.232,0.932,,,-46930.0
+14:29:49,969,22213,22279,1.0,8439.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.269,0.732,,,-52627.5
+14:31:08,1049,19812,19039,0.9609,10875.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.217,0.819,,,-58205.75
+14:32:22,1122,16922,15806,0.9341,7841.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.111,0.417,,,-59914.5
+14:33:38,1199,14256,14586,1.0,7691.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.073,0.246,,,-62723.75
+14:34:53,1273,12087,12226,1.0,7824.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.061,0.189,,,-68472.75
+14:36:09,1350,10658,10713,1.0,7528.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.038,0.196,,,-73070.75
+14:37:26,1426,10131,10064,0.9934,8123.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.064,0.199,,,-77062.25
+14:38:43,1503,10650,10509,0.9868,7971.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.088,0.206,,,-81371.25
+14:39:59,1580,12090,11835,0.9788,7621.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,solo mide,5,22213,,0.0,0.06,0.225,,,-88463.0

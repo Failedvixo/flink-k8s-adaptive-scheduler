@@ -1,0 +1,10 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:12:21,135,14875,14619,0.9828,8113.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (+1 en fast),1,14875,,0.0,0.0,0.839,,,-3314.0
+10:15:48,342,10185,10175,0.999,7538.0,new-users-jo fastx1+slowx2,new-users-join,quedarse,,1,14875,,0.0,0.0,0.224,,,-4113.25
+10:17:02,417,10368,10223,0.986,7875.0,new-users-jo fastx1+slowx2,new-users-join,escalar,new-users-join 3 -> 2 (el mejor medido con 2),1,14875,,0.01,0.0,0.329,,,-5832.25
+10:22:11,725,19778,12220,0.6178,18669.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (el mejor medido con 3),3,12220,,0.0,0.0,0.995,,,-3277.0
+10:26:00,954,24685,16789,0.6801,16290.0,Map mediumx1+slowx1; new-users-jo fastx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de slow a fast (nunca medido); checkpoint 20 s",7,16789,,0.0,0.0,1.0,,,-3392.5
+10:28:49,1123,22491,20831,0.9262,10375.0,Map fastx1+mediumx1; new-users-jo fastx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,16789,,0.003,0.0,0.995,,,-3868.0
+10:30:17,1211,20125,18093,0.899,8555.0,Map fastx1+mediumx1; new-users-jo fastx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,mover un new-users-join de slow a medium (nunca medido); checkpoint 8 s,4,18093,cambio anterior -0.13,0.005,0.0,0.784,,,-6304.75
+10:33:06,1380,13356,13552,1.0,7501.0,Map fastx1+mediumx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,18093,cambio anterior -0.01,0.0,0.039,0.107,,,-4271.75
+10:34:20,1454,11380,11537,1.0,7435.0,Map fastx1+mediumx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (el mejor medido con 2),2,18093,,0.008,0.028,0.105,,,-6093.5

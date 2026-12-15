@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:17:23,149,50211,49434,0.9845,2235.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,50211,,0.0,0.013,0.0,118.0,0.0,-10634.0
+20:18:37,223,56406,55614,0.986,2271.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,56406,,0.0,0.046,0.0,139.0,0.0,-15794.0
+20:19:50,296,66027,64541,0.9775,2288.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,plan inicial de v4 ya aplicado,5,66027,,0.0,0.051,0.0,166.0,0.0,-20766.0
+20:21:05,371,77653,76518,0.9854,2280.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,5,77653,,0.0,0.171,0.0,193.0,0.0,-26532.5
+20:22:18,444,90311,89712,0.9934,2277.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,5,90311,,0.0,0.387,0.0,217.0,0.0,-31400.5
+20:23:30,516,102117,101521,0.9942,2342.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 3 (bandit: +1 en fast),5,102117,,0.0,0.786,0.0,356.0,0.0,-33760.5
+20:27:02,728,117098,117834,1.0,2280.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,4,117098,,0.026,0.331,0.0,245.0,0.0,-9025.0
+20:28:14,800,112135,112858,1.0,2263.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,4,117098,,0.003,0.188,0.0,227.0,0.0,-14478.0
+20:29:29,876,103539,105097,1.0,2268.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,4,117098,,0.002,0.125,0.0,202.0,0.0,-20120.5
+20:30:42,948,92275,93635,1.0,2277.0,q11-sessions fastx2+mediumx1,q11-sessions,escalar,q11-sessions 3 -> 2 (bandit: -1 en medium),4,117098,,0.002,0.054,0.0,177.0,0.0,-25502.5
+20:33:29,1115,61110,61943,1.0,2258.0,q11-sessions fastx2,q11-sessions,quedarse,el bandit decide solo al reescalar,3,117098,,0.0,0.0,0.0,115.0,0.0,-11931.0
+20:34:42,1188,53014,53232,1.0,2273.0,q11-sessions fastx2,q11-sessions,quedarse,el bandit decide solo al reescalar,3,117098,,0.002,0.0,0.0,104.0,0.0,-17186.0
+20:35:56,1262,48695,48806,1.0,2268.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (bandit: -1 en fast),3,117098,,0.0,0.0,0.0,103.0,0.0,-22490.0
+20:39:59,1505,69232,68128,0.9841,2282.0,q11-sessions fastx1,q11-sessions,quedarse,el bandit decide solo al reescalar,3,117098,,0.0,0.0,0.0,172.0,0.0,-10535.0
+20:41:15,1581,81384,80018,0.9832,2294.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (bandit: +1 en medium),3,117098,,0.003,0.0,0.0,201.0,0.0,-15814.0

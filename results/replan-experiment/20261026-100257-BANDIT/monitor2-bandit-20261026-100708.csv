@@ -1,0 +1,19 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:10:06,178,21120,10979,0.5199,16097.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 25 s,4,10979,,0.0,0.0,1.0,,,-5952.5
+10:12:52,344,13898,14336,1.0,8044.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,cambio anterior -0.28,0.0,0.198,0.0,,,-6791.25
+10:14:07,419,11784,11875,1.0,7789.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,,0.0,0.241,0.0,,,-9543.25
+10:15:23,495,10453,10501,1.0,7679.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,,0.0,0.101,0.0,,,-12223.25
+10:16:39,571,10150,10065,0.9916,7908.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,,0.0,0.14,0.0,,,-16262.25
+10:17:54,646,10889,10636,0.9768,7708.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,,0.0,0.179,0.0,,,-18848.75
+10:19:09,721,12553,12277,0.978,8142.0,new-users-jo mediumx2,new-users-join,quedarse,,1,13898,,0.0,0.202,0.0,,,-21513.25
+10:20:26,798,14966,14629,0.9775,7792.0,new-users-jo mediumx2,new-users-join,quedarse,,1,14966,,0.0,0.389,0.0,,,-24227.5
+10:21:41,874,17693,17367,0.9816,7772.0,new-users-jo mediumx2,new-users-join,quedarse,,1,17693,,0.0,0.362,0.0,,,-28774.0
+10:23:01,953,20391,20062,0.9838,8395.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20391,,0.0,0.598,0.0,,,-32278.0
+10:24:19,1032,22792,21627,0.9489,8356.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20391,,0.0,0.78,0.0,,,-35929.25
+10:25:36,1108,24351,24235,0.9952,8810.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.676,0.0,,,-39308.5
+10:26:57,1189,24869,23500,0.945,9631.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.954,0.0,,,-44262.5
+10:28:13,1265,24278,22499,0.9267,8521.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.875,0.0,,,-47489.0
+10:29:30,1342,22714,23208,1.0,14016.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.752,0.0,,,-51533.5
+10:30:44,1417,20428,20414,0.9993,8358.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.435,0.0,,,-55581.75
+10:32:00,1492,17770,18120,1.0,7916.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.263,0.0,,,-58765.0
+10:33:15,1567,15004,15365,1.0,7641.0,new-users-jo mediumx2,new-users-join,quedarse,,1,24351,,0.0,0.223,0.0,,,-61801.25

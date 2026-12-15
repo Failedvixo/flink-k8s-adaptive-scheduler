@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:15:09,158,10697,10864,1.0,8050.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 4 s,3,10697,,0.0,0.0,0.325,,,-6528.5
+11:18:18,347,11095,10886,0.9812,7968.0,new-users-jo mediumx1+slowx1,new-users-join,mover,mover un new-users-join de medium a slow (aguanta >= 10697); checkpoint 20 s,2,11095,cambio anterior +0.02,0.0,0.027,0.173,,,-6932.75
+11:21:05,515,17307,16768,0.9689,13813.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,11095,,0.0,0.0,0.995,,,-3064.75
+11:24:22,711,23650,23146,0.9787,10642.0,new-users-jo mediumx1+slowx2,new-users-join,quedarse,,1,23650,,0.0,0.075,1.0,,,-6021.5
+11:25:38,787,24716,22537,0.9119,11859.0,new-users-jo mediumx1+slowx2,new-users-join,quedarse,,1,23650,,0.0,0.126,0.997,,,-9092.75
+11:27:09,878,24758,21153,0.8544,10006.0,new-users-jo mediumx1+slowx2,new-users-join,mover,propuesta de SARSA (nunca medido); checkpoint 10 s,5,21153,,0.0,0.091,1.0,,,-11641.75
+11:29:54,1043,20480,20719,1.0,8276.0,new-users-jo mediumx3,new-users-join,quedarse,,1,21153,cambio anterior -0.02,0.0,0.266,0.0,,,-5762.75
+11:31:25,1135,17519,17388,0.9925,7585.0,new-users-jo mediumx3,new-users-join,escalar,new-users-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,21153,,0.0,0.382,0.0,,,-9671.0
+11:36:21,1430,10130,10057,0.9927,7954.0,new-users-jo mediumx2,new-users-join,quedarse,,2,21153,,0.0,0.065,0.0,,,-6410.25
+11:37:36,1505,10728,10559,0.9843,8145.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,21153,,0.0,0.166,0.0,,,-10857.75

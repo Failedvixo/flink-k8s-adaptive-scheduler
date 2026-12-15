@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:20:21,161,65642,19221,0.2928,30863.0,q6-winning-b slowx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 10 s,4,19221,,0.0,0.0,1.0,44727.0,117485.0,-10223.0
+10:23:13,333,91939,91148,0.9914,2420.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (+1 en fast),1,91939,cambio anterior -1.04,0.0,0.987,0.006,200.0,876.0,-11224.0
+10:26:30,530,104462,104736,1.0,2361.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.776,0.021,210.0,634.0,-10870.0
+10:27:50,609,101770,102758,1.0,2367.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,104462,,0.002,0.71,0.029,197.0,634.0,-15209.5
+10:29:11,691,95201,96604,1.0,2378.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.766,0.019,179.0,634.0,-21689.0
+10:30:30,770,85746,86640,1.0,2365.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,104462,,0.002,0.54,0.037,158.0,634.0,-26064.0
+10:31:50,850,74846,75999,1.0,2367.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.295,0.0,135.0,634.0,-30416.0
+10:33:12,931,64159,65686,1.0,2357.0,q6-winning-b fastx1+mediumx2,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (el mejor medido con 2),1,104462,,0.0,0.166,0.018,114.0,634.0,-37007.75
+10:36:09,1109,48071,47940,0.9973,2359.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.203,0.0,98.0,0.0,-11022.0
+10:37:27,1186,49462,48284,0.9762,2378.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.42,0.024,107.0,0.0,-15626.75
+10:38:45,1265,54825,54147,0.9876,2349.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.514,0.011,124.0,0.0,-20130.0
+10:40:06,1346,63364,62131,0.9805,2354.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,1,104462,,0.0,0.653,0.026,147.0,0.0,-26838.25
+10:41:24,1424,73666,72393,0.9827,2387.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (el mejor medido con 3),1,104462,,0.0,0.934,0.0,169.0,0.0,-31601.0
+10:44:24,1604,99312,39980,0.4026,2373.0,q6-winning-b mediumx2,q6-winning-bids,mover,mover un q6-winning-bids de medium a fast (nunca medido); checkpoint 3 s,3,104462,,0.0,0.58,0.058,212.0,0.0,-4436.75

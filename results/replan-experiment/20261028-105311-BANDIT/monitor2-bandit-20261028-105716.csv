@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:59:50,154,2828,2758,0.9754,2527.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,plan inicial de v4 ya aplicado,5,2828,,0.003,0.322,0.0,7.0,0.0,-11841.5
+11:01:05,230,3350,3259,0.9728,2715.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,3350,,0.026,0.587,0.0,6.0,0.0,-16572.5
+11:02:19,303,3885,3791,0.9756,3153.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (+1 en fast),1,3885,,0.033,0.841,0.0,8.0,0.0,-21299.5
+11:06:26,550,4973,4931,0.9916,2782.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.426,0.599,0.0,10.0,0.0,-11917.5
+11:07:45,630,4851,4830,0.9955,2805.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.301,0.561,0.0,9.0,0.0,-16624.0
+11:09:02,706,4545,4543,0.9997,2639.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.213,0.456,0.0,8.0,0.0,-23906.5
+11:10:19,783,4085,4103,1.0,2540.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.134,0.299,0.0,7.0,0.0,-28939.0
+11:11:35,860,3554,3605,1.0,2486.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.045,0.202,0.0,5.0,0.0,-34180.5
+11:12:52,937,3008,3051,1.0,2452.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,1,4973,,0.016,0.123,0.0,5.0,0.0,-39235.0
+11:14:12,1017,2534,2540,1.0,2496.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (el mejor medido con 2),1,4973,,0.021,0.061,0.0,3.0,0.0,-46891.0
+11:19:23,1328,2643,2554,0.9662,2527.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4973,,0.005,0.283,0.0,6.0,0.0,-12686.0
+11:20:37,1401,3160,3024,0.9572,2596.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,4973,,0.01,0.405,0.0,5.0,0.0,-14734.0
+11:21:51,1476,3704,3561,0.9614,2738.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (el mejor medido con 3),1,4973,,0.031,0.773,0.0,8.0,0.0,-17685.0

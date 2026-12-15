@@ -1,0 +1,436 @@
+\chapter{Metodología de trabajo}
+\label{cap:metodologia}
+
+La metodología de este trabajo tiene como objetivo \textbf{diseñar}, \textbf{implementar},
+\textbf{evaluar} y \textbf{analizar} una estrategia de \textit{scheduling} que ubique las tareas de
+una aplicación de \textit{stream processing} sobre un clúster heterogéneo y corrija esa ubicación
+durante la ejecución, con el fin de reducir la latencia sin disminuir el \textit{throughput}. A
+continuación se describen las etapas de la metodología seguida en este trabajo y la relevancia de
+cada una:
+
+\begin{enumerate}
+  \item \textbf{Estado del arte e identificación de la brecha:} estudio de los SPS distribuidos y
+    de los algoritmos de \textit{scheduling}, en general y aplicados al \textit{stream processing}.
+    Permite caracterizar los desafíos de ubicar tareas en ambientes dinámicos, identificar qué no
+    resuelven los trabajos existentes y sentar las bases del diseño de la propuesta.
+  \item \textbf{Planteamiento de la hipótesis y de las preguntas de investigación:} a partir de la
+    brecha identificada, se formula la hipótesis del trabajo y las preguntas que la descomponen,
+    junto con las comparaciones con que se responderá cada una. Fijarlas antes de experimentar
+    evita que la evaluación se ajuste a los resultados.
+  \item \textbf{Diseño e implementación de la propuesta:} diseño de los módulos de la estrategia
+    de \textit{scheduling} y su implementación sobre un SPS. Es la etapa que
+    produce la solución que se evalúa.
+  \item \textbf{Construcción del entorno experimental:} montaje de un clúster heterogéneo emulado sobre el que se ejecuta un SPS real,
+    selección de un \textit{benchmark} y de sus aplicaciones, calibración de la carga y desarrollo
+    de las herramientas de medición. Es la etapa que garantiza que las diferencias medidas entre
+    estrategias se deban a la ubicación de las tareas y no al entorno.
+  \item \textbf{Entrenamiento y selección de la política:} la propuesta aprende, sobre el sistema
+    real, una política de ubicación, es decir, la regla que indica a qué máquina enviar cada tarea
+    según cómo se comporta. Se entrena una política por aplicación y se selecciona una sola para
+    la evaluación.
+  \item \textbf{Evaluación experimental y análisis de resultados:} comparación de la propuesta con
+    las estrategias de \textit{scheduling} del SPS mediante experimentos controlados y pruebas
+    estadísticas, y análisis de los registros de cada ejecución para explicar los resultados y
+    responder las preguntas de investigación.
+\end{enumerate}
+
+Las secciones siguientes describen qué se hizo en cada etapa y qué resultado entregó a las
+demás. \\
+
+\section{Estado del arte e identificación de la brecha}
+\label{sec:met-sota}
+
+Esta etapa tiene como objetivo entender y caracterizar los desafíos de ubicar las tareas de una
+aplicación de \textit{stream processing} en ambientes dinámicos, e identificar una brecha en la
+literatura que la propuesta pueda abordar. \\
+
+El estudio comenzó por la arquitectura de los SPS distribuidos
+\cite{carbone2015flink,fragkoulis2024survey}: cómo se representa una aplicación como un grafo de
+operadores, cómo se ejecutan sus subtareas sobre los recursos de un clúster, qué papel cumplen el
+estado de los operadores y los \textit{checkpoints} \cite{carbone2017state}, y cómo el
+\textit{backpressure} propaga una sobrecarga hasta las \textit{sources}. Estos conceptos determinan qué
+decisiones puede tomar un \textit{scheduler} y qué costo tiene cambiarlas: mover una subtarea con
+estado exige trasladar ese estado, lo que en los SPS se resuelve habitualmente reanudando la
+aplicación desde un \textit{checkpoint}. \\
+
+Luego se revisaron los algoritmos de \textit{scheduling}, desde los tradicionales hasta los
+aplicados al \textit{stream processing}. Los trabajos se organizaron según dos criterios: el
+momento en que deciden la asignación, antes de la ejecución o durante ella, y su lógica de
+decisión: heurísticas, metaheurísticas o aprendizaje por refuerzo (Figura~\ref{fig:AA}). Dentro del
+\textit{stream processing}, el estudio se concentró en las propuestas que consideran recursos
+heterogéneos \cite{huang2021tata,li2023cetsa,wang2025capsys,peng2015rstorm} y en las que ajustan
+el paralelismo a partir de mediciones \cite{kalavri2018ds2,floratou2017dhalion,schmitz2025justin}.
+Por último, se estudiaron los fundamentos del aprendizaje por refuerzo tabular
+\cite{sutton2018rl} y de los \textit{multi-armed bandits} (MAB) \cite{auer2002ucb}, que permiten
+aprender decisiones a partir de pocas interacciones con el sistema real. \\
+
+Para identificar la brecha, cada trabajo se caracterizó con las mismas tres preguntas: qué
+información supone disponible para decidir (un modelo de costo, perfiles medidos de antemano o
+mediciones durante la ejecución), si decide la ubicación una sola vez o la corrige durante la
+ejecución, y cómo se evaluó (con qué \textit{benchmark}, sobre qué clúster y frente a qué
+referencia). Al comparar las respuestas surgió la brecha que aborda este trabajo: las propuestas
+existentes dependen de un modelo de costo conocido de antemano o de un número de episodios de
+entrenamiento que solo es alcanzable en simulación \cite{ni2020,huang2021tata}, y en su mayoría deciden
+la ubicación una sola vez. \\
+
+Esta brecha sienta las bases del diseño. La propuesta debe aprender dónde ubicar cada operador a
+partir de lo que se mide en ejecución, con pocas interacciones, y debe poder corregir la
+ubicación mientras la aplicación se ejecuta. El resultado de la etapa es el marco teórico y la
+revisión del estado del arte del Capítulo~\ref{sec:marco}. \\
+
+\section{Hipótesis y preguntas de investigación}
+\label{sec:met-hipotesis}
+
+A partir de la brecha identificada, la hipótesis de este trabajo es la siguiente: en un SPS
+distribuido con recursos de cómputo heterogéneos y cargas de trabajo dinámicas, una estrategia de
+\textit{scheduling} adaptativa que aprende a asignar tareas a partir de mediciones del sistema y
+revisa dichas asignaciones durante la ejecución reduce la latencia de extremo a extremo y la tasa
+de incumplimiento de los acuerdos de nivel de servicio (SLA), en comparación con estrategias
+heurísticas convencionales, con niveles comparables de \textit{throughput} y de utilización de
+recursos. \\
+
+Para evaluarla, el trabajo se estructura en torno a cuatro preguntas de investigación (PI):
+
+\begin{description}
+  \item[PI~1.] ¿Es posible ubicar las tareas de una aplicación de \textit{stream processing} sobre
+    recursos heterogéneos de modo que se reduzca la latencia y se mejore el \textit{throughput}
+    del sistema, respecto de las estrategias de \textit{scheduling} convencionales?
+  \item[PI~2.] ¿Cuándo conviene corregir la ubicación de las tareas durante la ejecución, de modo
+    que el ajuste mejore el rendimiento del sistema y no lo comprometa?
+  \item[PI~3.] ¿Puede una política de ubicación aprendida sobre una aplicación generalizarse a
+    aplicaciones con otro tipo de procesamiento, cuyas tareas están limitadas por recursos
+    distintos, y a otros comportamientos del tráfico?
+  \item[PI~4.] ¿Puede la propuesta competir con las estrategias de \textit{scheduling} que ofrece
+    un SPS actual?
+\end{description}
+
+El planteamiento no presupone respuestas afirmativas para ninguna de estas preguntas. Cada una se
+responde con un conjunto de comparaciones definido antes de ejecutar los experimentos
+(Tabla~\ref{tab:met-pi}); las condiciones de carga, las métricas y el análisis estadístico se
+detallan en la Sección~\ref{sec:dis-experimental}. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Correspondencia entre las preguntas de investigación, las comparaciones con que se
+    responden y la etapa en que se miden.}
+  \label{tab:met-pi}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}@{}}
+    \hline
+    PI & Comparaciones & Etapa \\
+    \hline
+    PI~1 & Plan inicial de la propuesta frente al \textit{scheduler} por defecto del SPS &
+      Evaluación, en las tres condiciones de carga \\
+    PI~2 & Plan inicial con \textit{rescheduling} en línea frente al plan inicial solo;
+      \textit{rescheduling} en línea sobre el plan del \textit{scheduler} por defecto frente a ese
+      \textit{scheduler}; corrección permanente frente a corrección solo al reescalar
+      (descriptiva) & Evaluación, en las tres condiciones de carga \\
+    PI~3 & Cada política entrenada, evaluada en todas las aplicaciones, frente a una política sin
+      entrenar; la política seleccionada, entrenada con carga constante, bajo carga variable y con
+      reescalado & Selección (descriptiva) y evaluación \\
+    PI~4 & La propuesta, con y sin \textit{rescheduling} en línea, frente a cada estrategia de
+      \textit{scheduling} que ofrece el SPS elegido (en este trabajo, su \textit{scheduler} por
+      defecto y su estrategia de balanceo de tareas); y esas estrategias entre sí, para situar la
+      referencia & Evaluación, en las tres condiciones de carga \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\section{Diseño e implementación de la propuesta}
+\label{sec:met-enfoque}
+
+Esta etapa tiene como objetivo diseñar la estrategia de \textit{scheduling} e implementarla sobre
+un SPS. \\
+
+El problema que la propuesta busca resolver es decidir en qué máquina se ejecuta cada operador de
+una aplicación cuando las máquinas del clúster tienen capacidades distintas. El problema tiene
+tres particularidades. Las tareas no son independientes: están conectadas por el grafo de la
+aplicación, de modo que un operador mal ubicado frena a los que le envían datos. El recurso que
+limita a cada operador es distinto, por lo que la mejor máquina para uno puede ser la peor para
+otro. Y cambiar la ubicación tiene un costo, porque interrumpe la aplicación mientras se traslada
+el estado de los operadores. \\
+
+De estas particularidades y de la brecha identificada se derivan tres requisitos. El primero es
+aprender dónde ubicar cada operador a partir de lo que se mide con la aplicación en ejecución, sin
+un modelo de costo, porque las propuestas que dependen de uno lo suponen conocido y, en los
+experimentos de este trabajo, un modelo de costo basado en el desequilibrio de carga no fue un buen
+predictor del \textit{throughput} medido. El segundo es describir a los operadores de una forma que
+no dependa de la aplicación ni de la ubicación en que se midieron. Así, lo que la política aprende,
+es decir, qué tipo de máquina conviene a un operador con un comportamiento dado, puede usarse en
+una aplicación distinta de aquella en que se entrenó. El tercero es corregir la ubicación durante la
+ejecución solo cuando el beneficio justifique el costo de cambiarla. \\
+
+El diseño se construyó de forma incremental, partiendo de un modelo simple que se fue
+complejizando a medida que los experimentos mostraban sus límites. En un comienzo, la propuesta
+elegía durante la ejecución entre varias políticas de ubicación fijas, sobre un clúster de máquinas
+idénticas. Luego se ubicaron los operadores con un modelo de costo, mediante asignadores clásicos y
+metaheurísticas, que trataba a todos los operadores como iguales. Después se agregaron un término
+de comunicación entre operadores, la memoria como segunda dimensión de recurso y el tiempo ocupado
+de cada operador como medida de su costo. Cada una de estas versiones se descartó por un resultado
+medido (Sección~\ref{sec:enfoques-explorados}). La propuesta final aprende a partir de las
+ubicaciones medidas en lugar de predecirlas, clasifica a los operadores en categorías según su
+comportamiento y usa el disco como segunda dimensión de recurso. \\
+
+La propuesta final se compone de cuatro módulos (Sección~\ref{sec:dis-arquitectura}): un módulo de
+monitoreo, que traduce las métricas del SPS en atributos discretos de cada operador; un módulo de
+plan inicial, un agente de aprendizaje por refuerzo que decide la ubicación al desplegar la
+aplicación; un módulo de \textit{rescheduling} en línea, un MAB que corrige esa ubicación durante la
+ejecución; y un autoescalador común a todas las estrategias, que ajusta el paralelismo del operador
+más costoso para evaluar la ubicación cuando el paralelismo cambia. \\
+
+La implementación se guió por el principio de modificar el SPS lo mínimo necesario. Al SPS solo se
+le agregan dos capacidades que no ofrece: aplicar un plan de ubicación decidido fuera de él, y
+reubicar los operadores de una aplicación en ejecución sin cambiar su paralelismo. Las decisiones se
+toman fuera del SPS, en controladores que leen sus métricas y le comunican los planes. Esta
+separación permite modificar el agente y el MAB sin alterar el SPS, y ejecutar sin modificaciones
+las estrategias propias del SPS como referencia, incluida su estrategia de balanceo de tareas
+(PI~4). Los detalles se describen en la Sección~\ref{sec:implementacion}. \\
+
+Cada componente se verificó antes de usarse en los experimentos. El componente que aplica los
+planes registra la ubicación que aplica, de modo que en cada ejecución puede comprobarse que la
+aplicación corrió con el plan decidido. La lógica de decisión del MAB se probó primero sobre un
+simulador con un modelo simple de capacidad, que no se usa para medir rendimiento sino para
+detectar errores en las reglas de decisión antes de llevarlas al sistema real. Las estrategias
+propias del SPS, que sirven de referencia, no se reimplementaron: cuando no se aplica un plan
+externo, el componente modificado delega en el mismo código que usa el SPS sin modificar, de modo
+que esas estrategias se ejecutan tal como en el SPS original y la comparación con ellas no depende
+de la modificación. El resultado de esta etapa es la propuesta del Capítulo~\ref{cap:diseno}. \\
+
+\section{Construcción del entorno experimental}
+\label{sec:met-entorno-construccion}
+
+Esta etapa tiene como objetivo disponer de un entorno en que el efecto de la ubicación pueda
+medirse de forma confiable. La propuesta se evalúa en un ambiente real y no simulado, porque el
+costo de un operador depende de efectos que un simulador no reproduce con fidelidad, como la
+contención por la CPU y el disco o la propagación del \textit{backpressure}. Para ello se montó un
+clúster de cómputo con un SPS, se seleccionaron las aplicaciones con que se evalúa, se calibró la
+carga y se desarrollaron las herramientas para registrar los datos de cada ejecución. Al final de
+la etapa, el entorno se validó antes de usarse en el entrenamiento y la evaluación. \\
+
+\subsection{Montaje de un clúster heterogéneo}
+
+El objetivo de este paso es disponer de un clúster representativo de los despliegues en que
+aparece el problema. En la práctica, un clúster suele combinar máquinas de distinta capacidad,
+por ejemplo de distintas generaciones o de distintos tipos de instancia en la nube
+\cite{li2023cetsa}, mientras que los \textit{schedulers} por defecto de los SPS tratan a
+todas las máquinas como equivalentes \cite{peng2015rstorm}. En ese escenario, un operador exigente puede quedar en una
+máquina que no le conviene, y es ahí donde una estrategia que distinga las máquinas puede
+aportar. Sobre máquinas
+idénticas, la ubicación influye principalmente a través de la comunicación entre operadores y de la
+contención entre operadores que compiten por un mismo recurso. Los primeros experimentos del trabajo
+se realizaron sobre un clúster de ese tipo, y un análisis con un modelo de costo basado en el
+desequilibrio de carga mostró que, con máquinas idénticas, una heurística de balanceo simple ya
+alcanza la mejor ubicación según ese modelo. No queda, por tanto, espacio para que una política
+aprendida la mejore. Sobre máquinas heterogéneas, en cambio, se agrega la decisión de qué máquina
+recibe cada operador. \\
+
+Por eso se construyó un clúster con máquinas de capacidades deliberadamente distintas, siguiendo
+trabajos previos que evalúan sus propuestas sobre máquinas de distinto tamaño
+\cite{huang2021tata}: una máquina rápida, una intermedia y una lenta, en la que la máquina con
+mayor capacidad de procesamiento es también la que tiene menos espacio para ubicar tareas. La
+configuración se ajustó en dos pasos. Primero, la diferencia de capacidad de procesamiento entre las
+máquinas se aumentó hasta que la ubicación del operador dominante cambiara el rendimiento en forma
+apreciable, porque con capacidades demasiado parecidas los planes de ubicación apenas se
+distinguían. Segundo, para que la mejor máquina para un recurso no fuera la mejor para todos los
+operadores, se buscó una segunda dimensión de recurso. La memoria no produjo diferencias medibles,
+mientras que limitar el ancho de banda de disco de la máquina con más capacidad de procesamiento
+redujo de forma marcada el rendimiento de los operadores que escriben su estado en disco, por lo que
+ese límite se mantuvo. La configuración final se describe en la Sección~\ref{sec:met-entorno}. \\
+
+\subsection{Selección del \textit{benchmark} y de las aplicaciones}
+
+Para estandarizar el ambiente de pruebas se trabajó con un \textit{benchmark} de \textit{stream
+processing} ampliamente utilizado en la literatura, que define un conjunto de aplicaciones, cada
+una con su generador de eventos y los resultados que debe producir. Usar un \textit{benchmark}
+estándar permite crear escenarios reproducibles y comparables con los de otros trabajos, y evita
+que la carga se diseñe a la medida de la propuesta. Dentro del \textit{benchmark}, las aplicaciones
+se eligieron con dos criterios adicionales. El primero es que tengan operadores con estado de
+distinto tipo, cuyo operador dominante, el que limita el rendimiento de la aplicación, esté
+limitado por recursos distintos. El segundo es que el conjunto de aplicaciones haya sido usado por
+un trabajo previo que aborda el mismo problema, de modo que la elección de las aplicaciones no
+dependa de la propuesta (Sección~\ref{sec:met-consultas}). \\
+
+Antes de usarlas, se perfiló el operador dominante de cada aplicación a partir de su uso de CPU y
+de su escritura a disco medidos en ejecución, y del efecto de ubicarlo en cada máquina. El
+perfilado separó dos grupos: aplicaciones cuyo operador dominante escribe intensamente su estado
+en disco, y aplicaciones cuyo operador dominante está limitado por la CPU. Contar con ambos grupos
+permite evaluar si una política aprendida en una aplicación se generaliza a otra limitada por un
+recurso distinto (PI~3), y ordena el análisis de los resultados, que se interpretan por grupo
+de aplicaciones. Durante el perfilado se verificó además que cada aplicación produjera los
+resultados que define el \textit{benchmark} durante toda la ejecución, y esa verificación se
+mantuvo como control de validez de cada ejecución (Sección~\ref{sec:met-metricas}). \\
+
+\subsection{Calibración del entorno}
+
+El objetivo de este paso es fijar una carga en que la ubicación importe. La tasa de eventos de cada
+aplicación no puede tomarse de otro trabajo, porque la capacidad de procesamiento depende del
+clúster, de la aplicación, del paralelismo y del almacenamiento del estado. Se calibró una tasa por
+aplicación con un criterio fijado antes de evaluar las estrategias: la tasa debe ser una en que el
+mejor plan sostiene la carga y uno deficiente no la sostiene. Para medirlo se aplicaron, por
+turnos, varias ubicaciones fijas del operador dominante, que recorren el rango de decisiones
+posibles para ese operador (Sección~\ref{sec:met-consultas}). La calibración no usa ninguna de las
+estrategias evaluadas, de modo que la tasa no se elige con el mismo método cuyo rendimiento se
+mide. \\
+
+Las ubicaciones fijas cumplen además el papel de una línea base estática. Antes de evaluar
+cualquier estrategia, muestran que la ubicación del operador dominante cambia el rendimiento de la
+aplicación y que la mejor ubicación no es la misma en todas las aplicaciones. Si una sola
+ubicación fija fuera la mejor en todas, bastaría una regla fija y no habría nada que aprender; que
+no lo sea es lo que justifica una política que aprenda la ubicación según el comportamiento de
+cada operador. \\
+
+A partir de la tasa de calibración se definió también la carga variable: una sinusoide que oscila
+entre la mitad de esa tasa y un máximo que supera la capacidad del mejor plan, de modo que el tramo
+de carga máxima exige reescalar. Su período se eligió para que el tiempo de detectar la necesidad
+de reescalar, reescalar y estabilizar el sistema quede contenido en cada subida de la carga. \\
+
+\subsection{Manejo de datos}
+
+Para que las métricas reflejaran el comportamiento del sistema y no los límites del generador de
+carga, se desarrollaron cuatro herramientas:
+
+\begin{enumerate}
+  \item \textbf{Mediciones en la entrada y la salida de la aplicación.} Los operadores que
+    reciben los eventos (las \textit{sources}) cuentan cuántos eventos emiten, y los que entregan los
+    resultados (los \textit{sinks}) calculan la latencia de cada resultado como el tiempo
+    transcurrido desde que se generó el evento que lo origina. Medir en esos dos puntos permite
+    saber cuántos eventos entraron efectivamente al sistema y con qué demora salieron los
+    resultados, sin depender de lo que el generador de carga intentó enviar.
+  \item \textbf{Registro continuo de cada ejecución.} Un proceso externo registra cada pocos
+    segundos los eventos ofrecidos y entregados, la latencia, el \textit{backpressure} de las
+    \textit{sources} y el número de reinicios, de modo que cada métrica puede recalcularse sobre cualquier
+    intervalo de la ejecución.
+  \item \textbf{Monitor de ventanas.} El mismo módulo que ejecuta el MAB mide, en ventanas
+    regulares, el \textit{throughput}, la saturación de cada máquina y la ubicación vigente de cada
+    subtarea. Las estrategias que no usan el MAB se miden con el mismo monitor en un modo que solo
+    observa, de modo que todas se miden con las mismas ventanas.
+  \item \textbf{Reportes automáticos.} Un programa calcula, a partir de los registros, las métricas
+    de cada ejecución, las tablas por estrategia y las pruebas estadísticas declaradas, sin
+    intervención manual en los datos.
+\end{enumerate}
+
+\subsection{Validación del entorno}
+
+Antes de ejecutar los experimentos de evaluación, el entorno se sometió a un proceso de
+validación, con el fin de asegurar que las diferencias medidas entre estrategias se debieran a la
+ubicación y no al propio entorno. La validación comprendió cuatro verificaciones:
+
+\begin{itemize}
+  \item \textbf{Recursos disponibles.} Se verificó que cada máquina del clúster dispusiera
+    efectivamente de los recursos configurados, porque un entorno emulado puede imponer límites
+    propios que no corresponden a la heterogeneidad que se quiere estudiar.
+  \item \textbf{Fidelidad de la carga.} Se verificó que la tasa entregada por el generador
+    coincidiera con la tasa solicitada cuando el sistema no está saturado, porque una diferencia
+    entre ambas se confundiría con una pérdida de \textit{throughput} causada por la ubicación.
+  \item \textbf{Independencia entre ejecuciones.} Se verificó que una ejecución no afectara a la
+    siguiente, porque los residuos de una ejecución anterior podrían favorecer o perjudicar a la
+    estrategia que se ejecuta a continuación. Por ello, cada ejecución parte de un estado limpio
+    del clúster.
+  \item \textbf{Estabilidad de las mediciones.} Se verificó que una misma ubicación produjera
+    resultados similares en ejecuciones repetidas, porque solo así una diferencia entre estrategias
+    puede atribuirse a la estrategia y no a la variabilidad del entorno.
+\end{itemize}
+
+Cuando una verificación reveló un defecto, se corrigió el entorno y se repitieron la calibración y
+los entrenamientos afectados por él, de modo que ningún resultado de la evaluación proviene de un
+entorno que no superara estas verificaciones. El resultado de esta etapa es un clúster
+heterogéneo, un conjunto de aplicaciones con su tasa calibrada y las herramientas con que se
+midieron todos los experimentos. Su configuración concreta se describe en la
+Sección~\ref{sec:dis-experimental}. \\
+
+\section{Entrenamiento y selección de la política}
+\label{sec:met-entrenamiento}
+
+Esta etapa tiene como objetivo obtener la política de ubicación que se evalúa: la regla aprendida
+que, según el comportamiento observado de cada operador, indica a qué máquina enviarlo. \\
+
+Como el costo de los operadores solo puede medirse con la aplicación en ejecución, la política se
+entrenó sobre el sistema real y no sobre un simulador. El entrenamiento se organiza en episodios:
+cada episodio consiste en desplegar la aplicación, aplicar el plan de ubicación que decide el
+agente, medir el \textit{throughput} tras un período de estabilización y actualizar la política
+con ese resultado. \\
+
+La etapa tuvo dos pasos. Primero se eligió en qué aplicación entrenar. Para ello se entrenó una
+política por aplicación con una versión preliminar del agente, durante un número fijo de
+episodios, y se seleccionó una de ellas con un criterio fijado antes de observar los resultados.
+En cada aplicación, las políticas se ordenan por \textit{throughput} entregado, latencia y
+\textit{backpressure}, y se elige la política cuya peor posición entre las aplicaciones es la
+mejor; este criterio, que minimiza la pérdida en el peor caso, se conoce como \textit{minimax}. Se
+elige por el peor caso, y no por el promedio, para que una política excelente en una aplicación y
+deficiente en las demás no resulte seleccionada. Esta selección permite además responder la
+PI~3, porque cada política se aplica a aplicaciones distintas de aquella en que se entrenó, y
+porque una política sin entrenar, que ubica cada operador en la máquina más rápida con espacio,
+sirve como control. \\
+
+Después, la política final se entrenó con SARSA($\lambda$) sobre la aplicación seleccionada, hasta
+que un criterio de convergencia indicó que dejó de cambiar (Sección~\ref{sec:dis-entrenamiento}),
+en lugar de durante un número fijo de episodios. La versión preliminar actualizaba cada decisión
+directamente con la recompensa del plan, una regla que no corresponde a SARSA; por eso la
+política que se evalúa es la entrenada con SARSA($\lambda$). Para comprobar que la elección de la
+aplicación no dependía de la regla preliminar, los entrenamientos preliminares se recalcularon
+con SARSA($\lambda$) a partir de sus registros (Sección~\ref{sec:met-protocolo}). La selección y el
+entrenamiento se hicieron con ejecuciones distintas de las que se usan en la evaluación, de modo
+que obtener la política no influya en los resultados con que se mide. \\
+
+Los parámetros del aprendizaje (el factor de descuento $\gamma$, el parámetro $\lambda$ de las
+\textit{eligibility traces} y la constante de exploración $c$) se fijaron por criterio y no
+mediante una búsqueda, porque cada combinación adicional exige repetir el entrenamiento completo
+sobre el sistema real (Sección~\ref{sec:dis-sarsa}). El único ajuste que se basó en mediciones fue
+la forma de explorar: las primeras políticas preliminares se entrenaron con exploración
+$\varepsilon$-\textit{greedy}, y el registro de sus episodios mostró que algunas acciones casi no
+se probaban en los estados que deciden la ubicación del operador dominante. Por eso se cambió a
+la regla UCB, que reparte las visitas entre las acciones menos conocidas
+(Tabla~\ref{tab:ucb-epsilon}). Un estudio de sensibilidad de estos parámetros queda como trabajo
+futuro (Sección~\ref{sec:conc-futuro}). \\
+
+El entrenamiento registra, episodio por episodio, el plan aplicado y el resultado obtenido. A partir
+de esos registros, las actualizaciones del agente se repitieron en el mismo orden para reconstruir
+la evolución de la política, y se verificó que la reconstrucción terminara en la misma política
+guardada. La implementación de SARSA($\lambda$) se verificó además contra una implementación de
+referencia escrita directamente a partir de \cite[\S12.7]{sutton2018rl}, con la que coincidió
+exactamente en 300 entrenamientos con episodios aleatorios. \\
+
+\section{Evaluación experimental y análisis de resultados}
+\label{sec:met-evaluacion}
+
+Esta etapa tiene como objetivo contrastar la hipótesis mediante experimentos controlados:
+cuantificar el efecto de la propuesta frente a las estrategias del SPS y atribuirlo a cada uno de
+sus módulos. El protocolo de evaluación se sistematiza en los siguientes componentes:
+
+\begin{itemize}
+  \item \textbf{Condiciones de carga y estrategias.} La propuesta se compara con el
+    \textit{scheduler} por defecto del SPS y con su estrategia de balanceo de tareas bajo tres
+    condiciones de carga: constante, variable, y variable con un autoescalador común a todas las
+    estrategias, de modo que las diferencias se deban a la ubicación y no a la política de
+    escalado. Las variantes de la propuesta, con y sin \textit{rescheduling} en línea, y el MAB
+    aplicado sobre el plan del \textit{scheduler} por defecto permiten atribuir el resultado a cada
+    módulo (Tabla~\ref{tab:met-pi}).
+  \item \textbf{Entorno controlado y reproducibilidad.} Cada ejecución parte de un estado limpio
+    del clúster, todas las estrategias se ejecutan con la misma tasa, la misma política y la misma
+    configuración, y un programa de orquestación ejecuta los experimentos sin intervención manual.
+    El entorno puede cambiar gradualmente a lo largo de horas de experimentos; para que ese cambio
+    no favorezca a una estrategia, las ejecuciones se organizan en pasadas que alternan las
+    estrategias, y el orden rota entre pasadas.
+  \item \textbf{Métricas.} La evaluación se sustenta en tres métricas complementarias: el
+    \textit{throughput} entregado, la latencia de extremo a extremo y el \textit{backpressure} en
+    las \textit{sources}. Las tres observan, desde distintos puntos de vista, un mismo fenómeno: la
+    saturación de un operador mal ubicado. Se reportan además, de forma descriptiva, la latencia
+    de los resultados más lentos (percentil 99), el rendimiento en el tramo de carga máxima y, con
+    reescalado, el uso de recursos (Sección~\ref{sec:met-metricas}).
+  \item \textbf{Análisis estadístico.} Cada combinación de aplicación, estrategia y condición se
+    repite varias veces, y las diferencias se juzgan con una prueba de permutación exacta, que
+    compara la diferencia observada con todas las que se obtendrían al reasignar las ejecuciones
+    entre las dos estrategias y no supone una distribución de los datos. La prueba se corrige por
+    comparaciones múltiples sobre un conjunto de comparaciones fijado antes de ejecutar los
+    experimentos. Las variantes que se definen después de observar resultados se reportan de forma
+    descriptiva, sin formar parte de esas comparaciones.
+  \item \textbf{Análisis de registros.} Los registros de cada ejecución, es decir, la ubicación aplicada,
+    las decisiones del MAB y del autoescalador y las métricas por minuto, permiten explicar los
+    resultados observados, más allá de constatar si una estrategia es mejor que otra: por ejemplo,
+    en qué máquina quedó el operador dominante en cada ejecución o qué ubicación dejó cada
+    reescalado.
+\end{itemize}
+
+El diseño detallado de la evaluación, junto con el volumen de los experimentos, se presenta en la
+Sección~\ref{sec:dis-experimental}, y sus resultados y su discusión, en el
+Capítulo~\ref{sec:res}. \\

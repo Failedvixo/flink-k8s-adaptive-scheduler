@@ -1,0 +1,8 @@
+slice 0 ran-on tm-1-slow -> next tm-1-slow  cpu=0.42  disco=0.00MB/s  Map, Source: auction-source, auction-watermarks  | perfil cpu=0.52 disco=0.00
+slice 1 ran-on tm-1-slow -> next tm-1-slow  cpu=0.07  disco=0.00MB/s  Map, Source: person-source, person-watermarks  | perfil cpu=0.13 disco=0.00
+slice 2 ran-on tm-1-slow -> next tm-1-slow  cpu=0.82  disco=12.13MB/s  new-users-join  | perfil cpu=1.00 disco=12.13
+slice 3 ran-on tm-1-slow -> next tm-2-medium  cpu=0.00  disco=0.00MB/s  Sink: q8-sink  | perfil cpu=0.01 disco=0.00
+slice 4 ran-on tm-2-medium -> next tm-1-slow  cpu=0.42  disco=0.00MB/s  Map, Source: auction-source, auction-watermarks  | perfil cpu=0.52 disco=0.00
+slice 5 ran-on tm-1-slow -> next tm-1-slow  cpu=0.07  disco=0.00MB/s  Map, Source: person-source, person-watermarks  | perfil cpu=0.13 disco=0.00
+slice 6 ran-on tm-2-medium -> next tm-1-slow  cpu=0.82  disco=12.13MB/s  new-users-join  | perfil cpu=1.00 disco=12.13
+slice 7 ran-on tm-1-slow -> next tm-2-medium  cpu=0.00  disco=0.00MB/s  Sink: q8-sink  | perfil cpu=0.01 disco=0.00

@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+00:55:21,152,10508,10562,1.0,8034.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10508,,0.0,0.0,0.423,,,-11733.75
+00:56:35,227,10142,10079,0.9938,7910.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10508,,0.0,0.0,0.515,,,-17016.0
+00:57:53,305,10756,10587,0.9842,8021.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,10756,,0.0,0.0,0.502,,,-25428.25
+00:59:23,394,12292,12107,0.9849,13810.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,12292,,0.0,0.0,0.734,,,-31295.25
+01:01:00,491,14897,10786,0.724,14367.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 14 s,4,12292,,0.0,0.0,1.0,,,-40095.5
+01:03:49,660,22532,22083,0.9801,17568.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,22532,cambio anterior -0.48,0.0,0.67,0.0,,,-13717.25
+01:05:14,745,24288,17774,0.7318,10340.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 3 (plan de v4 para 3),7,22532,,0.0,0.995,0.0,,,-19190.0
+01:10:35,1066,19369,19703,1.0,8234.0,Map fastx1+mediumx1; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,7,22532,,0.0,0.404,0.0,,,-14048.75
+01:11:54,1146,16577,17005,1.0,7658.0,Map fastx1+mediumx1; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (plan de v4 para 2),7,22532,,0.0,0.314,0.0,,,-19915.0
+01:17:26,1478,10532,10372,0.9848,7552.0,Map mediumx2; new-users-jo fastx1+mediumx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,8,22532,,0.002,0.062,0.0,,,-11733.5
+01:18:42,1553,11908,11653,0.9786,7557.0,Map mediumx2; new-users-jo fastx1+mediumx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 1 (plan de v4 para 1),7,22532,,0.013,0.124,0.0,,,-17598.75

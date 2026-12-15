@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:09:10,161,22557,14404,0.6386,16596.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 10 s,4,14404,,0.0,0.0,0.998,,,-11027.75
+15:11:56,327,16024,16681,1.0,8212.0,new-users-jo mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,3,16024,cambio anterior -0.17,0.0,0.211,0.0,,,-10731.25
+15:13:13,403,13504,13667,1.0,8090.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (bandit: -1 en medium),3,16024,,0.0,0.258,0.0,,,-15043.25
+15:18:23,714,11732,11489,0.9793,7518.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,16024,,0.0,0.143,0.0,,,-7521.5
+15:19:38,789,13782,13403,0.9725,7735.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,16024,,0.0,0.225,0.0,,,-11298.75
+15:20:53,864,16271,15882,0.9761,7849.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,16271,,0.0,0.273,0.0,,,-16967.0
+15:22:09,940,19013,18541,0.9752,8359.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,19013,,0.0,0.451,0.0,,,-21491.5
+15:23:25,1016,21528,20946,0.9729,18638.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,21528,,0.0,0.709,0.0,,,-26265.0
+15:24:42,1093,23523,20191,0.8584,9029.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (bandit: +1 en fast),3,20191,,0.0,0.695,0.0,,,-31492.0
+15:28:12,1302,23632,6607,0.2796,11477.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,5,20191,,0.023,0.383,0.083,,,-11151.25
+15:29:31,1381,21766,20405,0.9375,15180.0,new-users-jo fastx1+mediumx1,new-users-join,escalar,new-users-join 2 -> 3 (bandit: +1 en fast),5,20191,,0.023,0.278,0.077,,,-18417.5
+15:33:14,1605,13536,6042,0.4463,8759.0,new-users-jo fastx2+mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,4,20191,,0.015,0.05,0.058,,,-11736.75

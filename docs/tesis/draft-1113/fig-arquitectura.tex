@@ -1,0 +1,57 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    caja/.style={draw, rounded corners=2pt, align=center, text width=3.0cm,
+                 minimum height=1.1cm, inner sep=4pt},
+    ctrl/.style={caja, fill=blue!6},
+    maq/.style={caja, text width=2.6cm, fill=white},
+    flecha/.style={-{Stealth[length=2.2mm]}, thick},
+    medida/.style={-{Stealth[length=2.2mm]}, thick, dashed},
+    etiqueta/.style={font=\footnotesize, align=center, fill=white, inner sep=1.5pt},
+  ]
+
+  % ---- Módulos de decisión, uno por fila ----
+  \node[ctrl] (plan)   at (0,  2.2) {\textbf{Plan inicial}\\ (dónde ubicar)};
+  \node[ctrl] (resch)  at (0,  0)   {\textbf{Rescheduling en línea}\\ (cuándo corregir)};
+  \node[ctrl] (auto)   at (0, -2.2) {\textbf{Autoescalador común}\\ (cuántas subtareas)};
+  \draw[flecha] (plan.south) -- node[etiqueta, right] {plan propuesto} (resch.north);
+
+  \begin{scope}[on background layer]
+    \node[draw, dashed, rounded corners=4pt, inner sep=8pt, fit=(plan)(resch)(auto),
+          label={[font=\small\bfseries]above:Módulos de decisión}] (ctrls) {};
+  \end{scope}
+
+  % ---- Scheduler del SPS: un solo bloque, alto como los tres módulos ----
+  \node[draw, rounded corners=2pt, fill=gray!10, align=center, text width=2.8cm,
+        minimum height=5.6cm] (sched) at (6.4, 0)
+        {\textbf{Scheduler del SPS}\\ (aplica el plan al\\ desplegar, reescalar\\ o reiniciar la
+         aplicación)};
+
+  % ---- Máquinas, ordenadas de la más rápida a la más lenta ----
+  \node[maq] (rap) at (11,  1.7) {\textbf{Máquina $0$}\\ (la más rápida)};
+  \node[maq] (int) at (11,  0)   {\textbf{Máquina $1$}};
+  \node[maq] (len) at (11, -1.7) {\textbf{Máquina $|K|-1$}\\ (la más lenta)};
+
+  \begin{scope}[on background layer]
+    \node[draw, rounded corners=4pt, inner sep=8pt, fill=gray!3, fit=(rap)(int)(len),
+          label={[font=\small\bfseries]above:Máquinas heterogéneas}] (maqs) {};
+  \end{scope}
+
+  % ---- Decisiones: flechas horizontales, una por módulo ----
+  \draw[flecha] (plan.east)  -- node[etiqueta, above] {plan inicial}
+                (plan.east -| sched.west);
+  \draw[flecha] (resch.east) -- node[etiqueta, above] {nuevo plan y reinicio}
+                (resch.east -| sched.west);
+  \draw[flecha] (auto.east)  -- node[etiqueta, above] {nuevo paralelismo}
+                (auto.east -| sched.west);
+  \draw[flecha] (sched.east) -- node[etiqueta, above] {ubicación} (maqs.west |- sched.east);
+
+  % ---- Monitoreo: cierra el ciclo desde las máquinas hacia los módulos ----
+  \node[ctrl, text width=5.2cm, fill=green!6] (obs) at (6.4, -4.4)
+        {\textbf{Monitoreo}\\ (atributos discretos de cada tarea)};
+  \draw[medida] (maqs.south) |- node[etiqueta, pos=0.75, above]
+                {métricas de la aplicación} (obs.east);
+  \draw[medida] (obs.west) -| node[etiqueta, pos=0.25, above]
+                {atributos de cada tarea} (ctrls.south);
+\end{tikzpicture}%
+}

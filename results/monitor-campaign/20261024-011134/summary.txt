@@ -1,0 +1,95 @@
+
+ÚLTIMOS 10 MIN de cada corrida (estado estable, como CAPSys):
+  V4_Q3    entrega  95.9%  latencia p50  10.9 s   96.3%  85.3%  106.0%
+  V4_Q5    entrega  58.6%  latencia p50  21.0 s   62.0%  58.4%  55.3%
+  V4_Q6    entrega 105.2%  latencia p50   8.8 s   105.8%  105.8%  103.9%
+  V4_Q8    entrega 105.2%  latencia p50   9.2 s   106.2%  106.0%  103.3%
+  V4_Q11   entrega  58.9%  latencia p50  19.4 s   57.8%  59.0%  59.9%
+  V4_PRIOR entrega  88.7%  latencia p50  12.7 s   60.0%  103.3%  102.8%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4_Q3     3     92.3%        11.3 s   17.8 s      0.7   90.8%  86.1%  100.0%
+V4_Q5     3     67.5%        18.0 s   25.1 s      1.0   69.7%  68.3%  64.4%
+V4_Q6     3    100.0%         9.3 s   14.4 s      0.3   100.0%  100.0%  100.0%
+V4_Q8     3     98.5%        10.4 s   15.8 s      1.0   98.9%  100.0%  96.6%
+V4_Q11    3     64.7%        17.9 s   25.2 s      1.0   66.1%  59.9%  67.9%
+V4_PRIOR  3     89.3%        11.9 s   18.3 s      0.3   67.8%  100.0%  100.0%
+
+Comparaciones (por corrida; prueba de permutación):
+  V4_Q5 vs V4_Q3: entrega -26.9%  p=0.100  (n=3 vs 3)
+  V4_Q5 vs V4_Q3: latencia p50 +59.3%  p=0.100  (n=3 vs 3)
+  V4_Q5 vs V4_Q3: latencia p99 +41.2%  p=0.100  (n=3 vs 3)
+  V4_Q5 vs V4_Q3: entrega últimos 10 min -38.9%  p=0.100  (n=3 vs 3)
+  V4_Q5 vs V4_Q3: latencia p50 últimos 10 min +92.7%  p=0.100  (n=3 vs 3)
+  V4_Q6 vs V4_Q3: entrega +8.3%  p=0.400  (n=3 vs 3)
+  V4_Q6 vs V4_Q3: latencia p50 -17.4%  p=0.200  (n=3 vs 3)
+  V4_Q6 vs V4_Q3: latencia p99 -18.8%  p=0.200  (n=3 vs 3)
+  V4_Q6 vs V4_Q3: entrega últimos 10 min +9.7%  p=0.400  (n=3 vs 3)
+  V4_Q6 vs V4_Q3: latencia p50 últimos 10 min -19.4%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q3: entrega +6.7%  p=0.400  (n=3 vs 3)
+  V4_Q8 vs V4_Q3: latencia p50 -8.1%  p=0.500  (n=3 vs 3)
+  V4_Q8 vs V4_Q3: latencia p99 -11.0%  p=0.400  (n=3 vs 3)
+  V4_Q8 vs V4_Q3: entrega últimos 10 min +9.7%  p=0.200  (n=3 vs 3)
+  V4_Q8 vs V4_Q3: latencia p50 últimos 10 min -15.8%  p=0.300  (n=3 vs 3)
+  V4_Q11 vs V4_Q3: entrega -30.0%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q3: latencia p50 +58.1%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q3: latencia p99 +42.2%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q3: entrega últimos 10 min -38.6%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q3: latencia p50 últimos 10 min +78.0%  p=0.100  (n=3 vs 3)
+  V4_PRIOR vs V4_Q3: entrega -3.3%  p=1.000  (n=3 vs 3)
+  V4_PRIOR vs V4_Q3: latencia p50 +5.6%  p=0.900  (n=3 vs 3)
+  V4_PRIOR vs V4_Q3: latencia p99 +3.4%  p=0.800  (n=3 vs 3)
+  V4_PRIOR vs V4_Q3: entrega últimos 10 min -7.4%  p=0.800  (n=3 vs 3)
+  V4_PRIOR vs V4_Q3: latencia p50 últimos 10 min +16.3%  p=0.900  (n=3 vs 3)
+  V4_Q6 vs V4_Q5: entrega +48.2%  p=0.100  (n=3 vs 3)
+  V4_Q6 vs V4_Q5: latencia p50 -48.2%  p=0.100  (n=3 vs 3)
+  V4_Q6 vs V4_Q5: latencia p99 -42.5%  p=0.100  (n=3 vs 3)
+  V4_Q6 vs V4_Q5: entrega últimos 10 min +79.5%  p=0.100  (n=3 vs 3)
+  V4_Q6 vs V4_Q5: latencia p50 últimos 10 min -58.2%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q5: entrega +46.0%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q5: latencia p50 -42.3%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q5: latencia p99 -36.9%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q5: entrega últimos 10 min +79.5%  p=0.100  (n=3 vs 3)
+  V4_Q8 vs V4_Q5: latencia p50 últimos 10 min -56.3%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q5: entrega -4.2%  p=0.400  (n=3 vs 3)
+  V4_Q11 vs V4_Q5: latencia p50 -0.8%  p=1.000  (n=3 vs 3)
+  V4_Q11 vs V4_Q5: latencia p99 +0.7%  p=1.000  (n=3 vs 3)
+  V4_Q11 vs V4_Q5: entrega últimos 10 min +0.6%  p=0.900  (n=3 vs 3)
+  V4_Q11 vs V4_Q5: latencia p50 últimos 10 min -7.6%  p=0.200  (n=3 vs 3)
+  V4_PRIOR vs V4_Q5: entrega +32.3%  p=0.300  (n=3 vs 3)
+  V4_PRIOR vs V4_Q5: latencia p50 -33.7%  p=0.200  (n=3 vs 3)
+  V4_PRIOR vs V4_Q5: latencia p99 -26.8%  p=0.300  (n=3 vs 3)
+  V4_PRIOR vs V4_Q5: entrega últimos 10 min +51.5%  p=0.200  (n=3 vs 3)
+  V4_PRIOR vs V4_Q5: latencia p50 últimos 10 min -39.6%  p=0.200  (n=3 vs 3)
+  V4_Q8 vs V4_Q6: entrega -1.5%  p=0.400  (n=3 vs 3)
+  V4_Q8 vs V4_Q6: latencia p50 +11.3%  p=0.200  (n=3 vs 3)
+  V4_Q8 vs V4_Q6: latencia p99 +9.6%  p=0.200  (n=3 vs 3)
+  V4_Q8 vs V4_Q6: entrega últimos 10 min -0.0%  p=1.000  (n=3 vs 3)
+  V4_Q8 vs V4_Q6: latencia p50 últimos 10 min +4.5%  p=0.200  (n=3 vs 3)
+  V4_Q11 vs V4_Q6: entrega -35.3%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q6: latencia p50 +91.6%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q6: latencia p99 +75.0%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q6: entrega últimos 10 min -44.0%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q6: latencia p50 últimos 10 min +120.9%  p=0.100  (n=3 vs 3)
+  V4_PRIOR vs V4_Q6: entrega -10.7%  p=1.000  (n=3 vs 3)
+  V4_PRIOR vs V4_Q6: latencia p50 +27.9%  p=0.500  (n=3 vs 3)
+  V4_PRIOR vs V4_Q6: latencia p99 +27.2%  p=0.300  (n=3 vs 3)
+  V4_PRIOR vs V4_Q6: entrega últimos 10 min -15.6%  p=0.100  (n=3 vs 3)
+  V4_PRIOR vs V4_Q6: latencia p50 últimos 10 min +44.3%  p=0.300  (n=3 vs 3)
+  V4_Q11 vs V4_Q8: entrega -34.4%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q8: latencia p50 +72.1%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q8: latencia p99 +59.8%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q8: entrega últimos 10 min -44.0%  p=0.100  (n=3 vs 3)
+  V4_Q11 vs V4_Q8: latencia p50 últimos 10 min +111.3%  p=0.100  (n=3 vs 3)
+  V4_PRIOR vs V4_Q8: entrega -9.4%  p=1.000  (n=3 vs 3)
+  V4_PRIOR vs V4_Q8: latencia p50 +15.0%  p=0.900  (n=3 vs 3)
+  V4_PRIOR vs V4_Q8: latencia p99 +16.1%  p=0.900  (n=3 vs 3)
+  V4_PRIOR vs V4_Q8: entrega últimos 10 min -15.6%  p=0.200  (n=3 vs 3)
+  V4_PRIOR vs V4_Q8: latencia p50 últimos 10 min +38.0%  p=0.500  (n=3 vs 3)
+  V4_PRIOR vs V4_Q11: entrega +38.1%  p=0.200  (n=3 vs 3)
+  V4_PRIOR vs V4_Q11: latencia p50 -33.2%  p=0.300  (n=3 vs 3)
+  V4_PRIOR vs V4_Q11: latencia p99 -27.3%  p=0.300  (n=3 vs 3)
+  V4_PRIOR vs V4_Q11: entrega últimos 10 min +50.6%  p=0.100  (n=3 vs 3)
+  V4_PRIOR vs V4_Q11: latencia p50 últimos 10 min -34.7%  p=0.300  (n=3 vs 3)

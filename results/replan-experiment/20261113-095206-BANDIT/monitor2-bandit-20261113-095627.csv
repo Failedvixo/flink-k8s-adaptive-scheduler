@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:59:09,162,57609,53084,0.9214,5108.0,q6-winning-b slowx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 5 s,4,,,0.0,0.0,1.0,14204.0,15164.0,-7150.5
+10:01:58,331,82123,80810,0.984,2354.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,82123,cambio anterior +0.02,0.0,0.06,0.006,183.0,0.0,-8801.5
+10:03:15,408,92005,91138,0.9906,2360.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,92005,,0.003,0.14,0.005,202.0,0.0,-12365.5
+10:04:33,485,99696,99192,0.995,2370.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,99696,,0.003,0.285,0.014,211.0,0.0,-15955.25
+10:05:53,566,103940,103637,0.9971,2357.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103940,,0.002,0.23,0.006,214.0,0.0,-21357.25
+10:07:10,643,103997,104546,1.0,2365.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.002,0.203,0.014,205.0,0.0,-24954.75
+10:08:27,720,99941,100998,1.0,2368.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.003,0.232,0.0,188.0,0.0,-28594.25
+10:09:45,798,92446,93371,1.0,2344.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.134,0.027,173.0,0.0,-32267.5
+10:11:02,875,82844,84311,1.0,2370.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.09,0.0,148.0,0.0,-37789.75
+10:12:19,952,72123,72736,1.0,2384.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.002,0.077,0.024,129.0,0.0,-41541.5
+10:13:36,1029,61998,62721,1.0,2362.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.095,0.0,109.0,0.0,-45376.5
+10:14:56,1109,53737,54457,1.0,2390.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.026,0.0,100.0,0.0,-49275.0
+10:16:13,1186,49003,49090,1.0,2362.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.021,0.0,96.0,0.0,-55096.25
+10:17:28,1261,48157,47778,0.9921,2358.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,el bandit decide solo al reescalar,5,103997,,0.0,0.015,0.013,102.0,0.0,-58876.0
+10:18:45,1338,51286,50557,0.9858,2347.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (bandit: -1 en medium),5,103997,,0.0,0.027,0.003,113.0,0.0,-62701.5

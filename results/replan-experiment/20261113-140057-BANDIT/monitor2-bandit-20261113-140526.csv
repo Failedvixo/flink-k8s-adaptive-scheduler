@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:08:04,159,24041,15153,0.6303,15928.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 10 s,4,15153,,0.0,0.0,1.0,,,-10769.5
+14:10:48,322,18634,19138,1.0,8012.0,new-users-jo mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,3,18634,cambio anterior -0.26,0.0,0.367,0.0,,,-10320.0
+14:12:04,399,15912,16201,1.0,7618.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (bandit: -1 en medium),3,18634,,0.0,0.255,0.0,,,-14544.0
+14:17:17,712,10484,10327,0.9851,8026.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,18634,,0.0,0.141,0.0,,,-10579.75
+14:18:36,791,11784,11602,0.9845,7729.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,18634,,0.0,0.269,0.0,,,-16031.0
+14:19:52,867,13851,13510,0.9754,11100.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,18634,,0.0,0.263,0.0,,,-23657.25
+14:21:09,943,16424,16010,0.9748,7898.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,18634,,0.0,0.291,0.0,,,-28778.75
+14:22:36,1031,19089,18866,0.9883,9261.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,19089,,0.0,0.406,0.0,,,-33910.5
+14:23:50,1104,21941,20744,0.9454,7735.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,19089,,0.0,0.691,0.0,,,-39048.0
+14:25:07,1181,23747,23612,0.9943,9056.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,23747,,0.0,0.81,0.0,,,-45431.0
+14:26:26,1260,24751,24751,1.0,8249.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24751,,0.0,0.693,0.0,,,-51535.75
+14:27:42,1337,24734,24815,1.0,7884.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24751,,0.0,0.704,0.0,,,-58106.25
+14:29:05,1419,23775,24055,1.0,8377.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24751,,0.0,0.538,0.0,,,-63455.75
+14:30:25,1499,21608,20955,0.9698,8473.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24751,,0.0,0.569,0.0,,,-69738.25
+14:31:38,1573,19164,19727,1.0,8014.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24751,,0.0,0.413,0.0,,,-74959.75

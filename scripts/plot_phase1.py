@@ -157,9 +157,9 @@ def runs_plot(data, order, selected, path):
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
     axes[0].set_ylabel("throughput entregado (% de la tasa ofrecida)")
-    fig.suptitle("Cada run del bloque G, por query", x=0.01, ha="left", fontweight="bold",
+    fig.suptitle("Cada ejecución del bloque G, por query", x=0.01, ha="left", fontweight="bold",
                  fontsize=12, color=TITLE)
-    fig.text(0.01, 0.905, f"punto = un run · raya = media · azul = tabla seleccionada "
+    fig.text(0.01, 0.905, f"punto = una ejecución · raya = media · azul = tabla seleccionada "
              f"({selected[3:]}); eje x = tabla SARSA evaluada (query donde se entrenó) · últimos 10 min",
              fontsize=9, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -197,7 +197,7 @@ RATE = {"q3": 40000, "q5": 4000, "q6": 95000, "q8": 20000, "q11": 95000}   # run
 PANELS = (("w", "Throughput entregado", "eventos/s", None),
           ("w_lat", "Latencia extremo a extremo p50", "segundos", None),
           ("w_p99", "Latencia extremo a extremo p99", "segundos", None),
-          ("w_bp", "Backpressure en las fuentes", "ms bloqueados por segundo", 1000))
+          ("w_bp", "Backpressure en las sources", "ms bloqueados por segundo", 1000))
 
 
 def per_query_plot(q, runs, order, selected, path):
@@ -231,7 +231,7 @@ def per_query_plot(q, runs, order, selected, path):
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     fig.suptitle(f"{QLABEL[q].replace(chr(10), ' ')} a {RATE[q]:,} ev/s — bloque G", x=0.01,
                  ha="left", fontweight="bold", fontsize=12, color=TITLE)
-    fig.text(0.01, 0.885, f"últimos 10 min de cada run · punto = un run · raya = media · "
+    fig.text(0.01, 0.885, f"últimos 10 min de cada ejecución · punto = una ejecución · raya = media · "
              f"azul = tabla seleccionada ({selected[3:]}) · eje x = tabla SARSA evaluada · throughput: más alto es mejor; "
              f"latencias y backpressure: más bajo es mejor", fontsize=9, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
@@ -256,17 +256,17 @@ def main():
     mat = [f"V4_{q.upper()}" for q in QUERIES if f"V4_{q.upper()}" in arms] + \
           [a for a in arms if a == "V4_PRIOR"]
     heatmap(data, mat, "w", 100, lambda v: f"{v:.0f}%",
-            "Throughput entregado por tabla SARSA y query", "media de los runs, últimos 10 min, % de la tasa ofrecida\n"
-            "(eventos emitidos por las fuentes / eventos generados por la carga)\n"
+            "Throughput entregado por tabla SARSA y query", "media de las ejecuciones, últimos 10 min, % de la tasa ofrecida\n"
+            "(eventos emitidos por las sources / eventos generados por la carga)\n"
             "recuadro naranjo = la tabla en su propia query",
             "throughput entregado (%)", out / "entrega.png")
     heatmap(data, mat, "w_lat", 1, lambda v: f"{v:.1f} s",
-            "Latencia extremo a extremo p50 por tabla SARSA y query", "media de los runs, últimos 10 min\n"
+            "Latencia extremo a extremo p50 por tabla SARSA y query", "media de las ejecuciones, últimos 10 min\n"
             "recuadro naranjo = la tabla en su propia query",
             "latencia p50 (s)", out / "latencia.png")
     heatmap(data, mat, "w_bp", 1, lambda v: f"{v:.0f}",
-            "Backpressure en las fuentes por tabla SARSA y query", "media de los runs, últimos 10 min, "
-            "ms por segundo con las fuentes bloqueadas\nrecuadro naranjo = la tabla en su propia query",
+            "Backpressure en las sources por tabla SARSA y query", "media de las ejecuciones, últimos 10 min, "
+            "ms por segundo con las sources bloqueadas\nrecuadro naranjo = la tabla en su propia query",
             "backpressure (ms/s)", out / "backpressure.png")
     runs_plot(data, order, selected, out / "runs.png")
     selection_plot(pos, order, selected, out / "seleccion.png")

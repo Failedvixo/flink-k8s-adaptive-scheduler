@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:26:01,162,104250,70292,0.6743,10232.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 4 s,5,70292,,0.0,0.081,0.95,17696.0,99141.0,-8296.0
+18:28:53,334,96108,98587,1.0,2382.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,cambio anterior -0.41,0.0,0.984,0.0,178.0,0.0,-12661.25
+18:30:12,413,87190,88000,1.0,2395.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.881,0.018,161.0,0.0,-18144.75
+18:31:28,489,76916,78012,1.0,2376.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.75,0.0,138.0,0.0,-23528.75
+18:32:46,567,66476,67728,1.0,2379.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.589,0.023,117.0,0.0,-28445.25
+18:34:01,642,57338,57752,1.0,2380.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.477,0.0,105.0,0.0,-32601.5
+18:35:21,722,50923,51181,1.0,2381.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.142,0.003,97.0,0.0,-37032.75
+18:36:39,800,48092,47958,0.9972,2373.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,solo mide,4,96108,,0.0,0.138,0.005,97.0,0.0,-44263.5
+18:37:57,878,49325,48783,0.989,2366.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (se mantiene; Flink coloca lo nuevo),4,96108,,0.0,0.231,0.011,107.0,0.0,-49157.5
+18:41:45,1106,80156,78588,0.9804,2383.0,q6-winning-b mediumx1,q6-winning-bids,quedarse,solo mide,3,96108,,0.0,0.607,0.0,183.0,511.0,-9955.75
+18:43:04,1185,90109,89534,0.9936,2417.0,q6-winning-b mediumx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,96108,,0.0,0.705,0.002,197.0,511.0,-15813.25
+18:48:12,1493,99494,29318,0.2947,14928.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,96108,,0.0,0.029,1.0,25506.0,149055.0,-8228.0

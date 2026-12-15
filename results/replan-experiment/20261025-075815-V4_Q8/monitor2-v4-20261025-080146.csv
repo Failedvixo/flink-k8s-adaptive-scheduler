@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+08:04:14,148,95000,65692,0.6915,8868.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,65692,,0.0,1.0,0.0,16304.0,79487.0,-2337.0
+08:05:24,219,95000,65582,0.6903,8890.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65648,,0.0,0.997,0.0,15650.0,125573.0,-3282.5
+08:06:34,288,95000,66195,0.6968,8859.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,65867,,0.0,1.0,0.0,14467.0,170684.0,-4315.0
+08:07:44,358,95000,67183,0.7072,8708.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66393,,0.0,1.0,0.0,14753.0,206203.0,-5316.5
+08:08:54,428,95000,66423,0.6992,8933.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66405,,0.0,1.0,0.0,15911.0,248895.0,-7063.5
+08:10:04,498,95000,67307,0.7085,8795.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66766,,0.0,1.0,0.0,14941.0,290483.0,-8295.5
+08:11:13,567,95000,66816,0.7033,8771.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66786,,0.0,1.0,0.0,14575.0,334736.0,-9816.0
+08:12:23,638,95000,66257,0.6974,8976.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66574,,0.0,1.0,0.0,16331.0,374307.0,-11341.0
+08:13:33,707,95000,66402,0.699,8496.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66505,,0.0,1.0,0.0,14175.0,420085.0,-12874.5
+08:14:44,779,95000,66620,0.7013,8734.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66551,,0.0,1.0,0.0,14061.0,462184.0,-14461.5
+08:15:55,849,95000,67029,0.7056,8909.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66743,,0.0,1.0,0.0,15921.0,505405.0,-16892.5
+08:17:04,918,95000,66578,0.7008,8709.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66677,,0.0,0.988,0.0,15875.0,542407.0,-17712.0
+08:18:15,989,95000,65841,0.6931,8929.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,66342,,0.0,0.998,0.0,14699.0,589834.0,-20336.5

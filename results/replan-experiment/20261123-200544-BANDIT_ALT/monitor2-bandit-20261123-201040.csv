@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:13:09,149,2733,2735,1.0,2537.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,plan inicial de v4; checkpoint 2 s,5,2733,,0.003,0.162,0.0,4.0,0.0,-11564.0
+20:15:58,318,2036,2008,0.9864,2531.0,hot-items-co fastx2,hot-items-count,quedarse,,2,2733,cambio anterior +0.01,0.008,0.0,0.0,3.0,0.0,-11801.0
+20:17:14,394,2074,2023,0.9753,2513.0,hot-items-co fastx2,hot-items-count,escalar,hot-items-count 2 -> 1 (se mantiene; Flink coloca lo nuevo),2,2733,,0.026,0.0,0.0,3.0,0.0,-16782.0
+20:22:25,705,4017,2300,0.5724,17833.0,hot-items-co fastx1,hot-items-count,escalar,hot-items-count 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,2733,,0.17,0.0,0.0,967.0,4027.0,-6464.5
+20:26:10,930,4954,1906,0.3848,28135.0,hot-items-co fastx1+slowx1,hot-items-count,mover,propuesta de SARSA (nunca medido); checkpoint 15 s,5,2733,,0.002,0.0,1.0,1667.0,8256.0,-10050.0
+20:28:54,1094,4501,2374,0.5274,20287.0,hot-items-co mediumx2,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,2733,cambio anterior -0.14,0.0,0.995,0.0,926.0,6071.0,-10394.5
+20:32:22,1302,3012,3041,1.0,9625.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,1,3012,,0.0,0.476,0.929,5.0,0.0,-9392.5
+20:33:37,1377,2527,2568,1.0,2615.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,1,3012,,0.0,0.186,0.599,4.0,0.0,-13391.5
+20:34:53,1453,2200,2208,1.0,2526.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,1,3012,,0.0,0.098,0.476,3.0,0.0,-18270.0
+20:36:06,1526,2038,2007,0.9847,2516.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,1,3012,,0.0,0.114,0.283,4.0,0.0,-23583.0
+20:37:23,1603,2068,2021,0.9775,2490.0,hot-items-co mediumx2+slowx1,hot-items-count,escalar,hot-items-count 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,3012,,0.0,0.098,0.439,4.0,0.0,-28993.0

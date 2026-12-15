@@ -1,0 +1,275 @@
+{
+ "contexts": {
+  "3000": {
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-1-slow\"]}": {
+    "mean": 0.904952408294066,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9041952817444342,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9045302654217191,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.905507583621622,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9044024876439414,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9040044225017672,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9050854032399724,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9050801860718437,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9037262295647128,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9038021438001311,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9058445770106762,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9031033079358843,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.41530759524990485,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9047226832490085,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9054834282238474,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9056658277764114,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9023718304098722,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.46363785575911953,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9035877735782238,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9035737375452049,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9038692092358072,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9015542359540138,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.9054408356312549,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9044479508822288,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9053943687296093,
+    "n": 3
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.9044111468847038,
+    "n": 1
+   }
+  },
+  "4500": {
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-1-slow\"]}": {
+    "mean": 0.8870724606554437,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-1-slow\"]}": {
+    "mean": 0.6165289057370884,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.8991740604827261,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6754460998064036,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6703800784513307,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.8925410461821996,
+    "n": 4
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.8848920003035928,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6646744350794972,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6299283418574643,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.893514429035655,
+    "n": 3
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.643446627175439,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.896365407944393,
+    "n": 3
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6174274339898866,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6954546041342408,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.6492711949727759,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-3-fast\"]}": {
+    "mean": 0.8840689459485072,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.898876408081275,
+    "n": 4
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.601046802804116,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.5941908483684591,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.859463047707023,
+    "n": 2
+   }
+  },
+  "6000": {
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.3300255787673378,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.507326225843608,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-1-slow\"], \"Source: bid-source, bid-watermarks\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.47025738276723167,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.4061775172050674,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.39423476870112006,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.39537996678346526,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.5612269019334802,
+    "n": 4
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.526449870362958,
+    "n": 3
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.47789220758843487,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.529727171693771,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.5297076086490387,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.3587417489362,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.49967174028089983,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.446837424197708,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.4208577539512102,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.5221578427513553,
+    "n": 3
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.5281801922322935,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-2-medium\"], \"hot-items-count\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.5244047402226534,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-1-slow\"], \"hot-items-count\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.40567548146117,
+    "n": 1
+   },
+   "{\"Sink: q5-sink\": [\"tm-2-medium\", \"tm-3-fast\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.45483407719907326,
+    "n": 1
+   }
+  }
+ },
+ "updated": "2026-10-13 09:19:56"
+}

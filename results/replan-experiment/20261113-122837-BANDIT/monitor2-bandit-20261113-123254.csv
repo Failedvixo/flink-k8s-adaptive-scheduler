@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+12:35:20,145,20999,21053,1.0,150.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,20999,,0.0,0.02,0.092,,,-11549.75
+12:36:35,220,20295,20122,0.9915,180.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,20999,,0.0,0.075,0.253,,,-16573.25
+12:37:50,295,21556,21213,0.9841,125.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21556,,0.0,0.021,0.118,,,-21371.0
+12:39:03,369,24688,24101,0.9762,128.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,24688,,0.0,0.033,0.162,,,-24670.25
+12:40:15,441,29002,28635,0.9874,150.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,29002,,0.0,0.052,0.286,,,-28543.0
+12:41:29,515,34152,33725,0.9875,165.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,34152,,0.0,0.189,0.515,,,-32330.75
+12:42:44,589,39595,38631,0.9757,2137.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,39595,,0.0,0.205,0.577,,,-35683.25
+12:44:06,672,44394,42237,0.9514,5373.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (bandit: +1 en fast),5,42237,,0.0,0.455,0.729,,,-39328.0
+12:48:22,927,46536,44815,0.963,158.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,el bandit decide solo al reescalar,7,42237,,0.008,0.076,0.374,,,-5703.75
+12:49:37,1003,42436,42487,1.0,163.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,el bandit decide solo al reescalar,7,42436,,0.008,0.089,0.313,,,-10047.25
+12:50:52,1078,37229,33805,0.908,176.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,el bandit decide solo al reescalar,7,42436,,0.006,0.042,0.253,,,-13765.0
+12:52:07,1153,31785,32137,1.0,146.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,el bandit decide solo al reescalar,7,42436,,0.0,0.036,0.163,,,-17273.0
+12:53:26,1232,26716,27012,1.0,160.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (bandit: -1 en slow),7,42436,,0.006,0.044,0.163,,,-20748.25
+12:58:35,1541,24041,23819,0.9908,145.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,el bandit decide solo al reescalar,5,42436,,0.0,0.015,0.0,,,-6906.0
+12:59:49,1615,28309,27054,0.9557,171.0,q3-state-joi fastx1+mediumx1,q3-state-join,escalar,q3-state-join 2 -> 1 (bandit: -1 en medium),5,42436,,0.016,0.232,0.0,,,-12067.0

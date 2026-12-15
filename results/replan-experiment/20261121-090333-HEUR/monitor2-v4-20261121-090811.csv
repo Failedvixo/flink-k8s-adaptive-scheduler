@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:11:30,199,18862,17984,0.9535,7817.0,new-users-jo fastx1+mediumx1,new-users-join,mover,plan inicial de v4; checkpoint 44 s,5,,,0.008,0.217,0.028,,,-6948.5
+09:14:16,366,11480,11662,1.0,7934.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,4,11480,cambio anterior +0.00,0.0,0.119,0.0,,,-6757.75
+09:15:32,441,10337,10381,1.0,7952.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),4,11480,,0.0,0.144,0.015,,,-9467.0
+09:20:38,747,16100,15816,0.9824,7845.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,16100,,0.0,0.292,0.003,,,-6874.25
+09:21:52,821,18862,18445,0.9779,8167.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,18862,,0.0,0.502,0.0,,,-9655.25
+09:23:08,897,21418,21313,0.9951,8849.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,21418,,0.0,0.54,0.002,,,-12433.5
+09:24:23,972,23406,20823,0.8897,15182.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,20823,,0.0,0.852,0.013,,,-16703.75
+09:27:09,1138,24722,24310,0.9833,15328.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,24722,,0.0,0.857,0.005,,,-22445.25
+09:30:20,1329,19502,19785,1.0,8023.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),10,24722,,0.0,0.129,0.856,,,-5503.75
+09:33:30,1519,12595,13270,1.0,7784.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,24722,,0.0,0.032,0.312,,,-3639.75
+09:34:45,1594,10896,11050,1.0,7557.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),10,24722,,0.0,0.042,0.347,,,-5590.75

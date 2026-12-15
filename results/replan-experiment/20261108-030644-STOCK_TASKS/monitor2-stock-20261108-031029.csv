@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+03:12:59,150,65952,66972,1.0,2279.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,65952,,0.0,0.011,0.0,120.0,0.0,-13637.5
+03:14:10,221,56442,57437,1.0,2288.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (Flink coloca),5,65952,,0.0,0.003,0.0,107.0,0.0,-19504.5
+03:19:31,541,64380,62409,0.9694,2281.0,q11-sessions fastx1,q11-sessions,quedarse,solo mide,3,65952,,0.0,0.0,0.0,159.0,0.0,-11723.5
+03:20:44,615,75315,73789,0.9797,2304.0,q11-sessions fastx1,q11-sessions,quedarse,solo mide,3,75315,,0.0,0.0,0.0,186.0,0.0,-20415.0
+03:21:57,688,87509,86472,0.9881,2335.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (Flink coloca),3,87509,,0.0,0.0,0.0,214.0,0.0,-26269.5
+03:26:07,937,118026,118199,1.0,2310.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,118026,,0.0,0.493,0.0,257.0,0.0,-13116.0
+03:27:19,1009,116773,117425,1.0,2308.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 3 (Flink coloca),5,118026,,0.0,0.449,0.0,245.0,0.0,-18786.0
+03:32:23,1313,69296,71113,1.0,2280.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,solo mide,7,118026,,0.0,0.005,0.319,130.0,0.0,-0.5
+03:33:32,1383,58680,59616,1.0,2281.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,solo mide,7,118026,,0.0,0.006,0.144,113.0,0.0,-0.5
+03:34:42,1452,51388,52322,1.0,2272.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,escalar,q11-sessions 3 -> 2 (Flink coloca),7,118026,,0.0,0.003,0.052,104.0,0.0,-0.5

@@ -87,10 +87,18 @@ case "$ARM" in
         QTABLE=$(table_for "$(echo "${ARM#V4_}" | tr 'Q' 'q')")
         [ -n "$QTABLE" ] || { echo "ERROR: no hay tabla entrenada para ${ARM#V4_}" >&2; exit 2; } ;;
     V4) BANDIT_MODE=v4 ;;
+    # HEURISTIC BASELINE (2026-11-20): V4's arm with the table replaced by a hand-written rule that
+    # receives the same attributes (plan_bandit.py --policy heuristic; see HeuristicPolicy in
+    # characterizer_agent.py). Plan applied once at the start, then measured only, like V4.
+    HEUR) BANDIT_MODE=v4; QTABLE=none; MONITOR_ARGS="$MONITOR_ARGS --policy heuristic --disk-limited fast" ;;
+    # ANOTHER TABLE IN V4'S ARM (2026-11-20): ALT_QTABLE, e.g. the Q5 table retrained without the
+    # one-subtask episodes, evaluated beside the selected one in the same session.
+    V4_ALT) BANDIT_MODE=v4; QTABLE="${ALT_QTABLE:?V4_ALT necesita ALT_QTABLE}" ;;
     BANDIT) BANDIT_MODE=bandit ;;
+    BANDIT_ALT) BANDIT_MODE=bandit; QTABLE="${ALT_QTABLE:?BANDIT_ALT necesita ALT_QTABLE}" ;;   # bandit from the new table (11-22)
     MON) MODE_ARGS="" ;;
     NOMON) MODE_ARGS="--observe-only" ;;
-    *) echo "ERROR: ARM debe ser STOCK, STOCK_TASKS, RR, V4, BANDIT, STOCK_BANDIT, V4_PRIOR, V4_PRIOR_BANDIT o V4_Q<n> (o MON / NOMON)" >&2; exit 2 ;;
+    *) echo "ERROR: ARM debe ser STOCK, STOCK_TASKS, RR, V4, HEUR, V4_ALT, BANDIT, BANDIT_ALT, STOCK_BANDIT, V4_PRIOR, V4_PRIOR_BANDIT o V4_Q<n> (o MON / NOMON)" >&2; exit 2 ;;
 esac
 [ "$QTABLE" = none ] || [ -f "$ROOT_DIR/$QTABLE" ] || [ -f "$QTABLE" ] || { echo "ERROR: no existe $QTABLE" >&2; exit 2; }
 
@@ -130,7 +138,11 @@ say "=========================================="
 
 # Clean slate: no plan (the fork falls back to LPT at the first rescale; the monitor then applies
 # v4's plan), no pending replan request, no checkpoints or multipart leftovers.
-docker exec "$NODE" sh -c "rm -f /var/thesis/assignment /var/thesis/replan; \
+# ...and NO PUBLISHED LOADS (2026-11-23): a training publishes per-vertex loads to /var/thesis/loads
+# and nothing removed them, so the next runs of THAT query started from LPT on those loads (Q3's join
+# always on fast x2 after the 21-11 training) while other queries, whose vertex ids do not match,
+# started from unit weights. Every run now starts from unit weights.
+docker exec "$NODE" sh -c "rm -f /var/thesis/assignment /var/thesis/replan /var/thesis/loads /var/thesis/.loads.tmp; \
     rm -rf /var/thesis/minio/flink-checkpoints/checkpoints/* /var/thesis/minio/.minio.sys/multipart/*" \
     </dev/null >/dev/null 2>&1
 "$SCRIPT_DIR/publish-arm.sh" "$FORK_ARM" >>"$LOG" 2>&1

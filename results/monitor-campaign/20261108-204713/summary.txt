@@ -1,0 +1,10 @@
+
+ÚLTIMOS 10 MIN de cada corrida (estado estable, como CAPSys):
+  STOCK_TASKS entrega  82.9%  latencia p50   2.7 s   83.2%  84.7%  81.9%  87.2%  77.3%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+STOCK_TASKS  5     82.2%         3.0 s    8.2 s      0.0   81.3%  83.9%  81.4%  84.2%  80.1%
+
+Comparaciones (por corrida; prueba de permutación):

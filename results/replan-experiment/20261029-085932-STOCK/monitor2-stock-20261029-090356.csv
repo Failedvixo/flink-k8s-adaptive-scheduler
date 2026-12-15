@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:06:27,152,49722,38489,0.7741,8394.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,38489,,0.0,0.06,1.0,,,-10555.75
+09:09:56,360,41549,31098,0.7485,7095.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,35533,,0.0,0.023,0.998,,,-14547.25
+09:11:12,436,36194,27913,0.7712,5569.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,32485,,0.0,0.063,1.0,,,-19092.25
+09:12:28,513,30700,30460,0.9922,181.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,32485,,0.0,0.039,0.752,,,-23988.5
+09:13:46,591,26061,26952,1.0,171.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,32485,,0.0,0.016,0.292,,,-31376.25
+09:15:15,679,21890,21939,1.0,167.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (Flink coloca),5,32485,,0.0,0.01,0.286,,,-36320.0
+09:19:54,958,28589,27846,0.974,200.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,32485,,0.0,0.042,0.568,,,-11047.75
+09:21:11,1035,33883,33036,0.975,851.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,33883,,0.0,0.103,0.752,,,-17292.5
+09:22:27,1112,39331,38070,0.9679,1418.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,38070,,0.0,0.181,0.982,,,-22557.75
+09:26:34,1358,49673,33034,0.665,8112.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,36055,,0.0,0.031,1.0,,,-7468.0
+09:27:53,1437,48104,28370,0.5898,8744.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,32981,,0.0,0.074,0.998,,,-11595.25
+09:29:12,1516,44545,26081,0.5855,7570.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,30221,,0.0,0.026,1.0,,,-16605.25
+09:30:27,1591,39701,30694,0.7731,6935.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,30410,,0.0,0.063,1.0,,,-20832.25

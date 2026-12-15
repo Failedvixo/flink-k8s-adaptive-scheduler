@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:14:52,157,2195,2197,1.0,2492.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,plan inicial de v4 ya aplicado,5,2195,,0.003,0.063,0.0,3.0,0.0,-15026.5
+18:16:02,227,2034,2005,0.9857,2545.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,5,2195,,0.002,0.087,0.0,3.0,0.0,-18188.0
+18:17:18,303,2075,2020,0.9735,2524.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,5,2195,,0.0,0.087,0.0,4.0,0.0,-20684.5
+18:18:34,379,2301,2218,0.9637,2486.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,5,2195,,0.002,0.194,0.0,5.0,0.0,-26831.0
+18:19:49,454,2694,2620,0.9726,2480.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,5,2694,,0.008,0.282,0.0,5.0,0.0,-31347.0
+18:21:04,529,3197,3094,0.9675,2567.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,5,2694,,0.011,0.397,0.0,6.0,0.0,-35819.0
+18:22:19,604,3742,3625,0.9688,2846.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (bandit: +1 en fast),5,2694,,0.04,0.681,0.0,8.0,0.0,-40252.0
+18:27:39,924,4854,4838,0.9965,2719.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,4,4854,,0.288,0.431,0.0,8.0,0.0,-10925.5
+18:28:56,1001,4536,4536,0.9999,2544.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,4,4854,,0.222,0.357,0.0,8.0,0.0,-16092.0
+18:30:13,1078,4078,4092,1.0,2580.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,4,4854,,0.115,0.379,0.0,6.0,0.0,-21306.5
+18:31:30,1155,3539,3577,1.0,2494.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,4,4854,,0.045,0.219,0.0,5.0,0.0,-26626.0
+18:32:47,1231,2997,3049,1.0,2477.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,el bandit decide solo al reescalar,4,4854,,0.01,0.132,0.0,5.0,0.0,-31957.5
+18:34:04,1309,2543,2564,1.0,2527.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (bandit: -1 en medium),4,4854,,0.008,0.099,0.0,3.0,0.0,-40048.0
+18:37:22,1507,2106,2053,0.9744,2401.0,hot-items-co fastx2,hot-items-count,quedarse,el bandit decide solo al reescalar,3,4854,,0.023,0.0,0.0,4.0,0.0,-10984.0
+18:38:41,1585,2376,2302,0.9686,2454.0,hot-items-co fastx2,hot-items-count,quedarse,el bandit decide solo al reescalar,3,4854,,0.058,0.0,0.0,4.0,0.0,-16369.0

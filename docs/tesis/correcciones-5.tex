@@ -1,0 +1,133 @@
+% =====================================================================================
+% CORRECCIONES 5 — sobre el borrador del 9-nov (versión 4 del PDF)
+% Mismo formato: BUSCAR (Ctrl+F en Overleaf), ACCIÓN y texto nuevo sin comentar.
+% Mis archivos (cap-*.tex, marco-teorico.tex, intro-..., anexo-...) ya tienen estos cambios.
+% =====================================================================================
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 1 · Anexo · "Anexo ??" y "Tabla ??" en §5
+% BUSCAR:   "\bibliographystyle" (o el final de la sección de Conclusiones)
+% ACCIÓN:   AGREGAR ANTES de \bibliographystyle (después de las conclusiones):
+%           la línea \appendix y, debajo, TODO el contenido de anexo-comparaciones.tex
+%           desde "\section{Tablas complementarias de resultados}" hasta el final.
+% POR QUÉ:  §5 cita \ref{anx:comparaciones} y \ref{tab:res-balanceo}, que viven en el
+%           anexo; sin él, LaTeX imprime "??".
+% -------------------------------------------------------------------------------------
+\appendix
+% ... aquí el contenido de anexo-comparaciones.tex ...
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 2 · §4.1 Formulación del problema · párrafo duplicado de §2.1
+% BUSCAR:   en \subsection{Formulación del problema}, el párrafo que empieza "El problema de
+%           ubicación de operadores consiste en asignar" (es idéntico al de la §2.1)
+% ACCIÓN:   REEMPLAZAR ese párrafo completo (hasta "...se resuelve con heurísticas.") por:
+% -------------------------------------------------------------------------------------
+Esta sección formaliza, para el caso de este trabajo, el problema de ubicación de operadores
+descrito en la Sección~\ref{sec:mt-sps}. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 3 · Espacios en blanco antes de las listas
+% ACCIÓN:   en cada párrafo que termina en ":" y va seguido de \begin{itemize},
+%           \begin{enumerate} o \begin{description}, BORRAR el " \\" del final.
+%           En el PDF se ven en:
+%             §1.3  "Las contribuciones de este trabajo son las siguientes:"
+%             §2.6  "La revisión muestra tres familias de propuestas ...:"
+%             §3.2  "Se controlan explícitamente cuatro factores:"
+%             §3.3.1 "... en las definiciones de la suite de Apache Beam [23]:"
+%             §3.3.3 "Fase 2: evaluación. ... cinco repeticiones por estrategia:"
+%             §3.4.1 "Se reportan tres métricas principales, ...:"
+%             §4.2  "La propuesta separa la decisión en dos niveles (Figura 3):"
+%             §4.3  "... aunque los valores absolutos no lo hagan:"
+%             §4.5.3 "De cada brazo que se ejecutó se registran tres cantidades:"
+%             §4.5.4 "Cada decisión considera solo un vecindario ...:"
+%             §4.7.3 "Los conceptos del diseño corresponden a los siguientes elementos de Flink:"
+%             §4.7.4 "El archivo admite tres valores, ...:"
+%             §4.7.5 "Cada archivo se escribe primero con un nombre temporal ...:"
+%             §4.7.6 "La implementación original se modificó en tres aspectos, ...:"
+%             §5.1  "La matriz muestra que entrenar sobre una consulta ...:"
+%             §6.3  "Los objetivos específicos se abordaron como sigue:"
+% -------------------------------------------------------------------------------------
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 4 · §5 · títulos que se cortan en "(PI" / "3)"
+% BUSCAR:   "(PI 1)}", "(PI 2)}", "(PI 3)}", "(PI 4)}" en los \subsection de Resultados
+% ACCIÓN:   REEMPLAZAR el espacio por ~ (espacio que LaTeX no corta):
+% -------------------------------------------------------------------------------------
+% (PI~1)}   (PI~2)}   (PI~3)}   (PI~4)}
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 5 · §1.4 Estructura del documento
+% BUSCAR:   "Finalmente, secciones de resultados y conclusiones."
+%           (en el .tex: "Finalmente, \pendiente{secciones de resultados y conclusiones}.")
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+La Sección~\ref{cap:resultados} presenta los resultados y su discusión, y la
+Sección~\ref{cap:conclusiones}, las conclusiones. \\
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 6 · §3.5 Entorno computacional
+% BUSCAR:   "con las modificaciones descritas en el Sección"
+% ACCIÓN:   REEMPLAZAR por: "con las modificaciones descritas en la Sección"
+% BUSCAR:   "(procesador, núcleos y memoria del computador)"  (es un \pendiente)
+% ACCIÓN:   REEMPLAZAR por:
+% -------------------------------------------------------------------------------------
+(AMD Ryzen 5 3600, 6 núcleos y 16 GB)
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 7 · §4.7.4 Modificaciones al scheduler · regla por defecto repetida
+% BUSCAR:   "El asignador por defecto de Flink empareja slices y slots en el orden en que los
+%           recorre, sin considerar las diferencias entre TaskManagers."
+% ACCIÓN:   REEMPLAZAR esa oración por:
+% -------------------------------------------------------------------------------------
+El asignador por defecto de Flink (Algoritmo~\ref{alg:flink}) no considera las diferencias
+entre TaskManagers.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 8 · \pendiente que siguen impresos como texto normal (completar o borrar)
+% -------------------------------------------------------------------------------------
+%   §3.5  "...a partir de los registros repositorio o anexo donde quedan disponibles los
+%         scripts."  -> poner el enlace al repositorio (o "en el Anexo X").
+%   §4.7  "El código queda disponible en repositorio del fork y de los controladores."
+%         -> poner el enlace.
+%   §4.8  "revisar y completar con fechas y números de cada etapa" -> borrarlo si no
+%         agregarás fechas; las viñetas ya se sostienen solas.
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 9 · Terminología: "procesamiento de flujos" -> SPS / stream processing
+% ACCIÓN:   BUSCAR el texto de la izquierda y REEMPLAZAR por el de la derecha.
+% -------------------------------------------------------------------------------------
+% §2.3   "Nexmark es un benchmark para sistemas de procesamiento de flujos que modela"
+%        -> "Nexmark es un benchmark para SPS que modela"
+% §2.5   (Kim et al.) "para la asignación de tareas en sistemas de procesamiento de flujos
+%        distribuidos modelados como grafos DAG"
+%        -> "para la asignación de tareas en SPS distribuidos, con aplicaciones modeladas
+%        como grafos DAG"
+% §2.5   (CAPSys) "En su evaluación sobre consultas de procesamiento de flujos con estado"
+%        -> "En su evaluación sobre consultas de stream processing con estado"
+
+
+% -------------------------------------------------------------------------------------
+% BLOQUE 10 · Terminología: "consulta" -> "query" en todo el documento
+% ACCIÓN:   en Overleaf, Buscar y reemplazar (Ctrl+H) con "Match case" y "Whole word"
+%           activados, en este orden:
+%             consultas  -> queries
+%             consulta   -> query
+%             Consultas  -> Queries
+%             Consulta   -> Query
+%           "query" es femenino como "consulta" ("la query", "las queries"), así que los
+%           artículos y adjetivos no cambian.
+% OJO:      no reemplazar dentro de la bibliografía ni en "Consultado el ..." (Whole word
+%           ya lo evita). Revisa a mano tus párrafos de §1 y §2.4–2.5 por si alguna frase
+%           queda rara.
+% Mis archivos (cap-*.tex, marco-teorico.tex, intro-..., anexo-..., cap-conclusiones.tex)
+% ya tienen el cambio aplicado (128 reemplazos).
+% -------------------------------------------------------------------------------------

@@ -1,0 +1,7 @@
+slice 0 -> tm-1-slow  load=0.0  disco=0.0MB/s  Sink: q8-sink
+slice 1 -> tm-1-slow  load=26.0  disco=0.0MB/s  Map, Source: person-source, person-watermarks
+slice 2 -> tm-3-fast  load=432.0  disco=0.0MB/s  Map, Source: auction-source, auction-watermarks
+slice 3 -> tm-2-medium  load=922.0  disco=17.1MB/s  SATURADO  new-users-join
+slice 4 -> tm-1-slow  load=0.0  disco=0.0MB/s  Sink: q8-sink
+slice 5 -> tm-1-slow  load=26.0  disco=0.0MB/s  Map, Source: person-source, person-watermarks
+slice 6 -> tm-1-slow  load=432.0  disco=0.0MB/s  Map, Source: auction-source, auction-watermarks

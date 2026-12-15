@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+05:51:59,150,75306,73340,0.9739,7346.0,q11-sessions mediumx2,q11-sessions,mover,plan inicial de v4; checkpoint 3 s,3,75306,,0.0,1.0,0.0,7065.0,12641.0,-2228.0
+05:54:43,314,51545,52144,1.0,2289.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,75306,cambio anterior -0.12,0.0,0.002,0.0,104.0,0.0,-2632.5
+05:55:53,384,48241,48101,0.9971,2286.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),2,75306,,0.0,0.005,0.0,103.0,0.0,-4753.0
+06:00:50,682,79647,72435,0.9095,7530.0,q11-sessions mediumx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,75306,,0.0,0.998,0.0,11753.0,7015.0,-3394.0
+06:04:04,876,109993,76256,0.6933,9071.0,q11-sessions mediumx1+slowx1,q11-sessions,mover,"mover un q11-sessions de medium a fast (nunca medido, acotado por uno mejor medido); checkpoint 2 s",4,76256,,0.0,0.166,1.0,17588.0,89230.0,-4071.0
+06:06:47,1039,117372,76461,0.6514,9027.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,76461,cambio anterior -0.00,0.0,0.0,1.0,19878.0,116310.0,-2456.0
+06:09:49,1221,97370,99465,1.0,2289.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,97370,,0.0,0.044,0.521,190.0,0.0,-2928.5
+06:11:00,1291,84958,87090,1.0,2277.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,97370,,0.0,0.018,0.332,162.0,0.0,-4240.5
+06:12:11,1362,72302,74234,1.0,2285.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,97370,,0.0,0.011,0.175,136.0,0.0,-5633.0
+06:13:23,1434,61150,62542,1.0,2269.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,97370,,0.0,0.008,0.073,116.0,0.0,-6900.0
+06:16:07,1599,48127,48014,0.9976,2271.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,97370,,0.0,0.002,0.021,104.0,0.0,-10297.0

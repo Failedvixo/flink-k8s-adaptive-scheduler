@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:01:38,142,4000,2143,0.5357,21378.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2143,,0.0,0.99,0.0,782.0,5488.0,12193.0
+13:02:45,210,4000,2239,0.5597,20341.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2181,,0.0,1.0,0.0,731.0,8504.0,16919.5
+13:03:50,275,4000,2141,0.5351,21649.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2165,,0.0,0.998,0.0,783.0,11058.0,21751.0
+13:04:58,342,4000,2191,0.5478,21059.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2176,,0.0,0.987,0.0,708.0,13957.0,26572.0
+13:06:05,409,4000,2135,0.5337,20784.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2159,,0.0,0.968,0.0,855.0,16538.0,32551.5
+13:07:12,476,4000,2228,0.5571,21167.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2187,,0.0,0.992,0.0,775.0,19436.0,38564.5
+13:08:19,544,4000,2106,0.5265,21255.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2155,,0.0,0.982,0.0,735.0,22381.0,43288.0
+13:09:25,610,4000,2130,0.5326,21416.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2145,,0.0,0.984,0.0,907.0,25559.0,49106.5
+13:10:30,675,4000,2065,0.5162,22659.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2113,,0.0,0.955,0.0,999.0,28134.0,53920.0
+13:11:38,742,4000,1994,0.4985,23222.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2065,,0.0,0.949,0.0,838.0,31355.0,58529.0
+13:12:45,809,4000,2098,0.5245,21445.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2078,,0.0,0.986,0.0,706.0,34257.0,65761.5
+13:13:52,877,4000,2060,0.515,22561.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2071,,0.0,1.0,0.0,760.0,37166.0,70326.5
+13:14:59,944,4000,2111,0.5277,21862.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2087,,0.0,1.0,0.0,897.0,40090.0,75331.0
+13:16:04,1009,4000,2170,0.5426,19830.0,hot-items-co mediumx2,hot-items-count,quedarse,solo mide,3,2120,,0.0,0.966,0.0,741.0,42646.0,80030.0

@@ -27,6 +27,7 @@ import collections
 import csv
 import glob
 import itertools
+import os
 import statistics as st
 import sys
 from pathlib import Path
@@ -40,7 +41,8 @@ DISPLAY = {"A": "C"}
 # SARSA, the online module the bandit; BANDIT is the whole proposal (SARSA plan + bandit online).
 ARM_DISPLAY = {"STOCK": "Flink (por defecto)", "V4": "SARSA", "BANDIT": "SARSA + bandit",
                "STOCK_BANDIT": "Flink + bandit", "V4_PRIOR": "SARSA sin entrenar",
-               "V4_PRIOR_BANDIT": "SARSA sin entrenar + bandit", "STOCK_TASKS": "Flink (balanceo por tareas)"}
+               "V4_PRIOR_BANDIT": "SARSA sin entrenar + bandit", "STOCK_TASKS": "Flink (balanceo por tareas)",
+               "BANDIT_RESCALE": "SARSA + bandit solo al reescalar (explorada)"}
 
 
 def arm_name(a):
@@ -54,7 +56,17 @@ BLOCK_TITLES = {"A": "constante, sin reescalado (incluye generalización)", "G":
 MEASURED = {"A": 600.0, "G": 600.0, "V": 1200.0, "R": 1200.0}
 PRIMARY = {"A": [("V4", "STOCK"), ("BANDIT", "V4"), ("STOCK_BANDIT", "STOCK"), ("BANDIT", "STOCK_BANDIT")],
            "V": [("V4", "STOCK"), ("BANDIT", "V4"), ("BANDIT", "STOCK")],
-           "R": [("V4", "STOCK"), ("BANDIT", "V4"), ("BANDIT", "STOCK"), ("BANDIT", "V4_PRIOR_BANDIT")]}
+           "R": [("V4", "STOCK"), ("BANDIT", "V4"), ("BANDIT", "STOCK")]}
+# BLOCK R REDONE (2026-11-10..13, professor's meeting). The original R had SARSA compute the plan of
+# the new parallelism before each rescale; the thesis' R is now: Flink's default from R3 (Flink
+# re-deals every slice at a rescale, which is what stock Flink does), SARSA and SARSA + bandit from
+# R4 (--rescale-place keep: the running subtasks keep their machine, only the new one is placed by
+# Flink's rule), balanced tasks and Flink + bandit from R2. SARSA + bandit's R3 runs are NOT used (the
+# "flink" mode re-dealt the whole job, turning SARSA into Flink at the first rescale), and the untrained
+# arm (V4_PRIOR_BANDIT) left block R. R5 — the bandit only at rescales — is an EXPLORED variant,
+# reported apart with descriptive comparisons, outside the declared families.
+R_SOURCES = (("R3", ("STOCK",)), ("R4", ("V4", "BANDIT")))
+R5_ARM = "BANDIT_RESCALE"
 LAST = 600.0
 
 
@@ -283,7 +295,65 @@ def load_merged(sess, block, last):
                   file=sys.stderr)
             continue
         keep.append(r)
-    return keep
+    return lambda_swap(sess, block, last, keep)
+
+
+def load_r(sess, last):
+    """Block R as the thesis reports it (see R_SOURCES), or None when R3/R4 have not run."""
+    runs = []
+    for b, arms in R_SOURCES:
+        mark = sess / f"block-{b}.done"
+        if not mark.exists():
+            return None
+        runs += [r for r in load_campaign(ROOT / mark.read_text().strip(), last) if r["arm"] in arms]
+    return lambda_swap(sess, "R", last, runs)
+
+
+# SARSA(lambda) IN THE THESIS (2026-11-26, professor: the writing describes only the corrected
+# SARSA). The SARSA and SARSA + bandit arms of the thesis' blocks are replaced by the runs of the
+# table retrained with SARSA(lambda) until convergence: blocks S/SB (C), SV/SVB (V), SR/SRB (R),
+# whose arms V4_ALT and BANDIT_ALT are renamed V4 and BANDIT, so every report, figure and test reads
+# them as the thesis' SARSA arms. These runs were made after the other arms' (not interleaved in the
+# same passes). THESIS_LAMBDA=0 restores the original arms.
+LAMBDA_SOURCES = {"A": (("S", "V4_ALT", "V4"), ("SB", "BANDIT_ALT", "BANDIT")),
+                  "V": (("SV", "V4_ALT", "V4"), ("SVB", "BANDIT_ALT", "BANDIT")),
+                  "R": (("SR", "V4_ALT", "V4"), ("SRB", "BANDIT_ALT", "BANDIT"))}
+
+
+def lambda_swap(sess, block, last, runs):
+    if os.environ.get("THESIS_LAMBDA", "1") == "0" or block not in LAMBDA_SOURCES:
+        return runs
+    src = LAMBDA_SOURCES[block]
+    marks = [sess / f"block-{b}.done" for b, _, _ in src]
+    if not all(m.exists() for m in marks):
+        return runs
+    out = [r for r in runs if r["arm"] not in {new for _, _, new in src}]
+    for (b, old, new), m in zip(src, marks):
+        out += [dict(r, arm=new) for r in load_campaign(ROOT / m.read_text().strip(), last)
+                if r["arm"] == old]
+    return out
+
+
+def r5_section(sess, runs, lbl, sine, scaled):
+    """The explored variant R5 (SARSA + bandit, the bandit only at rescales), apart from the declared
+    comparisons: it was defined after seeing R4, so its pairs are descriptive (no family, no Bonferroni)."""
+    mark = sess / "block-R5.done"
+    if not mark.exists():
+        return []
+    r5 = [dict(r, arm=R5_ARM) for r in load_campaign(ROOT / mark.read_text().strip(), MEASURED["R"])
+          if r["arm"] == "BANDIT"]
+    out = ["", "### Variante explorada R5: SARSA + bandit, el bandit solo al reescalar",
+           f"campaña: `{mark.read_text().strip()}` — definida tras observar R4; comparaciones descriptivas, "
+           "fuera de las familias declaradas", ""]
+    out += arm_table(r5, [R5_ARM], lbl, sine, scaled)
+    both = runs + r5
+    out += ["", "Comparaciones descriptivas (sin corrección):", ""]
+    for other in ("STOCK", "V4", "BANDIT"):
+        for key, label in (("w", f"entrega ({lbl})"), ("w_lat", "latencia p50"), ("w_bp", "backpressure")):
+            c = compare(both, R5_ARM, other, key)
+            if c:
+                out.append(f"- {arm_name(R5_ARM)} vs {arm_name(other)}, {label}: {c[0]:+.1%}, p={c[1]:.3f}")
+    return out
 
 
 def perm_p(x, y):
@@ -457,11 +527,19 @@ def main():
         span = MEASURED.get(b, LAST)
         runs = load_merged(sess, b, span) if b in ("G", "A", "V") and not any(o.startswith(f"{b}=") for o in args.block) \
             else load_campaign(blocks[b], span)
+        if b == "R" and not any(o.startswith("R=") for o in args.block):
+            redone = load_r(sess, span)
+            if redone is not None:
+                runs = redone
         arms = list(dict.fromkeys(r["arm"] for r in runs))
         lbl = f"{span / 60:.0f} min medidos"
         sine = b in ("V", "R")
         scaled = b == "R"
-        out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: `{blocks[b].relative_to(ROOT)}`", ""]
+        camp = f"`{blocks[b].relative_to(ROOT)}`"
+        if b == "R" and load_r(sess, span) is not None:
+            camp = ", ".join(f"{', '.join(arms_)} de `{(sess / f'block-{rb}.done').read_text().strip()}`"
+                             for rb, arms_ in R_SOURCES)
+        out += [f"## Bloque {DISPLAY.get(b, b)} — {BLOCK_TITLES.get(b, b)}", f"campaña: {camp}", ""]
         out += arm_table(runs, arms, lbl, sine, scaled)
         own_arm = "V4" if b == "A" else f"V4_{args.query.upper()}"
         if b in ("A", "G"):
@@ -490,6 +568,8 @@ def main():
                                    f"({st.mean(x) / st.mean(own_v4_w) - 1:+.1%}, p={perm_p(x, own_v4_w):.3f})")
         if b in SECOND:
             out += second_session(sess, b, runs, lbl, sine, scaled)
+        if b == "R":
+            out += r5_section(sess, runs, lbl, sine, scaled)
         out.append("")
     text = "\n".join(out)
     if sess.exists() or not args.block:

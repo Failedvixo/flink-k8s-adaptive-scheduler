@@ -1,0 +1,2241 @@
+\documentclass[12pt,a4paper]{article}
+% \usepackage[english]{babel}
+% \usepackage[utf8x]{inputenc}
+
+\usepackage{graphicx} % Required for inserting images.
+\usepackage[margin=25mm]{geometry}
+\parskip 4.2pt  % Sets spacing between paragraphs.
+% \renewcommand{\baselinestretch}{1.5}  % Uncomment for 1.5 spacing between lines.
+\parindent 8.4pt  % Sets leading space for paragraphs.
+\usepackage[font=sf]{caption} % Changes font of captions.
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{verbatim}
+\usepackage{hyperref} % Required for inserting clickable links.
+\usepackage[numbers,sort&compress]{natbib} % Required for APA-style citations.
+\usepackage{amssymb}
+\usepackage{pifont}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Salida:}}
+\renewcommand{\algorithmicfor}{\textbf{para}}
+\renewcommand{\algorithmicdo}{\textbf{hacer}}
+\renewcommand{\algorithmicwhile}{\textbf{mientras}}
+\renewcommand{\algorithmicif}{\textbf{si}}
+\renewcommand{\algorithmicthen}{\textbf{entonces}}
+\renewcommand{\algorithmicelse}{\textbf{si no}}
+\renewcommand{\algorithmicreturn}{\textbf{devolver}}
+\renewcommand{\algorithmicfunction}{\textbf{función}}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+
+
+
+
+\title{Borrador documento Tesis}
+\author{Vicente Lineros}
+
+\begin{document}
+\maketitle
+
+%\begin{abstract}
+   % 200 words, and then we're done with the abstract.
+%\end{abstract} 
+
+\section{Introducción}\label{sec:intro}
+En los últimos años, el crecimiento exponencial en la generación de datos, impulsado por la expansión del Internet de las Cosas (IoT), las redes sociales, las aplicaciones móviles y los sistemas instrumentados en tiempo real, ha transformado radicalmente las necesidades de procesamiento de información. Los volúmenes de datos son cada vez mayores, las fuentes son más heterogéneas y las aplicaciones demandan resultados inmediatos para generar conocimiento accionable. En este contexto, los sistemas tradicionales de batch processing, basados en la acumulación y procesamiento periódico de grandes conjuntos de datos, comenzaron a mostrar limitaciones significativas, principalmente en aplicaciones que requieren baja latencia y respuestas en tiempo real. Aunque el procesamiento por lotes sigue siendo útil para análisis históricos y generación de reportes agregados, introduce retardos que resultan inaceptables en escenarios dinámicos como la detección de fraudes \cite{fraudSPvsB}, el análisis financiero de alta frecuencia \cite{financelowlatency}, la supervisión hospitalaria o la gestión de infraestructuras críticas \cite{iotlatency}. \\
+
+Frente a estas limitaciones, surge el paradigma de Stream Processing (SP), definido formalmente como un modelo de computación distribuida orientado a la captura, procesamiento y análisis de flujos de datos continuos, heterogéneos y potencialmente infinitos en el momento en que son generados, produciendo resultados parciales o finales en tiempo real \cite{StreamProcessing2014}. Este enfoque rompe con la lógica tradicional de almacenar primero y analizar después, permitiendo que los sistemas respondan de manera inmediata a los eventos. Su objetivo principal es minimizar la latencia y maximizar la eficiencia mediante la ejecución incremental y continua de las operaciones, haciendo posible la toma de decisiones oportunas en entornos dinámicos y altamente distribuidos. Estas características han permitido que el stream processing sea adoptado ampliamente en áreas críticas como la ciberseguridad, la analítica de redes sociales, la detección de anomalías en infraestructuras, la supervisión de pacientes en tiempo real y la coordinación de redes IoT \cite{iotanomaly}. Por ejemplo, permite procesar los datos emitidos continuamente por sensores de dispositivos inteligentes en ciudades, fábricas o sistemas de salud, habilitando desde el control eficiente del tráfico urbano hasta la detección temprana de fallas en máquinas industriales. En el ámbito financiero, el stream processing es esencial para la detección de fraudes, ya que posibilita analizar transacciones en curso y marcar patrones sospechosos en cuestión de milisegundos, reduciendo riesgos y pérdidas económicas. En el caso de la ciberseguridad, donde el flujo constante de datos permite identificar intrusiones, ataques distribuidos de denegación de servicio (DDoS) o comportamientos anómalos en la red prácticamente en tiempo real. Más allá de estos ejemplos, el Stream Processing se extiende a sistemas de recomendación en plataformas digitales, que ajustan contenidos según las interacciones inmediatas del usuario; a la gestión de infraestructuras críticas, como plantas de energía o redes de distribución de agua, donde cada variación puede indicar un riesgo operacional; e incluso al análisis de datos provenientes de redes sociales, útil para captar tendencias, analizar opiniones o detectar eventos emergentes.\\
+
+La evolución hacia arquitecturas híbridas dio lugar al concepto de micro-batching, utilizado por frameworks como Apache Spark Streaming, que divide los flujos continuos de datos en pequeños lotes procesados en intervalos muy cortos. Este modelo combina la eficiencia del procesamiento por lotes con parte de la inmediatez del stream processing, pero introduce una latencia ligeramente mayor que los sistemas de procesamiento en flujo puro, lo que lo hace menos adecuado para aplicaciones que requieren respuestas estrictamente inmediatas. Por el contrario, sistemas diseñados específicamente para Stream Processing puro, como Apache Flink, Google Dataflow o IBM Streams, procesan cada evento en el momento en que llega, alcanzando latencias de milisegundos y habilitando escenarios donde la inmediatez es crítica. De esta forma, se establece un gradiente claro entre paradigmas: mientras que el batch processing ofrece alta latencia y se orienta principalmente a análisis históricos y generación de reportes agregados, el micro-batching logra un compromiso entre eficiencia y baja latencia en escenarios semitemporales, y el stream processing puro garantiza la mínima latencia, siendo esencial para aplicaciones altamente sensibles al tiempo.\\
+
+El modelo conceptual que sustenta muchos de estos sistemas es el stream dataflow, el cual representa las aplicaciones como un grafo acíclico dirigido (DAG), donde los vértices corresponden a operadores que aplican transformaciones, filtrados o agregaciones, y las aristas representan el flujo continuo de datos entre ellos \cite{StreamProcessing2014}. Esta representación facilita el diseño modular y escalable de aplicaciones, permitiendo desplegar operadores en vértices distribuidos y optimizar el uso de recursos en entornos de cómputo de gran escala. Además, habilita mecanismos avanzados como ventanas de procesamiento, consistencia de estados y tolerancia a fallos, lo que convierte a este modelo en una base sólida para construir sistemas robustos y resilientes en tiempo real. En la Fig. \ref{fig:stream} se puede ver un ejemplo de esto, donde los datos llegan al vértice $a_{1}$ y salen por el vértice $a_{4}$ y pasan por los operadores intermedios donde son analizados. En este caso, los vértices $a_{1}$, $a_{2}$, $a_{3}$ y $a_{4}$ representan operadores, y cada
+arista, el flujo de datos entre ellos.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/stream1.png}
+    \caption{Esquema ejemplo flujo}
+    \label{fig:stream}
+\end{figure}
+
+En escenarios donde los flujos de datos presentan tasas de llegada altamente variables, surge el concepto de streaming adaptativo, que incorpora técnicas dinámicas para ajustar en tiempo real la asignación de recursos, la topología de los operadores y las políticas de procesamiento, con el objetivo de mantener niveles estables de desempeño medidos en términos de latencia, throughput, disponibilidad y pérdida de eventos, incluso bajo condiciones cambiantes. Este enfoque resulta esencial para aplicaciones que enfrentan cambios abruptos en la carga, como sistemas IoT con sensores intermitentes, plataformas de transmisión de video o redes financieras durante períodos de alta actividad. La naturaleza variable y dinámica de estos flujos implica que el volumen, la velocidad y la distribución de los datos pueden cambiar de forma repentina e impredecible, lo que constituye uno de los principales desafíos en el diseño de sistemas de stream processing. Por ejemplo, un sistema que solo funciona de manera eficiente en condiciones de bajo tráfico puede colapsar ante picos de actividad inesperados, mientras que una asignación inadecuada de recursos puede generar sobrecargas en nodos específicos, provocando cuellos de botella que degradan el rendimiento global y derivan en la pérdida de eventos críticos para el análisis. En el extremo opuesto, el overprovisioning (asignar más recursos de los necesarios para anticipar posibles fluctuaciones para evitar caídas del sistema) introduce un uso ineficiente de la infraestructura y un aumento significativo de costos operativos. Entre las estrategias más comunes para enfrentar estas problemáticas destacan el escalamiento horizontal o adaptación lógica mediante réplicas de operadores, la modificación dinámica de tamaños de ventana y la reconfiguración de la topología de procesamiento, lo que permite cumplir con los requisitos de calidad de servicio (QoS) y mantener estables métricas críticas como la latencia, el throughput y la disponibilidad incluso bajo condiciones cambiantes.\\
+
+No obstante, este enfoque pone el énfasis en la elasticidad lógica del sistema, dejando en un segundo plano la asignación y optimización de los recursos físicos que deben ser gestionados mediante scheduling. En otras palabras, mientras la adaptación lógica se centra en reorganizar el nivel de los operadores, sigue siendo necesario un componente de scheduling que asegure que los recursos disponibles se distribuyan de manera equitativa y eficiente entre todas las tareas y réplicas generadas.\\
+
+A esta variabilidad de la carga se suma la de los propios recursos. Los clústeres sobre los que
+se ejecutan los SPS rara vez están formados por máquinas idénticas: combinan generaciones de
+hardware, tipos de instancias de nube con capacidades y precios distintos, o nodos de borde con
+recursos limitados \cite{li2023cetsa,huang2021tata,ecker2025latency}. En ese escenario, el
+rendimiento de una aplicación ya no depende solo de cuántas réplicas tiene cada operador, sino
+también de en qué máquina se ejecuta cada una: un mismo operador puede sostener una carga en una
+máquina y saturarse en otra. Repartir el trabajo por igual entre las máquinas, que es lo que
+hacen por defecto los schedulers de los SPS más usados, deja de ser suficiente. \\
+
+La variabilidad de la carga y de los recursos enfatiza la necesidad de mecanismos de gestión de recursos que no sean estáticos, sino que puedan adaptarse dinámicamente a las condiciones cambiantes del flujo. Esta última parte es especialmente crítica en escenarios sensibles, como el análisis de fraude en transacciones financieras, donde los retrasos en la detección pueden traducirse en pérdidas económicas significativas, o en contextos de análisis de datos tras desastres naturales, donde la pérdida de eventos o los retrasos en la entrega de información pueden tener consecuencias graves. En este último caso, una respuesta pronta y eficiente resulta crucial para salvar vidas y minimizar los efectos del desastre, lo cual es muy relevante según \cite{BigCrisisData2019} ya que el análisis en tiempo real del flujo de eventos en redes sociales puede apoyar la toma de decisiones oportunas y con ello salvar vidas. \\
+
+
+%En la actualidad, muchos modelos en esta área han priorizado estrategias de adaptación lógica, como la replicación de operadores o tareas, con el objetivo de responder a variaciones en la carga de trabajo o en las condiciones del flujo de datos. Sin embargo, estas aproximaciones suelen dejar en segundo plano el scheduling de los recursos físicos, lo que puede limitar su eficiencia en escenarios con alta variabilidad y restricciones de hardware. Por ejemplo en el framework Apache Storm el scheduler por defecto utiliza el algoritmo Round-robin el cual asigna recursos a las disitintas tareas un operadores según un ciclo definido, por otro lado el scheduler por defecto de Apache Spark utiliza el algoritmo FIFO (First In First Out). Lo cual muestra que no hay una solución más sofisticada en estos entornos para resolver el problema del scheduling.\\%
+
+Antes de entrar en profundidad en el problema a abordar, es necesario definir qué se entiende por scheduling. En el ámbito de la computación, el scheduling es el proceso mediante el cual se asignan y gestionan los recursos de un sistema con el fin de ejecutar tareas de manera ordenada y eficiente. Dichos recursos pueden ser variados, incluyendo tiempo de CPU, memoria, almacenamiento, ancho de banda de red o incluso dispositivos periféricos. El scheduler es el componente encargado de asignar, distribuir y gestionar los operadores de procesamiento sobre los recursos de cómputo disponibles, buscando optimizar el rendimiento global del sistema y así disminuir las violaciones de los acuerdos de nivel de servicio (SLA). \\
+
+La importancia del scheduling radica en que es un componente esencial para garantizar el funcionamiento equilibrado y eficiente de cualquier sistema computacional. Un scheduling adecuado no solo mejora la utilización de los recursos disponibles, sino que también impacta directamente en el tiempo de respuesta, la productividad, la equidad entre procesos y la calidad del servicio entregado a los usuarios o aplicaciones. De hecho, un scheduler mal diseñado puede llevar a problemas como sobrecarga de recursos, inanición de procesos, aumento de la latencia o incluso fallos críticos en la operación del sistema. \\
+
+El scheduling es también fundamental porque permite adaptar el comportamiento del sistema a diferentes objetivos o restricciones. Por ejemplo, en los sistemas operativos multitarea el objetivo es repartir el tiempo de CPU entre las aplicaciones; en los sistemas de tiempo real, cumplir plazos de ejecución estrictos; y en los sistemas distribuidos, decidir en qué nodos ejecutar cada tarea para balancear la carga y reducir los costos de comunicación. Cada escenario requiere estrategias de scheduling específicas que pueden basarse en reglas estáticas, heurísticas dinámicas o incluso enfoques más avanzados, como algoritmos predictivos y de aprendizaje automático. \\ 
+
+%En el ámbito del stream processing, el scheduling se refiere al proceso de planificar y asignar, de manera controlada, los recursos físicos disponibles del sistema a las distintas tareas u operadores que conforman un flujo de procesamiento. Su correcta implementación es fundamental para maximizar el rendimiento del sistema, reducir el desperdicio de recursos y evitar sobrecargas que puedan comprometer la latencia o la estabilidad del procesamiento. %\\
+
+
+
+
+
+%En la actualidad, muchos modelos en esta área han priorizado estrategias de adaptación lógica, como la replicación de operadores o tareas, con el objetivo de responder a variaciones en la carga de trabajo o en las condiciones del flujo de datos. Sin embargo, estas aproximaciones suelen dejar en segundo plano el scheduling de los recursos físicos, lo que puede limitar su eficiencia en escenarios con alta variabilidad y restricciones de hardware. Por ejemplo en el framework Apache Storm el scheduler por defecto utiliza el algoritmo Round-robin el cual asigna recursos a las disitintas tareas un operadores según un ciclo definido, por otro lado el scheduler por defecto de Apache Spark utiliza el algoritmo FIFO (First In First Out). Lo cual muestra que no hay una solución más sofisticada en estos entornos para resolver el problema del scheduling.\\%
+
+
+De acuerdo con \cite{StreamProcessing2014}, existen dos objetivos fundamentales en el scheduling para stream processing: (i) proveer balance de carga, lo cual implica distribuir el trabajo de manera equitativa entre los recursos disponibles, evitando tanto sobrecargas como inactividad innecesaria, y (ii) garantizar la eficiencia de ejecución de las aplicaciones, asegurando que los sistemas cumplan o superen las métricas de QoS establecidas, tales como baja latencia, alto throughput y disponibilidad. \\
+
+En este contexto, un scheduler que asigna recursos sin considerar el dinamismo del entorno resulta inherentemente ineficiente. Esto puede derivar en subutilización de recursos, donde los recursos asignados permanecen ociosos, generando costos innecesarios y mayor consumo energético; o, en el extremo opuesto, en sobrecarga del sistema, cuando la demanda de trabajo supera la capacidad de los recursos disponibles, provocando retrasos, pérdida de datos o degradación del servicio. Por lo tanto, el diseño de algoritmos de scheduling que sean conscientes de la variabilidad del entorno se vuelve esencial para garantizar la estabilidad, escalabilidad y eficiencia de los sistemas de procesamiento en tiempo real. \\
+
+
+Un scheduler eficaz debe equilibrar varios objetivos: maximizar el volumen de datos procesados,
+minimizar el tiempo de respuesta, evitar cuellos de botella y adaptarse a cambios en la carga.
+Por eso, la evaluación de estrategias de scheduling en stream processing se apoya en métricas de
+calidad de servicio ampliamente aceptadas, como el throughput y la latencia extremo a extremo,
+que se definen con precisión en la Sección~\ref{sec:met-metricas}. Por ejemplo, Janßen et al.\
+\cite{rener2018} buscan optimizar ambas métricas evitando la congestión del ancho de banda. \\
+
+Esto se vuelve especialmente complejo en arquitecturas distribuidas, donde las decisiones de scheduling afectan múltiples nodos y deben considerar también la ubicación de los datos y el costo de comunicación entre ellos, ya que una mala asignación de recursos puede llegar a provocar la pérdida de eventos, lo que conlleva a una disminución en la precisión de los datos analizados por el sistema. \\
+
+
+\subsection{Problema de investigación}
+\label{sec:intro-problema}
+
+Los SPS distribuyen las subtareas de cada operador entre las máquinas de un clúster, y esa
+ubicación determina cuánta carga puede sostener la aplicación. Los schedulers de los SPS más
+usados suponen, implícitamente, máquinas equivalentes. En Apache Flink, el scheduler por defecto
+asigna las subtareas a los slots libres en el orden en que los recorre, y su alternativa de
+balanceo reparte el número de tareas por igual entre las máquinas
+\cite{flink2023flip370}; ninguno de los dos considera que una máquina pueda tener más capacidad
+de procesamiento que otra, ni que un operador pueda estar limitado por un recurso distinto de la
+CPU. \\
+
+Sin embargo, los clústeres reales rara vez son homogéneos: combinan generaciones de hardware,
+tipos de instancias de nube con capacidades y precios distintos, o nodos de borde con recursos
+limitados \cite{li2023cetsa,huang2021tata,ecker2025latency}. Sobre máquinas heterogéneas, la
+ubicación agrega una decisión que no existe en un clúster homogéneo: qué máquina recibe cada
+operador. Esa decisión depende del recurso que limita a cada operador. Un operador intensivo en
+CPU rinde más en la máquina con más núcleos, pero un operador cuyo estado se escribe
+intensamente en disco puede rendir menos en esa misma máquina si su disco es más lento. \\
+
+Las propuestas existentes para ubicar operadores sobre recursos heterogéneos dependen de
+información que en la práctica no está disponible o es costosa de obtener. Las heurísticas y
+metaheurísticas optimizan un modelo de costo que requiere conocer de antemano el costo de cada
+operador \cite{cardellini2016optimal,li2023cetsa,ecker2025latency}; los enfoques de aprendizaje
+por refuerzo profundo requieren un número elevado de episodios, por lo que suelen entrenarse
+sobre un simulador o un estimador del throughput \cite{ni2020,huang2021tata}; y, entre los trabajos revisados, los
+que usan aprendizaje por refuerzo sin redes profundas, que requieren menos interacciones para
+aprender, se concentran en decidir el grado de paralelismo de los operadores y no su ubicación
+\cite{heinze2014autoscaling,cardellini2018modelbased,russorusso2019heterogeneous}. Además, la mayoría decide la ubicación una sola vez, al
+desplegar la aplicación. \\
+
+El problema que aborda este trabajo es, por lo tanto, cómo ubicar los operadores de una
+aplicación de stream processing sobre un clúster heterogéneo cuando el costo de cada operador y
+su rendimiento en cada máquina no se conocen de antemano y solo pueden medirse con la aplicación
+en ejecución, y cómo corregir esa ubicación durante la ejecución cuando resulta deficiente.
+
+\subsection{Objetivos}
+\label{sec:intro-objetivos}
+
+\paragraph{Objetivo general.} Diseñar, implementar y evaluar una estrategia de scheduling
+adaptativa basada en aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los
+operadores y las decisiones de rescheduling en un SPS sobre un clúster heterogéneo, para reducir
+la latencia y las violaciones de los acuerdos de nivel de servicio (SLA) bajo cargas de trabajo
+dinámicas respecto de las estrategias heurísticas de scheduling de Apache Flink, manteniendo
+niveles comparables de throughput y de utilización de recursos.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}
+  \item Analizar el estado del arte del scheduling en stream processing y el comportamiento del
+    scheduler de Apache Flink, para identificar las limitaciones de las estrategias existentes
+    sobre recursos heterogéneos.
+  \item Diseñar un agente de aprendizaje por refuerzo que decida la ubicación inicial de los
+    operadores a partir de atributos medidos durante la ejecución, sin requerir un modelo de
+    costo de los operadores.
+  \item Diseñar un mecanismo de rescheduling en línea que evalúe la ubicación vigente mediante
+    mediciones y la corrija cuando entrega menos de lo esperado.
+  \item Implementar ambos componentes sobre Apache Flink, modificando su scheduler para aplicar
+    planes de ubicación externos y para reubicar un job sin cambiar su paralelismo.
+  \item Evaluar la propuesta con queries del benchmark Nexmark bajo carga constante, carga
+    variable y carga variable con reescalado, en términos de latencia, throughput entregado,
+    backpressure y utilización de recursos, comparándola con el scheduler por defecto de Flink y
+    con su balanceo de tareas mediante pruebas estadísticas.
+\end{enumerate}
+
+\subsection{Contribuciones}
+\label{sec:intro-contribuciones}
+
+Las contribuciones de este trabajo son las siguientes:
+
+\begin{itemize}
+  \item Una formulación del plan inicial de ubicación como un problema de aprendizaje por
+    refuerzo tabular, cuyo estado describe cada operador con atributos discretos y relativos
+    (carga, saturación e intensidad de disco) en lugar de su costo absoluto. Con esta
+    formulación, el agente aprende con 30 episodios ejecutados sobre el sistema real, y una
+    tabla entrenada sobre una query se aplicó a otras cuatro en que no se entrenó.
+  \item Un mecanismo de rescheduling en línea basado en un bandit, cuyos brazos son
+    distribuciones de los operadores pesados entre clases de máquina y cuyo conocimiento sobre
+    cada brazo es independiente de la tasa de carga, lo que permite usarlo con carga variable.
+    La evaluación muestra que corrige una ubicación deficiente cuando el operador dominante está
+    limitado por la CPU, y que sobre un plan inicial correcto no aporta.
+  \item Una implementación sobre Apache Flink 2.3 que permite aplicar planes de ubicación
+    externos y reubicar un job en ejecución sin cambiar su paralelismo.
+  \item Evidencia experimental, sobre cinco queries de Nexmark y tres condiciones de carga, de
+    que en un clúster heterogéneo el rendimiento depende principalmente de la máquina en que
+    queda el operador dominante, y de que las heurísticas de Flink no la consideran. Frente al
+    scheduler por defecto, el plan de SARSA redujo la latencia y el backpressure y aumentó el
+    throughput en todas las combinaciones de query y condición de carga; frente al balanceo
+    de tareas de Flink, entregó más throughput en 14 de 15. La evaluación separa la selección de
+    la política de su evaluación y usa pruebas estadísticas corregidas por comparaciones
+    múltiples.
+\end{itemize}
+
+\subsection{Estructura del documento}
+\label{sec:intro-estructura}
+
+La Sección~\ref{sec:marco} presenta los conceptos en que se basa el trabajo (la arquitectura de
+un SPS, el aprendizaje por refuerzo y el benchmark Nexmark) y revisa el estado del arte en
+algoritmos de scheduling y en su aplicación al stream processing. La
+Sección~\ref{cap:metodologia} describe la metodología experimental, y la
+Sección~\ref{cap:diseno}, el diseño y la implementación de la propuesta. La Sección~\ref{sec:res} presenta los resultados y su discusión, y la
+Sección~\ref{sec:concl}, las conclusiones. \\
+
+
+\section{Marco teórico y estado del arte}
+\label{sec:marco}
+\label{sec:sota}
+
+Esta sección presenta primero los conceptos en que se basa el trabajo: la arquitectura de un SPS
+distribuido (Sección~\ref{sec:mt-sps}), el aprendizaje por refuerzo
+(Sección~\ref{sec:mt-rl}) y el benchmark con que se evalúa (Sección~\ref{sec:mt-nexmark}).
+Luego revisa el estado del arte en algoritmos de scheduling, primero en general y después en su
+aplicación al stream processing, y cierra con una síntesis de la brecha que aborda este trabajo
+(Sección~\ref{sec:sota-sintesis}).
+
+\subsection{Arquitectura de un SPS distribuido}
+\label{sec:mt-sps}
+
+Los SPS de segunda generación, como Apache Flink, Apache Storm o Google Dataflow, comparten una
+arquitectura común \cite{fragkoulis2024survey}. Un proceso coordinador recibe las aplicaciones,
+decide dónde se ejecuta cada parte, coordina la tolerancia a fallas y recupera la aplicación
+ante errores; un conjunto de procesos trabajadores, distribuidos en las máquinas del clúster,
+ejecuta el procesamiento. Cada trabajador ofrece una cantidad fija de \emph{slots}, que son la
+unidad en que el coordinador reparte el trabajo.
+
+\paragraph{Operadores, subtareas y paralelismo.} Una aplicación, o \emph{job}, se describe como
+un grafo de operadores: fuentes, transformaciones, joins, agregaciones en ventanas y sinks. Cada
+operador se ejecuta como un conjunto de \emph{subtareas} paralelas, y su \emph{paralelismo} es
+el número de esas subtareas; los eventos se reparten entre las subtareas según una clave, de
+modo que todos los eventos con la misma clave llegan a la misma subtarea. Los operadores
+consecutivos que no requieren redistribuir los datos pueden encadenarse en una misma tarea, que
+se ejecuta en un único hilo, y subtareas de operadores distintos pueden compartir un slot. Por
+eso, la unidad que el scheduler ubica no es el operador sino el conjunto de subtareas que ocupa
+cada slot.
+
+\paragraph{Scheduling de operadores.} El scheduler del coordinador decide qué slot, y por lo
+tanto qué máquina, recibe cada conjunto de subtareas. Esta decisión se toma al desplegar el job
+y se repite cuando cambia su paralelismo, ya sea por un reescalado manual o por un mecanismo de
+elasticidad. Como una subtarea con estado no puede trasladarse de máquina mientras se ejecuta,
+cambiar la ubicación requiere detener el job y reanudarlo desde su último estado guardado. \\
+
+El problema de ubicación de operadores consiste en asignar los operadores de una aplicación de
+stream processing a los recursos de cómputo disponibles de modo que la asignación cumpla ciertos
+criterios \cite{ecker2025latency}. Cada recurso ofrece capacidades, como poder de procesamiento,
+memoria o ancho de banda, que determinan qué asignaciones son válidas; cuando todos los recursos
+tienen las mismas capacidades el problema es homogéneo, y cuando difieren, heterogéneo. Sobre
+esas capacidades se definen restricciones, que toda asignación válida debe cumplir, y una función
+objetivo, como maximizar el throughput o minimizar el uso de recursos. Con $M$ operadores y $N$
+recursos existen $O(N^M)$ asignaciones posibles, y el problema es NP-difícil en general
+\cite{nardelli2019efficient,ecker2025latency}, por lo que en la práctica se resuelve con
+heurísticas.
+
+\paragraph{Estado y checkpoints.} Los operadores con estado, como joins y ventanas, guardan
+información entre eventos. El estado puede mantenerse en memoria o en disco local; en este último
+caso suele almacenarse en estructuras LSM, como RocksDB, cuyas compactaciones periódicas generan
+escrituras a disco proporcionales al volumen de estado que se actualiza. Para tolerar fallas, el
+SPS toma periódicamente \emph{checkpoints}: instantáneas consistentes del estado de todos los
+operadores, que se guardan en un almacenamiento externo y desde las que el job se reanuda tras
+una falla, un reescalado o un reinicio \cite{carbone2017state}.
+
+\paragraph{Backpressure.} Cuando un operador no alcanza a procesar los eventos que recibe, sus
+buffers de entrada se llenan y los operadores anteriores deben esperar para enviarle más datos.
+Esa espera se propaga hacia atrás hasta las fuentes, que reducen su tasa de emisión
+\cite{fragkoulis2024survey}. Dos medidas describen este fenómeno en cada subtarea: el tiempo que
+pasa procesando (\emph{busy time}) y el tiempo que pasa bloqueada esperando a los operadores
+siguientes (\emph{backpressured time}), ambos expresados en milisegundos por segundo.
+
+\subsection{Aprendizaje por refuerzo}
+\label{sec:mt-rl}
+
+En el aprendizaje por refuerzo, un agente aprende a tomar decisiones interactuando con un
+entorno \cite{sutton2018rl}. En cada paso $t$, el agente observa un estado $s_t$, elige una
+acción $a_t$, recibe una recompensa $r_{t+1}$ y el entorno pasa a un estado $s_{t+1}$. El
+problema se formaliza como un proceso de decisión de Markov (MDP), y el objetivo del agente es
+aprender una \emph{política}, una regla que asigna una acción a cada estado, que maximice la
+recompensa acumulada, en la que las recompensas futuras se descuentan por un factor
+$\gamma \in [0,1]$.
+
+\subsubsection{Métodos tabulares y SARSA}
+\label{sec:mt-sarsa}
+
+Los métodos tabulares estiman el valor $Q(s,a)$ de tomar la acción $a$ en el estado $s$ y
+guardan una entrada por cada par estado--acción. Entre ellos, los métodos de diferencia temporal
+actualizan cada estimación a partir de la recompensa observada y de la estimación del paso
+siguiente, sin esperar el final de la interacción ni conocer un modelo del entorno. \\
+
+SARSA es un método de diferencia temporal cuyo nombre proviene de la tupla que usa en cada
+actualización: el estado $s_t$, la acción $a_t$, la recompensa $r_{t+1}$, el estado siguiente
+$s_{t+1}$ y la acción $a_{t+1}$ que la política elige en él (\emph{State, Action, Reward, State,
+Action}). Después de cada transición, el valor se actualiza como
+\begin{equation}
+  Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma\, Q(s_{t+1}, a_{t+1})
+    - Q(s_t, a_t) \right],
+  \label{eq:sarsa}
+\end{equation}
+donde $\alpha$ es la tasa de aprendizaje \cite[\S6.4]{sutton2018rl}. SARSA es un método
+\emph{on-policy}: actualiza hacia el valor de la acción que la política efectivamente tomará,
+incluida su exploración. Q-learning, en cambio, es \emph{off-policy}: actualiza hacia el valor de
+la mejor acción del estado siguiente, aunque la política no la elija. Por eso SARSA aprende el
+valor de la política que ejecuta y tiende a evitar acciones cuyo resultado es malo cuando se
+combinan con exploración \cite[\S6.5]{sutton2018rl}.
+
+\subsubsection{Bandits multibrazo}
+\label{sec:mt-bandit}
+
+El problema del bandit multibrazo es un caso particular en que no hay transiciones entre estados:
+el agente elige repetidamente entre $k$ alternativas, o brazos, cada una con una recompensa
+esperada desconocida, y debe maximizar la recompensa acumulada \cite[cap.~2]{sutton2018rl}. Su
+dificultad central es el equilibrio entre \emph{explorar}, es decir, probar brazos poco conocidos
+para estimar mejor su recompensa, y \emph{explotar}, es decir, elegir el brazo que hoy parece
+mejor. \\
+
+Una estrategia simple es $\varepsilon$-greedy, que elige un brazo al azar con probabilidad
+$\varepsilon$ y el mejor conocido en otro caso. UCB1 \cite{auer2002ucb} reemplaza el azar por
+optimismo: elige el brazo que maximiza su recompensa media estimada más un bono que crece con el
+número total de decisiones y decrece con el número de veces que se eligió ese brazo,
+\begin{equation}
+  \bar{r}_a + c \sqrt{\frac{\ln N}{N_a}},
+  \label{eq:ucb1}
+\end{equation}
+de modo que la exploración se concentra en los brazos de los que se sabe menos
+\cite[\S2.7]{sutton2018rl}. La misma regla puede usarse para explorar dentro de cada estado de un
+método tabular.
+
+\subsection{El benchmark Nexmark}
+\label{sec:mt-nexmark}
+
+Nexmark es un benchmark para SPSs que modela un sitio de subastas
+en línea, al estilo de eBay \cite{tucker2008nexmark}. Su generador produce tres tipos de eventos,
+intercalados en una única secuencia: \emph{personas}, que se registran en el sitio para vender o
+pujar; \emph{subastas}, que una persona abre para un artículo, con una categoría, un precio de
+reserva y una hora de cierre; y \emph{pujas}, que una persona hace sobre una subasta abierta. Por
+cada 50 eventos, uno es una persona, tres son subastas y 46 son pujas, y las referencias entre
+eventos, como el vendedor de una subasta o la subasta de una puja, se derivan de la posición de
+cada evento en la secuencia, de modo que siempre apuntan a entidades que ya existen. \\
+
+Sobre estos eventos, el benchmark define un conjunto de queries continuas que cubren las
+operaciones típicas de un SPS: filtros y transformaciones sin estado, joins entre flujos,
+agregaciones en ventanas fijas, deslizantes y de sesión, y operadores que mantienen estado por
+clave. Apache Beam mantiene una implementación de referencia que extiende las queries
+originales \cite{beamnexmark}.
+
+
+\subsection{Categorías de Algoritmos}
+Dada la diversidad de estrategias existentes, conviene organizarlas antes de revisar las que se
+aplican al stream processing. Esta clasificación permite identificar las fortalezas y
+debilidades de cada enfoque y los contextos en que resulta adecuado. \\
+
+Dentro de las categorías de algoritmos de scheduling existen dos ramas principales, definidas por el momento en que se toma la decisión de asignar los recursos a las tareas correspondientes: los algoritmos estáticos y los dinámicos. \\
+
+Los algoritmos estáticos operan bajo el supuesto de que se dispone de información completa del entorno de ejecución. Esto incluye el conocimiento previo del número de tareas, sus tiempos de ejecución, prioridades, dependencias, entre otros parámetros relevantes. Con estos datos, el algoritmo puede realizar una única asignación previa, asignando de forma anticipada cada tarea a los recursos disponibles antes de iniciar la ejecución. Este enfoque se caracteriza por su simplicidad y por un bajo overhead en tiempo de ejecución, ya que, al no requerir cálculos adicionales ni rescheduling durante la operación, el consumo de recursos computacionales para la toma de decisiones es mínimo. Esto lo hace especialmente eficiente en entornos deterministas o con poca variabilidad. En consecuencia, estos algoritmos son ideales para casos en los que el sistema que utiliza el scheduler se encuentra en el contexto de batch processing, donde se acumula un conjunto completo de trabajos antes de ser procesados.\\
+
+En contraste, los algoritmos dinámicos están diseñados para entornos donde el estado de las tareas y del sistema cambia constantemente. A diferencia de los enfoques estáticos, estos algoritmos toman decisiones durante el tiempo de ejecución, evaluando la situación actual del sistema cada vez que llega una nueva tarea. Esto les permite adaptarse a condiciones cambiantes e incluso modificar o interrumpir tareas en curso si es necesario. Aunque ofrecen una mayor flexibilidad, esta capacidad de adaptación conlleva un mayor overhead computacional debido al costo de tomar decisiones en tiempo real las cuales no necesariamente son óptimas. \\
+
+A partir de estos dos enfoques temporales (estático y dinámico), se pueden desarrollar distintos tipos de algoritmos según su lógica interna de decisión: heurísticos (H), metaheurísticos (MH) y algoritmos basados en aprendizaje reforzado (AR). La Figura \ref{fig:AA} muestra una propuesta de cómo se organiza esta jerarquía de algoritmos de scheduling. \\
+
+\begin{figure*}[htb]
+    \centering
+    \includegraphics[width=1\linewidth]{img/SA2.drawio.png}
+    \caption{Propuesta de categorización de algoritmos}
+    \label{fig:AA}
+\end{figure*}
+
+A continuación se presenta una categorización para algoritmos de scheduling la cual propone dos categorías base: algoritmos estáticos y algoritmos dinámicos.  Esta categorización se utiliza tomando como base los trabajos de \cite{patil2017}, que clasifica los algoritmos de scheduling principalmente en estas dos categorías: estáticos y dinámicos, y \cite{kumar2019} que clasifica los esquemas de scheduling en tres categorías, heurístico, metaheurístico e híbrido. Sin embargo, en este caso, la sección híbrida se incluye en la metaheurística y se reemplaza con la sección de aprendizaje reforzado. Esto debido a que usualmente se combinan estrategias de exploración y explotación de distintos algoritmos metaheurísticos pero el enfoque de la solución sigue siendo el mismo, sin embargo este enfoque es distinto al de aprendizaje reforzado por lo que se añade esta categorización.\\
+
+\subsubsection*{\textbf{Algoritmos estáticos}}
+Los algoritmos estáticos heurísticos son estrategias de scheduling que, partiendo de un conocimiento completo y previo del entorno, aplican reglas o métodos aproximados para asignar tareas a recursos de manera eficiente antes del inicio de la ejecución. Además, suelen ser utilizados para situaciones específicas. Estas heurísticas no garantizan una solución óptima, pero están diseñadas para ofrecer soluciones lo suficientemente buenas en un tiempo computacional reducido. \\
+
+Se caracterizan por su bajo costo computacional y su simplicidad de implementación, lo que los hace adecuados para sistemas donde la predictibilidad es alta y se requiere rapidez en la generación del plan. Ejemplos incluyen algoritmos como \textit{Heterogeneous earliest finish time
+(HEFT) Algorithm}, \textit{Critical-Path-on-a-Processor (CPOP)}, o \textit{Earliest Time First (ETF)} los cuales se mencionan en \cite{staticsurvey2015}. También se tienen trabajos como ``\textit{A Comparison of List Schedules for Parallel Processing Systems}'' de Adam, Chandy y Dickson (1974)\cite{adam1974list}, donde se desarrolla el algoritmo HLFET (Highest Level First with Estimated Times), el cual modela el programa como un grafo de precedencia, donde los nodos representan tareas y los pesos corresponden a los tiempos de ejecución estimados. Utiliza un algoritmo de \textit{list scheduling} que asigna prioridad según el nivel de cada tarea (longitud del camino más largo hasta el final) y selecciona primero las de mayor prioridad. En su evaluación, usando 22 grafos reales y grafos generados aleatoriamente sobre sistemas con 2 a 10 procesadores, HLFET logró obtener tiempos de ejecución casi óptimos, con desviaciones menores al 5\% respecto a la solución óptima. Sin embargo, la comparación con el óptimo solo fue posible en grafos pequeños, porque calcularlo
+resulta computacionalmente inviable en grafos grandes. Además, HLFET depende de disponer de
+estimaciones confiables del tiempo de cada tarea antes de la ejecución.
+\\
+
+Por otro lado, se tiene el trabajo de Ikura y Gimple (1986)\cite{yoshiro1986} que modela la programación en una máquina de procesamiento por lotes, donde múltiples tareas pueden ejecutarse simultáneamente en un mismo lote con tiempo de procesamiento constante. Propone dos algoritmos: FOE (First-Only-Empty), que llena todos los lotes al máximo salvo el primero para minimizar el número de lotes, y GAB (Greedy-Adjusted-Bunching), que combina un procedimiento greedy y ajustes iterativos para cumplir con fechas de vencimiento y garantizar una finalización mínima. En su evaluación, FOE logra complejidad $O(n)$ y GAB $O(n^2)$, siendo ambos eficientes bajo las condiciones asumidas. Sin embargo, el enfoque no permite preemption, asume tiempos de procesamiento constantes y requiere que las fechas de vencimiento crezcan junto con los tiempos de liberación, lo que limita su aplicabilidad en escenarios más generales.\\
+
+Dentro de otra categoría se tienen los algoritmos estáticos metaheurísticos. Estos son métodos de scheduling que, conociendo de antemano toda la información del sistema, emplean técnicas de búsqueda avanzadas e inspiradas en procesos naturales o matemáticos para encontrar soluciones de alta calidad al problema de asignación de tareas. A diferencia de las heurísticas, las metaheurísticas no se basan en reglas fijas, sino que exploran de manera más amplia el espacio de soluciones para evitar caer en óptimos locales y pueden ser utilizadas en distintos casos debido a que no son soluciones específicas. No obstante, cuando se aplican de manera estática presentan varios problemas particulares: suelen implicar un alto costo computacional en la fase inicial de búsqueda, lo que puede ser ineficiente si el sistema requiere tiempos de respuesta inmediatos; además, no garantizan optimalidad global, ya que su naturaleza probabilística y exploratoria solo permite obtener soluciones cercanas al óptimo; finalmente, su desempeño depende fuertemente de la calibración de parámetros (número de iteraciones, tasas de cruce o mutación, factores de convergencia, etc.), lo que dificulta su aplicación práctica si no se cuenta con un ajuste cuidadoso. En esta categoría puede estar el trabajo de Molla-Alizadeh-Zavardehi, Tavakkoli-Moghaddam y Hosseinzadeh Lotfi llamado
+``\textit{Hybrid Metaheuristics for Solving a Fuzzy Single Batch-Processing Machine Scheduling Problem}'' \cite{molla2014}, el cual propone un modelo matemático para el scheduling de trabajos en una máquina de procesamiento por lotes único (SBPM) considerando fechas de entrega difusas. Cada lote agrupa varios trabajos, y el tiempo de procesamiento del lote está definido por el trabajo de mayor duración. El objetivo principal es minimizar la tardanza ponderada total bajo incertidumbre en las fechas de entrega.
+
+Para resolver este problema NP-hard, los autores desarrollan dos metaheurísticas híbridas:
+
+\begin{itemize}
+    \item GA-VNS (Genetic Algorithm + Variable Neighborhood Search), que combina la exploración global del espacio de soluciones mediante algoritmos genéticos con la intensificación local aportada por VNS, aplicando vecindarios de tipo swap, insertion e inversion.
+    \item VNS-SA (Variable Neighborhood Search + Simulated Annealing), que emplea VNS como búsqueda principal y utiliza SA para escapar de óptimos locales mediante la aceptación probabilística de soluciones subóptimas.
+\end{itemize}
+
+En sus experimentos sobre 60 instancias generadas aleatoriamente, con tamaños de problemas de hasta $200$ trabajos y fechas de entrega difusas, GA-VNS obtuvo el mejor desempeño global, logrando desviaciones relativas (RPD) de solo $0.22$ frente a valores superiores a $0.4$ en otros algoritmos. Sin embargo, el enfoque presenta limitaciones: está diseñado para una sola máquina, depende fuertemente de la calibración de parámetros y no aborda escenarios con incertidumbre más compleja ni múltiples objetivos.\\ %agregar mas trabajos metaheuristicos (como renner2018)
+
+En el ámbito del stream processing, Janßen et al.\ \cite{rener2018} aplican metaheurísticas de
+búsqueda local a la ubicación estática de tareas sobre recursos heterogéneos; este trabajo se
+describe en la Sección~\ref{sec:sisp}. \\
+
+Finalmente los algoritmos estáticos con aprendizaje reforzado son enfoques que utilizan técnicas de Reinforcement Learning (RL) para aprender una política de scheduling óptima a partir de simulaciones o experiencias previas, asumiendo que el entorno es conocido y no cambia durante la ejecución. En este contexto, el agente de RL se entrena antes del tiempo de ejecución, utilizando información completa del sistema, para aprender cómo asignar eficientemente tareas a recursos. Dentro de esta categoría se encuentra \cite{StaticRLGen2007}. Este trabajo propone un algoritmo de scheduling estático en sistemas multiprocesador que combina Genetic Algorithm (GA) y Reinforcement Learning (RL). El GA divide el problema en sub-problemas independientes mediante cromosomas binarios y operadores de crossover y mutación, mientras que cada sub-problema se resuelve usando Q-learning para asignar tareas a procesadores minimizando el makespan. En evaluaciones sobre conjuntos estándar con topologías conocidas, el método supera a otros enfoques basados en GA, aunque los autores reconocen que no garantiza optimalidad global y presenta convergencia más lenta en grafos complejos, lo que limita su aplicabilidad a entornos estáticos. \\ 
+
+Aunque no es un algoritmo de asignación de tareas, STUN \cite{stun2022} muestra cómo el
+aprendizaje por refuerzo puede ajustar un scheduler existente antes de la ejecución: utiliza
+Q-learning, junto con un filtrado adaptativo de parámetros, para configurar las políticas y los
+parámetros del scheduler del kernel de Linux para una carga estática. En evaluaciones con
+Hackbench, Sysbench y una aplicación de detección de rostros, logra mejoras de hasta 27,7\% en
+micro-benchmarks, 22,4\% en cuadros por segundo y 256\% en entornos multinúcleo. Su alcance se
+limita a cargas estáticas y a ajustar parámetros, sin decidir dónde se ejecuta cada tarea. \\
+
+
+%cambiar este trabajo y reemplazar por dos nuevos
+
+
+
+\subsubsection*{\textbf{Algoritmos dinámicos}}
+En el caso de los algoritmos dinámicos primero se tienen aquellos algoritmos dinámicos heurísticos, los cuales son estrategias de scheduling que asignan tareas a recursos en tiempo de ejecución, basándose en reglas simples o criterios predefinidos, sin necesidad de conocer previamente toda la información del sistema. Estos algoritmos toman decisiones de forma reactiva, evaluando el estado actual del sistema como la carga de los recursos, la llegada de nuevas tareas o las prioridades dinámicas y aplicando una heurística para determinar la asignación más adecuada en ese momento. Un ejemplo es el trabajo de Aniello et al.\ \cite{aniello2013adaptive}, que propone dos
+schedulers para Apache Storm. El primero, fuera de línea, decide la ubicación antes de la
+ejecución a partir de la estructura de la topología. El segundo, en línea, monitorea el
+desempeño de la aplicación durante la ejecución y la vuelve a ubicar cuando corresponde. En su
+evaluación, ambos producen ubicaciones con un rendimiento significativamente mejor que las del
+scheduler por defecto de Storm. Al decidir a partir de la estructura y del desempeño observado de
+la topología, sin embargo, no consideran diferencias de capacidad entre las máquinas. \\ %buscar más trabajos heuristicos
+
+
+Por otro lado, se tienen los algoritmos dinámicos metaheurísticos. Estos son métodos de scheduling que, al igual que en su contraparte estática, aplican técnicas de búsqueda avanzada e inspiradas en procesos naturales o matemáticos para asignar tareas a recursos en tiempo de ejecución, adaptándose a un entorno cambiante y potencialmente no determinista. Estos algoritmos evalúan y reevalúan continuamente el estado del sistema (como la carga actual, nuevas tareas entrantes, cambios en la disponibilidad de recursos, etc.) para generar soluciones en línea.\\
+
+Dentro de esta línea se tiene \cite{DeafallahMF2021} el cual propone un framework metaheurístico basado en NSGA-II para la asignación dinámica de máquinas virtuales y el scheduling optimizado de tareas en centros de datos en la nube. El algoritmo formula el problema como una optimización multi-objetivo, considerando simultáneamente el consumo energético, el makespan y el coste. Para evaluar su rendimiento, se utilizó CloudSim 5.0 con escenarios basados en el benchmark HCSP y datasets sintéticos que incluyen distintos niveles de heterogeneidad y consistencia entre tareas y recursos. Los resultados muestran que MDVMA supera a algoritmos de referencia como ABC, WOA y PSO, logrando reducciones de hasta 55.8\% en consumo energético, 15\% en makespan y 15.6\% en coste. Aunque demuestra mejoras significativas, el enfoque se valida únicamente en simulación y no considera dependencias entre tareas, lo que limita su aplicabilidad en flujos de trabajo complejos.\\
+
+En \cite{DSFarinaz2019}  se presenta el algoritmo GWOA el cual propone un scheduler dinámico para cloud computing basado en una mejora del Whale Optimization Algorithm (WOA). Introduce un agrupamiento adaptativo de la población, dividiéndola en $\delta$ grupos según su fitness y seleccionando miembros aleatorios de cada grupo para la fase de encircle-prey, lo que mejora el equilibrio entre exploración y explotación y evita la convergencia prematura.
+Implementado en CloudSim con el dataset LCG, GWOA logra mejoras significativas frente a WOA, CWOA, PSO y BAT, reduciendo el tiempo de ejecución hasta un 24.54\%, el tiempo de respuesta hasta un 81.21\% e incrementando el throughput. Sin embargo, los autores señalan limitaciones: el modelo considera solo tareas independientes, depende de la correcta configuración de parámetros y no evalúa escenarios con flujos DAG complejos. \\
+
+Finalmente también se tienen los algoritmos dinámicos con aprendizaje reforzado, estos utilizan técnicas de Reinforcement Learning (RL) para tomar decisiones de asignación de tareas a recursos en tiempo de ejecución, adaptándose a entornos dinámicos y parcialmente observables. En este enfoque, un agente aprende una política de scheduling mediante la interacción continua con el sistema, observando su estado actual (por ejemplo, la carga de los nodos, la llegada de nuevas tareas, o la latencia acumulada), tomando acciones (asignaciones) y recibiendo recompensas en función del desempeño alcanzado. \\
+
+A diferencia de los enfoques estáticos, en los algoritmos dinámicos con RL el modelo sigue aprendiendo o ajustando su comportamiento durante la ejecución, lo que le permite adaptarse a cambios en el entorno, a patrones no anticipados o a condiciones no vistas durante el entrenamiento. Esto los hace especialmente útiles en sistemas complejos o altamente variables como cloud o IoT.
+Para este caso se tiene el trabajo ``\textit{A Reinforcement Learning Approach to Job-Shop Scheduling}''
+(1995) \cite{zhang1995}, de Wei Zhang y Thomas G. Dietterich, donde proponen TD-Scheduler, el cual representa el cronograma como un espacio de estados y utiliza aprendizaje por refuerzo con TD($\lambda$) para entrenar una red neuronal que aprende una función heurística para seleccionar acciones y minimizar el Resource Dilation Factor (RDF). En su evaluación, el scheduler aprendido supera al método de reparación iterativa con simulated
+annealing, el mejor conocido para el scheduling de las cargas de los transbordadores espaciales de la
+NASA: sobre 50 problemas de pequeña escala, con el mismo tiempo de cómputo, obtiene un RDF de
+1,320 frente a 1,371, una mejora de 3,9\%, y la ventaja se mantiene en problemas más grandes y
+en los problemas reales de la NASA, aunque fue entrenado solo con problemas pequeños. \\
+
+
+También se tiene el trabajo de ``\textit{Resource Management with Deep Reinforcement Learning}"(2016)\cite{mao2016} el cual propone DeepRM para formular el scheduling multirecurso como un problema de aprendizaje reforzado profundo. Representa el estado del clúster como imágenes que incluyen la ocupación futura de CPU y memoria, y utiliza una red neuronal entrenada con Policy Gradient para seleccionar los trabajos a ejecutar. En simulaciones con cargas entre 10\% y 190\%, DeepRM logra menor slowdown promedio que heurísticas como Tetris o SJF, aprendiendo estrategias como reservar recursos para trabajos cortos. Sin embargo, asume un modelo simplificado: no considera localidad de datos, dependencias inter-tarea, preempción ni fragmentación entre máquinas. \\
+
+Siguiendo en la misma línea se tiene ``\textit{Learning Scheduling Algorithms for Data Processing Clusters}" (2019)\cite{mao2019learning}  el cual propone el modelo Decima, donde representa el job como un grafo DAG donde cada nodo es una etapa de procesamiento y las aristas definen dependencias. Utiliza Graph Neural Networks para extraer características del DAG y un modelo de aprendizaje por refuerzo profundo que, dado el estado del clúster y los atributos de cada tarea, decide qué etapa ejecutar y cuántos ejecutores asignar dinámicamente. Evaluado sobre Apache Spark en un clúster de 25 nodos con queries TPC-H, y en simulación con trazas reales de Alibaba, mejora el tiempo promedio de finalización de los jobs en al menos un 21\% respecto de
+heurísticas ajustadas manualmente, y hasta en un factor de dos en los períodos de alta carga del
+clúster. Sin embargo, sufre sensibilidad a cambios drásticos en la carga de trabajo y requiere entrenamiento intensivo en escenarios representativos. \\ 
+
+
+%Ojo 
+
+\subsection{Scheduling en stream processing}\label{sec:sisp}
+Una vez realizada la categorización general de los algoritmos de scheduling, es necesario centrar la atención en aquellos aplicados específicamente al ámbito del stream processing, donde la asignación eficiente de recursos debe responder a entornos altamente dinámicos y topologías complejas. A lo largo de los últimos años, las propuestas han evolucionado desde enfoques heurísticos deterministas hacia técnicas más sofisticadas basadas en metaheurísticas y, más recientemente, en aprendizaje por refuerzo e incluso aprendizaje por refuerzo profundo (Deep RL), cada uno con fortalezas y limitaciones particulares que son importantes para contrastar.\\
+
+
+
+Uno de los primeros trabajos relevantes es el de Liu et al.\cite{dynamicSP2016}, que introduce el algoritmo DAS (Dynamic Assignment Scheduling) para Stream Processing masivo en tiempo real generados por servicios de Internet móvil. Este modelo abstrae el sistema como un grafo acíclico dirigido y utiliza programación dinámica para seleccionar, en cada instante, la ruta óptima de procesamiento. En simulaciones con PetriNet, DAS logra reducir el tiempo de respuesta y la sobrecarga por cambios de contexto frente a algoritmos como SAMR. Sin embargo, sus resultados evidencian que, a medida que la topología del sistema escala, el rendimiento disminuye debido a la creciente complejidad de las rutas calculadas, mostrando así las limitaciones de los enfoques deterministas en escenarios de gran escala.\\
+
+Una línea complementaria aborda la ubicación de operadores como un problema de optimización exacto. Cardellini et al. \cite{cardellini2016optimal} observan que las políticas de ubicación existentes difieren en sus supuestos y objetivos, lo que dificulta compararlas, y proponen un modelo general que formula la ubicación óptima de aplicaciones de Stream Processing como un problema de Integer Linear Programming (ILP), considerando explícitamente la heterogeneidad de los recursos de cómputo y de red. El modelo se implementó como un scheduler para Apache Storm y sirve, además, como referencia óptima para evaluar heurísticas. Posteriormente, los mismos autores extendieron la formulación en ODRP \cite{cardellini2017odrp}, que decide de forma conjunta el grado de replicación de cada operador y su ubicación. No obstante, dado que el problema es NP-difícil, el tiempo de resolución de estas formulaciones crece rápidamente con el tamaño de la aplicación y de la infraestructura. Por ello, Nardelli et al. \cite{nardelli2019efficient} proponen un conjunto de heurísticas, tanto basadas en el modelo como independientes de él, que obtienen ubicaciones cercanas al óptimo en tiempos de cómputo factibles para infraestructuras de mayor escala.\\
+
+En el contexto específico de Apache Flink, Li et al. \cite{li2023cetsa} proponen dos algoritmos de scheduling orientados a reducir el costo de ejecución en la nube sobre un clúster de máquinas virtuales heterogéneas en capacidad y coste. El primero, CETSA, obtiene en tiempo de ejecución la información de costo de cada nodo, los ordena según su prioridad y asigna cada subtarea al nodo de mayor prioridad que satisface sus requerimientos de recursos. El segundo, LBA-CE, incorpora además el balance de carga, combinando el costo por tupla procesada con una medida de ocupación de cada nodo para priorizar aquellos con mejor relación entre ambos. Dado que ambos deciden a partir del estado medido del clúster al momento de la asignación, corresponden a algoritmos dinámicos heurísticos. En su evaluación con cargas de HiBench (WordCount y FixWindow) sobre un clúster de 12 máquinas virtuales de tres tipos,  CETSA y LBA-CE reducen el costo de ejecución en un 37,9\% y un 20,2\% en promedio, respectivamente, y la desviación de carga del clúster en un 23,1\% y un 24,6\%, respecto del algoritmo de scheduling de referencia. Sin embargo, los propios resultados muestran que CETSA, al asignar las tareas de forma demasiado concentrada, provoca acumulación de datos en algunos nodos, lo que se traduce en tiempos de ejecución levemente mayores que los de una asignación round-robin y en una mayor tasa de violaciones de SLA. LBA-CE, en cambio, mantiene tasas de violación de SLA comparables a las de round-robin y el menor tiempo de ejecución entre las estrategias evaluadas en WordCount. \\
+
+Más recientemente, Wang et al. presentan CAPSys \cite{wang2025capsys}, un mecanismo de ubicación de tareas para Apache Flink consciente de la contención de recursos. CAPSys clasifica las tareas según su uso intensivo de cómputo, de entrada/salida o de red, y las distribuye entre los nodos de forma de equilibrar cada tipo de demanda y evitar que tareas que compiten por el mismo recurso queden en la misma máquina. En su evaluación sobre queries de Stream Processing con estado, entre ellas joins y ventanas sobre RocksDB, CAPSys alcanza mayor throughput y menor backpressure que las estrategias de ubicación de Flink, y mejora hasta seis veces el rendimiento respecto de ODRP, calculando la ubicación en un tiempo varios órdenes de magnitud menor. Sin embargo, su evaluación se realiza sobre un clúster de máquinas idénticas, y la clasificación de las tareas depende de un perfilado previo de los operadores, por lo que la heterogeneidad de las máquinas no forma parte del problema que resuelve. \\
+
+Como alternativa a las heurísticas, cuya calidad depende de reglas y modelos de costo diseñados a mano, varios autores han propuesto metaheurísticas que exploran el espacio de soluciones de manera más amplia. Janßen et al. \cite{rener2018} extienden el scheduler de Apache Flink y modelan la colocación de tareas de un grafo de flujo de datos sobre una topología de red geo-distribuida y heterogénea, utilizando una función objetivo que combina la latencia end-to-end la congestión de ancho de banda y el ajuste entre los requerimientos de cómputo de las tareas y la capacidad de los nodos. Para optimizarla comparan metaheurísticas como Steepest Descent y Tabu Search con métodos constructivos como Highest Level First y Top Down. En su evaluación, realizada sobre una aplicación IoT de detección de incendios en un entorno emulado con GNS3 y nodos heterogéneos, las metaheurísticas reducen la latencia extremo a extremo hasta en un 50\% respecto de los métodos constructivos. Sin embargo, la ubicación se calcula una única vez antes de la ejecución, por lo que corresponde a un enfoque estático que no considera fluctuaciones de la red ni cambios en la tasa de ingesta. \\
+
+En una línea similar, Kim et al. \cite{MetaCompSp2022} comparan Genetic Algorithm (GA), Ant Colony Optimization (ACO) y Grey Wolf Optimization (GWO) para la asignación de tareas en SPSs distribuidos modelados como grafos DAG, evaluando topologías representativas como Word Count, ETL y Statistical Summarization. Entre ellas, GWO consigue la mayor reducción de latencia, con mejoras de hasta un 34\% respecto de Round-Robin, mientras que ACO y GA logran resultados intermedios. A pesar de su rendimiento prometedor, el estudio se realiza únicamente en entornos simulados, lo que limita la extrapolación de sus beneficios a sistemas reales. \\
+
+Avanzando hacia la validación en sistemas reales, Farrokh et al. \cite{SPAnt2022} presentan SP-Ant, un scheduler diseñado e implementado directamente sobre Apache Storm y evaluado en un clúster heterogéneo de máquinas virtuales con distinto número de núcleos. SP-Ant combina un paso previo de bin-packing, que ubica los operadores con mayor comunicación entre sí en el mismo nodo para reducir la latencia entre nodos, con ACO para asignar el resto de los operadores. Las feromonas se actualizan con la retroalimentación obtenida durante la ejecución, de modo que el scheduler reajusta la ubicación de un subconjunto de operadores a medida que observa el desempeño. En su evaluación experimental, SP-Ant logra reducir el tiempo de respuesta hasta en un 50\% respecto de R-Storm \cite{peng2015rstorm}. Sin embargo, depende de un umbral fijo ($T_c$) para decidir qué operadores agrupar, y su adaptación se limita a la ubicación: no ajusta el grado de paralelismo de los operadores, lo que compromete su capacidad para manejar fluctuaciones bruscas de carga. \\
+
+Como se describió en la Sección~\ref{sec:mt-rl}, los algoritmos basados en aprendizaje por refuerzo aprenden una política de scheduling a partir de la interacción con el sistema. En el contexto de Stream Processing, conviene distinguir dos familias según cómo representan el valor de cada decisión. La primera lo hace de forma explícita, mediante tablas o aproximaciones lineales sobre un espacio de estados discretizado; estos métodos requieren pocas interacciones para aprender y producen políticas interpretables, siempre que el estado pueda describirse con pocas variables. La segunda, el aprendizaje por refuerzo profundo (Deep RL), reemplaza esa representación por redes neuronales capaces de manejar estados grandes o estructurados, como los grafos de operadores, a cambio de un costo de entrenamiento considerablemente mayor. \\
+
+La primera familia se ha aplicado principalmente al control de la elasticidad. Heinze et al. \cite{heinze2014autoscaling} comparan estrategias de autoescalado para sistemas de Stream Processing, contrastando reglas basadas en umbrales con políticas aprendidas mediante aprendizaje por refuerzo. Cardellini et al. \cite{cardellini2018modelbased} proponen un enfoque de aprendizaje por refuerzo basado en modelo para decidir en tiempo de ejecución el grado de paralelismo de los operadores. Russo Russo et al. \cite{russorusso2019heterogeneous} extienden esta línea a infraestructuras heterogéneas, señalando que la mayoría de las políticas de elasticidad suponen recursos homogéneos. Formulan el control de la elasticidad sobre recursos heterogéneos como un proceso de decisión de Markov (MDP), cuyo espacio de estados crece rápidamente, y muestran cómo la aproximación lineal de funciones y la técnica de Tile Coding permiten calcular políticas eficientemente en tiempo de ejecución, integrándolas con algoritmos de aprendizaje por refuerzo para manejar la incertidumbre en los parámetros del sistema. Su evaluación numérica muestra mejoras en precisión y velocidad de convergencia respecto de métodos estándar. Sin embargo, estos trabajos deciden cuántas réplicas ejecutar y sobre qué tipo de recurso, pero no la ubicación de cada subtarea sobre las máquinas disponibles, y su evaluación se realiza mayoritariamente mediante simulación. \\
+
+La segunda familia ha abordado directamente la asignación de tareas. Li et al. \cite{ModelFree2018} desarrollan DRL-Scheduler, un framework model-free basado en Deep RL con arquitectura actor-crítico, que genera asignaciones continuas de hilos a máquinas y utiliza un optimizador MIQP para seleccionar las mejores acciones discretas. El modelo se valida en un clúster real de 11 nodos ejecutando Apache Storm, logrando reducir el tiempo promedio de procesamiento en un 33,5\% respecto del scheduler por defecto y en un 14\% frente al mejor método basado en modelos, y mostrando capacidad de adaptación frente a variaciones en la carga de trabajo con un overhead mínimo de monitoreo.\\
+
+Posteriormente, Ni et al. \cite{ni2020} proponen un modelo codificador-decodificador entrenado con Deep RL que utiliza Graph Convolutional Networks (GCN) para aprender representaciones de los grafos de tareas y asignar operadores, maximizando el throughput y minimizando la latencia entre nodos. En experimentos simulados con un conjunto de 3.150 grafos evaluados en CEPSim, logran mejoras promedio del 12\% en throughput y superan a heurísticas clásicas como METIS en un 76\% de los casos. No obstante, este enfoque supone un número fijo de recursos homogéneos y requiere reentrenamiento al enfrentar grafos significativamente distintos de los usados en el entrenamiento.\\
+
+Para abordar esta limitación, Huang et al. presentan TATA \cite{huang2021tata}, que extiende el modelo de Ni et al. a recursos heterogéneos. TATA representa tanto el grafo de tareas como el grafo de recursos mediante GCN y utiliza un decodificador recurrente con mecanismo de atención para asignar cada tarea a un slot. Para evitar el costo de desplegar cada ubicación durante el entrenamiento, los autores proponen un estimador de throughput que, a partir del costo de CPU declarado de cada tarea y de la capacidad de cada slot, aproxima el throughput con una desviación absoluta promedio de 6,7\% respecto del valor real. Integrado en Apache Flink y evaluado sobre un clúster de tres TaskManagers con 1, 2 y 4 núcleos, TATA aumenta el throughput en un 64\%, 42\% y 29\% en promedio respecto del scheduler por defecto de Flink, de Storm y del método de Ni et al., respectivamente. Sin embargo, la ubicación se decide una única vez al desplegar la aplicación, el modelo de recursos considera únicamente la CPU y la memoria, y el entrenamiento depende de que el costo de cada tarea sea conocido de antemano.\\
+
+\subsection{Síntesis y brecha}
+\label{sec:sota-sintesis}
+
+La revisión muestra tres familias de propuestas para ubicar operadores, con supuestos distintos
+sobre la información disponible:
+
+\begin{itemize}
+  \item Las formulaciones exactas, heurísticas y metaheurísticas
+    \cite{cardellini2016optimal,nardelli2019efficient,li2023cetsa,rener2018,SPAnt2022,ecker2025latency}
+    optimizan un modelo de costo explícito. Varias consideran recursos heterogéneos, pero todas
+    requieren conocer de antemano el costo de cada operador o la capacidad de cada recurso, y la
+    calidad de la ubicación depende de que ese modelo represente bien el sistema real.
+  \item CAPSys \cite{wang2025capsys} distingue el recurso que limita a cada tarea y evita que
+    tareas que compiten por el mismo recurso queden juntas, pero lo hace sobre máquinas idénticas
+    y a partir de un perfilado previo.
+  \item Los enfoques de aprendizaje por refuerzo profundo \cite{ModelFree2018,ni2020,huang2021tata}
+    aprenden la ubicación sin un modelo de costo explícito, pero requieren un número elevado de
+    episodios, por lo que suelen entrenarse sobre un simulador o un estimador del throughput
+    \cite{ni2020,huang2021tata}, y en su mayoría deciden la ubicación una sola vez. Los trabajos revisados que usan aprendizaje por
+    refuerzo sin redes profundas, que requieren menos interacciones, se concentran en decidir
+    el grado de paralelismo de los operadores y no su ubicación \cite{heinze2014autoscaling,
+    cardellini2018modelbased,russorusso2019heterogeneous}.
+\end{itemize}
+
+Algunos trabajos ajustan la ubicación durante la ejecución, a partir de retroalimentación medida
+\cite{SPAnt2022} o de cambios en el sistema \cite{ecker2025latency}, pero siguen optimizando un
+modelo de costo definido de antemano. Entre los trabajos revisados, ninguno aprende directamente
+de mediciones sobre el sistema real en qué clase de máquina conviene ubicar cada operador según
+el recurso que lo limita. Este
+trabajo aborda esa brecha con un agente SARSA que decide la ubicación inicial a partir de
+atributos discretos medidos de cada operador, y un bandit que verifica y corrige esa ubicación
+durante la ejecución (Sección~\ref{cap:diseno}).
+
+ 
+%\section{Discusión y Brechas Identificadas}
+%\input{tabla_algoritmos}
+
+%El análisis realizado sobre los distintos enfoques de scheduling aplicados a sistemas de procesamiento de flujos de datos permite identificar tendencias claras en las líneas de investigación actuales, así como limitaciones comunes que abren espacio para nuevas propuestas. \\
+
+%\subsection{Tendencias actuales en scheduling para stream processing}
+
+%En los últimos años, se observa una evolución significativa en las técnicas aplicadas al scheduling en entornos de stream processing. Inicialmente, los algoritmos heurísticos y metaheurísticos dominaban el campo, ofreciendo soluciones rápidas para problemas bien definidos. Ejemplos como SP-Ant\cite{SPAnt2022}, basado en Ant Colony Optimization, y GWO\cite{MetaCompSp2022}, fundamentado en Grey Wolf Optimization, lograron mejoras de hasta 50\% y 34\% en la latencia promedio, respectivamente, respecto a schedulers tradicionales.\\
+
+%De forma paralela, la incorporación de técnicas de aprendizaje por refuerzo profundo (Deep RL) ha permitido modelar escenarios complejos y dinámicos, como en DeepRM\cite{mao2016}, Decima\cite{mao2019learning} o DRL-Scheduler\cite{ModelFree2018}. Estos enfoques alcanzan mejoras sustanciales en métricas como throughput, slowdown promedio y tiempo de finalización. Por ejemplo, Decima logra reducir el tiempo promedio de ejecución en un 43\% respecto a heurísticas optimizadas, mientras que DRL-Scheduler mejora en un 33.5\% el tiempo de procesamiento promedio en Apache Storm.\\
+
+%Finalmente, se observa un creciente interés por frameworks híbridos que combinan metaheurísticas y aprendizaje reforzado, buscando aprovechar la exploración eficiente de las primeras y la capacidad de adaptación en línea de los segundos.
+
+%\subsection{Limitaciones comunes de los trabajos analizados}
+
+%A pesar de los avances identificados, persisten limitaciones importantes que afectan la aplicabilidad real de los enfoques actuales. Una de las más relevantes es la suposición de entornos estáticos. Muchos algoritmos, incluso los metaheurísticos aplicados sobre plataformas como Flink \cite{DSFarinaz2019} o SP-Ant\cite{SPAnt2022}, asumen que la topología del sistema y la tasa de ingestión de datos permanecen constantes. Sin embargo, en escenarios reales, las condiciones de red, la disponibilidad de recursos y los patrones de datos suelen ser altamente dinámicos y no deterministas, lo que limita la efectividad de estas soluciones en producción.\\
+
+%Otro desafío importante se encuentra en los altos costos de entrenamiento y convergencia de los modelos basados en aprendizaje por refuerzo profundo. Enfoques como Decima o DRL-Scheduler requieren un entrenamiento intensivo sobre datasets representativos, lo que introduce dos problemas fundamentales: el elevado costo computacional necesario para lograr una convergencia estable y la baja capacidad de generalización cuando las cargas de trabajo difieren significativamente de los datos utilizados en el entrenamiento.\\
+
+%Además, muchos de los trabajos revisados presentan limitaciones en cuanto a escalabilidad. La validación de sus propuestas suele realizarse en entornos controlados o con clusters pequeños, típicamente de 11 a 25 nodos, lo que reduce la confianza en su desempeño en sistemas distribuidos a gran escala, especialmente en arquitecturas heterogéneas.\\
+
+%Por último, la mayoría de los algoritmos prioriza la optimización de métricas individuales. Mientras algunos se centran en reducir la latencia\cite{MetaCompSp2022}, otros buscan maximizar el throughput\cite{ni2020} o disminuir el consumo energético \cite{DeafallahMF2021}. No obstante, los entornos reales de stream processing requieren soluciones capaces de abordar múltiples objetivos de forma simultánea, como balance de carga, tolerancia a fallos, latencia baja y alto throughput, algo que pocas propuestas logran cubrir de manera integral.
+
+%\subsection{Oportunidades y brechas de investigación}
+
+%El panorama descrito anteriormente revela oportunidades claras para avanzar en nuevas líneas de investigación. Una de ellas es el desarrollo de enfoques híbridos de scheduling dinámico que combinen las capacidades exploratorias de las metaheurísticas con la adaptabilidad en línea del aprendizaje por refuerzo profundo. Este tipo de integración permitiría generar soluciones de alta calidad, capaces de aprender y ajustarse en tiempo real a condiciones cambiantes, sin depender de reentrenamientos costosos cada vez que la carga o la topología del sistema varíen. \\
+
+%Otra brecha importante se encuentra en la optimización multiobjetivo. Actualmente, no existen frameworks consolidados que logren equilibrar simultáneamente métricas clave como latencia, throughput, consumo energético y tolerancia a fallos. Este vacío representa una oportunidad para diseñar modelos más robustos que se adapten a las necesidades de los sistemas distribuidos modernos. \\
+%
+\section{Metodología experimental}
+\label{cap:metodologia}
+
+\subsection{Enfoque metodológico y preguntas de investigación}
+\label{sec:met-enfoque}
+
+La evaluación de una estrategia de scheduling en un SPS requiere distinguir
+tres actividades: la evaluación de su rendimiento frente a una referencia, la atribución de ese
+rendimiento a cada uno de sus componentes y el diagnóstico de los mecanismos internos que lo
+explican. En este trabajo, un experimento controlado decide si una estrategia mejora una métrica
+frente a la referencia bajo condiciones idénticas; la comparación entre variantes de la propuesta
+(con y sin rescheduling en línea, con y sin una tabla entrenada) aísla el aporte de cada
+módulo; y las trazas de cada ejecución (ubicación aplicada, decisiones del módulo en línea y
+métricas por minuto) permiten explicar los resultados observados. \\
+
+La hipótesis de este trabajo plantea que una estrategia de scheduling adaptativa basada en
+aprendizaje por refuerzo, que aborde conjuntamente la ubicación de los operadores y las
+decisiones de rescheduling, puede reducir la latencia y las violaciones de los acuerdos de nivel
+de servicio (SLA) en SPS distribuidos bajo cargas de trabajo dinámicas, en comparación con las
+estrategias heurísticas de scheduling convencionales, manteniendo niveles comparables de
+throughput y de utilización de recursos. Para evaluarla, el
+estudio se estructura en torno a cuatro preguntas de investigación (PI): \\
+
+\begin{description}
+  \item[PI~1.] ¿En qué medida el plan inicial producido por el agente SARSA mejora el throughput
+    entregado, la latencia extremo a extremo y el backpressure respecto del scheduler por
+    defecto de Flink, bajo carga constante, carga variable y carga variable con reescalado?
+  \item[PI~2.] ¿Mejora el rescheduling en línea (bandit) un plan inicial que ya es bueno, y
+    corrige un plan inicial deficiente?
+  \item[PI~3.] ¿Generaliza una tabla Q entrenada sobre una query a queries con
+    perfiles de recursos distintos?
+  \item[PI~4.] ¿Cómo se compara la propuesta con el balanceo de tareas que ofrece el propio Flink
+    \cite{flink2023flip370}?
+\end{description}
+
+El planteamiento experimental no presupone respuestas afirmativas para ninguna de estas
+preguntas. En particular, la investigación partió de una hipótesis distinta: que seleccionar en
+línea entre políticas de ubicación mejoraría el rendimiento sobre un clúster de máquinas
+idénticas. En ese montaje, las diferencias entre las políticas evaluadas no fueron
+significativas. Ese resultado no permite concluir que las políticas sean equivalentes, ya que
+las tasas de carga no estaban calibradas y es posible que ninguna de ellas llevara al sistema a
+una condición en que la ubicación importara (Sección~\ref{sec:enfoques-explorados}). Sobre
+máquinas idénticas, la ubicación influye en el rendimiento a través de la comunicación entre
+operadores y de la contención entre operadores que compiten por un mismo recurso
+\cite{wang2025capsys}; sobre máquinas heterogéneas se agrega una decisión más: qué máquina recibe
+cada operador, ya que un mismo operador rinde distinto según la capacidad de la máquina donde se
+ubica \cite{huang2021tata,li2023cetsa}. Este trabajo se orientó hacia ese segundo escenario. \\
+
+\subsection{Diseño experimental y control de factores}
+\label{sec:met-diseno}
+
+La unidad de observación es un \emph{run}: una ejecución completa de un job, definida por
+la tupla $(q, e, c, r)$, donde $q$ es la query, $e$ la estrategia de scheduling, $c$ la
+condición de carga y $r$ la repetición. Cada run parte de un estado limpio del clúster: sin
+jobs en ejecución, sin solicitudes de rescheduling pendientes y sin checkpoints ni
+subidas parciales remanentes de runs anteriores en el almacenamiento de estado. \\
+
+Se controlan explícitamente cuatro factores: 
+
+\begin{enumerate}
+  \item \textbf{Query}: cinco queries de Nexmark con perfiles de recursos distintos
+    (Sección~\ref{sec:met-consultas}).
+  \item \textbf{Patrón de carga}: tasa constante o sinusoidal.
+  \item \textbf{Reescalado}: paralelismo fijo, o un autoescalador común que ajusta entre una y
+    tres subtareas el paralelismo del operador más costoso de la query. El autoescalador es el
+    mismo para todas las estrategias, de modo que la comparación mide únicamente la ubicación.
+  \item \textbf{Estrategia de scheduling}: el scheduler por defecto de Flink, el
+    balanceo de tareas de Flink, el plan inicial de SARSA, el plan de SARSA con
+    rescheduling en línea, el rescheduling en línea sobre el plan por defecto de Flink y
+    el rescheduling en línea partiendo de una tabla sin entrenar.
+\end{enumerate}
+
+Dentro de un bloque experimental, todas las estrategias se ejecutan con la misma tasa de
+eventos, la misma tabla Q y la misma configuración del clúster. Para evitar que una deriva del
+entorno a lo largo de la ejecución favorezca a una estrategia, los runs se organizan en pasadas
+que alternan las estrategias, y el orden se rota entre pasadas, de modo que cada estrategia
+ocupa cada posición del orden aproximadamente el mismo número de veces. \\
+
+\subsection{Queries y protocolo por etapas}
+\label{sec:met-consultas}
+
+\subsubsection{Queries evaluadas}
+
+Las queries corresponden al conjunto utilizado por CAPSys \cite{wang2025capsys}: Q3, Q5, Q6, Q8
+y Q11 del benchmark Nexmark (Sección~\ref{sec:mt-nexmark}), en las definiciones de la suite de
+Apache Beam \cite{beamnexmark}:
+
+\begin{itemize}
+  \item \textbf{Q3, sugerencia de artículos locales.} ¿Quiénes venden en ciertos estados de
+    Estados Unidos? Combina personas y subastas mediante un join incremental con estado, sin
+    ventana.
+  \item \textbf{Q5, artículos más populares.} ¿Qué subastas recibieron más pujas en el último
+    período? Cuenta pujas por subasta en una ventana deslizante.
+  \item \textbf{Q6, precio promedio por vendedor.} ¿Cuál es el precio promedio de venta de cada
+    vendedor en sus últimas diez subastas cerradas? Determina la puja ganadora de cada subasta y
+    luego promedia por vendedor.
+  \item \textbf{Q8, monitoreo de nuevos usuarios.} ¿Quiénes se registraron y abrieron una subasta
+    en el último período? Combina personas y subastas mediante un join en una ventana fija.
+  \item \textbf{Q11, sesiones de usuario.} ¿Cuántas pujas hizo cada usuario en cada sesión en que
+    estuvo activo? Agrupa las pujas en ventanas de sesión.
+\end{itemize}
+
+Se eligen porque cubren operadores con estado de distinto tipo (joins con y sin ventana,
+ventanas deslizantes y de sesión) y porque el operador que limita el rendimiento de cada una es
+intensivo en un recurso distinto, como muestra el perfilado de operadores realizado sobre cada
+query (Tabla~\ref{tab:consultas}): en Q3 y Q8 el join escribe intensamente su estado en
+disco, y en Q5, Q6 y Q11 el operador dominante está limitado por la CPU. Usar el mismo conjunto
+que CAPSys permite además situar los resultados respecto de un trabajo que aborda el mismo
+problema sobre Flink. \\
+
+\begin{table}[!htb]
+  \centering
+  \small
+  \caption{Queries evaluadas, operador escalado en los experimentos con reescalado y tasas de
+    evaluación, en eventos por segundo.}
+  \label{tab:consultas}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xll rr@{}}
+    \hline
+    Query & Operador dominante & Recurso & Operador escalado
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\constante\end{tabular}
+      & \begin{tabular}[b]{@{}r@{}}Tasa\\sinusoidal\end{tabular} \\
+    \hline
+    Q3  & join con estado, sin ventana (TTL 60 s)          & disco & \texttt{q3-state-join}   & 40\,000 & 20\,000--50\,000 \\
+    Q5  & ventana deslizante (60 s, avance 1 s)            & CPU   & \texttt{hot-items-count} & 4\,000  & 2\,000--5\,000 \\
+    Q6  & join de pujas ganadoras y promedio por vendedor  & CPU   & \texttt{q6-winning-bids} & 95\,000 & 47\,500--105\,000 \\
+    Q8  & join en ventana fija de 10 s                     & disco & \texttt{new-users-join}  & 20\,000 & 10\,000--25\,000 \\
+    Q11 & ventana de sesión (gap 10 s)                     & CPU   & \texttt{q11-sessions}    & 95\,000 & 47\,500--118\,750 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Calibración de las tasas}
+
+La tasa de eventos no puede tomarse de otro trabajo, porque la capacidad de procesamiento es
+una propiedad del clúster, de la query, del paralelismo y del backend de estado. Una tasa
+heredada de una evaluación sobre un clúster de mayor tamaño deja al generador de carga sin
+capacidad para producirla, y las diferencias medidas reflejan entonces los límites del
+generador y no los de la ubicación. Por ello, al igual que CAPSys \cite{wang2025capsys}, la
+tasa se determinó empíricamente para cada query. \\
+
+El criterio de calibración es que la decisión de ubicación tenga un efecto observable: la tasa
+elegida debe ser una en que el mejor plan sostiene la carga ofrecida (entrega al menos el 95\%
+de ella) y un plan deficiente no la sostiene. A una tasa menor, cualquier plan entrega la
+totalidad de los eventos y las estrategias no se distinguen; a una tasa mayor, ningún plan la
+sostiene. La calibración no utiliza ninguna de las estrategias evaluadas, de modo que la tasa
+no se elige con el mismo método cuyo rendimiento se mide. \\
+
+Para medir la capacidad de cada plan se fijó el paralelismo en dos y se aplicaron, dentro de un
+mismo job y por turnos, cuatro ubicaciones fijas del operador dominante: sus dos subtareas en
+la máquina rápida, una en la rápida y otra en la intermedia, ambas en la intermedia y ambas en
+la lenta. El resto de los operadores se mantuvo en una ubicación fija, de modo que solo cambia
+la ubicación del operador que limita el rendimiento. Estas cuatro ubicaciones recorren el rango
+de decisiones posibles para ese operador dada la cantidad de slots de cada máquina, desde la
+que concentra el trabajo en la máquina de mayor capacidad hasta la que lo concentra en la de
+menor capacidad. Cada ubicación se midió durante dos minutos, tras dos minutos de
+estabilización, en al menos dos tasas por query. Si la tasa ofrecida es algo mayor que la que un
+plan puede procesar, ese plan entrega aproximadamente su capacidad. Por eso, una tasa
+moderadamente superior a la capacidad del mejor plan permite medir la de los cuatro planes en un
+mismo job; a tasas mucho mayores, el sistema puede degradarse por debajo de su capacidad, por lo
+que se usaron tasas cercanas a ella. \\
+
+La sinusoide oscila entre la mitad de la tasa de calibración y un máximo que supera la
+capacidad del mejor plan a paralelismo dos, de modo que el tramo de carga máxima exige reescalar. En Q6 el
+máximo se mantuvo por debajo de los 110\,000 eventos por segundo, porque sobre ese valor el job
+colapsa con cualquier ubicación. El período de la sinusoide es de 20 minutos: detectar la
+necesidad de reescalar, reescalar y estabilizar el sistema toma entre tres y cinco minutos, por
+lo que un período más corto no deja espacio para que el reescalado tenga efecto. \\
+
+\subsubsection{Protocolo en dos fases}
+
+La evaluación se divide en dos fases con runs independientes, de modo que la selección de la
+tabla Q no influya en los resultados con que se evalúa. \\
+
+\paragraph{Fase 1: selección.} Se entrenó una tabla Q por query, es decir, el conjunto de valores que SARSA aprende para cada par estado--acción
+(Sección~\ref{sec:sarsa-entrenamiento}). En el bloque G, cada tabla se evalúa sobre las cinco
+queries, junto con la tabla vacía como control, bajo carga constante: cada run dura 16
+minutos y se miden los últimos 10. Se seleccionó una única tabla para todas las queries
+mediante un criterio minimax fijado antes de observar los resultados: en cada query, las
+tablas se ordenan por throughput entregado, latencia p50 y backpressure; la posición de una
+tabla en la query es el promedio de sus tres posiciones; y se elige la tabla cuya peor
+posición entre las cinco queries es la mejor. Se usan posiciones y no valores porque las
+queries operan a tasas de entre 4\,000 y 95\,000 eventos por segundo, y los valores absolutos
+harían que una sola query decidiera la selección. La tabla vacía participa del orden, pero
+no puede ser seleccionada. Este bloque se ejecutó con tres repeticiones por tabla y query, en
+lugar de cinco, por el tiempo disponible del clúster; dado que la fase 1 solo selecciona y no se
+prueban hipótesis sobre ella, cada tabla se juzga igualmente sobre quince runs. \\
+
+\paragraph{Fase 2: evaluación.} Con la tabla seleccionada se ejecutan, para cada query, tres
+bloques con cinco repeticiones por estrategia: 
+
+\begin{itemize}
+  \item \textbf{Bloque C} (carga constante, sin reescalado): runs de 16 minutos, se miden los
+    últimos 10. Estrategias: Flink por defecto, balanceo de tareas de Flink, SARSA, Flink con
+    bandit y SARSA con bandit.
+  \item \textbf{Bloque V} (carga sinusoidal, sin reescalado): seis minutos de calentamiento
+    seguidos de un período completo de la sinusoide, que es el intervalo medido. Mismas
+    estrategias que el bloque C.
+  \item \textbf{Bloque R} (carga sinusoidal con reescalado): misma carga que el bloque V, con el
+    autoescalador común activo. Estrategias: Flink por defecto, balanceo de tareas de Flink,
+    SARSA, Flink con bandit, SARSA con bandit y SARSA sin entrenar con bandit.
+\end{itemize}
+
+Las queries se evaluaron por separado, y el entorno se reinició entre queries. \\
+
+\subsection{Métricas y análisis estadístico}
+\label{sec:met-metricas}
+
+\subsubsection{Métricas}
+
+Se reportan tres métricas principales, que observan el mismo fenómeno ---la saturación de un
+operador mal ubicado--- desde tres puntos de vista distintos: 
+
+\begin{itemize}
+  \item \textbf{Throughput entregado}: los eventos emitidos por las fuentes dividido por los
+    eventos que genera la carga, expresado como porcentaje de la tasa ofrecida. Indica si la
+    ubicación permite sostener la carga. Se mide en las fuentes porque, ante el backpressure,
+    las fuentes de Flink reducen su tasa de emisión, de modo que los eventos que la fuente no
+    alcanza a emitir corresponden exactamente a la carga que el sistema no sostuvo. La medición
+    se corrige por la diferencia entre el reloj con que las fuentes generan los eventos y el reloj
+    con que se calcula la tasa ofrecida; como las fuentes vuelven a sincronizar su reloj cada vez
+    que el job se reinicia, la diferencia se acumula por separado entre reinicios. Esta
+    métrica corresponde a la noción de throughput sostenible usada en la evaluación de
+    SPS, y es el objetivo principal de trabajos como TATA
+    \cite{huang2021tata} y CAPSys \cite{wang2025capsys}.
+  \item \textbf{Latencia extremo a extremo}: cada evento lleva un timestamp con la hora en que
+    se generó, y la latencia de un registro de salida es el tiempo entre ese timestamp y el momento
+    en que el registro sale del job. Cuando un registro de salida se produce a partir de varios eventos, se usa el
+    timestamp del último que se necesitaba para producirlo: en los joins (Q3 y Q8), el más tardío
+    de los dos eventos combinados; en las agregaciones, el cierre de la ventana (Q5), de la subasta
+    (Q6) o de la sesión (Q11). Así, la latencia mide la demora que agrega el sistema y no la
+    espera que impone la propia query. Como el timestamp corresponde a la hora en que el evento
+    debía generarse, el tiempo que espera en una fuente frenada por backpressure también cuenta
+    como latencia. Esta definición corresponde a la latencia en tiempo de evento de Karimov et
+    al.~\cite{karimov2018benchmarking}, que asigna a cada registro de salida el mayor timestamp de los
+    eventos que lo produjeron, para excluir el tiempo en que la ventana acumula datos, y que
+    cuenta el tiempo de espera de los eventos antes de entrar al sistema. Se calculan los percentiles p50 y p99 sobre los últimos 60 segundos en
+    el sink más lento, y se promedian sobre el intervalo medido. Indica la calidad de servicio
+    percibida por el usuario, que es la métrica de los acuerdos de nivel de servicio.
+  \item \textbf{Backpressure en las fuentes}: el tiempo, en milisegundos por segundo, que las
+    fuentes permanecen bloqueadas porque los operadores siguientes no aceptan más datos
+    (\texttt{backPressuredTimeMsPerSecond}), promediado sobre el intervalo medido. Indica la
+    saturación interna del sistema y aparece antes de que caiga el throughput.
+\end{itemize}
+
+Bajo carga variable se reporta además el \textbf{throughput en carga máxima}, calculado sobre los
+minutos en que la tasa ofrecida supera el 80\% de su máximo, porque es en ese tramo donde la
+ubicación determina si el sistema sostiene la carga. Con reescalado se reporta el
+\textbf{throughput por subtarea} (el throughput entregado dividido por el paralelismo medio del
+operador escalado) y el paralelismo medio, que miden la eficiencia en el uso de recursos. Estas
+métricas se reportan de forma descriptiva y no forman parte de las comparaciones declaradas. \\
+
+Como control de validez, en cada run se registra la tasa de registros que reciben los sinks
+durante el intervalo medido y se verifica que sigan recibiéndolos en los dos últimos minutos.
+Un run cuyas fuentes emiten pero cuya salida se detiene corresponde a un job que no produce
+resultados, por lo que su throughput entregado no debe interpretarse de forma aislada. Estos
+runs no se excluyen: la detención de la salida es una consecuencia de la ubicación evaluada, y
+se señala en el análisis. \\
+
+Se consideraron y descartaron dos alternativas. La primera fue usar el tiempo ocupado que
+reporta Flink (\texttt{busyTimeMsPerSecond}) como medida numérica del costo de cada operador,
+ya fuera como métrica de evaluación o como peso de cada operador para el scheduling: sobre una
+misma ubicación, el operador de join registró valores de 40, 184 y 324 ms/s en runs distintos,
+por lo que su valor absoluto no es una medida estable. Además, el tiempo ocupado confunde el
+uso de CPU con la espera en el acceso al estado \cite{schmitz2025justin}, y tiene un techo de
+1\,000 ms/s, de modo que un operador saturado no puede reportar cuánto más necesitaría. Por
+ello, la propuesta lo utiliza solo de forma relativa y discretizada: para identificar qué
+operadores son pesados respecto del más costoso del job y cuáles están saturados
+(Sección~\ref{sec:dis-observacion}). El autoescalador común lo usa además para estimar la
+capacidad del operador escalado, como lo hace DS2 \cite{kalavri2018ds2}
+(Sección~\ref{sec:dis-autoescalador}). La segunda fue calcular el throughput a partir del contador
+acumulado de registros de la API REST de Flink, que presenta saltos tras cada reinicio del job;
+se reemplazó por contadores propios de las fuentes. \\
+
+\subsubsection{Análisis estadístico}
+
+Las estrategias se comparan mediante una prueba de permutación exacta y bilateral sobre la
+diferencia de medias \cite{good2005permutation,ernst2004permutation}. La prueba parte de la
+hipótesis nula de que la estrategia no influye en la métrica: si así fuera, cualquier reparto de
+los runs observados entre las dos estrategias sería igualmente probable. El valor $p$ es la
+fracción de todos los repartos posibles cuya diferencia de medias es, en valor absoluto, al
+menos tan grande como la observada. La prueba no supone una distribución de los datos, lo que
+la hace adecuada para muestras pequeñas y para mediciones de rendimiento, cuya distribución
+rara vez es normal \cite{hoefler2015scientific}. Con cinco runs por estrategia existen
+$\binom{10}{5} = 252$ repartos posibles, de modo que el menor valor $p$ alcanzable es
+$2/252 \approx 0{,}008$. \\
+
+En cada bloque no se comparan todos los pares de estrategias, sino un conjunto fijo de
+comparaciones, definido junto con el diseño del bloque y antes de ejecutarlo, en el que cada
+comparación responde a una de las preguntas de investigación.
+Fijar el conjunto evita elegir qué comparar a partir de los resultados, y determina el número
+de comparaciones sobre el que se corrige. Sobre ese conjunto se aplica la corrección de
+Bonferroni \cite{dunn1961multiple}, por separado para cada métrica: con cuatro comparaciones
+el umbral es $p < 0{,}0125$ y con tres, $p < 0{,}0167$. Las comparaciones de Flink con bandit en el bloque V forman una familia separada, con su
+propia corrección. Las del balanceo de tareas de Flink, que responden a la PI~4, forman dos
+familias por bloque: frente a Flink por defecto, y frente a SARSA y SARSA con bandit. En el
+bloque R, la primera incluye además la comparación de Flink con bandit frente a Flink por
+defecto, y la segunda, la de SARSA con bandit frente a Flink con bandit. Se reportan también los valores
+$p < 0{,}05$ sin corregir, identificados como tales. \\
+
+
+Se excluyen del análisis dos tipos de runs, ambos ajenos a la estrategia evaluada: los que se
+ejecutaron con una versión anterior de una tabla Q, reemplazada al recalibrar la tasa de su
+query de entrenamiento, y aquellos en que el plan inicial no llegó a aplicarse por una falla de
+checkpoint. Todas las exclusiones ocurrieron en la fase 1, y cada run excluido se repitió; en la
+fase 2 no se excluyó ningún run. \\
+
+\subsection{Entorno computacional y reproducibilidad}
+\label{sec:met-entorno}
+
+Los experimentos se ejecutaron sobre Apache Flink 2.3.0, con las modificaciones descritas en la Sección~\ref{sec:implementacion}, desplegado en Kubernetes mediante minikube, en un único nodo
+ejecutado como contenedor Docker dentro de WSL2 sobre un computador personal
+(AMD Ryzen 5 3600, 6 núcleos y 16 GB). El nodo dispone de 7~GiB de memoria. \\
+
+El clúster de procesamiento está compuesto por tres TaskManagers, cada uno en su propio pod, con
+capacidades deliberadamente distintas (Tabla~\ref{tab:taskmanagers}). La configuración sigue el
+diseño de TATA \cite{huang2021tata}, que evalúa sobre tres TaskManagers de 1, 2 y 4 núcleos, a
+la mitad de la escala. Las capacidades se redujeron respecto de una primera configuración de 4,
+2 y 1 núcleos porque, al ejecutarse cada subtarea en un único hilo, con esos valores los planes
+de ubicación se diferenciaban en apenas un 15\%; con 2, 1 y 0,5 núcleos la diferencia entre
+planes alcanza aproximadamente un factor de dos. La cantidad de slots representa un recurso
+bueno pero escaso (fast) frente a uno deficiente pero abundante (slow). El ancho de banda de
+disco de la máquina rápida se limitó a 5~MB/s de lectura y escritura para introducir una
+segunda dimensión de recurso: las queries con estado grande en disco compiten por E/S, una
+forma de contención identificada por CAPSys \cite{wang2025capsys}. Con este límite, el
+throughput de Q8 cae un 52\% cuando su join se ubica en esa máquina, de modo que la mejor máquina
+en CPU no es la mejor para todos los operadores. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Configuración de los TaskManagers.}
+  \label{tab:taskmanagers}
+  \begin{tabular}{lccc}
+    \hline
+    TaskManager & CPU & Slots & Disco \\
+    \hline
+    fast   & 2   & 2 & limitado a 5 MB/s \\
+    medium & 1   & 4 & sin límite \\
+    slow   & 0,5 & 6 & sin límite \\
+    \hline
+  \end{tabular}
+\end{table}
+
+El estado de los operadores se almacena en RocksDB. Los checkpoints se toman cada 180 segundos,
+con garantía \emph{at-least-once}, sobre un almacenamiento compatible con S3 (MinIO). El
+scheduler de Flink opera en modo adaptativo, que permite reescalar sin reenviar el job, y
+cada etapa del job ocupa su propio grupo de slots. Los controladores de la propuesta se ejecutan
+fuera del clúster: obtienen las métricas mediante la API REST de Flink y comunican sus
+decisiones al scheduler mediante archivos compartidos con el JobManager. \\
+
+Las queries se generan con la implementación de referencia de Nexmark de DS2
+\cite{kalavri2018ds2}, sobre el generador de eventos de Apache Beam. Para la reproducibilidad,
+cada sesión queda registrada por completo: la configuración de cada run, la ubicación
+aplicada por el scheduler, las decisiones del módulo en línea, las métricas por minuto y el
+reporte con todas las comparaciones, generado automáticamente a partir de los registros.
+
+\subsection{Amenazas a la validez}
+\label{sec:met-amenazas}
+
+\paragraph{Validez interna.}
+\begin{itemize}
+  \item \textbf{Emulación en una sola máquina.} Los tres TaskManagers comparten el procesador,
+    la memoria y el disco del mismo computador. Los límites de CPU y de disco se imponen mediante
+    \emph{cgroups}, pero la contención en recursos no limitados, como el ancho de banda de
+    memoria, puede introducir interferencias que no existirían en máquinas físicas separadas.
+  \item \textbf{Variabilidad por checkpoints.} Los checkpoints largos reducen el throughput
+    durante aproximadamente un minuto, y un checkpoint fallido reinicia el job. Ambos efectos
+    introducen varianza entre runs, que se mitiga midiendo intervalos de 10 o 20 minutos y
+    ejecutando cinco repeticiones.
+  \item \textbf{Dependencia del plan de partida.} El agente decide observando el job bajo el plan
+    inicial de Flink, que varía entre runs. Cuando ese plan ya ubica bien al operador dominante,
+    este no aparece saturado, y la tabla puede moverlo a una ubicación peor: en Q5 ocurrió en dos
+    de los cinco runs en que Flink partió con la mejor ubicación, uno de ellos el run de 48\% de
+    la tabla seleccionada en la fase 1.
+  \item \textbf{Repeticiones de la fase 1.} El bloque G usa tres repeticiones. Como el plan de
+    partida varía, la posición de una tabla en una query depende en parte de cuántos de sus tres
+    runs partieron de un plan favorable.
+\end{itemize}
+
+\paragraph{Validez de constructo.}
+\begin{itemize}
+  \item \textbf{Recompensa sin latencia.} La recompensa con que se entrenaron las tablas considera
+    únicamente el throughput; la latencia mejora como consecuencia, pero no se optimiza
+    directamente.
+  \item \textbf{Calibración de Q6.} A la tasa de evaluación de Q6 solo falla la ubicación que usa
+    la máquina lenta, por lo que esa query discrimina principalmente entre evitarla o no, y
+    no entre planes intermedios.
+  \item \textbf{Definición de la latencia p99.} El percentil se calcula sobre ventanas de 60
+    segundos y luego se promedia, por lo que representa la cola típica de cada minuto y no el
+    percentil de todos los resultados del intervalo.
+\end{itemize}
+
+\paragraph{Validez externa.}
+\begin{itemize}
+  \item \textbf{Escala.} El clúster tiene tres máquinas de tres clases. No se evaluó cómo se
+    comporta la propuesta con más máquinas o con más clases, donde el espacio de estados de la
+    tabla crece.
+  \item \textbf{Carga sintética y estacionaria.} Nexmark genera una distribución de datos
+    estacionaria. Escenarios donde cambia la distribución de claves, aparece otro job que
+    compite por recursos o una máquina se degrada durante la ejecución no fueron evaluados, y
+    son precisamente aquellos donde el rescheduling en línea podría aportar más.
+\end{itemize}
+
+
+
+\section{Diseño e implementación}
+\label{cap:diseno}
+
+Esta sección presenta primero el diseño de la propuesta en términos generales, aplicables a
+cualquier SPS, y luego su implementación sobre Apache Flink. La
+Sección~\ref{sec:dis-problema} formula el problema de ubicación sobre un clúster heterogéneo; la
+Sección~\ref{sec:dis-arquitectura} presenta la arquitectura en dos niveles; las
+Subsecciones~\ref{sec:dis-observacion} a~\ref{sec:dis-autoescalador} describen cada componente; la
+Sección~\ref{sec:implementacion} describe cómo se implementó sobre Flink; y la
+Sección~\ref{sec:enfoques-explorados} resume los enfoques explorados durante el desarrollo y por
+qué se descartaron. \\
+
+\subsection{Formulación del problema}
+\label{sec:dis-problema}
+
+Esta sección formaliza, para el caso de este trabajo, el problema de ubicación de operadores
+descrito en la Sección~\ref{sec:mt-sps}. \\
+
+En este trabajo, una aplicación se representa como un grafo dirigido de operadores, en el que
+los eventos fluyen desde las fuentes hasta los sinks. Cada operador se ejecuta como un conjunto
+de subtareas paralelas, y su paralelismo es el número de esas subtareas. El scheduler agrupa las
+subtareas en \emph{unidades de ubicación}: cada unidad ocupa un slot de una máquina y contiene
+subtareas de uno o más operadores. Sea $U$ el conjunto de unidades de un job y $K$ el conjunto
+de máquinas, cada una con $c_k$ slots libres. Una ubicación es una función $x : U \to K$ que
+respeta la capacidad de cada máquina:
+\begin{equation}
+  \left| \{\, u \in U : x(u) = k \,\} \right| \le c_k \qquad \forall k \in K.
+  \label{eq:capacidad}
+\end{equation}
+El objetivo es encontrar una ubicación que reduzca la latencia sin disminuir el throughput
+entregado $T(x)$, la fracción de la carga ofrecida que el job procesa. Ambos objetivos están
+ligados: cuando una ubicación no alcanza a procesar la carga, el backpressure frena las fuentes
+y los eventos esperan antes de entrar al sistema, de modo que la latencia crece junto con la
+carga que no se entrega (Sección~\ref{sec:met-metricas}). Por eso el plan inicial busca
+maximizar $T(x)$, y el rescheduling en línea considera además la latencia de forma explícita
+(Sección~\ref{sec:dis-bandit}). \\
+
+A diferencia de las formulaciones que minimizan una función de costo explícita, como la de
+Ecker et al.\ \cite{ecker2025latency}, aquí $T(x)$ no tiene una expresión conocida: depende de
+cuánto cuesta cada operador y de cuánto rinde en cada máquina, y ninguna de las dos cantidades se
+conoce de antemano. $T(x)$ solo puede observarse ejecutando el job con la ubicación $x$. Por eso
+la propuesta aprende a ubicar a partir de mediciones, en lugar de optimizar un modelo. \\
+
+El clúster está formado por máquinas que difieren en su capacidad de procesamiento, en la
+cantidad de slots y en el ancho de banda de disco. Las máquinas se agrupan en \emph{clases}
+(en este trabajo, rápida, intermedia y lenta), y se supone conocido el orden de las clases según
+su capacidad de procesamiento, pero no el costo de cada operador ni cuánto rinde cada operador
+en cada clase. En el clúster evaluado cada clase tiene una sola máquina, por lo que en adelante
+$K$ denota tanto las máquinas como sus clases, ordenadas de la más rápida ($k = 0$) a la más
+lenta. \\
+
+En un clúster de máquinas idénticas, la decisión relevante es qué unidades comparten máquina.
+En uno heterogéneo se agrega qué máquina recibe cada unidad, y la respuesta depende del recurso
+que limita a cada operador: un operador intensivo en CPU rinde más en la máquina de mayor
+capacidad de procesamiento, pero un operador cuyo estado se escribe intensamente en disco puede
+rendir menos en esa misma máquina si su disco es más lento. Una política que asigna el trabajo
+más pesado a la máquina más rápida, como LPT, no distingue entre ambos casos. \\
+
+El problema tiene, además, dos restricciones operativas. Primero, cambiar
+la ubicación de un job en ejecución requiere reiniciarlo desde su último checkpoint, lo que
+interrumpe el procesamiento durante algunos segundos. Segundo, el costo de un operador solo puede
+medirse con el job en ejecución, y lo que se mide depende de la ubicación actual: un operador
+ubicado en una máquina insuficiente aparece saturado, y uno bien ubicado aparece holgado. \\
+
+\subsection{Arquitectura general}
+\label{sec:dis-arquitectura}
+
+La propuesta separa la decisión en dos niveles (Figura~\ref{fig:arquitectura}): 
+
+\begin{itemize}
+  \item \textbf{Dónde ubicar: el plan inicial con SARSA.} Al iniciar el job, y cada vez que
+    cambia su paralelismo, un agente de aprendizaje por refuerzo entrenado previamente observa el
+    perfil de cada operador y propone una máquina para cada unidad. El agente no conoce la
+    query: su política depende solo del perfil observado de cada unidad y del espacio libre de
+    cada máquina, lo que le permite aplicarse a queries que no vio durante el entrenamiento.
+  \item \textbf{Cuándo corregir: el rescheduling en línea con un bandit.} Durante la ejecución,
+    un módulo de monitoreo mide periódicamente el throughput entregado y la latencia, y decide si
+    mantener la ubicación actual o cambiarla. Aprende durante cada run, sin entrenamiento previo,
+    y su función es corregir un plan inicial deficiente o un cambio en las condiciones del
+    clúster.
+\end{itemize}
+
+\begin{figure}[!htb]
+  \centering
+  \input{fig-arquitectura}
+  \caption{Arquitectura de la propuesta. Los controladores se ejecutan fuera del SPS y le
+    comunican sus decisiones mediante un plan, que asigna una máquina a cada unidad de
+    ubicación; el scheduler lo aplica y las métricas del job cierran el ciclo.}
+  \label{fig:arquitectura}
+\end{figure}
+
+Ambos niveles se comunican con el scheduler del SPS mediante un \emph{plan}: la máquina asignada
+a cada unidad de ubicación. El scheduler aplica el plan cuando ubica el job y lo valida antes de
+hacerlo: si el plan no cubre todas las unidades, nombra una máquina inexistente o excede los
+slots libres, lo rechaza completo y usa una política de respaldo. Un plan aplicado a medias sería
+una ubicación que ninguno de los dos niveles eligió. \\
+
+Los controladores se ejecutan fuera del SPS. Esto mantiene la modificación del scheduler al
+mínimo, un componente que aplica el plan publicado y otro que permite reiniciar el job sin
+cambiar su paralelismo, y permite cambiar el agente sin recompilar el sistema. \\
+
+\subsection{Observación de los operadores}
+\label{sec:dis-observacion}
+
+Ambos niveles necesitan saber qué operadores son costosos y en qué recurso. Medir el costo de un
+operador como un número absoluto no es confiable en este entorno
+(Sección~\ref{sec:met-metricas}): el tiempo ocupado de un mismo operador varió entre 40 y 324
+ms/s sobre una misma ubicación, y tiene un techo de 1\,000 ms/s que impide distinguir un operador
+que justo alcanza de uno que necesitaría el doble. Por eso la propuesta describe cada unidad de
+ubicación con tres atributos discretos, que se repiten entre runs aunque los valores absolutos no
+lo hagan:
+
+\begin{itemize}
+  \item \textbf{Carga} (alta o baja): una unidad tiene carga alta si la suma del tiempo ocupado
+    de sus subtareas alcanza al menos la mitad de la de la unidad más costosa del job.
+  \item \textbf{Saturación}: una unidad está saturada si alguna de sus subtareas alcanza el
+    techo de tiempo ocupado. Una unidad saturada se considera de carga alta, cualquiera sea su
+    suma, porque su demanda real excede lo que puede medirse.
+  \item \textbf{Disco} (intensivo o no): una unidad es intensiva en disco si la tasa con que su
+    estado se escribe en disco alcanza al menos la mitad de la de la unidad que más escribe, y
+    supera un umbral absoluto mínimo, para que un job que casi no escribe no se clasifique por
+    ruido.
+\end{itemize}
+
+Los atributos se calculan por operador y no por subtarea: cada subtarea recibe el máximo
+observado entre las subtareas de su operador. Dos subtareas del mismo operador procesan el mismo
+tipo de trabajo, y la lectura más baja suele ser la distorsionada por una ubicación insuficiente,
+como un operador frenado por backpressure, que parece liviano porque recibe menos datos. \\
+
+\subsection{Plan inicial con SARSA}
+\label{sec:dis-sarsa}
+
+\subsubsection{Elección del algoritmo}
+
+El plan inicial lo decide un agente SARSA (Sección~\ref{sec:mt-sarsa}), que actualiza el valor
+de cada par estado--acción según la Ecuación~\eqref{eq:sarsa}. Al ser un método
+\emph{on-policy}, aprende el valor de la política que ejecuta, incluida su exploración, lo que
+reduce el riesgo de que el agente prefiera acciones que resultan malas al combinarse con ella. \\
+
+Se eligió un método tabular, en lugar de uno con aproximación de funciones como las redes
+neuronales profundas, por tres razones. \\
+
+La primera es el costo de cada episodio. Una red neuronal no tiene una entrada separada por
+estado: aprende una función que generaliza entre estados, y ajustar sus parámetros requiere un
+gran número de interacciones con el entorno. DQN, el trabajo que popularizó el aprendizaje por
+refuerzo profundo, entrenó cada agente durante 50 millones de cuadros de un videojuego, el
+equivalente a 38 días de juego \cite{mnih2015human}. Esa escala es alcanzable en un simulador,
+pero no cuando cada episodio es una ejecución real del job: aquí un episodio toma alrededor de
+quince minutos, entre reescalar, estabilizar y medir, y los 30 episodios por query tomaron unas
+siete horas y media. \\
+
+La segunda es que el problema no requiere generalizar entre estados. Los atributos discretos
+producen un espacio de estados pequeño, en el que las tablas entrenadas visitaron entre 43 y 87
+estados, de modo que una tabla puede guardar un valor por cada par estado--acción y reunir
+varias observaciones en los estados que se repiten con más frecuencia, con pocas decenas de
+episodios. \\
+
+La tercera es que una tabla puede inspeccionarse: es posible leer qué aprendió el agente en cada
+estado y explicar cada decisión, lo que fue necesario para diagnosticar los casos en que la
+política falló. \\
+
+\subsubsection{Formulación como proceso de decisión}
+
+Un episodio corresponde a ubicar un job completo, y cada paso del episodio decide la máquina de
+una unidad de ubicación. Las unidades se deciden en orden: primero las saturadas y luego las
+demás, de mayor a menor carga, de modo que las unidades más exigentes eligen mientras hay más
+espacio disponible. \\
+
+\paragraph{Estado.} El estado de la decisión sobre una unidad $u$ combina su perfil y la
+situación del clúster en ese momento del plan:
+\begin{equation}
+  s = \big(\, L(u),\ d(u),\ f_0, \dots, f_{|K|-1},\ \min(h_0, 2), \dots,
+    \min(h_{|K|-1}, 2) \,\big),
+  \label{eq:estado}
+\end{equation}
+donde:
+\begin{itemize}
+  \item $L(u) \in \{\text{alta}, \text{baja}\}$ es la carga de la unidad y
+    $d(u) \in \{\text{sí}, \text{no}\}$ indica si es intensiva en disco
+    (Sección~\ref{sec:dis-observacion});
+  \item $f_k$ es el nivel de espacio libre de la máquina $k$: 2 si conserva al menos dos tercios
+    de los slots que tenía libres al comenzar el plan, 1 si conserva menos y 0 si está llena;
+  \item $h_k$ es el número de unidades de carga alta que el plan ya asignó a la máquina $k$,
+    truncado en dos.
+\end{itemize}
+El último componente permite distinguir una máquina con espacio libre que ya ejecuta dos
+operadores costosos de una que solo ejecuta operadores livianos, lo que el espacio libre por sí
+solo no captura. \\
+
+\paragraph{Acción.} La acción $a$ es la clase de máquina, identificada por su posición $k$ en el
+orden de capacidad, elegida entre las que tienen slots libres: $a \in A = \{\, k \in K : c_k > 0
+\,\}$, donde $c_k$ son los slots libres que quedan en la máquina $k$. Expresar la acción como
+posición y no como el nombre de una máquina permite aplicar la misma tabla a otro clúster con el
+mismo número de clases. \\
+
+\paragraph{Recompensa.} Al terminar un episodio se mide el throughput entregado por las fuentes,
+$\mathit{rps}$, y se compara con una referencia $b$ que se actualiza como una media móvil
+exponencial:
+\begin{equation}
+  r = \frac{\mathit{rps}}{b} - 1, \qquad b \leftarrow \beta\, b + (1-\beta)\, \mathit{rps},
+  \label{eq:recompensa}
+\end{equation}
+con $\beta = 0{,}8$. La recompensa es positiva cuando el plan entrega más que los planes
+recientes, y negativa cuando entrega menos. Expresarla relativa a una referencia la hace
+adimensional, de modo que el mismo agente puede entrenarse en queries cuyas tasas difieren en
+órdenes de magnitud. La referencia corresponde a una media incremental con paso constante, que
+da más peso a las observaciones recientes y es la adecuada cuando el entorno no es estacionario
+\cite[\S2.5]{sutton2018rl}; restar una referencia a la recompensa es además la técnica habitual
+para reducir la varianza del aprendizaje \cite[\S2.8]{sutton2018rl}. Se mantiene una referencia
+separada para cada número de unidades del job, porque un job con más paralelismo entrega más y
+una recompensa común confundiría el cambio de paralelismo con el efecto de la ubicación. Todas las
+decisiones de un episodio reciben la misma recompensa. \\
+
+En la actualización de la Ecuación~\eqref{eq:sarsa}, el par siguiente $(s_{t+1}, a_{t+1})$ de
+cada decisión es la decisión que ocupa la misma posición en el plan del episodio siguiente, es
+decir, cómo la tabla decide la unidad equivalente una vez que el plan anterior ya se midió. La
+recompensa de cada decisión ya refleja el resultado del plan completo, por lo que ese término
+solo agrega una estimación de lo que se espera del plan siguiente. \\
+
+La recompensa considera únicamente el throughput: la latencia no forma parte de ella, y mejora
+solo como consecuencia de una mejor ubicación (Sección~\ref{sec:met-amenazas}). Los valores $\alpha = 0{,}3$,
+$\gamma = 0{,}5$ y $\beta = 0{,}8$ no se ajustaron mediante un estudio de sensibilidad. El factor
+de descuento $\gamma = 0{,}5$ da a esa estimación la mitad del peso de la recompensa medida, de
+modo que el valor de cada decisión depende principalmente de lo que entregó el plan en que se
+tomó. \\
+
+\subsubsection{Exploración y uso de la tabla}
+
+Durante el entrenamiento, la acción se elige con la regla UCB1 \cite{auer2002ucb}: una acción
+nunca probada en el estado se toma primero, y en otro caso se elige la que maximiza
+\begin{equation}
+  Q(s,a) + c \sqrt{\frac{\ln N(s)}{N(s,a)}},
+  \label{eq:ucb}
+\end{equation}
+donde $N(s,a)$ es el número de veces que se tomó $a$ en $s$, $N(s)$ la suma sobre las acciones y
+$c = 0{,}5$. El bono decrece a medida que una acción se prueba, de modo que una acción poco
+conocida puede superar a una conocida y mala. UCB reemplazó a una exploración
+$\varepsilon$-greedy porque, con esta última, los estados que aparecen tarde en el episodio se
+alcanzaban cuando $\varepsilon$ ya había decaído, y algunas acciones nunca llegaron a probarse en
+ellos. \\
+
+Al evaluar, la tabla se usa sin exploración. En cada estado se elige la acción de mayor valor
+entre las que se probaron al menos tres veces. Si ninguna acción del estado alcanza ese mínimo, el
+agente generaliza a partir de estados parecidos. Para ello promedia, ponderando por visitas, los
+valores de todos los estados que coinciden con el actual en una parte de sus atributos. Primero
+ignora el espacio libre, luego las unidades de carga alta que ya tiene cada máquina y por último
+la carga de la unidad, hasta conservar solo el atributo de disco. Si tampoco así hay evidencia
+suficiente, ubica la unidad en la máquina más rápida con espacio, que es la decisión de una
+política sin información. Con una tabla vacía, el agente se comporta según esa regla, que
+corresponde al control \emph{SARSA sin entrenar} de la evaluación. \\
+
+El Algoritmo~\ref{alg:plan} resume la construcción del plan con la notación de las
+Ecuaciones~\eqref{eq:capacidad} y~\eqref{eq:estado}. La función \textsc{Elegir} corresponde a la
+regla de evaluación del párrafo anterior: primero la tabla, luego los estados parecidos y por
+último la máquina más rápida con espacio. Durante el entrenamiento, \textsc{Elegir} se reemplaza
+por la regla UCB1 de la Ecuación~\eqref{eq:ucb}. \\
+
+\begin{algorithm}[!htb]
+  \caption{Construcción del plan inicial con la tabla Q congelada.}
+  \label{alg:plan}
+  \begin{algorithmic}[1]
+    \Require unidades $U$, cada una con su carga $L(u)$, su saturación y su atributo de
+      disco $d(u)$; slots libres $c_k$ de cada máquina $k \in K$; tabla $Q$ y número de visitas
+      $N$ de cada par estado--acción
+    \Ensure plan $x$, que asigna una máquina a cada unidad
+    \State ordenar $U$: primero las unidades saturadas, luego por carga decreciente
+    \State $c^0_k \gets c_k$ y $h_k \gets 0$ para cada máquina $k$ \Comment{$c^0_k$: slots libres al
+      comenzar}
+    \For{cada unidad $u \in U$, en orden}
+      \State $A \gets \{\, k \in K : c_k > 0 \,\}$
+      \State $f_k \gets 0$ si $c_k = 0$; $2$ si $c_k \ge \tfrac{2}{3} c^0_k$; $1$ en otro caso
+      \State $s \gets (L(u), d(u), f_0, \dots, f_{|K|-1}, \min(h_0,2), \dots,
+        \min(h_{|K|-1},2))$
+      \State $a \gets \Call{Elegir}{s, A}$
+      \State $x(u) \gets a$; \quad $c_a \gets c_a - 1$
+      \If{$L(u) = \text{alta}$} $h_a \gets h_a + 1$ \EndIf
+    \EndFor
+    \State \Return $x$
+    \Statex
+    \Function{Elegir}{$s, A$}
+      \State $T \gets \{\, a \in A : N(s,a) \ge 3 \,\}$ \Comment{acciones con evidencia suficiente}
+      \If{$T \ne \emptyset$} \Return $\arg\max_{a \in T} Q(s,a)$ \EndIf
+      \For{cada nivel de generalización: ignorar $f$; ignorar $f$ y $h$; conservar solo $d$}
+        \State $\bar{Q}(a) \gets$ promedio de $Q(s', a)$, ponderado por $N(s', a)$, sobre los
+          estados $s'$ que coinciden con $s$ en los atributos conservados
+        \State $T \gets \{\, a \in A : \text{la suma de } N(s',a) \text{ es al menos } 3 \,\}$
+        \If{$T \ne \emptyset$} \Return $\arg\max_{a \in T} \bar{Q}(a)$ \EndIf
+      \EndFor
+      \State \Return $\min A$ \Comment{la máquina más rápida con espacio}
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Entrenamiento}
+\label{sec:sarsa-entrenamiento}
+
+Se entrenó una tabla por query, a la tasa de evaluación de esa query y con el clúster de la
+evaluación, durante 30 episodios. Cada episodio inicia el job con un paralelismo mayor, para que
+todas las máquinas del clúster queden disponibles, y lo reduce a dos subtareas por operador. En
+ese cambio de paralelismo el scheduler aplica el plan del agente. El throughput se mide durante
+cinco minutos, tras tres de estabilización. Para que la tabla observe unidades con perfiles
+distintos, en la mitad de los episodios, elegidos al azar, el operador dominante de la query
+se fija en una sola subtarea, lo que cambia la carga de las unidades sin cambiar la tasa. Cada
+entrenamiento tomó alrededor de siete horas y media. \\
+
+Entrenar con un paralelismo de una sola subtarea tiene un efecto secundario: en esos episodios,
+el operador dominante ocupa una sola unidad, y su ubicación produce estados que no aparecen con
+paralelismo dos. En la tabla de Q5, esos episodios diluyeron la evidencia del estado que decide
+la ubicación del operador dominante, y la tabla aprendió a enviar una de sus subtareas a la máquina lenta. Este
+caso se analiza con los resultados (Sección~\ref{sec:res-seleccion}). \\
+
+El Algoritmo~\ref{alg:entrenamiento} resume el ciclo de entrenamiento. La actualización de cada
+plan se hace una vez que se conoce el plan siguiente, porque este aporta el par
+$(s_{t+1}, a_{t+1})$ de la Ecuación~\eqref{eq:sarsa}. \\
+
+\begin{algorithm}[!htb]
+  \caption{Entrenamiento de la tabla Q sobre una query.}
+  \label{alg:entrenamiento}
+  \begin{algorithmic}[1]
+    \Require query y tasa de evaluación; parámetros $\alpha = 0{,}3$, $\gamma = 0{,}5$,
+      $\beta = 0{,}8$, $c = 0{,}5$
+    \State $Q \gets$ tabla vacía; \quad $b \gets$ sin definir
+    \State iniciar el job, medir el perfil de cada unidad y construir el primer plan $(x, \tau)$
+      con el Algoritmo~\ref{alg:plan}, eligiendo con UCB1 \Comment{$\tau$: pares $(s_i, a_i)$}
+    \For{episodio $e = 1, \dots, 30$}
+      \State con probabilidad $1/2$, fijar el operador dominante en una subtarea
+      \State publicar $x$ y reescalar el job a dos subtareas por operador
+        \Comment{el scheduler aplica $x$}
+      \State esperar tres minutos y medir el throughput $\mathit{rps}$ durante cinco
+      \State medir el perfil de cada unidad y construir el plan siguiente $(x', \tau')$ con UCB1
+      \If{$b$ está definida}
+        \State $r \gets \mathit{rps}/b - 1$
+        \For{cada posición $i$ de $\tau$}
+          \State $Q(s_i, a_i) \gets Q(s_i, a_i) + \alpha\,[\, r + \gamma\, Q(s'_i, a'_i)
+            - Q(s_i, a_i) \,]$ \Comment{$(s'_i, a'_i)$: posición $i$ de $\tau'$}
+        \EndFor
+        \State $b \gets \beta\, b + (1-\beta)\,\mathit{rps}$
+      \Else
+        \State $b \gets \mathit{rps}$
+      \EndIf
+      \State $(x, \tau) \gets (x', \tau')$
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Rescheduling en línea con un bandit}
+\label{sec:dis-bandit}
+
+\subsubsection{Por qué un bandit}
+
+El monitoreo en línea plantea un problema distinto al del plan inicial. No hay una secuencia de
+decisiones que se encadenan dentro de un episodio, sino una pregunta que se repite durante el run:
+de las ubicaciones posibles, ¿cuál entrega más a la tasa actual? Cada ubicación puede medirse
+directamente aplicándola, y lo que se aprende sobre ella vale mientras dure el run. Ese es el
+problema de un bandit multibrazo: elegir repetidamente entre alternativas cuyo rendimiento se
+conoce solo midiéndolas, equilibrando explorar alternativas poco conocidas y explotar la mejor
+conocida \cite[cap.~2]{sutton2018rl}. No requiere modelar transiciones entre estados ni
+entrenamiento previo, lo que permite usarlo desde el primer run sobre una query nueva. \\
+
+\subsubsection{Brazos}
+
+Un brazo es una distribución de las subtareas de los operadores pesados entre las clases de
+máquina, por ejemplo, para Q5, \emph{una subtarea del conteo en la máquina rápida y otra en la
+intermedia}. Un operador es pesado si su mayor tiempo ocupado observado alcanza la mitad del del
+operador más costoso y supera un umbral absoluto. Las unidades livianas se ubican con una regla
+fija en el espacio restante, de modo que no generan brazos, y las subtareas de un mismo operador
+se consideran intercambiables. Definir los brazos así reduce su número a unos pocos por query.
+En una primera versión, en que cada ubicación completa era un brazo, mover un sink creaba un brazo
+nuevo con bono de exploración, siempre había algo sin medir y el bandit no convergía. \\
+
+\subsubsection{Qué se aprende de cada brazo}
+
+De cada brazo que se ejecutó se registran tres cantidades:
+\begin{itemize}
+  \item una \textbf{cota inferior de capacidad}: la mayor tasa ofrecida que entregó
+    completamente, es decir, al menos al 97\%;
+  \item una \textbf{estimación de capacidad}: lo que entregó cuando no alcanzó a procesar la
+    carga ofrecida;
+  \item la \textbf{latencia} observada en función de la tasa.
+\end{itemize}
+Ninguna de estas cantidades depende de la tasa a la que se midió, por lo que una medición a una
+tasa informa la decisión a otra: el throughput entregado esperado de un brazo con capacidad
+$C$ a la tasa $\lambda$ es $\min(1, C/\lambda)$. Esto permite usar el bandit con carga variable,
+en la que la tasa cambia entre una decisión y la siguiente. Las mediciones antiguas pierden peso
+gradualmente, de modo que, si una máquina empieza a rendir menos, el bandit lo detecta. \\
+
+Una ventana de medición se descarta si es ambigua: si el job entrega entre el 90\% y el 97\% de la
+carga con una latencia normal, la falta puede deberse a la variabilidad de la medición y no a la
+capacidad del brazo, y no se usa para actualizarlo. \\
+
+\subsubsection{Decisión}
+
+Cada decisión considera solo un vecindario de la ubicación actual, y no todos los brazos posibles:
+\begin{itemize}
+  \item mantener la ubicación actual;
+  \item mover una subtarea de un operador pesado a otra clase de máquina;
+  \item la propuesta de SARSA para el estado observado;
+  \item el mejor brazo medido hasta el momento.
+\end{itemize}
+El número de candidatos crece linealmente con el número de subtareas pesadas. Para cada candidato
+se predice la recompensa a la tasa actual $\lambda$:
+\begin{equation}
+  \hat{R}(a) = \min\!\left(1, \frac{C_a}{\lambda}\right) - w \ln \frac{\ell_a}{1\,\mathrm{s}},
+  \label{eq:bandit}
+\end{equation}
+donde $C_a$ es la capacidad estimada del brazo, $\ell_a$ su latencia predicha y $w = 0{,}1$. Un
+brazo nunca ejecutado recibe el valor del brazo actual más un bono de optimismo, mayor si es la
+propuesta de SARSA, y un brazo ejecutado que nunca se saturó recibe un bono menor por encima de la
+mayor tasa que sostuvo, porque su límite es desconocido. Se elige el candidato con mayor valor
+predicho menos un costo fijo por moverse, que representa el reinicio necesario para aplicar el
+cambio. \\
+
+Tres reglas limitan la exploración. Primero, si el job entrega la carga completa con latencia
+normal, solo se consideran brazos ya medidos: con la carga completa no hay nada que corregir, y
+probar un brazo nuevo cuesta un reinicio sin enseñar nada. Segundo, no se mueve un operador pesado
+a una máquina cuya CPU ya está limitada por el sistema operativo. Tercero, cada cambio se evalúa
+en la decisión siguiente contra el brazo que se dejó; si el cambio resultó peor, la pérdida queda
+asociada al tipo de movimiento (qué operador, desde qué clase y hacia qué clase) y se cobra a los
+candidatos que lo repitan. Además, un brazo nunca ejecutado queda acotado por uno medido que
+ubica las mismas subtareas en máquinas estrictamente mejores, de modo que el optimismo no
+contradiga lo ya medido. Esta regla usa el conocimiento de que la máquina lenta no supera a la
+intermedia en ningún recurso; no se aplica entre la rápida y la intermedia, porque la rápida
+tiene el disco más lento. \\
+
+El Algoritmo~\ref{alg:bandit} resume un ciclo de decisión del bandit. \\
+
+\begin{algorithm}[!htb]
+  \caption{Ciclo de decisión del bandit durante un run.}
+  \label{alg:bandit}
+  \begin{algorithmic}[1]
+    \Require brazo actual $m$; registro de cada brazo medido (cota inferior de capacidad,
+      capacidad estimada, latencias); penalizaciones por tipo de movimiento
+    \While{el run está en ejecución} \Comment{una vez por ventana de medición}
+      \State medir la tasa ofrecida $\lambda$, el throughput entregado $\rho$ y la latencia $\ell$
+      \If{la ventana no es ambigua}
+        \State actualizar el registro de $m$ con $(\lambda, \rho, \ell)$
+        \If{el ciclo anterior cambió de brazo y $m$ rindió menos que el brazo que dejó}
+          \State aumentar la penalización de ese tipo de movimiento
+        \EndIf
+      \EndIf
+      \State $C \gets \{m\} \cup \text{vecinos}(m) \cup \{\text{propuesta de SARSA},
+        \text{mejor brazo medido}\}$
+      \If{$\rho \ge 0{,}97$ y la latencia es normal}
+        \State quitar de $C$ los brazos nunca medidos
+      \EndIf
+      \State quitar de $C$ los brazos que mueven un operador pesado a una máquina con CPU
+        limitada
+      \State $a^* \gets \arg\max_{a \in C} \big[\hat{R}(a, \lambda) + \text{bono}(a) -
+        \mathbf{1}[a \ne m]\,(\text{costo de mover} + \text{penalización}(m \to a))\big]$
+      \If{$a^* \ne m$}
+        \State publicar el plan de $a^*$, solicitar un checkpoint y luego el reinicio
+        \State $m \gets a^*$; esperar la estabilización antes de la siguiente ventana
+      \EndIf
+    \EndWhile
+  \end{algorithmic}
+\end{algorithm}
+
+Si incluso la mejor capacidad conocida es menor que la tasa ofrecida, ninguna ubicación basta, y
+la corrección corresponde al autoescalador. \\
+
+\subsection{Autoescalador común}
+\label{sec:dis-autoescalador}
+
+Para evaluar la ubicación bajo reescalado, la propuesta incluye un autoescalador que ajusta el
+paralelismo del operador dominante de la query entre una y tres subtareas. El autoescalador es
+el mismo para todas las estrategias, de modo que las diferencias medidas se deben a la
+ubicación y no a la política de escalado. \\
+
+El autoescalador es proactivo: extrapola la tasa ofrecida 180 segundos hacia adelante a partir de
+la tendencia de las últimas mediciones, porque detectar una falta de capacidad y reescalar toma
+alrededor de dos minutos, una fracción importante del período de la carga sinusoidal. La
+capacidad del operador se estima como lo hace DS2 \cite{kalavri2018ds2}: la tasa que procesaría si
+estuviera ocupado todo el tiempo, igual a la tasa actual dividida por su fracción de tiempo
+ocupado. El autoescalador agrega una subtarea si la tasa proyectada supera el 90\% de la
+capacidad estimada, o si el job no entregó la carga completa en dos mediciones seguidas; y quita
+una si, con una subtarea menos, la tasa proyectada quedaría bajo el 70\% de la capacidad, durante
+dos mediciones seguidas. Entre dos reescalados deben pasar al menos 240 segundos. \\
+
+Cuando el paralelismo cambia, cambian las unidades de ubicación del job. En las estrategias de la
+propuesta, SARSA calcula el plan para el nuevo paralelismo antes de que el reescalado se aplique,
+de modo que el scheduler lo encuentra disponible al reubicar el job. En la estrategia por defecto,
+el scheduler del SPS decide la ubicación del nuevo paralelismo. \\
+
+\subsection{Implementación sobre Apache Flink}
+\label{sec:implementacion}
+
+La propuesta se implementó sobre Apache Flink 2.3.0. La implementación tiene tres partes: dos
+modificaciones al scheduler de Flink, que aplican el plan y permiten reiniciar el job para
+aplicarlo; los controladores, que se ejecutan fuera del clúster; y la versión de Nexmark con
+que se generó la carga.
+
+\subsubsection{Elección de Apache Flink}
+
+Se eligió Apache Flink \cite{carbone2015flink} por tres razones. La primera es su adopción. Flink
+es uno de los proyectos más activos de la Apache Software Foundation: en el año fiscal 2021 fue
+el segundo proyecto con más commits, el segundo más visitado en GitHub y el de mayor actividad en
+su lista de usuarios \cite{asf2021report}. En la industria, proveedores de plataformas de datos
+han incorporado servicios administrados basados en Flink, como Confluent, que en 2023 adquirió
+una empresa dedicada a ofrecer Flink en la nube \cite{confluent2023immerok}. La segunda es que
+es la plataforma sobre la que se evalúan los trabajos más cercanos a este, como CAPSys
+\cite{wang2025capsys}, TATA \cite{huang2021tata}, CETSA \cite{li2023cetsa} y el scheduler de
+Janßen et al.\ \cite{rener2018}, lo que permite situar los resultados respecto de ellos. La
+tercera es técnica: Flink es de código abierto, su scheduler adaptativo decide la ubicación en un
+único punto, el asignador de slots, que puede reemplazarse sin modificar el resto del sistema, y
+permite cambiar el paralelismo de un job en ejecución, que es lo que requiere el autoescalador. \\
+
+\subsubsection{Arquitectura de Flink}
+
+Un clúster de Flink está formado por un \emph{JobManager}, el coordinador, y varios
+\emph{TaskManagers}, los trabajadores, cada uno con un número fijo de slots. Los operadores de un
+job se encadenan en tareas y sus subtareas se agrupan según su \emph{slot sharing group}: el
+conjunto de subtareas que comparte un slot se denomina \emph{slice}. El JobManager incluye un
+scheduler adaptativo que, al recibir nuevos requisitos de recursos, detiene el job, vuelve a
+ubicar sus slices con el nuevo paralelismo y lo reanuda desde el último checkpoint. Por defecto,
+el scheduler empareja slices y slots libres en el orden en que los recorre; desde la
+incorporación del balanceo de tareas \cite{flink2023flip370}, puede configurarse además para
+repartir el número de tareas por igual entre los TaskManagers. Ninguna de las dos políticas
+considera diferencias de capacidad entre los TaskManagers. Flink publica, para cada subtarea, las
+métricas \texttt{busyTimeMsPerSecond} y \texttt{backPressuredTimeMsPerSecond}, que corresponden
+al busy time y al backpressured time descritos en la Sección~\ref{sec:mt-sps}. \\
+
+El Algoritmo~\ref{alg:flink} resume cómo el scheduler adaptativo asigna los slices a los slots
+libres en sus dos modos, según la implementación de Flink 2.3. Los modos difieren en dos pasos.
+Al formar los slices, el modo por defecto pone la subtarea $i$ de cada operador en el slice $i$,
+de modo que, si los operadores tienen paralelismos distintos, los primeros slices reciben más
+tareas; el balanceo de tareas reparte las subtareas en round robin para que todos los slices
+tengan un número similar. Al asignar los slices, el modo por defecto los empareja con los slots
+en el orden en que los recorre, y el balanceo de tareas elige cada vez el TaskManager con menos
+tareas. En ambos, la capacidad de cada TaskManager no interviene. \\
+
+\begin{algorithm}[!htb]
+  \caption{Asignación de slices a slots en el scheduler adaptativo de Flink.}
+  \label{alg:flink}
+  \begin{algorithmic}[1]
+    \Require subtareas del job con su paralelismo; slots libres $S$ de los TaskManagers
+    \Ensure asignación de cada slice a un slot
+    \Statex \textbf{Modo por defecto}
+    \For{cada slot sharing group}
+      \State crear tantos slices como el mayor paralelismo de sus operadores
+      \State asignar la subtarea $i$ de cada operador del grupo al slice $i$
+    \EndFor
+    \For{cada slice $g$, en orden}
+      \State asignar a $g$ el siguiente slot de $S$ en el orden en que se recorre $S$
+    \EndFor
+    \Statex \textbf{Modo con balanceo de tareas} \cite{flink2023flip370}
+    \For{cada slot sharing group}
+      \State crear tantos slices como el mayor paralelismo de sus operadores
+      \State repartir las subtareas de cada operador entre los slices en round robin,
+        continuando desde el slice en que terminó el operador anterior
+    \EndFor
+    \State $n_t \gets 0$ para cada TaskManager $t$ \Comment{tareas ya asignadas a $t$}
+    \For{cada slice $g$, de mayor a menor número de tareas}
+      \State $t^* \gets$ el TaskManager con slots libres y menor $n_t$
+      \State asignar a $g$ un slot libre de $t^*$; \quad $n_{t^*} \gets n_{t^*} + |g|$
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Correspondencia con el diseño}
+
+Los conceptos del diseño corresponden a los siguientes elementos de Flink: 
+
+\begin{itemize}
+  \item Las \textbf{máquinas} son los TaskManagers, cada uno con un número fijo de slots.
+  \item Las \textbf{unidades de ubicación} son los \emph{slices} que forma el scheduler
+    adaptativo al agrupar subtareas según su slot sharing group. Cada etapa del job se asigna a
+    su propio grupo, de modo que cada slice contiene una subtarea de cada operador encadenado de
+    esa etapa, y una etapa con paralelismo dos ocupa dos slices.
+  \item El \textbf{tiempo ocupado} de una subtarea es la métrica \texttt{busyTimeMsPerSecond}.
+    En las fuentes, para las que Flink no la reporta, se usa el tiempo que la propia fuente pasa
+    generando y emitiendo eventos.
+  \item La \textbf{escritura a disco} del estado es la tasa de bytes que escribe la compactación
+    de RocksDB, el backend de estado utilizado.
+  \item El \textbf{reinicio} para aplicar un plan es el mismo camino que sigue un reescalado en
+    el scheduler adaptativo: el job se cancela, el grafo de ejecución se vuelve a crear, el
+    scheduler ubica los slices y el job se reanuda desde el último checkpoint completo.
+\end{itemize}
+
+\paragraph{Slot sharing por etapa.} Por defecto, Flink pone todas las operaciones de un job en un
+mismo slot sharing group, de modo que cada slice contiene una subtarea de cada operador del job.
+Con esa configuración, todos los slices tienen el mismo perfil, y ubicarlos en una máquina u otra
+solo cambia cuántos slices recibe cada una: no es posible enviar el operador con estado a una
+máquina y las fuentes a otra. Por eso, al igual que CAPSys, que desactiva el slot sharing para
+que cada tarea se ubique de forma independiente \cite{wang2025capsys}, este trabajo lo
+restringe: cada etapa del job, como una fuente con sus filtros, el operador con estado o el sink,
+se asigna a su propio slot sharing group. Así, cada slice contiene subtareas de una sola etapa,
+su perfil refleja el de esa etapa (Sección~\ref{sec:dis-observacion}) y su ubicación puede
+decidirse según el recurso que la limita. A diferencia de CAPSys, que separa cada operador, aquí
+los operadores de una misma etapa siguen compartiendo slot; como en Flink los slots no aíslan
+recursos, esa agrupación no cambia la contención entre las subtareas, solo la granularidad con
+que se decide su ubicación \cite{wang2025capsys}. \\
+
+\subsubsection{Modificaciones al scheduler}
+
+\paragraph{Asignador de slots.} En el scheduler adaptativo, la ubicación se decide en un único
+punto: el asignador de slots, que recibe los slices del job y los slots libres de cada
+TaskManager y empareja unos con otros. El asignador por defecto de Flink (Algoritmo~\ref{alg:flink}) no considera las diferencias
+entre TaskManagers. La
+modificación agrega un asignador nuevo, \texttt{ThesisSlotAssigner}, que lee en cada asignación
+la estrategia vigente desde un archivo. Así, la estrategia puede cambiarse entre runs sin
+reiniciar el JobManager. El archivo admite tres valores, que dan lugar a las estrategias de la
+evaluación: 
+
+\begin{itemize}
+  \item \textbf{Flink por defecto} (valor \texttt{STOCK}): delega en el asignador que habría
+    usado Flink sin modificar.
+  \item \textbf{Balanceo de tareas de Flink} (valor \texttt{STOCK\_TASKS}): delega en el mismo
+    asignador, configurado con el balanceo por número de tareas que ofrece el propio Flink
+    \cite{flink2023flip370}.
+  \item \textbf{Plan publicado} (valor \texttt{RL}): aplica el plan de los controladores. Lo usan
+    SARSA, SARSA con bandit y SARSA sin entrenar con bandit. Flink con bandit parte con el valor
+    \texttt{STOCK} y pasa a \texttt{RL} cuando el bandit decide su primer cambio.
+\end{itemize}
+
+El asignador incluye además las estrategias de las fases anteriores del trabajo (round robin,
+LPT, colonias de hormigas y algoritmos genéticos, entre otras), que no forman parte de la
+evaluación final. \\
+
+El plan se publica en un archivo con una sección por número de slices, de modo que un job que
+cambia de paralelismo encuentra un plan para cada configuración. Cada sección asigna un
+TaskManager a cada subtarea, identificada por su operador y su índice. Se identifica por subtarea
+y no por slice porque el orden de los slices cambia entre ejecuciones del job. Antes de aplicar
+un plan, el asignador lo valida: si falta alguna subtarea, si dos subtareas de un mismo slice
+están asignadas a TaskManagers distintos, si se nombra un TaskManager desconocido o si se piden
+más slots de los disponibles, rechaza el plan completo, ubica el job con LPT con pesos iguales
+y registra el motivo. En cada asignación, el asignador escribe además en otro archivo la
+composición de cada slice y los slots libres de cada TaskManager, porque los slices no se
+exponen en la API REST de Flink y los controladores los necesitan para decidir. \\
+
+\paragraph{Disparador de rescheduling.} Flink no permite mover una subtarea en ejecución: para
+cambiar la ubicación es necesario reiniciar el job. Sin modificaciones, el scheduler adaptativo
+solo vuelve a ubicar el job al reescalarlo. La segunda modificación, \texttt{ThesisReplanTrigger},
+permite reiniciarlo sin cambiar su paralelismo: el estado de ejecución del scheduler revisa cada
+dos segundos un archivo de solicitud, y cuando aparece una solicitud nueva reinicia el job con el
+mismo paralelismo. Al recrearse el grafo de ejecución, el asignador lee el plan vigente. Para
+reducir la cantidad de eventos que deben reprocesarse, el controlador solicita primero un
+checkpoint y pide el reinicio una vez que este se completa. Una solicitud que ya existía cuando
+el JobManager arrancó se ignora, para que una solicitud de un run anterior no reinicie un job
+nuevo. \\
+
+\subsubsection{Controladores}
+
+Los controladores son programas en Python que se ejecutan fuera del clúster de Kubernetes. Leen
+las métricas del job desde la API REST de Flink y publican sus decisiones en un directorio
+compartido con el JobManager, montado desde el nodo de Kubernetes. Cada archivo se escribe
+primero con un nombre temporal y luego se renombra, para que el scheduler nunca lea un plan
+escrito a medias.
+
+\begin{itemize}
+  \item \textbf{Agente SARSA} (\texttt{characterizer\_agent.py}). En el entrenamiento, observa
+    cada episodio, calcula la recompensa, actualiza la tabla y publica el plan del episodio
+    siguiente. La tabla se guarda como un archivo JSON con los valores y el número de visitas de
+    cada par estado--acción.
+  \item \textbf{Monitor} (\texttt{plan\_bandit.py}). En la evaluación, aplica el plan inicial de
+    la tabla congelada, ejecuta el bandit y el autoescalador, y registra cada ventana de
+    medición. Opera en tres modos, uno por tipo de estrategia: solo medir (Flink por defecto y
+    balanceo de tareas), aplicar el plan de SARSA y luego solo medir, y aplicar el plan de SARSA
+    y luego monitorear con el bandit. Los tres modos usan el mismo ciclo de medición, de modo que
+    todas las estrategias se miden con las mismas ventanas.
+  \item \textbf{Autoescalador}. Forma parte del monitor y reescala mediante el endpoint de
+    requisitos de recursos del scheduler adaptativo, fijando el nuevo paralelismo del operador
+    escalado y conservando el de los demás.
+\end{itemize}
+
+Un programa de orquestación ejecuta las sesiones: despliega la configuración, envía el job,
+lanza el monitor con la estrategia de cada run, registra las métricas de cada run y, al
+terminar, limpia el estado del clúster. Un segundo programa genera los reportes y las pruebas
+estadísticas a partir de esos registros. \\
+
+\subsubsection{Generación de la carga}
+
+Las queries se ejecutan sobre la implementación de Nexmark de DS2 \cite{kalavri2018ds2}, que
+usa el generador de eventos de Apache Beam. La implementación original se modificó en tres
+aspectos, necesarios para medir en este entorno:
+
+\begin{itemize}
+  \item \textbf{Secuencia común entre fuentes.} El generador de Beam produce una única secuencia
+    de eventos en la que personas, subastas y pujas se intercalan, y las referencias entre ellos
+    se derivan de su posición en esa secuencia. Las queries que combinan personas y subastas
+    usan fuentes separadas, y cada una mantenía su propio contador, lo que desalineaba las
+    referencias: el join de Q8 dejaba de producir resultados después del segundo minuto. En la
+    versión usada, todas las fuentes derivan su posición en la secuencia del reloj, de modo que
+    en cada instante todas están en el mismo punto, también después de un reinicio.
+  \item \textbf{Reloj monótono.} El reloj de WSL2 se corrige a saltos, lo que hacía que las
+    fuentes perdieran entre 10\% y 29\% de los eventos. Las fuentes leen el reloj del sistema una
+    vez al iniciar y luego avanzan con el reloj monótono, y publican su desfase respecto del
+    reloj del sistema, que el monitor usa para calcular la tasa ofrecida
+    (Sección~\ref{sec:met-metricas}).
+  \item \textbf{Medición en el job.} Las fuentes cuentan los eventos que emiten, y cada sink
+    registra la latencia de cada resultado según la definición de la
+    Sección~\ref{sec:met-metricas}, publicando los percentiles p50 y p99 de los últimos 60
+    segundos como métricas de Flink. Si una fuente se atrasa más de cinco segundos respecto de su
+    secuencia, descarta los eventos atrasados, lo que mantiene acotada la latencia bajo
+    saturación.
+\end{itemize}
+
+\subsubsection{Despliegue}
+
+Flink se despliega en Kubernetes con un JobManager y tres TaskManagers, cada uno en su propio
+pod. La capacidad de CPU de cada TaskManager se limita mediante los límites de recursos de
+Kubernetes, y el ancho de banda de disco del TaskManager rápido se limita escribiendo en el
+archivo \texttt{io.max} de su grupo de control (cgroup v2). Los checkpoints se almacenan en
+MinIO, un almacenamiento compatible con S3. El tiempo tras el cual Flink libera un slot sin uso
+se aumentó a 24 horas, para que los tres TaskManagers sigan disponibles entre runs y el job
+siempre encuentre el clúster completo. \\
+
+\subsection{Enfoques explorados durante el desarrollo}
+\label{sec:enfoques-explorados}
+
+La propuesta descrita es el resultado de varias iteraciones. Esta sección resume los enfoques
+que se exploraron y por qué se descartaron, porque explican varias decisiones de diseño. \\
+
+\begin{itemize}
+  \item \textbf{Selección en línea entre políticas sobre máquinas idénticas.} La primera versión
+    elegía en línea entre políticas de ubicación de un scheduler de Kubernetes, sobre un clúster
+    homogéneo. Las diferencias entre políticas no fueron significativas, pero las tasas no estaban
+    calibradas, de modo que el resultado no permite concluir que las políticas sean equivalentes
+    (Sección~\ref{sec:met-enfoque}).
+  \item \textbf{Ubicación por un modelo de costo.} Se probaron asignadores clásicos, como LPT, y
+    metaheurísticas, como colonias de hormigas, que minimizaban un modelo de costo del
+    desequilibrio de carga. El modelo no predijo el throughput medido: la diferencia entre la
+    mejor ubicación según el modelo y LPT fue de 1,6\% medida contra 15,6\% predicha, y la colonia
+    de hormigas y LPT no se distinguieron entre sí. Esto llevó a medir las ubicaciones en lugar de
+    predecirlas.
+  \item \textbf{Comunicación entre operadores.} Un término de costo que favorecía ubicar juntos
+    los operadores que se comunican no produjo diferencias en dos barridos. El término contaba
+    pares de operadores y no volumen de datos, por lo que este resultado no descarta el efecto de
+    la comunicación.
+  \item \textbf{Memoria como segunda dimensión de recurso.} Publicar la memoria disponible por
+    slot como capacidad empeoró la ubicación. En las queries evaluadas, el recurso que
+    diferencia a las máquinas además de la CPU resultó ser el disco: limitar el disco de una
+    máquina redujo el throughput de Q8 en 52\%, mientras que la memoria no tuvo efecto medible.
+  \item \textbf{El tiempo ocupado como peso de cada operador.} Usar el tiempo ocupado medido
+    como peso numérico de cada operador resultó inestable entre runs, por lo que LPT no pudo
+    usarlo; y, como carga en el estado de una versión anterior del agente, su techo de 1\,000
+    ms/s hizo que el operador más costoso pareciera más barato que una etapa de tres operadores
+    livianos, y el agente lo ubicó en la máquina lenta. De ahí los atributos discretos de la
+    Sección~\ref{sec:dis-observacion}.
+  \item \textbf{El agente como ajustador de pesos.} Una primera versión del agente declaraba un
+    costo por operador que LPT usaba para ubicar. Se reemplazó por un agente que decide la
+    ubicación directamente, porque el objetivo del trabajo es que la política aprendida sea la
+    política de ubicación.
+\end{itemize}
+
+
+\section{Resultados y discusión}
+\label{sec:res}
+
+Esta sección presenta primero la selección de la tabla Q y su generalización entre queries
+(fase~1, PI~3), y luego la evaluación de la fase~2: el plan inicial de SARSA frente al scheduler
+por defecto de Flink (PI~1), el aporte del rescheduling en línea (PI~2) y la comparación con el
+balanceo de tareas de Flink (PI~4). Cierra con una discusión de los resultados frente a la
+hipótesis. \\
+
+Salvo que se indique otra cosa, cada cifra es el promedio de cinco runs. El throughput entregado
+se expresa como porcentaje de la tasa ofrecida y se mide en el intervalo definido para cada
+bloque (Sección~\ref{sec:met-metricas}). Las tablas con la diferencia relativa y el valor $p$
+de cada comparación se presentan en el Anexo~\ref{anx:comparaciones}. Las queries se agrupan según el recurso que limita a
+su operador dominante (Tabla~\ref{tab:consultas}): Q3 y Q8 están limitadas por el disco, y Q5,
+Q6 y Q11, por la CPU. \\
+
+\subsection{Selección de la tabla Q y generalización entre queries (PI~3)}
+\label{sec:res-seleccion}
+
+La Figura~\ref{fig:res-fase1} muestra el throughput entregado por cada tabla en cada query
+durante el bloque G. La tabla entrenada sobre Q3 obtuvo la mejor peor posición entre las cinco
+queries (2,33) y fue la seleccionada; también tuvo el mayor throughput medio, 94,2\%. Fue la
+única tabla que superó el 80\% en todas las queries, con un mínimo de 82\% en Q5. \\
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/fase1-entrega.png}
+  \caption{Throughput entregado por cada tabla SARSA en cada query durante el bloque G
+    (fase~1). Cada celda es el promedio de tres runs; el recuadro marca la tabla evaluada en su
+    propia query.}
+  \label{fig:res-fase1}
+\end{figure}
+
+La matriz muestra que entrenar sobre una query no garantiza la mejor tabla para esa misma
+query, ni una tabla que se transfiera a las demás: 
+
+\begin{itemize}
+  \item \textbf{Tablas que no se transfieren entre recursos.} La tabla de Q11, una query
+    limitada por la CPU, entrega 99\% en Q5 y 92\% en Q6, pero 53\% en Q3 y 54\% en Q8, las dos
+    queries limitadas por el disco. La tabla de Q8 muestra el patrón inverso: 93\% en Q3 y
+    46\% en Q6. Una tabla aprende dónde rinde el operador dominante de su query, y esa
+    ubicación no es la misma cuando el recurso que lo limita es otro.
+  \item \textbf{Una tabla deficiente en su propia query.} La tabla de Q5 entrega 47\% en Q5,
+    menos que la tabla sin entrenar (54\%). Es el efecto de los episodios con paralelismo uno
+    descrito en la Sección~\ref{sec:dis-sarsa}: diluyeron la evidencia del estado que decide la
+    ubicación del operador dominante con paralelismo dos.
+  \item \textbf{La regla sin entrenar.} La tabla vacía, que ubica cada unidad en la máquina más
+    rápida con espacio, entrega 100\% en Q6, la única query en que ninguna tabla entrenada la
+    supera. A la tasa de Q6 solo falla la ubicación que usa la máquina lenta
+    (Sección~\ref{sec:met-amenazas}), y la regla sin entrenar no la usa para el operador
+    dominante, que se ubica primero.
+\end{itemize}
+
+En la fase~2, la tabla de Q3 se evalúa en su propia query y en otras cuatro en que no se
+entrenó. Los resultados de las secciones siguientes en Q5, Q6, Q8 y Q11 corresponden, por lo
+tanto, a una tabla transferida. Frente a la tabla sin entrenar, la tabla de Q3 entregó más en
+cuatro de las cinco queries del bloque G: 96\% frente a 81\% en Q3, 82\% frente a 54\% en Q5,
+99\% frente a 82\% en Q8 y 100\% frente a 80\% en Q11. La excepción fue Q6, con 94\% frente a
+100\%. Como la fase~1 solo selecciona, estas diferencias no se someten a pruebas estadísticas
+(Sección~\ref{sec:met-consultas}). \\
+
+\subsection{Plan inicial de SARSA frente a Flink por defecto (PI~1)}
+\label{sec:res-pi1}
+
+Las Tablas~\ref{tab:res-entrega}, \ref{tab:res-latencia} y \ref{tab:res-backpressure} resumen
+el throughput entregado, la latencia p50 y el backpressure de cada estrategia, y las
+Figuras~\ref{fig:res-entrega}, \ref{fig:res-latencia} y \ref{fig:res-backpressure} muestran cada
+run. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Throughput entregado (\% de la tasa ofrecida), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-entrega}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 63,8 & 67,0 & 34,3 & 30,6 & 57,1 \\
+    Balanceo de tareas de Flink    & 89,4 & 82,3 & 69,8 & 76,4 & 84,6 \\
+    SARSA                          & 93,1 & 97,3 & 98,1 & 97,0 & 100,0 \\
+    SARSA con bandit               & 80,6 & 93,5 & 90,4 & 97,8 & 100,2 \\
+    Flink con bandit               & 67,7 & 77,3 & 97,1 & 100,2 & 100,4 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 78,4 & 78,7 & 51,9 & 46,1 & 71,4 \\
+    Balanceo de tareas de Flink    & 89,2 & 86,2 & 64,8 & 91,0 & 79,8 \\
+    SARSA                          & 91,1 & 96,5 & 92,5 & 92,2 & 99,8 \\
+    SARSA con bandit               & 77,1 & 86,3 & 81,7 & 94,8 & 99,2 \\
+    Flink con bandit               & 72,5 & 75,1 & 82,9 & 95,1 & 99,1 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 80,3 & 78,2 & 53,7 & 49,3 & 77,9 \\
+    Balanceo de tareas de Flink    & 78,1 & 92,0 & 76,2 & 73,9 & 87,1 \\
+    SARSA                          & 84,4 & 89,8 & 94,9 & 99,7 & 95,9 \\
+    SARSA con bandit               & 86,7 & 90,0 & 92,5 & 92,2 & 94,6 \\
+    Flink con bandit               & 75,7 & 81,2 & 93,1 & 76,2 & 94,0 \\
+    SARSA sin entrenar con bandit  & 75,6 & 85,6 & 95,6 & 96,7 & 93,6 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Latencia p50 extremo a extremo (s), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-latencia}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 7,6 & 16,9 & 34,9 & 96,0 & 10,1 \\
+    Balanceo de tareas de Flink    & 2,7 & 12,7 & 14,5 & 11,5 & 6,1 \\
+    SARSA                          & 1,7 & 9,1 & 9,6 & 4,1 & 2,3 \\
+    SARSA con bandit               & 3,0 & 10,5 & 10,0 & 3,4 & 2,3 \\
+    Flink con bandit               & 5,5 & 14,6 & 7,4 & 2,5 & 2,3 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 3,5 & 12,9 & 23,9 & 38,1 & 7,3 \\
+    Balanceo de tareas de Flink    & 1,4 & 11,4 & 19,6 & 5,8 & 5,7 \\
+    SARSA                          & 1,8 & 9,3 & 6,6 & 5,5 & 2,6 \\
+    SARSA con bandit               & 2,8 & 12,1 & 8,7 & 3,4 & 2,5 \\
+    Flink con bandit               & 4,7 & 15,7 & 9,0 & 3,1 & 2,5 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 3,6 & 14,4 & 26,4 & 42,4 & 7,6 \\
+    Balanceo de tareas de Flink    & 3,3 & 9,7 & 14,2 & 19,4 & 4,7 \\
+    SARSA                          & 1,3 & 12,4 & 4,8 & 2,8 & 4,3 \\
+    SARSA con bandit               & 1,7 & 11,1 & 5,3 & 4,7 & 4,6 \\
+    Flink con bandit               & 2,9 & 12,1 & 6,4 & 10,4 & 3,5 \\
+    SARSA sin entrenar con bandit  & 2,1 & 13,6 & 3,9 & 3,1 & 5,1 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Backpressure en las fuentes (ms/s), promedio de cinco runs, por bloque,
+    query y estrategia.}
+  \label{tab:res-backpressure}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 854 & 600 & 933 & 704 & 999 \\
+    Balanceo de tareas de Flink    & 540 & 392 & 601 & 266 & 603 \\
+    SARSA                          & 419 & 216 & 630 & 262 & 5 \\
+    SARSA con bandit               & 492 & 270 & 481 & 180 & 17 \\
+    Flink con bandit               & 682 & 526 & 343 & 77 & 6 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 449 & 367 & 914 & 511 & 641 \\
+    Balanceo de tareas de Flink    & 319 & 267 & 733 & 95 & 551 \\
+    SARSA                          & 308 & 238 & 335 & 112 & 159 \\
+    SARSA con bandit               & 364 & 246 & 364 & 76 & 66 \\
+    Flink con bandit               & 424 & 335 & 311 & 73 & 44 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 491 & 352 & 844 & 513 & 649 \\
+    Balanceo de tareas de Flink    & 405 & 194 & 537 & 263 & 351 \\
+    SARSA                          & 270 & 222 & 115 & 35 & 136 \\
+    SARSA con bandit               & 285 & 261 & 124 & 109 & 188 \\
+    Flink con bandit               & 418 & 303 & 139 & 253 & 250 \\
+    SARSA sin entrenar con bandit  & 354 & 282 & 41 & 68 & 223 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-entrega.png}
+  \caption{Throughput entregado por cada run (puntos) y su promedio (trazo), por bloque, query
+    y estrategia.}
+  \label{fig:res-entrega}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-latencia.png}
+  \caption{Latencia p50 extremo a extremo por run, en escala logarítmica, con la misma
+    disposición de la Figura~\ref{fig:res-entrega}.}
+  \label{fig:res-latencia}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/res-backpressure.png}
+  \caption{Backpressure en las fuentes por run, con la misma disposición de la
+    Figura~\ref{fig:res-entrega}.}
+  \label{fig:res-backpressure}
+\end{figure}
+
+Bajo carga constante, el plan de SARSA redujo la latencia p50 respecto de Flink por defecto en
+las cinco queries, entre 46\% y 96\% (Tabla~\ref{tab:res-latencia}): de 7,6 a 1,7~s en Q3, de
+16,9 a 9,1~s en Q8, de 34,9 a 9,6~s en Q5, de 96,0 a 4,1~s en Q6 y de 10,1 a 2,3~s en Q11. El
+backpressure en las fuentes bajó en las cinco, entre 33\% y 99\% (Tabla~\ref{tab:res-backpressure}),
+y el throughput entregado subió de entre 31\% y 67\% a entre 93\% y 100\% de la tasa ofrecida. En
+Q3, Q5, Q8 y Q11 las tres métricas superan el umbral corregido. En Q6, las diferencias son las
+mayores de todas ($-$96\% de latencia y +217\% de throughput), pero no lo superan: uno de los
+cinco runs de Flink partió de una ubicación que no usaba la máquina lenta y entregó 99\% con
+2,4~s de latencia, mientras los otros cuatro entregaron entre 3\% y 22\% con latencias de entre
+51 y 251~s (Figuras~\ref{fig:res-entrega} y~\ref{fig:res-latencia}). Con cinco runs por
+estrategia, un run así basta para que la prueba no alcance el umbral. \\
+
+Las tres métricas describen el mismo fenómeno. Cuando el operador dominante queda en una máquina
+que no alcanza a procesar la carga, sus buffers se llenan, el backpressure se propaga hasta las
+fuentes y estas dejan de emitir. Los eventos que esperan en las fuentes cuentan como latencia
+(Sección~\ref{sec:met-metricas}), por lo que la latencia crece junto con la carga que no se
+entrega. En Q11, por ejemplo, las fuentes con Flink por defecto pasaron 999~ms de cada segundo
+bloqueadas, y con SARSA, 5~ms. Hay dos casos en que la relación no es directa. En Q5, SARSA
+entregó 98\% de la carga con un backpressure de 630~ms/s: las fuentes esperan buena parte del
+tiempo, pero alcanzan la tasa ofrecida, lo que indica que el job opera cerca de su capacidad. En
+Q8, la latencia de todas las estrategias se mantiene sobre 9~s, incluso cuando entregan cerca
+del 100\%: el join emite sus resultados al cerrar cada ventana de 10~s, y el evento más tardío de
+un par puede haber llegado al comienzo de la ventana. Esa parte de la latencia la impone la
+query y no la ubicación, por lo que las diferencias de latencia en Q8 son menores que en las
+demás queries. \\
+
+Bajo carga variable, la latencia de SARSA volvió a ser menor que la de Flink en las cinco
+queries. Las reducciones de latencia y de backpressure superan el umbral corregido en Q5
+($-$72\% y $-$63\%), Q6 ($-$86\% y $-$78\%) y Q8 ($-$28\% y $-$35\%), junto con el throughput. En
+Q11 la dirección es la misma ($-$65\% de latencia, $-$75\% de backpressure y +40\% de throughput),
+con $p < 0{,}05$ sin corregir; nuevamente, un run de Flink entregó 101\%. En Q3, las diferencias
+($-$50\% de latencia y +16\% de throughput) no son significativas. El intervalo medido incluye el
+tramo bajo de la sinusoide, en el que cualquier ubicación sostiene la carga: en los minutos de
+carga máxima la diferencia de throughput es mayor, 84\% frente a 65\%. \\
+
+En el bloque R, el autoescalador común agrega subtareas cuando el operador se satura, lo que
+compensa en parte una ubicación deficiente: las diferencias de throughput se reducen y ninguna
+supera el umbral corregido, aunque SARSA entrega más en las cinco queries. La latencia y el
+backpressure, en cambio, siguen mostrando diferencias amplias. SARSA redujo la latencia en Q3
+(de 3,6 a 1,3~s), Q5 (de 26,4 a 4,8~s), Q6 (de 42,4 a 2,8~s) y Q11 (de 7,6 a 4,3~s), y el
+backpressure entre 45\% y 93\% en esas cuatro queries. Las reducciones superan el umbral
+corregido en Q3 y Q11, en ambas métricas, y en el backpressure de Q5; en Q5 y Q6 las demás
+tienen $p < 0{,}05$ sin corregir. En Q8 ninguna diferencia es significativa, y la latencia
+($-$14\%) queda acotada por la ventana del join. El reescalado recupera throughput, pero mientras
+el autoescalador detecta la saturación y reescala, los eventos esperan en las fuentes, y esa
+espera queda en la latencia. \\
+
+\subsection{Rescheduling en línea con el bandit (PI~2)}
+\label{sec:res-pi2}
+
+La PI~2 se descompone en tres comparaciones: si el bandit mejora un
+plan que ya es bueno (SARSA con bandit frente a SARSA), si corrige uno deficiente (Flink con
+bandit frente a Flink por defecto) y si el plan de partida de SARSA le aporta al bandit (SARSA
+con bandit frente a Flink con bandit). \\
+
+Sobre un plan que ya es bueno, el bandit no mejoró el resultado y en algunos casos lo empeoró.
+SARSA con bandit nunca
+entregó significativamente más que SARSA. En Q3 y Q5 entregó significativamente menos bajo carga
+constante y variable: $-$13\% y $-$15\% en Q3, y $-$8\% y $-$12\% en Q5, con aumentos de latencia
+de 77\% (Q3, bloque C) y 33\% (Q5, bloque V). La pérdida acompaña al número de cambios: en el
+bloque C, SARSA con bandit cambió la ubicación 3,4 veces por run en promedio en Q3 y 3,2 en Q5,
+frente a 0,4 y 1,0 de SARSA solo, que corresponden a aplicar su plan inicial. Cada cambio
+reinicia el job desde el último checkpoint y reprocesa los eventos acumulados desde entonces. En
+Q3, además, la mejor ubicación conocida entrega alrededor de 93\%, bajo el 97\% con que el bandit
+considera sostenida la carga, por lo que el bandit sigue explorando aunque el plan ya sea bueno
+(Sección~\ref{sec:dis-bandit}). En Q11, donde el plan de SARSA entrega 100\%, el bandit cambió la
+ubicación 0,4 veces por run y no tuvo costo. En los escenarios evaluados, la mejor ubicación no
+cambia durante el run: la carga de Nexmark es estacionaria, las máquinas mantienen su capacidad
+y, bajo carga variable, el orden entre ubicaciones no depende de la tasa. Una vez que el plan
+inicial ubica bien al operador dominante, el bandit no tiene nada que corregir, y cada
+exploración solo puede costar. \\
+
+Sobre un plan deficiente, el bandit corrigió la ubicación en las queries de CPU. Partiendo del
+plan de Flink, el bandit aumentó el throughput entre 39\% y 227\% en Q5, Q6 y Q11 bajo carga
+constante y variable, con diferencias que superan el umbral corregido salvo en Q11 bajo carga
+variable. La latencia bajó entre 62\% y 97\%, y el backpressure entre 63\% y 99\%: en Q11 bajo
+carga constante, por ejemplo, las fuentes pasaron de estar bloqueadas 999~ms de cada segundo a
+6~ms, y la latencia, de 10,1 a 2,3~s. En esas queries, Flink con bandit alcanzó a SARSA con bandit: las diferencias entre
+ambas están entre $-$7\% y 0\%. En las queries de disco, en cambio, el bandit no corrigió el
+plan de Flink: entre $-$8\% y +15\% en Q3 y Q8, sin diferencias significativas, y en general
+terminó con una subtarea del join en la máquina rápida, cuyo disco está limitado. Partir del plan
+de SARSA, que en Q3 y Q8 ubica el join fuera de la máquina rápida, le dio al bandit una ventaja
+de +19\% (significativa) y +21\% ($p < 0{,}05$ sin corregir) bajo carga constante. \\
+
+Con reescalado, ninguna diferencia de throughput del bandit supera el umbral corregido en el
+bloque R. Flink con bandit entregó más que Flink por defecto en Q5 (+73\%, $p < 0{,}05$ sin
+corregir), Q11 (+21\%, $p = 0{,}071$) y Q6 (+55\%, $p = 0{,}12$), y no en las queries de
+disco. En latencia, en cambio, la corrección sí supera el umbral en Q5 ($-$76\%, con $-$84\% de
+backpressure) y en Q11 ($-$54\%). En Q6, sin embargo, quedó 21\% por debajo de SARSA con bandit: en cuatro de sus cinco runs,
+la ubicación más frecuente durante el intervalo medido tenía una subtarea del operador dominante
+en la máquina lenta. SARSA sin
+entrenar con bandit, que parte de ubicar el trabajo pesado en la máquina más rápida, entregó lo
+mismo que SARSA con bandit en las queries de CPU (entre $-$5\% y +1\% de diferencia), y menos
+en las de disco: 75,6\% frente a 86,7\% en Q3 ($p = 0{,}040$ sin corregir) y 85,6\% frente a
+90,0\% en Q8. \\
+
+\subsection{Comparación con el balanceo de tareas de Flink (PI~4)}
+\label{sec:res-pi4}
+
+El balanceo de tareas de Flink entregó más que Flink por defecto en todas las queries bajo
+carga constante, entre +23\% y +150\% (Tabla~\ref{tab:res-entrega}), y quedó por debajo de SARSA
+en casi todos los casos. \\
+
+SARSA entregó más que el balanceo de tareas en 14 de las 15 combinaciones de bloque y query.
+La excepción es Q8 con reescalado ($-$2\%, $p = 0{,}58$). Las diferencias son en general
+mayores en las queries de CPU (hasta +43\% en Q5) que en las de disco (entre $-$2\% y +18\%).
+Las que superan el umbral corregido se concentran en tres casos: Q5 con reescalado, en las tres
+métricas; Q11 bajo carga variable, en throughput; y Q5 bajo carga variable, en backpressure. \\
+
+En latencia, SARSA fue más rápida que el balanceo de tareas en 13 de las 15 combinaciones, con
+reducciones de hasta 85\% (Q6 con reescalado, de 19,4 a 2,8~s). Las mayores se dan en las
+queries de CPU: en Q5, la latencia del balanceo fue de 14,5, 19,6 y 14,2~s en los tres bloques,
+frente a 9,6, 6,6 y 4,8~s de SARSA. Las dos excepciones son Q3 bajo carga variable (1,8 frente a
+1,4~s) y Q8 con reescalado (12,4 frente a 9,7~s), las mismas combinaciones en que el throughput
+de ambas estrategias es parecido. El backpressure sigue el mismo patrón: el balanceo deja a las
+fuentes bloqueadas más tiempo que SARSA en 12 de las 15 combinaciones, con diferencias de hasta
+99\% en Q11 bajo carga constante (603 frente a 5~ms/s). \\
+
+La causa de que diferencias de hasta 41\% no sean significativas está en la variabilidad entre los
+runs del balanceo de tareas (Figura~\ref{fig:res-entrega}). El balanceo reparte
+el número de tareas por igual entre las máquinas, sin distinguir qué slice contiene al operador
+dominante, y la máquina que recibe ese slice cambia entre runs. La Tabla~\ref{tab:res-balanceo}, en el
+Anexo~\ref{anx:comparaciones}, lo muestra para los bloques sin reescalado. SARSA ubicó el operador dominante en la máquina
+rápida y la intermedia en Q5 y Q11, fuera de la máquina lenta en Q6, y fuera de la máquina
+rápida en Q3 y Q8. Cuando el balanceo coincidió con esa ubicación, entregó lo mismo que SARSA.
+Cuando dejó una subtarea en la máquina lenta, o, en Q5, ninguna en la rápida, entregó entre 29\%
+y 82\%. Con cinco runs, dos o tres runs de cada tipo producen una varianza que la prueba no logra
+separar de la diferencia entre medias. \\
+
+En Q3, el balanceo ubicó una subtarea del join en la máquina rápida en todos los runs, junto
+con la intermedia o con la lenta, y entregó entre 82\% y 95\%, cerca de SARSA. A la tasa de Q3,
+la segunda subtarea del join cambia poco el throughput, lo que explica que las diferencias con
+SARSA sean las menores de las cinco queries (+4\% y +2\%). \\
+
+En Q3, SARSA con bandit entregó significativamente menos que el balanceo de tareas bajo carga
+constante ($-$10\%) y variable ($-$14\%, con +96\% de latencia). Es el mismo costo de exploración
+descrito en la Sección~\ref{sec:res-pi2}: en esa query el bandit cambia la ubicación varias
+veces por run y no encuentra una mejor que la que ya tenía. \\
+
+\subsection{Discusión}
+\label{sec:res-discusion}
+
+La hipótesis plantea que una estrategia de scheduling
+adaptativa basada en aprendizaje por refuerzo puede reducir la latencia frente a las estrategias
+heurísticas de scheduling convencionales, manteniendo niveles comparables de throughput y de
+utilización de recursos. Frente al scheduler por defecto de Flink, el plan de SARSA redujo la
+latencia p50 en las cinco queries y en los tres bloques. La reducción superó el umbral
+corregido en 9 de las 15 combinaciones de bloque y query, tuvo $p < 0{,}05$ sin corregir en
+otras cuatro y no fue significativa en dos. El backpressure en las fuentes, que mide cuánto tiempo el sistema no
+acepta los eventos que llegan, también bajó en las 15 combinaciones. El
+throughput no solo se mantuvo: aumentó en todas las combinaciones. Frente al balanceo de tareas
+de Flink, la latencia de SARSA fue menor en 13 de las 15 combinaciones, pero la diferencia solo
+superó el umbral corregido en Q5 con reescalado. La evidencia sostiene la hipótesis frente al
+scheduler por defecto y la sostiene parcialmente frente al balanceo de tareas, cuya desventaja
+aparece en parte de los runs y no en todos. \\
+
+En cuanto a la utilización de recursos, en el bloque R el autoescalador común decide cuántas
+subtareas ejecuta el operador dominante, por lo que el paralelismo medio refleja cuántos recursos
+usa cada estrategia. SARSA operó con menos subtareas que Flink por defecto en las cinco
+queries: 2,31 frente a 2,73 en Q3, 1,78 frente a 2,23 en Q8, 2,54 frente a 3,00 en Q5, 1,97
+frente a 2,72 en Q6 y 1,98 frente a 2,61 en Q11, mientras entregaba más throughput. Una
+explicación es que, con una ubicación deficiente, el operador se satura antes y el autoescalador
+agrega subtareas que no alcanzan a compensarla. \\
+
+La diferencia entre las estrategias se reduce a
+dónde queda el operador dominante. Las heurísticas de Flink no distinguen ese operador: el
+scheduler por defecto llena las máquinas en el orden en que las recorre, y el balanceo de tareas
+reparte el número de tareas sin considerar su costo. En este clúster, el balanceo evita en parte
+la máquina lenta, porque es la que tiene más slots, pero ubica bien al operador dominante solo en
+algunos runs. SARSA lo ubica de forma consistente, con una dispersión entre runs de entre 0,3 y
+7,1 puntos de throughput en el bloque C, frente a entre 4,5 y 32,8 del balanceo de tareas. Que la
+mejor ubicación dependa del recurso que limita al operador se observa en la fase~1: las tablas
+entrenadas en una query de CPU fallan en las de disco y viceversa, y la regla de enviar el
+trabajo pesado a la máquina más rápida, correcta en las queries de CPU, es la equivocada en las
+de disco. \\
+
+En cuanto al rescheduling en línea, el bandit corrige una ubicación deficiente cuando la
+corrección consiste en llevar el operador dominante a la máquina más rápida, como en las
+queries de CPU, pero no encontró por sí solo la ubicación de las queries de disco. Sobre un
+plan que ya es bueno no aportó, y cuando explora tiene un costo: cada cambio reinicia el job. El
+resultado sugiere que el bandit es útil como mecanismo de corrección cuando el plan inicial
+falla, y que su exploración debería restringirse cuando el plan entrega cerca de lo esperado. \\
+
+Estos resultados tienen limitaciones. Con cinco runs por estrategia, el menor valor $p$ alcanzable es 0,008, y un solo run atípico de la
+referencia basta para que una diferencia grande no supere el umbral corregido, como ocurrió en
+Q6 y Q11 frente a Flink por defecto. Todos los experimentos se ejecutaron sobre un clúster
+emulado de tres máquinas (Sección~\ref{sec:met-amenazas}). \\
+
+\section{Conclusiones}
+\label{sec:concl}
+
+Este trabajo abordó el problema de ubicar los operadores de una aplicación de stream processing
+sobre un clúster heterogéneo cuando el costo de cada operador y su rendimiento en cada máquina
+no se conocen de antemano. Para ello se diseñó una estrategia de scheduling en dos niveles: un
+agente SARSA que decide la ubicación inicial a partir de atributos discretos medidos de cada
+operador, y un bandit que verifica y corrige esa ubicación durante la ejecución. Ambos se
+implementaron sobre Apache Flink 2.3, modificando su scheduler para aplicar planes de ubicación
+externos y reubicar un job sin cambiar su paralelismo, y se evaluaron con cinco queries de
+Nexmark sobre un clúster emulado de tres máquinas con capacidades distintas, bajo carga
+constante, carga variable y carga variable con reescalado. \\
+
+\subsection{Respuesta a las preguntas de investigación}
+\label{sec:conc-pi}
+
+La primera pregunta (PI~1) era en qué medida el plan inicial de SARSA mejora el throughput
+entregado, la latencia y el backpressure respecto del scheduler por defecto de Flink. El plan de
+SARSA redujo la latencia p50 y el backpressure en las cinco queries y en las tres condiciones
+de carga, y aumentó el throughput entregado en todas ellas. Bajo carga constante, la latencia
+bajó entre 46\% y 96\% y el throughput pasó de entre 31\% y 67\% a entre 93\% y 100\% de la tasa
+ofrecida. La reducción de latencia fue significativa, después de corregir por comparaciones
+múltiples, en 9 de las 15 combinaciones de query y condición de carga. Con reescalado, el
+autoescalador compensa en parte una ubicación deficiente y las diferencias de throughput se
+reducen, pero las de latencia y backpressure se mantienen amplias. \\
+
+La segunda pregunta (PI~2) era si el rescheduling en línea mejora un plan inicial que ya es
+bueno y si corrige uno deficiente. Sobre el plan de SARSA, el bandit no mejoró el resultado de forma
+significativa en ninguna query, y en Q3 y Q5 lo empeoró de forma significativa, porque cada cambio de ubicación
+reinicia el job. Sobre el plan de Flink, el bandit corrigió la ubicación en las tres queries
+limitadas por la CPU, con aumentos de throughput de entre 39\% y 227\% y reducciones de latencia
+de entre 62\% y 97\%, y bajo carga constante y variable alcanzó el mismo resultado que
+partiendo del plan de SARSA. En las
+queries limitadas por el disco no encontró por sí solo una ubicación mejor. Este resultado
+está ligado a la estabilidad de los escenarios evaluados: con una carga estacionaria y máquinas
+que no cambian su capacidad, la mejor ubicación es la misma durante todo el run, y un plan
+inicial correcto no deja nada que corregir. El bandit resulta
+útil como mecanismo de corrección cuando el plan inicial falla, y no como un componente que se
+sume siempre al plan inicial. \\
+
+La tercera pregunta (PI~3) era si una tabla Q entrenada sobre una query generaliza a
+queries con perfiles de recursos distintos. La respuesta depende de la tabla. La tabla
+entrenada sobre Q3 se aplicó a las otras cuatro queries y entregó más que la tabla sin entrenar
+en tres de ellas, y su plan es el que se evaluó en la fase~2. En cambio, las tablas entrenadas
+sobre una query limitada por la CPU fallaron en las queries limitadas por el disco, y al
+revés: una tabla aprende dónde rinde el operador dominante de su query, y esa ubicación
+cambia cuando el recurso que lo limita es otro. \\
+
+La cuarta pregunta (PI~4) era cómo se compara la propuesta con el balanceo de tareas que ofrece
+el propio Flink. SARSA entregó más throughput que el balanceo de tareas en 14 de las 15
+combinaciones y tuvo menor latencia en 13, con diferencias mayores en las queries limitadas
+por la CPU. Pocas de esas diferencias son significativas, porque el balanceo de tareas ubica bien
+al operador dominante en algunos runs y mal en otros: reparte el número de tareas entre las
+máquinas sin distinguir cuál es el operador costoso. SARSA, que sí lo distingue, lo ubicó de
+forma consistente. \\
+
+\subsection{Hipótesis}
+\label{sec:conc-hipotesis}
+
+La hipótesis planteaba que una estrategia de scheduling adaptativa basada en aprendizaje por
+refuerzo, que aborde conjuntamente la ubicación de los operadores y las decisiones de
+rescheduling, puede reducir la latencia y las violaciones de los acuerdos de nivel de servicio
+frente a las estrategias heurísticas de scheduling convencionales, manteniendo niveles
+comparables de throughput y de utilización de recursos. En este trabajo, la calidad de servicio
+se midió mediante la latencia extremo a extremo (Sección~\ref{sec:met-metricas}). \\
+
+Frente al scheduler por defecto de Flink, los resultados sostienen la hipótesis: la latencia
+bajó en todas las combinaciones, el throughput no solo se mantuvo sino que aumentó, y en el
+bloque con reescalado SARSA operó con menos subtareas que Flink, es decir, con menos recursos.
+Frente al balanceo de tareas de Flink, la sostienen parcialmente: la propuesta fue mejor en la
+mayoría de los casos, pero la diferencia es significativa en pocos. Respecto de la decisión
+conjunta, los resultados muestran que la combinación de los dos niveles no siempre es mejor que
+el plan inicial solo: el rescheduling aporta cuando el plan de partida es deficiente y tiene un
+costo cuando ya es bueno. \\
+
+\subsection{Cumplimiento de los objetivos}
+\label{sec:conc-objetivos}
+
+El objetivo general era diseñar, implementar y evaluar una estrategia de scheduling adaptativa
+basada en aprendizaje por refuerzo para la ubicación de operadores en un SPS sobre un clúster
+heterogéneo. Los objetivos específicos se abordaron como sigue: 
+
+\begin{enumerate}
+  \item El análisis del estado del arte y del scheduler de Flink
+    (Sección~\ref{sec:marco}) identificó que las propuestas existentes dependen de un modelo de
+    costo conocido de antemano o de un número de episodios que solo es alcanzable en simulación,
+    y que el scheduler de Flink no considera diferencias de capacidad entre máquinas.
+  \item Se diseñó un agente SARSA que decide la ubicación inicial a partir de atributos
+    discretos y relativos de cada operador, sin un modelo de costo, y que se entrena con 30
+    episodios ejecutados sobre el sistema real (Sección~\ref{sec:dis-sarsa}).
+  \item Se diseñó un mecanismo de rescheduling en línea basado en un bandit, cuyo conocimiento
+    sobre cada ubicación no depende de la tasa de carga (Sección~\ref{sec:dis-bandit}).
+  \item Ambos componentes se implementaron sobre Apache Flink 2.3, con un asignador de slots que
+    aplica planes externos y un disparador que reubica el job sin cambiar su paralelismo
+    (Sección~\ref{sec:implementacion}).
+  \item La propuesta se evaluó con cinco queries de Nexmark bajo tres condiciones de carga,
+    frente al scheduler por defecto de Flink y su balanceo de tareas, mediante pruebas de
+    permutación corregidas por comparaciones múltiples (Sección~\ref{sec:res}).
+\end{enumerate}
+
+\subsection{Limitaciones}
+\label{sec:conc-limitaciones}
+
+Los resultados deben leerse dentro de los límites del montaje experimental. El clúster es una
+emulación de tres máquinas sobre un único computador, con una máquina por clase, de modo que no
+se evaluó cómo se comporta la propuesta con más máquinas o más clases, donde el espacio de
+estados de la tabla crece. Cada estrategia se evaluó con cinco runs por query y condición, lo
+que limita la potencia de las pruebas: un solo run atípico de la referencia basta para que una
+diferencia grande no sea significativa. La recompensa con que se entrenaron las tablas considera
+solo el throughput, por lo que la reducción de latencia es una consecuencia de una mejor
+ubicación y no un objetivo optimizado directamente. Por último, la carga de Nexmark es
+estacionaria: no se evaluaron cambios en la distribución de claves, la aparición de otros jobs ni
+la degradación de una máquina durante la ejecución, que son los escenarios en que el
+rescheduling en línea podría aportar más. \\
+
+\subsection{Trabajo futuro}
+\label{sec:conc-futuro}
+
+Los resultados sugieren varias líneas de continuación. La primera es restringir la exploración
+del bandit. En las queries en que la mejor ubicación conocida entrega poco menos que la carga
+completa, el bandit siguió explorando y cada cambio reinició el job. Un criterio de detención
+relativo a la mejor ubicación medida, en lugar de un umbral fijo de entrega, podría evitar ese
+costo sin perder la capacidad de corregir un plan deficiente. \\
+
+La segunda es distinguir el paralelismo en el estado del agente. La tabla entrenada sobre Q5
+falló en su propia query porque los episodios con paralelismo uno y dos comparten el estado
+que decide la ubicación del operador dominante. Incluir el paralelismo del operador en el estado,
+o entrenar solo con el paralelismo de evaluación, separaría esa evidencia. Del mismo modo, una
+recompensa que combine throughput y latencia permitiría optimizar directamente la métrica de
+calidad de servicio que plantea la hipótesis, en lugar de obtener su mejora como consecuencia de
+una mejor ubicación. \\
+
+Por último, la propuesta debería evaluarse sobre un clúster físico de mayor escala, con varias
+máquinas por clase y más clases, lo que pondría a prueba la generalización de la tabla y el
+tamaño de su espacio de estados, y en escenarios no estacionarios, como cambios en la
+distribución de claves o la degradación de una máquina, donde la mejor ubicación cambia durante
+el run y el rescheduling en línea tendría algo que corregir. También podría combinarse con el
+balanceo de tareas de Flink, que ya evita en parte la máquina con menos capacidad: usarlo para
+los operadores livianos y reservar la decisión del agente para el operador dominante reduciría
+el número de decisiones que el agente debe aprender. \\
+
+
+
+\bibliographystyle{ieeetr}
+\bibliography{bib}
+
+\end{document}

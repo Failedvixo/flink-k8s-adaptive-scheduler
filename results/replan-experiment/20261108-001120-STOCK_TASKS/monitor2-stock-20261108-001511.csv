@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+00:17:36,145,95000,95016,1.0,2275.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.167,0.0,205.0,0.0,-13913.5
+00:18:47,216,95000,94947,0.9994,2275.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.157,0.0,206.0,0.0,-16746.5
+00:20:05,295,95000,95061,1.0,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.155,0.0,206.0,0.0,-25094.0
+00:21:19,369,95000,94957,0.9995,2277.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.15,0.0,205.0,0.0,-29396.0
+00:22:33,443,95000,95050,1.0,2275.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.126,0.0,208.0,0.0,-37900.5
+00:23:44,514,95000,94956,0.9995,2293.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.159,0.0,206.0,0.0,-43408.0
+00:24:58,587,95000,94991,0.9999,2286.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.176,0.0,206.0,0.0,-48900.5
+00:26:12,661,95000,94984,0.9998,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.158,0.0,206.0,0.0,-54268.5
+00:27:25,735,95000,95011,1.0,2285.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.192,0.0,206.0,0.0,-59482.0
+00:28:39,808,95000,94994,0.9999,2296.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.18,0.0,205.0,0.0,-64718.0
+00:29:53,882,95000,94994,0.9999,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.176,0.0,206.0,0.0,-70114.5
+00:31:06,955,95000,94973,0.9997,2282.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.137,0.0,205.0,0.0,-75177.0
+00:32:19,1028,95000,94961,0.9996,2282.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.082,0.0,207.0,0.0,-79728.5

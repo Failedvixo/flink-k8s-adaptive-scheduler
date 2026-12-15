@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:13:46,143,12205,12155,0.9959,8136.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (Flink coloca),3,12205,,0.0,0.0,0.802,,,-5610.5
+11:17:08,345,10385,10191,0.9814,7735.0,new-users-jo mediumx1+slowx2,new-users-join,quedarse,solo mide,6,12205,,0.0,0.032,0.31,,,-5678.25
+11:18:24,422,11711,11362,0.9702,7577.0,new-users-jo mediumx1+slowx2,new-users-join,escalar,new-users-join 3 -> 2 (Flink coloca),6,12205,,0.0,0.045,0.399,,,-8031.75
+11:23:30,727,22318,13116,0.5877,23063.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (Flink coloca),4,13116,,0.0,0.0,1.0,,,-5609.25
+11:27:15,953,24492,18184,0.7424,15820.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,18184,,0.0,0.145,0.987,,,-6090.25
+11:28:30,1028,23107,18116,0.784,15033.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,18157,,0.0,0.102,1.0,,,-8381.25
+11:29:47,1104,20932,16332,0.7802,14126.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,17427,,0.0,0.051,0.995,,,-11230.75
+11:31:03,1181,18174,16610,0.9139,10424.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,17427,,0.0,0.1,0.977,,,-13544.25
+11:32:17,1254,15480,16434,1.0,8089.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,17427,,0.0,0.026,0.43,,,-17005.25
+11:33:32,1329,12997,13301,1.0,7563.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,10,17427,,0.0,0.021,0.319,,,-19295.25
+11:34:46,1404,11173,11339,1.0,7820.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (Flink coloca),10,17427,,0.0,0.023,0.302,,,-22148.25

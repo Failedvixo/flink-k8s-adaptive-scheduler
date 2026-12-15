@@ -1,0 +1,5 @@
+slice 0 -> tm-2-medium  load=86.0  disco=0.0MB/s  Sink: q11-sink
+slice 1 -> tm-3-fast  load=1000.0  disco=0.6MB/s  SATURADO  q11-sessions
+slice 2 -> tm-1-slow  load=1138.0  disco=0.0MB/s  SATURADO  Source: bid-source, bid-watermarks
+slice 3 -> tm-2-medium  load=86.0  disco=0.0MB/s  Sink: q11-sink
+slice 4 -> tm-3-fast  load=1138.0  disco=0.0MB/s  SATURADO  Source: bid-source, bid-watermarks

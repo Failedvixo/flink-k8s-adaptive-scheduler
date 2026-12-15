@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:22:39,157,20000,12333,0.6166,17046.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 7 s,4,12333,,0.0,0.0,0.998,,,12397.5
+04:25:18,316,20000,12357,0.6179,18546.0,new-users-jo fastx2,new-users-join,quedarse,solo mide,4,12357,cambio anterior +0.01,0.204,0.018,0.228,,,9601.0
+04:26:32,390,20000,8509,0.4255,51750.0,new-users-jo fastx2,new-users-join,quedarse,solo mide,4,12333,,0.065,0.006,0.099,,,13201.0
+04:27:41,459,20000,9510,0.4755,16508.0,new-users-jo fastx2,new-users-join,quedarse,solo mide,4,12333,,0.088,0.025,0.228,,,18779.75
+04:28:47,525,20000,12745,0.6372,17917.0,new-users-jo fastx2,new-users-join,quedarse,solo mide,4,12333,,0.041,0.013,0.159,,,23738.75
+04:29:56,594,20000,9103,0.4551,16800.0,new-users-jo fastx2,new-users-join,quedarse,solo mide,4,12333,,0.076,0.021,0.275,,,31178.0
+04:31:05,663,20000,13569,0.6785,11399.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,13569,,0.067,0.02,0.395,,,36137.25
+04:32:16,734,20000,8321,0.4161,14035.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,12333,,0.049,0.005,0.091,,,41096.25
+04:33:37,815,20000,12752,0.6376,15953.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,12333,,0.036,0.018,0.281,,,48534.75
+04:34:44,881,20000,10025,0.5012,50767.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,12333,,0.053,0.008,0.083,,,53493.75
+04:35:52,950,20000,10421,0.5211,15633.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,12333,,0.077,0.02,0.294,,,60932.25
+04:37:06,1024,20000,12246,0.6123,17760.0,Map slowx2; new-users-jo fastx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,12333,,0.09,0.014,0.182,,,65892.0

@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:34:01,159,56183,56663,1.0,2364.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 2 s,5,56183,,0.0,0.034,0.33,104.0,0.0,-12746.0
+18:36:51,329,48331,47857,0.9902,2377.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,2,56183,cambio anterior +0.01,0.0,0.018,0.0,102.0,0.0,-12921.25
+18:38:10,408,51981,50907,0.9793,2383.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (-1 en medium),2,56183,,0.002,0.027,0.006,117.0,0.0,-17673.0
+18:43:19,717,93402,91781,0.9826,2367.0,q6-winning-b fastx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (el mejor medido con 2),1,93402,,0.019,0.0,0.0,204.0,78.0,-7315.5
+18:48:12,1010,104387,16481,0.1579,70354.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,"mover un q6-winning-bids de slow a medium (nunca medido); ! checkpoint manual falló (el checkpoint no terminó a tiempo), replan inmediato",4,93402,,0.0,0.134,0.983,156294.0,239631.0,-10101.75
+18:51:05,1183,79054,79826,1.0,2378.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,3,93402,cambio anterior -1.06,0.0,0.732,0.002,142.0,0.0,-11204.25
+18:52:24,1263,68232,69651,1.0,2375.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,3,93402,,0.0,0.435,0.003,121.0,0.0,-19689.75
+18:53:51,1350,58598,59579,1.0,2382.0,q6-winning-b mediumx2,q6-winning-bids,mover,mover un q6-winning-bids de medium a fast (aguanta >= 51981); checkpoint 3 s,3,93402,,0.0,0.554,0.0,107.0,0.0,-25110.0
+18:56:45,1523,48206,47804,0.9917,2360.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,3,93402,cambio anterior +0.01,0.0,0.018,0.0,101.0,0.0,-13242.75
+18:58:00,1598,51313,50493,0.984,2364.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,,3,93402,,0.0,0.037,0.007,115.0,0.0,-18370.75

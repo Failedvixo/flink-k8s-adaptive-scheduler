@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+08:41:31,143,18444,17437,0.9454,9040.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,,,0.0,0.093,0.79,,,-0.75
+08:42:51,223,21104,20666,0.9793,12717.0,new-users-jo mediumx1+slowx1,new-users-join,quedarse,,1,21104,,0.0,0.145,0.819,,,-0.75
+08:44:04,296,23409,21128,0.9025,8156.0,new-users-jo mediumx1+slowx1,new-users-join,escalar,new-users-join 2 -> 3 (+1 en fast),1,21104,,0.0,0.142,0.971,,,-0.25
+08:47:50,523,23972,23949,0.999,7744.0,Map fastx1+slowx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,23972,,0.01,0.065,0.79,,,-0.25
+08:49:44,636,21533,18282,0.849,7903.0,Map fastx1+slowx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de slow a medium (nunca medido); checkpoint 22 s",5,21104,,0.002,0.057,0.613,,,-0.5
+08:52:31,803,14412,14680,1.0,7493.0,Map fastx1+mediumx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,21104,cambio anterior -0.00,0.0,0.019,0.122,,,-1255.0
+08:53:45,877,12137,12277,1.0,7239.0,Map fastx1+mediumx1; new-users-jo fastx1+mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (el mejor medido con 2),2,21104,,0.005,0.028,0.136,,,-2246.0
+08:58:46,1178,12481,12143,0.9729,9089.0,Map fastx1+mediumx1; new-users-jo mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,21104,,0.0,0.055,0.296,,,-2679.25
+09:00:11,1264,14858,14445,0.9722,8211.0,Map fastx1+mediumx1; new-users-jo mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 1 (-1 en slow),1,21104,,0.0,0.096,0.313,,,-3728.5
+09:05:11,1563,24532,18613,0.7587,9235.0,Map fastx1+mediumx1; new-users-jo mediumx1,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 1 -> 2 (el mejor medido con 2),6,21104,,0.0,0.86,0.0,,,-2918.0

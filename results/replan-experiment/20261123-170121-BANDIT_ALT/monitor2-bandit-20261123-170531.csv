@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+17:08:23,172,4755,1941,0.4083,25495.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,plan inicial de v4; checkpoint 14 s,5,1941,,0.0,0.237,1.0,1100.0,7988.0,-9690.0
+17:11:12,341,3558,3589,1.0,2511.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,cambio anterior -0.69,0.01,0.317,0.0,5.0,0.0,-11698.5
+17:12:24,413,3004,3049,1.0,2542.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.003,0.167,0.0,5.0,0.0,-12692.5
+17:13:37,485,2551,2563,1.0,2475.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.0,0.088,0.0,3.0,0.0,-16939.0
+17:14:51,560,2214,2200,0.9935,2489.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.002,0.065,0.0,3.0,0.0,-21488.5
+17:16:06,635,2042,2012,0.9855,2446.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.0,0.073,0.0,3.0,0.0,-26509.5
+17:17:25,714,2068,2017,0.9756,2482.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.002,0.061,0.0,4.0,0.0,-31652.0
+17:18:40,789,2277,2204,0.9679,2547.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.0,0.161,0.0,4.0,0.0,-39587.5
+17:19:56,865,2653,2554,0.9625,2490.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.0,0.224,0.0,5.0,0.0,-44949.0
+17:21:09,938,3130,3016,0.9638,2529.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.013,0.344,0.0,6.0,0.0,-50369.5
+17:22:25,1014,3662,3549,0.9693,2548.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.021,0.512,0.002,8.0,0.0,-55880.0
+17:23:38,1086,4193,4067,0.9699,4846.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,3558,,0.018,0.67,0.0,8.0,0.0,-58110.0
+17:25:06,1175,4606,4413,0.9581,9874.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 11 s,4,4413,,0.05,0.874,0.0,293.0,0.0,-61742.0
+17:28:10,1358,4791,3861,0.806,14787.0,hot-items-co fastx2,hot-items-count,mover,propuesta de SARSA (nunca medido); checkpoint 8 s,4,4413,cambio anterior +0.22,0.876,0.0,0.0,604.0,2210.0,-10597.5
+17:31:18,1546,3642,2365,0.6493,19443.0,hot-items-co mediumx2,hot-items-count,mover,"mover un hot-items-count de medium a fast (capacidad 4413, penalización 0.18); checkpoint 12 s",3,4413,cambio anterior +0.38,0.0,1.0,0.0,516.0,3723.0,-10603.0

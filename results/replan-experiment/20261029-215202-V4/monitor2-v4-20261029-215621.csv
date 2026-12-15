@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:59:06,165,95000,95035,1.0,7283.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 9 s,3,95000,,0.0,0.998,0.003,9003.0,40412.0,-3666.0
+22:01:57,336,95000,94989,0.9999,2340.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,cambio anterior -0.11,0.0,0.129,0.002,193.0,0.0,-3648.5
+22:03:13,412,95000,94960,0.9996,2372.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.002,0.2,0.016,193.0,0.0,-5133.0
+22:04:30,489,95000,94977,0.9998,2361.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.002,0.233,0.0,193.0,0.0,-6702.5
+22:05:47,565,95000,94964,0.9996,2350.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.002,0.18,0.022,193.0,0.0,-8974.0
+22:07:03,641,95000,94945,0.9994,2364.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.005,0.193,0.002,193.0,0.0,-10507.5
+22:08:19,718,95000,94980,0.9998,2376.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.0,0.266,0.024,195.0,0.0,-12131.5
+22:09:35,794,95000,94995,0.9999,2350.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.0,0.128,0.0,192.0,0.0,-14540.25
+22:10:53,871,95000,94957,0.9996,2372.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.003,0.253,0.021,193.0,0.0,-16487.25
+22:12:08,947,95000,94954,0.9995,2336.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.003,0.212,0.006,193.0,0.0,-17895.0
+22:13:24,1023,95000,94978,0.9998,2362.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,95000,,0.0,0.17,0.0,193.0,0.0,-19276.5

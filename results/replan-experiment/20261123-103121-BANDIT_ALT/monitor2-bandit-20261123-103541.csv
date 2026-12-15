@@ -1,0 +1,8 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:38:20,159,20000,14183,0.7091,17795.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 11 s,4,14183,,0.0,0.0,1.0,,,-8519.25
+10:41:08,327,20000,19994,0.9997,7881.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,cambio anterior -0.37,0.0,0.318,0.0,,,-9256.5
+10:42:56,435,20000,17704,0.8852,8900.0,new-users-jo mediumx2,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 8 s,3,17704,,0.0,0.392,0.0,,,-12889.0
+10:45:45,604,20000,18846,0.9423,9891.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17704,,0.039,0.24,0.148,,,-10120.75
+10:47:02,681,20000,19331,0.9665,15164.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,17704,,0.059,0.208,0.127,,,-14210.25
+10:49:02,801,20000,14812,0.7406,9382.0,new-users-jo fastx1+mediumx1,new-users-join,mover,"mover un new-users-join de medium a fast (nunca medido, penalización 0.12); checkpoint 36 s",5,17704,cambio anterior +0.16,0.041,0.296,0.148,,,-18214.25
+10:52:45,1024,20000,14862,0.7431,13604.0,new-users-jo fastx2,new-users-join,mover,el mejor medido (capacidad 17704); checkpoint 45 s,5,17704,cambio anterior +0.03,0.34,0.015,0.339,,,-9541.0

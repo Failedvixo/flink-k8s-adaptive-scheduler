@@ -1,0 +1,19 @@
+{
+  "query": "q3",
+  "submit_par": 3,
+  "slot_sharing": "PER_STAGE",
+  "warmup_s": 660,
+  "window_s": 60,
+  "tolerance": 0.95,
+  "sustained_rate": 0,
+  "steps": [
+    {
+      "rate": 40000,
+      "source_out_rps": 6679.1,
+      "ratio": 0.167,
+      "backpressure_ms_s": 937.8333333333334,
+      "busy_ms_s": NaN,
+      "sustained": false
+    }
+  ]
+}

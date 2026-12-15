@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+08:33:16,152,63068,64276,1.0,2257.0,q11-sessions fastx1+slowx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,63068,,0.0,0.0,0.256,119.0,0.0,-6070.5
+08:36:02,318,48141,47906,0.9951,2255.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,63068,cambio anterior +0.00,0.0,0.0,0.0,105.0,0.0,-5195.5
+08:37:12,388,49760,49039,0.9855,2264.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,63068,,0.0,0.0,0.0,117.0,0.0,-7091.5
+08:42:08,684,93689,90603,0.9671,3755.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,63068,,0.0,0.0,0.0,7239.0,0.0,-2541.5
+08:45:15,871,116757,74652,0.6394,9716.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,solo mide,6,74652,,0.0,0.0,1.0,23047.0,121610.0,-3623.5
+08:46:25,941,118070,70600,0.598,10032.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),6,73031,,0.0,0.0,1.0,21165.0,185393.0,-5957.5
+08:51:24,1241,80652,59292,0.7352,8328.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,73031,,0.0,0.0,1.0,9705.0,71373.0,-5338.5
+08:52:36,1312,68633,57304,0.8349,7776.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,73031,,0.0,0.0,1.0,6135.0,82658.0,-7979.5
+08:53:48,1384,58174,58193,1.0,4782.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,73031,,0.0,0.0,0.903,111.0,84214.0,-10478.0
+08:55:00,1456,51102,54228,1.0,2259.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,73031,,0.0,0.0,0.259,440.0,84214.0,-13031.5
+08:56:11,1527,48151,48092,0.9988,2267.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,73031,,0.0,0.0,0.202,106.0,84214.0,-15640.0
+08:57:24,1600,49723,48906,0.9836,2260.0,q11-sessions fastx1+slowx2,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),6,73031,,0.0,0.0,0.355,119.0,84214.0,-17969.5

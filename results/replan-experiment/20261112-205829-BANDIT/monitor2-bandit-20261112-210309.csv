@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:05:54,164,4930,1859,0.377,25823.0,hot-items-co fastx1+slowx1,hot-items-count,mover,plan inicial de v4; checkpoint 14 s,5,1859,,0.008,0.0,1.0,1062.0,7900.0,-12852.0
+21:08:42,332,4577,4582,1.0,5869.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,4577,cambio anterior -0.74,0.053,0.823,0.0,8.0,0.0,-9621.0
+21:11:56,526,3201,3200,0.9995,14249.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,,1,4577,,0.0,0.209,1.0,4.0,107.0,-8495.5
+21:13:12,603,2698,2787,1.0,3340.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,,1,4577,,0.0,0.074,0.702,3.0,107.0,-13746.0
+21:14:32,682,2296,2287,0.9961,2452.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,,1,4577,,0.0,0.016,0.373,4.0,107.0,-19186.0
+21:15:48,759,2071,2049,0.9894,2542.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,quedarse,,1,4577,,0.0,0.019,0.389,4.0,107.0,-27525.0
+21:17:05,836,2038,1994,0.9787,2534.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,escalar,hot-items-count 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,4577,,0.0,0.022,0.329,3.0,107.0,-33127.0
+21:21:28,1099,3581,3478,0.9713,2582.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,4577,,0.033,0.57,0.0,8.0,0.0,-12608.0
+21:22:45,1175,4085,4005,0.9804,5829.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,4577,,0.032,0.945,0.0,8.0,0.0,-18061.0
+21:25:43,1353,4878,4076,0.8357,14529.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 6 s,4,4076,,0.069,0.971,0.0,695.0,1558.0,-31979.5
+21:29:04,1554,4635,1501,0.3239,34339.0,hot-items-co fastx1+slowx2,hot-items-count,mover,propuesta de SARSA (nunca medido); checkpoint 25 s,5,4076,cambio anterior +0.70,0.002,0.0,1.0,1273.0,8284.0,-13197.5

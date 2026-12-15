@@ -1,0 +1,37 @@
+
+Estrato analizado: slices=8  (24 episodios de 24 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F    pas G    pas H    pas I    pas J    pas K    pas L
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  PLAN_agente     12       33717      5050    41855    35257    39587    37355    40180    30835    29195    31756    33537    26941    28619    29486
+  PLAN_agente_medium  12       39272      1677    40597    39788    35527    39953    38533    40680    41289    40471    40401    37609    38410    38002
+  PLAN_agente_medium vs PLAN_agente: +16.5%  p=0.0023  (por episodio: NO citar)
+  POR JOB (n=12 vs 12): +16.5%  p=0.0013  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F    pas G    pas H    pas I    pas J    pas K    pas L
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  PLAN_agente     12         423       142      162      432      208      317      284      524      532      500      485      555      553      527
+  PLAN_agente_medium  12         258        37      255      248      295      256      276      209      238      201      220      285      293      322
+  PLAN_agente_medium vs PLAN_agente: -39.0%  p=0.0012  (por episodio: NO citar)
+  POR JOB (n=12 vs 12): -39.0%  p=0.0011  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F    pas G    pas H    pas I    pas J    pas K    pas L
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  PLAN_agente     12       13645      2951     9638    12007     9964    11066     9946    16649    17252    14276    14275    16725    16069    15878
+  PLAN_agente_medium  12       10800      2192     9569     9833    17692    10224    10281    10349    10192    10007     9979    10765    10503    10210
+  PLAN_agente_medium vs PLAN_agente: -20.8%  p=0.0155  (por episodio: NO citar)
+  POR JOB (n=12 vs 12): -20.8%  p=0.0154  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D    pas E    pas F    pas G    pas H    pas I    pas J    pas K    pas L
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  PLAN_agente     12       38967      6320    47236    45216    45950    44614    44653    30189    34132    37731    39450    34058    32830    31548
+  PLAN_agente_medium  12       46911      1805    45174    46558    44431    45757    47639    48636    45767    48680    46668    45636    50852    47133
+  PLAN_agente_medium vs PLAN_agente: +20.4%  p=0.0002  (por episodio: NO citar)
+  POR JOB (n=12 vs 12): +20.4%  p=0.0003  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

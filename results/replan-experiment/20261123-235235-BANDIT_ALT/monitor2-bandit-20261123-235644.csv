@@ -1,0 +1,10 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:59:10,146,25552,25308,0.9904,146.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,25552,,0.029,0.0,0.0,,,-13772.5
+00:00:51,247,30408,26224,0.8624,2722.0,q3-state-joi fastx2,q3-state-join,mover,plan inicial de v4; checkpoint 22 s,4,26224,,0.117,0.0,0.012,,,-16706.0
+00:03:42,418,44741,35378,0.7907,1535.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,35378,cambio anterior -0.26,0.0,0.296,0.848,,,-15580.75
+00:07:07,624,49678,43525,0.8762,169.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 23 s,5,43525,,0.003,0.151,0.709,,,-14526.0
+00:09:53,790,41245,41713,1.0,155.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,,2,43525,cambio anterior -0.01,0.0,0.121,0.264,,,-11733.5
+00:11:14,870,36233,36672,1.0,183.0,q3-state-joi mediumx2+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (se mantiene; Flink coloca lo nuevo),2,43525,,0.0,0.213,0.252,,,-20532.5
+00:16:35,1191,20300,20145,0.9923,143.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,43525,,0.0,0.024,0.154,,,-13925.5
+00:17:50,1266,21640,21344,0.9864,171.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),1,43525,,0.0,0.069,0.245,,,-19410.75
+00:23:19,1596,43595,36007,0.8259,998.0,q3-state-joi mediumx1,q3-state-join,escalar,q3-state-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,43525,,0.0,0.864,0.0,,,-11400.0

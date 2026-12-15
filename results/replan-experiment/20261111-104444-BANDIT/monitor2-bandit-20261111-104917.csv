@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:51:59,162,16308,15168,0.93,9717.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 9 s,4,,,0.0,0.0,0.995,,,-5447.0
+10:54:48,331,10872,10973,1.0,7769.0,new-users-jo mediumx2,new-users-join,quedarse,,1,10872,cambio anterior +0.00,0.0,0.088,0.0,,,-7153.75
+10:56:03,406,10154,10117,0.9964,7454.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (Flink coloca),1,10872,,0.0,0.135,0.0,,,-10242.75
+11:01:04,708,17114,12013,0.702,17611.0,new-users-jo slowx1,new-users-join,escalar,new-users-join 1 -> 2 (Flink coloca),3,12013,,0.0,0.0,1.0,,,-7649.25
+11:05:00,943,23766,19057,0.8019,15509.0,Map mediumx1+slowx1; new-users-jo mediumx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,propuesta de SARSA (nunca medido); checkpoint 26 s,8,19057,,0.0,0.149,1.0,,,-6002.75
+11:07:46,1109,24059,24424,1.0,15432.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,24059,cambio anterior -0.21,0.0,0.658,0.0,,,-5887.25
+11:09:04,1187,22302,21361,0.9578,12486.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,24059,,0.0,0.711,0.0,,,-8829.75
+11:10:19,1262,19833,18494,0.9325,8009.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,24059,,0.0,0.58,0.0,,,-13154.0
+11:11:32,1336,17153,17945,1.0,7760.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,24059,,0.0,0.234,0.0,,,-16201.75
+11:12:51,1414,14484,14560,1.0,7919.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 2 -> 1 (Flink coloca),1,24059,,0.0,0.211,0.0,,,-19171.0

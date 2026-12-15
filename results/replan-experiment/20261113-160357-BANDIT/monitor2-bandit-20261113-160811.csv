@@ -1,0 +1,11 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:10:50,159,19184,14487,0.7552,14625.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 11 s,4,14487,,0.0,0.0,1.0,,,-10716.75
+16:13:43,332,12456,12572,1.0,8106.0,new-users-jo mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,3,14487,cambio anterior -0.06,0.0,0.137,0.0,,,-10164.25
+16:15:01,410,10812,10912,1.0,7746.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (bandit: -1 en medium),3,14487,,0.0,0.152,0.0,,,-14127.75
+16:20:04,713,14767,14035,0.9504,7811.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,14487,,0.0,0.281,0.0,,,-8380.75
+16:21:23,792,17442,16470,0.9443,13236.0,new-users-jo mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,14487,,0.0,0.652,0.0,,,-13343.25
+16:22:45,874,20318,16651,0.8195,8007.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (bandit: +1 en fast),3,16651,,0.0,0.664,0.0,,,-20938.0
+16:26:38,1107,24836,22537,0.9074,17740.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,5,22537,,0.036,0.375,0.09,,,-11216.0
+16:27:56,1185,24044,16789,0.6983,11018.0,new-users-jo fastx1+mediumx1,new-users-join,escalar,new-users-join 2 -> 3 (bandit: +1 en fast),5,20238,,0.03,0.244,0.066,,,-16388.0
+16:33:30,1519,12844,12723,0.9906,7435.0,new-users-jo fastx2+mediumx1,new-users-join,quedarse,el bandit decide solo al reescalar,4,20238,,0.022,0.033,0.002,,,-11055.0
+16:34:47,1596,11110,11125,1.0,15750.0,new-users-jo fastx2+mediumx1,new-users-join,escalar,new-users-join 3 -> 2 (bandit: -1 en medium),4,20238,,0.025,0.043,0.02,,,-17805.0

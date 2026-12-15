@@ -1,0 +1,7 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+17:23:40,149,22428,13346,0.595,17394.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (+1 en fast),4,13346,,0.0,0.0,1.0,,,-10435.0
+17:27:21,370,24679,16949,0.6868,14467.0,Map mediumx1+slowx1; new-users-jo fastx1+slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,propuesta de SARSA (nunca medido); checkpoint 9 s,8,16949,,0.0,0.0,1.0,,,-13725.75
+17:30:15,543,19977,20191,1.0,8190.0,Map fastx2; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,19977,cambio anterior -0.21,0.0,0.297,0.0,,,-11215.5
+17:31:30,619,17249,17515,1.0,7772.0,Map fastx2; new-users-jo mediumx3,"Map, Source: auction-source, auction-watermarks|new-users-join",escalar,new-users-join 3 -> 2 (el mejor medido con 2),1,19977,,0.0,0.305,0.0,,,-15938.0
+17:36:44,933,10213,10113,0.9903,8527.0,Map fastx2; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,19977,,0.0,0.0,0.439,,,-6655.25
+17:38:02,1011,11110,10813,0.9732,8561.0,Map fastx2; new-users-jo slowx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,19977,,0.0,0.0,0.695,,,-13557.75

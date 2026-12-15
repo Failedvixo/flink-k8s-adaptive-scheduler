@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:04:00,230,40742,30136,0.7397,1599.0,q3-state-joi fastx2,q3-state-join,mover,plan inicial de v4; checkpoint 73 s,4,30136,,0.235,0.0,0.002,,,-13020.25
+22:07:09,419,49488,38519,0.7784,4793.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,mover un q3-state-join de slow a medium (nunca medido); checkpoint 11 s,4,38519,cambio anterior -0.06,0.0,0.281,0.974,,,-7690.5
+22:09:59,589,41271,42434,1.0,161.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,cambio anterior -0.41,0.0,0.621,0.003,,,-13953.5
+22:11:14,664,36118,36643,1.0,467.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,,0.0,0.591,0.0,,,-19601.0
+22:12:32,742,30595,31052,1.0,145.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,,0.0,0.176,0.0,,,-25314.0
+22:13:45,815,25808,26316,1.0,163.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,41271,,0.0,0.101,0.0,,,-30990.0
+22:15:12,902,22092,22028,0.9971,188.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,41271,,0.0,0.179,0.002,,,-39610.25
+22:16:28,978,20407,20443,1.0,170.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,41271,,0.0,0.059,0.0,,,-45344.75
+22:17:45,1055,20678,20449,0.9889,169.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,,0.0,0.184,0.0,,,-51146.75
+22:19:00,1131,22861,22643,0.9905,145.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,41271,,0.0,0.101,0.005,,,-56949.5
+22:20:21,1212,26746,26281,0.9826,143.0,q3-state-joi mediumx2,q3-state-join,quedarse,,3,41271,,0.0,0.216,0.0,,,-62573.0
+22:21:34,1284,31746,30342,0.9558,176.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,,0.0,0.532,0.0,,,-70160.25
+22:22:50,1360,36999,36831,0.9955,136.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,41271,,0.0,0.315,0.0,,,-75518.25
+22:24:58,1488,42163,37305,0.8848,3707.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 47 s,3,38519,,0.0,0.964,0.0,,,-80866.0

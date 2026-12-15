@@ -1,0 +1,683 @@
+% Anexo para la plantilla UDP: va después de \appendix (\input{anexo}).
+% Requiere adjustbox; las figuras van en img/ (anx-*.png).
+
+\chapter{Tablas complementarias de resultados}
+\label{anx:comparaciones}
+
+Este anexo reúne las tablas que complementan el Capítulo~\ref{sec:res}. La
+Sección~\ref{anx:fase1} presenta los resultados de la fase~1 con que se seleccionó la tabla Q; la
+Sección~\ref{anx:valores}, otras métricas de cada estrategia por bloque y query; la
+Sección~\ref{anx:figuras}, el detalle de cada run por query y bloque; y la
+Sección~\ref{anx:pruebas}, las comparaciones estadísticas. Salvo que se indique otra cosa, cada
+valor es el promedio de cinco runs y las queries se ordenan como en el Capítulo~\ref{sec:res}:
+primero las limitadas por el disco (Q3 y Q8) y luego las limitadas por la CPU (Q5, Q6 y Q11). \\
+
+\FloatBarrier
+\section{Selección de la tabla Q}
+\label{anx:fase1}
+
+La Tabla~\ref{tab:anx-fase1} contiene los valores con que se construyó la
+Figura~\ref{fig:res-fase1}, junto con la latencia p50 y el backpressure, y la
+Tabla~\ref{tab:anx-fase1-posicion}, la posición de cada tabla según el criterio minimax descrito
+en la Sección~\ref{sec:met-consultas}. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Fase~1 (bloque G): throughput entregado, latencia p50 y backpressure de cada tabla en cada query, promedio de tres runs.}
+  \label{tab:anx-fase1}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Tabla & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Throughput entregado (\%)}} \\
+    Tabla de Q3          & 95,8 & 98,7 & 81,8 & 94,2 & 100,4 \\
+    Tabla de Q5          & 63,8 & 54,1 & 47,2 & 66,0 & 71,8 \\
+    Tabla de Q6          & 97,1 & 97,2 & 53,6 & 91,8 & 80,1 \\
+    Tabla de Q8          & 93,1 & 97,1 & 53,4 & 45,9 & 82,5 \\
+    Tabla de Q11         & 52,7 & 54,3 & 98,9 & 91,7 & 99,7 \\
+    Tabla sin entrenar   & 80,9 & 81,9 & 53,9 & 100,2 & 79,5 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Latencia p50 (s)}} \\
+    Tabla de Q3          & 1,3 & 8,9 & 11,3 & 4,8 & 2,3 \\
+    Tabla de Q5          & 5,6 & 21,0 & 24,9 & 31,3 & 8,7 \\
+    Tabla de Q6          & 1,5 & 8,8 & 20,4 & 6,1 & 6,7 \\
+    Tabla de Q8          & 1,8 & 9,2 & 20,4 & 31,3 & 6,5 \\
+    Tabla de Q11         & 7,5 & 19,4 & 5,4 & 12,3 & 2,3 \\
+    Tabla sin entrenar   & 3,6 & 12,7 & 20,4 & 2,5 & 6,7 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Backpressure en las fuentes (ms/s)}} \\
+    Tabla de Q3          & 324 & 186 & 380 & 329 & 49 \\
+    Tabla de Q5          & 755 & 693 & 951 & 496 & 989 \\
+    Tabla de Q6          & 359 & 161 & 923 & 408 & 665 \\
+    Tabla de Q8          & 404 & 222 & 946 & 694 & 701 \\
+    Tabla de Q11         & 901 & 715 & 155 & 194 & 70 \\
+    Tabla sin entrenar   & 559 & 356 & 946 & 90 & 663 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Fase~1: posición de cada tabla en cada query (promedio de sus posiciones en throughput entregado, latencia p50 y backpressure; menor es mejor), peor posición y posición media entre las cinco queries. Se seleccionó la tabla con la mejor peor posición; la tabla sin entrenar participa del orden, pero no puede ser seleccionada.}
+  \label{tab:anx-fase1-posicion}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr rr}
+    \hline
+    Tabla & Q3 & Q8 & Q5 & Q6 & Q11 & Peor & Media \\
+    \hline
+    Tabla de Q3          & 1,33 & 1,67 & 2,00 & 2,33 & 1,00 & 2,33 & 1,67 \\
+    Tabla de Q6          & 1,67 & 1,33 & 3,67 & 3,33 & 4,00 & 4,00 & 2,80 \\
+    Tabla sin entrenar   & 4,00 & 4,00 & 3,67 & 1,00 & 4,33 & 4,33 & 3,40 \\
+    Tabla de Q11         & 6,00 & 5,33 & 1,00 & 3,33 & 2,00 & 6,00 & 3,53 \\
+    Tabla de Q8          & 3,00 & 3,00 & 4,67 & 6,00 & 3,67 & 6,00 & 4,07 \\
+    Tabla de Q5          & 5,00 & 5,67 & 6,00 & 5,00 & 6,00 & 6,00 & 5,53 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+
+Las Figuras~\ref{fig:anx-fase1-latencia} y~\ref{fig:anx-fase1-backpressure} muestran la latencia
+p50 y el backpressure de cada tabla en cada query, con la misma disposición de la
+Figura~\ref{fig:res-fase1}; la Figura~\ref{fig:anx-fase1-seleccion}, la posición de cada tabla en
+las cinco queries y su peor posición; y la Figura~\ref{fig:anx-fase1-runs}, el throughput
+entregado por cada run del bloque G. \\
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/anx-fase1-latencia.png}
+  \caption{Fase~1: latencia p50 de cada tabla en cada query, promedio de tres runs. El recuadro marca la tabla evaluada en su propia query.}
+  \label{fig:anx-fase1-latencia}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/anx-fase1-backpressure.png}
+  \caption{Fase~1: backpressure en las fuentes de cada tabla en cada query, promedio de tres runs.}
+  \label{fig:anx-fase1-backpressure}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/anx-fase1-seleccion.png}
+  \caption{Fase~1: posición de cada tabla en cada una de las cinco queries (círculos) y su peor posición (rombo). Se selecciona la tabla cuyo rombo queda más a la izquierda.}
+  \label{fig:anx-fase1-seleccion}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-fase1-runs.png}
+  \caption{Fase~1: throughput entregado por cada run del bloque G (puntos) y su promedio (trazo), por query y tabla. En azul, la tabla seleccionada.}
+  \label{fig:anx-fase1-runs}
+\end{figure}
+
+\FloatBarrier
+\section{Otras métricas por estrategia}
+\label{anx:valores}
+
+Las Tablas~\ref{tab:anx-p99} a~\ref{tab:anx-por-subtarea} complementan las
+Tablas~\ref{tab:res-entrega}, \ref{tab:res-latencia} y~\ref{tab:res-backpressure}: la latencia
+p99, el throughput en carga máxima, la dispersión del throughput entre runs, el número de
+cambios de ubicación por run y, en el bloque R, el paralelismo medio del operador escalado y el
+throughput por subtarea. Estas métricas se reportan de forma descriptiva
+(Sección~\ref{sec:met-metricas}). \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{Latencia p99 extremo a extremo (s), promedio de cinco runs, por bloque, query y estrategia.}
+  \label{tab:anx-p99}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 15,3 & 23,8 & 41,7 & 108,8 & 13,0 \\
+    Balanceo de tareas de Flink    & 7,3 & 18,2 & 17,8 & 15,2 & 7,0 \\
+    SARSA                          & 6,8 & 14,2 & 11,7 & 5,5 & 2,4 \\
+    SARSA con bandit               & 9,1 & 16,2 & 12,4 & 5,7 & 2,4 \\
+    Flink con bandit               & 14,3 & 21,6 & 9,6 & 3,3 & 2,7 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 8,7 & 18,5 & 28,7 & 45,2 & 9,0 \\
+    Balanceo de tareas de Flink    & 5,3 & 16,9 & 23,5 & 7,5 & 6,8 \\
+    SARSA                          & 5,0 & 14,7 & 8,3 & 6,4 & 2,9 \\
+    SARSA con bandit               & 7,7 & 17,9 & 13,5 & 4,8 & 3,1 \\
+    Flink con bandit               & 9,8 & 22,2 & 14,3 & 4,7 & 3,1 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 7,5 & 20,6 & 31,7 & 52,5 & 10,7 \\
+    Balanceo de tareas de Flink    & 8,1 & 15,1 & 19,0 & 25,2 & 6,8 \\
+    SARSA                          & 4,5 & 18,8 & 8,0 & 5,1 & 7,0 \\
+    SARSA con bandit               & 4,5 & 16,6 & 9,1 & 9,8 & 7,9 \\
+    Flink con bandit               & 8,1 & 17,6 & 12,2 & 15,8 & 4,9 \\
+    SARSA sin entrenar con bandit  & 6,8 & 19,2 & 7,0 & 6,6 & 9,4 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Throughput entregado en carga máxima (\% de la tasa ofrecida, en los minutos en que la tasa supera el 80\% de su máximo), promedio de cinco runs, en los bloques con carga variable.}
+  \label{tab:anx-carga-maxima}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 64,7 & 65,1 & 38,4 & 21,2 & 59,6 \\
+    Balanceo de tareas de Flink    & 80,3 & 78,2 & 55,3 & 86,9 & 66,8 \\
+    SARSA                          & 84,1 & 91,7 & 86,0 & 85,4 & 98,9 \\
+    SARSA con bandit               & 63,9 & 75,9 & 72,7 & 90,7 & 99,0 \\
+    Flink con bandit               & 55,7 & 60,6 & 77,2 & 91,5 & 98,7 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 67,0 & 64,4 & 42,8 & 33,7 & 66,7 \\
+    Balanceo de tareas de Flink    & 65,0 & 88,1 & 63,3 & 63,9 & 80,2 \\
+    SARSA                          & 75,9 & 85,3 & 92,3 & 99,3 & 94,4 \\
+    SARSA con bandit               & 77,6 & 85,0 & 86,7 & 86,1 & 89,7 \\
+    Flink con bandit               & 63,0 & 70,2 & 89,7 & 62,0 & 91,3 \\
+    SARSA sin entrenar con bandit  & 55,8 & 80,4 & 94,6 & 95,4 & 88,1 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Desviación estándar del throughput entregado entre los cinco runs de cada estrategia (puntos porcentuales), por bloque y query.}
+  \label{tab:anx-dispersion}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    Flink por defecto              & 16,2 & 17,6 & 14,8 & 38,8 & 19,0 \\
+    Balanceo de tareas de Flink    & 4,5 & 20,3 & 27,5 & 32,8 & 15,4 \\
+    SARSA                          & 1,8 & 2,7 & 0,3 & 7,1 & 0,6 \\
+    SARSA con bandit               & 4,0 & 8,0 & 6,2 & 1,8 & 0,4 \\
+    Flink con bandit               & 3,5 & 11,4 & 3,0 & 0,6 & 0,5 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    Flink por defecto              & 14,5 & 11,7 & 13,6 & 9,8 & 22,2 \\
+    Balanceo de tareas de Flink    & 2,3 & 17,7 & 27,8 & 19,5 & 10,8 \\
+    SARSA                          & 1,4 & 2,4 & 2,6 & 14,8 & 1,8 \\
+    SARSA con bandit               & 5,8 & 12,2 & 0,9 & 12,6 & 1,5 \\
+    Flink con bandit               & 5,7 & 6,9 & 5,4 & 5,1 & 1,5 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 6,6 & 17,5 & 24,4 & 30,4 & 15,2 \\
+    Balanceo de tareas de Flink    & 4,3 & 8,9 & 4,8 & 31,8 & 9,0 \\
+    SARSA                          & 7,2 & 10,2 & 3,4 & 1,8 & 2,2 \\
+    SARSA con bandit               & 6,8 & 2,2 & 5,5 & 12,9 & 1,9 \\
+    Flink con bandit               & 9,2 & 10,0 & 3,2 & 17,9 & 7,3 \\
+    SARSA sin entrenar con bandit  & 6,0 & 12,2 & 2,5 & 2,1 & 6,5 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Cambios de ubicación por run, promedio de cinco runs. Para SARSA, un cambio corresponde a aplicar su plan inicial, que no se cuenta cuando coincide con la ubicación de partida; para las estrategias con bandit, se cuenta además cada corrección decidida durante el run.}
+  \label{tab:anx-cambios}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque C (carga constante)}} \\
+    SARSA                          & 0,4 & 1,0 & 1,0 & 1,0 & 1,0 \\
+    SARSA con bandit               & 3,4 & 2,0 & 3,2 & 1,8 & 0,4 \\
+    Flink con bandit               & 3,6 & 3,4 & 1,0 & 0,6 & 1,2 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque V (carga variable)}} \\
+    SARSA                          & 0,6 & 1,0 & 0,6 & 0,8 & 0,4 \\
+    SARSA con bandit               & 4,0 & 2,6 & 4,0 & 2,4 & 1,6 \\
+    Flink con bandit               & 4,8 & 3,6 & 4,6 & 1,2 & 1,2 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    SARSA                          & 0,2 & 1,0 & 0,8 & 1,0 & 1,0 \\
+    SARSA con bandit               & 1,0 & 1,4 & 1,4 & 2,0 & 1,0 \\
+    Flink con bandit               & 2,2 & 1,6 & 1,4 & 2,2 & 0,8 \\
+    SARSA sin entrenar con bandit  & 1,6 & 1,6 & 1,2 & 1,2 & 1,6 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Bloque R: paralelismo medio del operador escalado durante el intervalo medido.}
+  \label{tab:anx-paralelismo}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 2,73 & 2,23 & 3,00 & 2,72 & 2,61 \\
+    Balanceo de tareas de Flink    & 2,20 & 1,92 & 2,71 & 2,27 & 2,18 \\
+    SARSA                          & 2,31 & 1,78 & 2,54 & 1,97 & 1,98 \\
+    SARSA con bandit               & 2,34 & 1,79 & 2,58 & 2,16 & 1,95 \\
+    Flink con bandit               & 2,63 & 2,27 & 2,72 & 2,49 & 2,53 \\
+    SARSA sin entrenar con bandit  & 2,40 & 2,08 & 2,64 & 2,19 & 2,13 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Bloque R: throughput entregado por subtarea del operador escalado (\% de la tasa ofrecida dividido por el paralelismo medio).}
+  \label{tab:anx-por-subtarea}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rr rrr}
+    \hline
+    Estrategia & Q3 & Q8 & Q5 & Q6 & Q11 \\
+    \hline
+    \multicolumn{6}{l}{\textit{Bloque R (carga variable con reescalado)}} \\
+    Flink por defecto              & 28,5 & 38,9 & 11,2 & 20,0 & 30,8 \\
+    Balanceo de tareas de Flink    & 35,7 & 51,0 & 28,7 & 37,6 & 41,0 \\
+    SARSA                          & 36,9 & 54,0 & 37,5 & 50,7 & 49,6 \\
+    SARSA con bandit               & 38,4 & 53,8 & 35,9 & 43,9 & 49,0 \\
+    Flink con bandit               & 29,4 & 38,3 & 34,3 & 31,4 & 37,4 \\
+    SARSA sin entrenar con bandit  & 32,7 & 44,2 & 36,3 & 45,9 & 46,3 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\FloatBarrier
+\section{Resultados por query}
+\label{anx:figuras}
+
+Las Figuras~\ref{fig:anx-q3-C} a~\ref{fig:anx-q11-R} muestran, para cada query y bloque, el valor
+de cada run (puntos) y su promedio (trazo) en cada métrica. Los bloques C y V incluyen el
+throughput entregado, la latencia p50 y p99 y el backpressure; el bloque V agrega el throughput
+en carga máxima, y el bloque R, además, el throughput por subtarea. \\
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q3-bloque-C.png}
+  \caption{Q3 (limitada por el disco), bloque C (carga constante): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q3-C}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q3-bloque-V.png}
+  \caption{Q3 (limitada por el disco), bloque V (carga variable): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q3-V}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q3-bloque-R.png}
+  \caption{Q3 (limitada por el disco), bloque R (carga variable con reescalado): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q3-R}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q8-bloque-C.png}
+  \caption{Q8 (limitada por el disco), bloque C (carga constante): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q8-C}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q8-bloque-V.png}
+  \caption{Q8 (limitada por el disco), bloque V (carga variable): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q8-V}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q8-bloque-R.png}
+  \caption{Q8 (limitada por el disco), bloque R (carga variable con reescalado): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q8-R}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q5-bloque-C.png}
+  \caption{Q5 (limitada por la CPU), bloque C (carga constante): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q5-C}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q5-bloque-V.png}
+  \caption{Q5 (limitada por la CPU), bloque V (carga variable): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q5-V}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q5-bloque-R.png}
+  \caption{Q5 (limitada por la CPU), bloque R (carga variable con reescalado): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q5-R}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q6-bloque-C.png}
+  \caption{Q6 (limitada por la CPU), bloque C (carga constante): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q6-C}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q6-bloque-V.png}
+  \caption{Q6 (limitada por la CPU), bloque V (carga variable): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q6-V}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q6-bloque-R.png}
+  \caption{Q6 (limitada por la CPU), bloque R (carga variable con reescalado): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q6-R}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q11-bloque-C.png}
+  \caption{Q11 (limitada por la CPU), bloque C (carga constante): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q11-C}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q11-bloque-V.png}
+  \caption{Q11 (limitada por la CPU), bloque V (carga variable): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q11-V}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{img/anx-q11-bloque-R.png}
+  \caption{Q11 (limitada por la CPU), bloque R (carga variable con reescalado): valor de cada run y su promedio, por estrategia y métrica.}
+  \label{fig:anx-q11-R}
+\end{figure}
+
+\clearpage
+
+\FloatBarrier
+\section{Comparaciones estadísticas}
+\label{anx:pruebas}
+
+Las tablas de esta sección contienen las comparaciones del Capítulo~\ref{sec:res}. Cada celda
+es la diferencia relativa de la primera estrategia respecto de la segunda, con el valor $p$ de la
+prueba de permutación exacta entre paréntesis (Sección~\ref{sec:met-metricas}). En negrita se
+marcan las diferencias que superan el umbral corregido por Bonferroni de su familia de
+comparaciones, y con $\dag$, las que tienen $p < 0{,}05$ sin corregir. La última tabla detalla,
+run por run, dónde quedó el operador dominante con el balanceo de tareas de Flink. \\
+
+\begin{table}[!htb]
+  \centering
+  \caption{SARSA frente a Flink por defecto: diferencia relativa y valor $p$
+    ($p < 0{,}0125$ en los bloques C y R, $p < 0{,}0167$ en el bloque V).}
+  \label{tab:res-pi1}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & Throughput entregado & Latencia p50 & Backpressure \\
+    \hline
+    C & Q3  & \textbf{+46\% (0,008)} & \textbf{$-$78\% (0,008)} & \textbf{$-$51\% (0,008)} \\
+      & Q8  & \textbf{+45\% (0,008)} & \textbf{$-$46\% (0,008)} & \textbf{$-$64\% (0,008)} \\
+      & Q5  & \textbf{+186\% (0,008)} & \textbf{$-$73\% (0,008)} & \textbf{$-$33\% (0,008)} \\
+      & Q6  & +217\% (0,024)$\dag$ & $-$96\% (0,048)$\dag$ & $-$63\% (0,056) \\
+      & Q11 & \textbf{+75\% (0,008)} & \textbf{$-$77\% (0,008)} & \textbf{$-$99\% (0,008)} \\
+    \hline
+    V & Q3  & +16\% (0,063) & $-$50\% (0,127) & $-$31\% (0,127) \\
+      & Q8  & \textbf{+23\% (0,008)} & \textbf{$-$28\% (0,008)} & \textbf{$-$35\% (0,008)} \\
+      & Q5  & \textbf{+78\% (0,008)} & \textbf{$-$72\% (0,008)} & \textbf{$-$63\% (0,008)} \\
+      & Q6  & \textbf{+100\% (0,008)} & \textbf{$-$86\% (0,008)} & \textbf{$-$78\% (0,008)} \\
+      & Q11 & +40\% (0,040)$\dag$ & $-$65\% (0,032)$\dag$ & $-$75\% (0,032)$\dag$ \\
+    \hline
+    R & Q3  & +5\% (0,397) & \textbf{$-$63\% (0,008)} & \textbf{$-$45\% (0,008)} \\
+      & Q8  & +15\% (0,262) & $-$14\% (0,635) & $-$37\% (0,111) \\
+      & Q5  & +77\% (0,024)$\dag$ & $-$82\% (0,016)$\dag$ & \textbf{$-$86\% (0,008)} \\
+      & Q6  & +103\% (0,016)$\dag$ & $-$93\% (0,032)$\dag$ & $-$93\% (0,040)$\dag$ \\
+      & Q11 & +23\% (0,032)$\dag$ & \textbf{$-$44\% (0,008)} & \textbf{$-$79\% (0,008)} \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Aporte del rescheduling en línea: diferencia relativa de throughput entregado y valor
+    $p$. Cada comparación usa el umbral de su familia.}
+  \label{tab:res-pi2}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & SARSA con bandit & Flink con bandit & SARSA con bandit \\
+           &          & vs SARSA & vs Flink por defecto & vs Flink con bandit \\
+    \hline
+    C & Q3  & \textbf{$-$13\% (0,008)} & +6\% (0,595) & \textbf{+19\% (0,008)} \\
+      & Q8  & $-$4\% (0,389) & +15\% (0,286) & +21\% (0,048)$\dag$ \\
+      & Q5  & \textbf{$-$8\% (0,008)} & \textbf{+183\% (0,008)} & $-$7\% (0,071) \\
+      & Q6  & +1\% (0,976) & \textbf{+227\% (0,008)} & $-$2\% (0,016)$\dag$ \\
+      & Q11 & 0\% (0,587) & \textbf{+76\% (0,008)} & 0\% (0,556) \\
+    \hline
+    V & Q3  & \textbf{$-$15\% (0,008)} & $-$8\% (0,413) & +6\% (0,206) \\
+      & Q8  & $-$11\% (0,095) & $-$5\% (0,587) & +15\% (0,127) \\
+      & Q5  & \textbf{$-$12\% (0,008)} & \textbf{+60\% (0,008)} & $-$1\% (0,627) \\
+      & Q6  & +3\% (0,540) & \textbf{+106\% (0,008)} & 0\% (0,976) \\
+      & Q11 & $-$1\% (0,595) & +39\% (0,048)$\dag$ & 0\% (0,881) \\
+    \hline
+    R & Q3  & +3\% (0,603) & $-$6\% (0,365) & +14\% (0,079) \\
+      & Q8  & 0\% (0,992) & +4\% (0,770) & +11\% (0,143) \\
+      & Q5  & $-$3\% (0,444) & +73\% (0,032)$\dag$ & $-$1\% (0,817) \\
+      & Q6  & $-$8\% (0,238) & +55\% (0,119) & +21\% (0,167) \\
+      & Q11 & $-$1\% (0,349) & +21\% (0,071) & +1\% (0,952) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Aporte del rescheduling en línea: diferencia relativa de latencia p50 y valor $p$. Cada comparación usa el umbral de su familia.}
+  \label{tab:anx-pi2-latencia}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & SARSA con bandit & Flink con bandit & SARSA con bandit \\
+           &       & vs SARSA & vs Flink por defecto & vs Flink con bandit \\
+    \hline
+    C & Q3  & \textbf{+77\% (0,008)} & $-$27\% (0,119) & $-$46\% (0,032)$\dag$ \\
+      & Q8  & +15\% (0,270) & $-$14\% (0,437) & $-$28\% (0,063) \\
+      & Q5  & +4\% (0,810) & \textbf{$-$79\% (0,008)} & +35\% (0,206) \\
+      & Q6  & $-$18\% (0,611) & $-$97\% (0,048)$\dag$ & +34\% (0,079) \\
+      & Q11 & 0\% (0,103) & \textbf{$-$77\% (0,008)} & $-$1\% (0,873) \\
+    \hline
+    V & Q3  & +58\% (0,048)$\dag$ & +31\% (0,413) & $-$40\% (0,079) \\
+      & Q8  & +30\% (0,087) & +22\% (0,294) & $-$23\% (0,214) \\
+      & Q5  & \textbf{+33\% (0,008)} & \textbf{$-$62\% (0,008)} & $-$3\% (0,770) \\
+      & Q6  & $-$37\% (0,532) & \textbf{$-$92\% (0,008)} & +12\% (0,913) \\
+      & Q11 & $-$3\% (0,841) & $-$66\% (0,040)$\dag$ & 0\% (0,992) \\
+    \hline
+    R & Q3  & +28\% (0,278) & $-$18\% (0,397) & $-$43\% (0,103) \\
+      & Q8  & $-$11\% (0,865) & $-$16\% (0,413) & $-$8\% (0,421) \\
+      & Q5  & +11\% (0,659) & \textbf{$-$76\% (0,024)} & $-$18\% (0,333) \\
+      & Q6  & +65\% (0,095) & $-$76\% (0,095) & $-$55\% (0,135) \\
+      & Q11 & +7\% (0,421) & \textbf{$-$54\% (0,008)} & +30\% (0,095) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Aporte del rescheduling en línea: diferencia relativa de backpressure en las fuentes y valor $p$. Cada comparación usa el umbral de su familia.}
+  \label{tab:anx-pi2-backpressure}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & SARSA con bandit & Flink con bandit & SARSA con bandit \\
+           &       & vs SARSA & vs Flink por defecto & vs Flink con bandit \\
+    \hline
+    C & Q3  & +17\% (0,048)$\dag$ & $-$20\% (0,024)$\dag$ & $-$28\% (0,024)$\dag$ \\
+      & Q8  & +24\% (0,333) & $-$12\% (0,532) & $-$49\% (0,032)$\dag$ \\
+      & Q5  & $-$24\% (0,452) & \textbf{$-$63\% (0,008)} & +40\% (0,421) \\
+      & Q6  & $-$31\% (0,460) & $-$89\% (0,040)$\dag$ & +136\% (0,143) \\
+      & Q11 & +258\% (0,254) & \textbf{$-$99\% (0,008)} & +193\% (0,365) \\
+    \hline
+    V & Q3  & +18\% (0,119) & $-$6\% (0,802) & $-$14\% (0,222) \\
+      & Q8  & +3\% (0,825) & $-$9\% (0,690) & $-$27\% (0,119) \\
+      & Q5  & +8\% (0,476) & \textbf{$-$66\% (0,008)} & +17\% (0,437) \\
+      & Q6  & $-$32\% (0,571) & \textbf{$-$86\% (0,008)} & +5\% (0,968) \\
+      & Q11 & $-$59\% (0,183) & \textbf{$-$93\% (0,016)} & +49\% (0,540) \\
+    \hline
+    R & Q3  & +6\% (0,778) & $-$15\% (0,230) & $-$32\% (0,071) \\
+      & Q8  & +18\% (0,262) & $-$14\% (0,659) & $-$14\% (0,389) \\
+      & Q5  & +8\% (0,929) & \textbf{$-$84\% (0,008)} & $-$11\% (0,825) \\
+      & Q6  & +211\% (0,119) & $-$51\% (0,135) & $-$57\% (0,095) \\
+      & Q11 & +38\% (0,270) & $-$61\% (0,032)$\dag$ & $-$25\% (0,452) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Bloque R: SARSA con bandit frente a SARSA sin entrenar con bandit, diferencia relativa y valor $p$ ($p < 0{,}0125$).}
+  \label{tab:anx-sin-entrenar}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & Throughput entregado & Latencia p50 & Backpressure \\
+    \hline
+    R & Q3  & +15\% (0,040)$\dag$ & $-$20\% (0,310) & $-$19\% (0,151) \\
+      & Q8  & +5\% (0,452) & $-$19\% (0,476) & $-$8\% (0,683) \\
+      & Q5  & $-$3\% (0,254) & +38\% (0,230) & +200\% (0,310) \\
+      & Q6  & $-$5\% (0,651) & +52\% (0,262) & +59\% (0,437) \\
+      & Q11 & +1\% (0,754) & $-$11\% (0,111) & $-$16\% (0,659) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{SARSA y SARSA con bandit frente al balanceo de tareas de Flink: diferencia relativa y
+    valor $p$ ($p < 0{,}025$ en los bloques C y V, $p < 0{,}0167$ en el bloque R).}
+  \label{tab:res-pi4}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr r}
+    \hline
+    & & \multicolumn{3}{c}{SARSA vs balanceo de tareas} & SARSA con bandit \\
+    Bloque & Query & Throughput & Latencia p50 & Backpressure & vs balanceo (throughput) \\
+    \hline
+    C & Q3  & +4\% (0,127) & $-$39\% (0,095) & $-$22\% (0,111) & \textbf{$-$10\% (0,016)} \\
+      & Q8  & +18\% (0,214) & $-$28\% (0,421) & $-$45\% (0,333) & +14\% (0,317) \\
+      & Q5  & +41\% (0,167) & $-$34\% (0,333) & +5\% (0,984) & +30\% (0,167) \\
+      & Q6  & +27\% (0,302) & $-$64\% (0,421) & $-$1\% (1,000) & +28\% (0,437) \\
+      & Q11 & +18\% (0,103) & $-$63\% (0,079) & $-$99\% (0,056) & +18\% (0,063) \\
+    \hline
+    V & Q3  & +2\% (0,175) & +24\% (0,310) & $-$3\% (0,786) & \textbf{$-$14\% (0,008)} \\
+      & Q8  & +12\% (0,421) & $-$18\% (0,444) & $-$11\% (0,683) & 0\% (0,992) \\
+      & Q5  & +43\% (0,095) & $-$66\% (0,032)$\dag$ & \textbf{$-$54\% (0,008)} & +26\% (0,167) \\
+      & Q6  & +1\% (0,833) & $-$5\% (0,905) & +19\% (0,746) & +4\% (0,611) \\
+      & Q11 & \textbf{+25\% (0,016)} & $-$55\% (0,032)$\dag$ & $-$71\% (0,032)$\dag$ & \textbf{+24\% (0,016)} \\
+    \hline
+    R & Q3  & +8\% (0,135) & $-$60\% (0,040)$\dag$ & $-$33\% (0,063) & +11\% (0,063) \\
+      & Q8  & $-$2\% (0,579) & +28\% (0,405) & +14\% (0,508) & $-$2\% (0,738) \\
+      & Q5  & \textbf{+25\% (0,008)} & \textbf{$-$66\% (0,008)} & \textbf{$-$79\% (0,008)} & \textbf{+21\% (0,008)} \\
+      & Q6  & +35\% (0,056) & $-$85\% (0,040)$\dag$ & $-$87\% (0,095) & +25\% (0,270) \\
+      & Q11 & +10\% (0,095) & $-$10\% (0,444) & $-$61\% (0,143) & +9\% (0,127) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Balanceo de tareas de Flink frente a Flink por defecto: diferencia relativa y valor $p$ ($p < 0{,}05$ en los bloques C y V, donde es la única comparación de su familia, y $p < 0{,}025$ en el bloque R).}
+  \label{tab:anx-balanceo-flink}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrr}
+    \hline
+    Bloque & Query & Throughput entregado & Latencia p50 & Backpressure \\
+    \hline
+    C & Q3  & \textbf{+40\% (0,016)} & \textbf{$-$64\% (0,008)} & \textbf{$-$37\% (0,008)} \\
+      & Q8  & +23\% (0,254) & $-$25\% (0,278) & $-$35\% (0,151) \\
+      & Q5  & \textbf{+103\% (0,048)} & \textbf{$-$58\% (0,048)} & $-$36\% (0,444) \\
+      & Q6  & +150\% (0,056) & \textbf{$-$88\% (0,048)} & $-$62\% (0,056) \\
+      & Q11 & +48\% (0,056) & $-$40\% (0,063) & $-$40\% (0,413) \\
+    \hline
+    V & Q3  & +14\% (0,103) & $-$60\% (0,079) & $-$29\% (0,175) \\
+      & Q8  & +10\% (0,468) & $-$12\% (0,587) & $-$27\% (0,381) \\
+      & Q5  & +25\% (0,389) & $-$18\% (0,563) & $-$20\% (0,341) \\
+      & Q6  & \textbf{+98\% (0,008)} & \textbf{$-$85\% (0,008)} & \textbf{$-$82\% (0,032)} \\
+      & Q11 & +12\% (0,460) & $-$22\% (0,381) & $-$14\% (0,476) \\
+    \hline
+    R & Q3  & $-$3\% (0,540) & $-$8\% (0,762) & $-$18\% (0,151) \\
+      & Q8  & +18\% (0,175) & $-$32\% (0,063) & $-$45\% (0,071) \\
+      & Q5  & +42\% (0,079) & $-$46\% (0,151) & $-$36\% (0,048)$\dag$ \\
+      & Q6  & +50\% (0,254) & $-$54\% (0,310) & $-$49\% (0,246) \\
+      & Q11 & +12\% (0,270) & $-$38\% (0,032)$\dag$ & $-$46\% (0,103) \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Throughput entregado por cada run del balanceo de tareas de Flink en los bloques C y
+    V, según dónde quedaron las dos subtareas del operador dominante (R: máquina rápida; I:
+    intermedia; L: lenta).}
+  \label{tab:res-balanceo}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll l}
+    \hline
+    Query & Bloque & Ubicación del operador dominante: throughput entregado por run (\%) \\
+    \hline
+    Q3  & C & R+I: 91, 95 \quad R+L: 82, 88, 91 \\
+        & V & R+I: 87, 91, 91 \quad R+L: 87, 91 \\
+    Q8  & C & I+I: 95, 97 \quad I+L: 99 \quad L+L: 60, 61 \\
+        & V & I+I: 98, 99, 100 \quad L+L: 66, 67 \\
+    Q5  & C & R+I: 99, 100 \quad R+L: 46 \quad I+I: 56 \quad I+L: 47 \\
+        & V & R+I: 90, 96 \quad R+L: 54, 55 \quad L+L: 29 \\
+    Q6  & C & R+I: 99, 100, 100 \quad R+L: 33, 49 \\
+        & V & R+I: 97, 99, 100, 103 \quad I+L: 56 \\
+    Q11 & C & R+I: 100, 100 \quad R+L: 64, 81 \quad I+L: 77 \\
+        & V & R+I: 98 \quad R+L: 73, 74 \quad I+L: 72, 82 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+\end{table}

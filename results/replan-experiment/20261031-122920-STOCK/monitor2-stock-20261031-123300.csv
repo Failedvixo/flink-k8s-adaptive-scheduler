@@ -1,0 +1,3 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+12:35:32,152,49145,49111,0.9993,2253.0,(sin pesados),,quedarse,solo mide,1,49145,,0.0,0.026,0.0,102.0,0.0,-9788.0
+12:36:46,226,48354,47893,0.9905,2283.0,(sin pesados),,escalar,q11-sessions 2 -> 1 (Flink coloca),1,49145,,0.0,0.052,0.003,109.0,0.0,-17146.0

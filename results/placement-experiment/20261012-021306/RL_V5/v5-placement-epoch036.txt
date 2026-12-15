@@ -1,0 +1,8 @@
+slice 0 ran-on tm-3-fast -> next tm-1-slow  cpu=0.96 SAT  disco=0.61MB/s  new-users-join
+slice 1 ran-on tm-1-slow -> next tm-1-slow  cpu=0.00  disco=0.00MB/s  Sink: q8-sink
+slice 2 ran-on tm-2-medium -> next tm-1-slow  cpu=0.05  disco=0.00MB/s  Map, Source: person-source, person-watermarks
+slice 3 ran-on tm-2-medium -> next tm-1-slow  cpu=0.07  disco=0.00MB/s  Map, Source: auction-source, auction-watermarks
+slice 4 ran-on tm-3-fast -> next tm-2-medium  cpu=0.96  disco=0.61MB/s  new-users-join
+slice 5 ran-on tm-1-slow -> next tm-1-slow  cpu=0.00  disco=0.00MB/s  Sink: q8-sink
+slice 6 ran-on tm-2-medium -> next tm-1-slow  cpu=0.05  disco=0.00MB/s  Map, Source: person-source, person-watermarks
+slice 7 ran-on tm-2-medium -> next tm-2-medium  cpu=0.07  disco=0.00MB/s  Map, Source: auction-source, auction-watermarks

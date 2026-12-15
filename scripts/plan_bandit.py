@@ -376,6 +376,9 @@ def reward(delivery, latency_ms, weight):
 # ---------------------------------------------------------------------------
 # loop
 # ---------------------------------------------------------------------------
+_policy_log = {}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--mode", choices=["stock", "v4", "bandit"], default="bandit")
@@ -385,6 +388,13 @@ def main():
     # gives neither — the run starts from Flink's own placement and the bandit explores from there,
     # the control showing the bandit works over any base planner (STOCK + bandit).
     ap.add_argument("--base", choices=["v4", "stock"], default="v4")
+    # THE HEURISTIC BASELINE (2026-11-20): "heuristic" replaces the table by a hand-written rule fed
+    # the same attributes (characterizer_agent.HeuristicPolicy); everything else — the order, the
+    # mode, the measuring loop — is the same, so --mode v4 --policy heuristic is SARSA's arm with
+    # the learning taken out. --disk-limited names the machine class(es) whose disk is capped.
+    ap.add_argument("--policy", choices=["sarsa", "heuristic"], default="sarsa")
+    ap.add_argument("--disk-limited", default="fast",
+                    help="machine classes with a limited disk, comma-separated (heuristic only)")
     ap.add_argument("--rate", type=float, required=True)
     ap.add_argument("--dist", default="CONSTANT")
     ap.add_argument("--duration", type=float, default=3600.0)
@@ -424,6 +434,13 @@ def main():
     # that many subtasks (else v4's proposal) — so the rescale lands on a planned placement instead
     # of falling back to LPT and being corrected afterwards.
     ap.add_argument("--autoscale", action="store_true")
+    # WHO PLACES THE NEW PARALLELISM (2026-11-10, professor's meeting). 'planned': the coordinated
+    # rescale above (v4 / the bandit publish the plan before the PUT). 'flink': nothing is planned —
+    # the fork's arm goes back to STOCK right before the PUT, so Flink places the rescaled job as it
+    # would by default; v4 applied its plan only at the start, and the bandit corrects afterwards
+    # (its first move switches the arm to RL again, as in STOCK + bandit). The bandit itself is
+    # unchanged. NOT falling back to "no plan for this width": the fork would then place by LPT.
+    ap.add_argument("--rescale-place", choices=["planned", "flink", "keep", "bandit"], default="planned")
     ap.add_argument("--scale-vertex", default="", help="name (substring) of the operator to scale")
     ap.add_argument("--kmin", type=int, default=1)
     ap.add_argument("--kmax", type=int, default=4)
@@ -486,7 +503,9 @@ def main():
     # 'none': a path that never exists, so SliceSarsa starts from an empty table (its prior only).
     qtable_path = Path("/nonexistent/v4-sin-entrenar.json") if args.qtable in ("", "none") \
         else Path(args.qtable)
-    agent = ca.SliceSarsa(0.0, 0.0, qtable_path, 3, ucb=0.0)
+    agent = ca.SliceSarsa(0.0, 0.0, qtable_path, 3, ucb=0.0) if args.policy == "sarsa" \
+        else ca.HeuristicPolicy()
+    disk_classes = {c.strip() for c in args.disk_limited.split(",") if c.strip()}
     arm_switched = args.base != "stock"   # STOCK + bandit: the fork's arm goes to RL on the first move
     short_streak = idle_streak = 0
     last_scale = 0.0
@@ -496,7 +515,8 @@ def main():
     k_since = None
 
     base_name = "Flink estándar" if args.base == "stock" else \
-        ("v4 SIN ENTRENAR" if args.qtable in ("", "none") else "v4")
+        ("heurística con los atributos del agente" if args.policy == "heuristic" else
+         ("v4 SIN ENTRENAR" if args.qtable in ("", "none") else "v4"))
     names_mode = {"stock": "Flink estándar (solo mide)",
                   "v4": f"{base_name} sin monitoreo (plan inicial, solo mide)",
                   "bandit": f"{base_name} + bandit online"}
@@ -661,11 +681,28 @@ def main():
 
             # SARSA's proposal for what it sees now.
             ranked = sorted(layout["tms"], key=lambda t: (-speeds.get(t[0], 1.0), t[0]))
+            if args.policy == "heuristic":
+                agent.disk_limited = {i for i, (t, _f) in enumerate(ranked) if machine_class(t) in disk_classes}
             plan = None
             if args.base == "v4":
-                plan, _ = ca.decide(agent, obs["per_slice"], [f for _t, f in ranked], 0.0,
-                                    args.busy_cut, disk=obs["per_slice_disk"], machine_load=True,
-                                    disk_floor=args.disk_floor)
+                plan, trail = ca.decide(agent, obs["per_slice"], [f for _t, f in ranked], 0.0,
+                                        args.busy_cut, disk=obs["per_slice_disk"], machine_load=True,
+                                        disk_floor=args.disk_floor)
+                # LOG WHAT THE POLICY SAW (2026-11-23): the state of every decision, in order, with
+                # the slice's tasks, its measured cost/saturation and disk rate, each time the
+                # proposal changes. Logging only — nothing here changes a decision.
+                try:
+                    seen = " ".join(f"{st_}:{a_}" for st_, a_, _i in trail)
+                    if seen != _policy_log.get("last"):
+                        _policy_log["last"] = seen
+                        print("    estados de la politica (orden de decision):", flush=True)
+                        for st_, a_, i_ in trail:
+                            c_, sat_ = obs["per_slice"][i_]
+                            print(f"      slice {i_} costo={c_:.0f}{' SATURADO' if sat_ else ''} "
+                                  f"disco={obs['per_slice_disk'][i_] / 1e6:.2f}MB/s  en {running[i_]}  "
+                                  f"{st_} -> {'FMS'[a_] if a_ < 3 else a_}  [{kinds[i_]}]", flush=True)
+                except Exception as exc:                     # logging must never stop the monitor
+                    print(f"    (no se pudo registrar los estados: {exc})", flush=True)
             sarsa_place = [ranked[plan[i]][0] for i in range(len(running))] if plan else None
             sarsa_arm = arm_of(sarsa_place, kinds, heavy) if sarsa_place else None
 
@@ -743,6 +780,12 @@ def main():
                     decision, why, chosen = "mover", "plan inicial de v4", sarsa_arm
                 else:
                     why = "plan inicial de v4 ya aplicado"
+            elif args.mode == "bandit" and args.rescale_place == "bandit":
+                # BANDIT ONLY AT RESCALES (2026-11-12, block R5): between rescales SARSA's placement
+                # is left alone — every move here was an extra restart, and on a placement that was
+                # already good the exploration cost more than it fixed (block R4, Q6: 66% in one run
+                # after "fast to slow" on a rising load). The bandit decides at the rescale below.
+                why = "el bandit decide solo al reescalar"
             elif args.mode == "bandit":
                 # EXPLORE ONLY WHEN THE ARM IN FORCE FALLS SHORT (2026-10-16, sixth test). Arms that
                 # keep up all read the same, so trying one in the valley teaches nothing and costs
@@ -831,7 +874,7 @@ def main():
                     fut_running = [where_now.get(tuple(m[0])) for m in fut]
                     placement, how = None, "Flink coloca"
                     target = None
-                    if args.mode in ("v4", "bandit"):
+                    if args.mode in ("v4", "bandit") and args.rescale_place == "planned":
                         # The future slices' loads: the operator's total busy spread over k_new.
                         disk_now = obs.get("per_slice_disk") or [0.0] * len(layout["slices"])
                         tot = sum(busy)
@@ -886,7 +929,60 @@ def main():
                         if not placement and fplace:
                             placement, how = fplace, "plan de v4 para %d" % k_new
                     error = None
-                    if placement:
+                    if args.rescale_place == "bandit" and args.mode == "bandit":
+                        # R5 (2026-11-12, fixed before any R5 run). The rescale restarts the job
+                        # anyway, so choosing where the parallelism changes costs nothing extra. The
+                        # candidates are the placement in force with one heavy subtask more (up) or
+                        # less (down) on each machine class; realise() keeps every other heavy
+                        # subtask where it is and moves a light slice to the slowest machine with
+                        # room when the chosen class is full. Valued like every bandit decision:
+                        # predicted() — measured in this run, else optimistic by machine speed and
+                        # bounded by a better measured arm. No move cost: the restart happens anyway.
+                        cur = json.loads(here)
+                        lay = dict(cur.get(gkind, {}))
+                        options = []
+                        for c in sorted(class_speed, key=lambda c_: -class_speed[c_]):
+                            if k_new < kcur and not lay.get(c, 0):
+                                continue
+                            l2 = dict(lay)
+                            l2[c] = l2.get(c, 0) + (1 if k_new > kcur else -1)
+                            cand = dict(cur)
+                            cand[gkind] = {cc: n for cc, n in l2.items() if n > 0}
+                            cand_arm = json.dumps({k_: dict(sorted(v.items())) for k_, v in sorted(cand.items())},
+                                                  sort_keys=True)
+                            pl = realise(cand_arm, fut_running, fut_kinds, heavy_g, capacity, speeds)
+                            if pl:
+                                options.append((predicted(cand_arm)[0], c, cand_arm, pl))
+                        if options:
+                            value, c, _arm, placement = max(options, key=lambda o: o[0])
+                            how = ("bandit: +1 en %s" if k_new > kcur else "bandit: -1 en %s") % c
+                        else:
+                            how = "bandit sin opción realizable; se mantiene, Flink coloca lo nuevo"
+                    if (args.rescale_place == "keep" and args.mode in ("v4", "bandit")) or \
+                            (args.rescale_place == "bandit" and (args.mode == "v4" or
+                                                                 (args.mode == "bandit" and not placement))):
+                        # KEEP (2026-11-12, what the professor asked for): the subtasks that run now
+                        # stay on their machine and only the new one is placed by stock Flink —
+                        # the fork's "rest flink", Flink's own SimpleSlotMatchingResolver over the
+                        # slots left. "flink" handed the WHOLE job to the STOCK arm instead, which
+                        # re-deals every slice at a rescale and made SARSA into Flink.
+                        kept = {f"{vid}:{sub}": fut_running[i] for i, members in enumerate(fut)
+                                if fut_running[i] for vid, sub in members}
+                        if not arm_switched:
+                            ca.node_command(args.node, ["sh", "-c", "printf RL > /var/thesis/arm"])
+                            arm_switched = True
+                        ok, error = ca.publish_plan({len(fut): kept}, args.node, rest_flink=True)
+                        if not ok:
+                            error = error or "no se pudo publicar el plan"
+                        how = "se mantiene; Flink coloca lo nuevo"
+                        placement = None
+                    if args.rescale_place == "flink" and args.mode != "stock" and arm_switched:
+                        # Flink places the new parallelism: back to the fork's STOCK arm before the
+                        # PUT (with RL and no plan for this width the fork would fall back to LPT).
+                        _, error = ca.node_command(args.node, ["sh", "-c", "printf STOCK > /var/thesis/arm"])
+                        if not error:
+                            arm_switched = False
+                    if placement and not error:
                         if not arm_switched:
                             ca.node_command(args.node, ["sh", "-c", "printf RL > /var/thesis/arm"])
                             arm_switched = True

@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:51:13,150,83492,76845,0.9204,7275.0,q11-sessions fastx1+slowx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,,,0.0,0.0,1.0,6467.0,21813.0,-2287.5
+04:53:56,313,56074,56778,1.0,2248.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,56074,cambio anterior +0.00,0.0,0.007,0.0,106.0,0.0,-2914.5
+04:55:05,382,50011,50843,1.0,2274.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),5,56074,,0.0,0.008,0.0,103.0,0.0,-3497.0
+04:59:58,675,70828,69653,0.9834,2276.0,q11-sessions fastx1,q11-sessions,quedarse,solo mide,3,70828,,0.0,0.0,0.0,177.0,0.0,-1809.5
+05:01:07,744,83033,80374,0.968,2503.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,70828,,0.0,0.0,0.0,1657.0,0.0,-2753.0
+05:06:08,1044,118157,78317,0.6628,8813.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,78317,,0.0,0.0,1.0,20153.0,119571.0,-2193.0
+05:09:08,1225,103711,53026,0.5113,10330.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,1.0,17413.0,152329.0,-2789.0
+05:10:19,1295,92189,56193,0.6095,9048.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,1.0,14658.0,204479.0,-3878.5
+05:11:29,1366,79647,57429,0.721,8203.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,1.0,9208.0,232212.0,-4992.5
+05:12:40,1436,67553,56005,0.8291,7948.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,1.0,7354.0,246619.0,-6247.0
+05:13:50,1507,57470,55758,0.9702,6999.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,1.0,3184.0,249169.0,-7556.5
+05:15:02,1578,50655,54498,1.0,2301.0,q11-sessions fastx1+slowx2,q11-sessions,quedarse,solo mide,6,78317,,0.0,0.0,0.417,103.0,249169.0,-8892.5

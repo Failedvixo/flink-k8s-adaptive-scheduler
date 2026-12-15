@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:09:54,169,4260,2007,0.4712,20867.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4; checkpoint 12 s,3,2007,,0.0,1.0,0.0,702.0,6340.0,-10014.5
+21:12:38,333,2869,2873,1.0,2520.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2869,cambio anterior -0.51,0.003,0.116,0.0,4.0,0.0,-7189.0
+21:13:52,407,2428,2442,1.0,2450.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2869,,0.002,0.098,0.0,4.0,0.0,-9584.0
+21:15:06,481,2138,2130,0.9961,2485.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2869,,0.002,0.042,0.003,4.0,0.0,-13577.0
+21:16:22,557,2028,1994,0.9836,2502.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2869,,0.0,0.065,0.0,3.0,0.0,-18927.5
+21:17:38,633,2112,2052,0.9719,2528.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 1 (se mantiene; Flink coloca lo nuevo),5,2869,,0.0,0.058,0.0,3.0,0.0,-24546.0
+21:22:20,914,3962,2216,0.5592,17648.0,hot-items-co mediumx1,hot-items-count,escalar,hot-items-count 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,2869,,0.0,0.998,0.0,963.0,4232.0,-10666.0
+21:25:40,1115,4939,1960,0.3968,27027.0,hot-items-co mediumx1+slowx1,hot-items-count,quedarse,solo mide,5,2869,,0.0,0.25,1.0,1462.0,8167.0,-13480.0
+21:26:55,1190,4956,1918,0.3869,26911.0,hot-items-co mediumx1+slowx1,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),5,2869,,0.0,0.27,1.0,1605.0,12581.0,-18745.5
+21:29:45,1360,4124,2068,0.5015,,bid-source mediumx1+slowx1; hot-items-co mediumx1+slowx1,"Source: bid-source, bid-watermarks|hot-items-count",quedarse,solo mide,10,2869,,0.0,0.235,1.0,7.0,0.0,-0.5
+21:32:30,1525,2987,1650,0.5523,32584.0,bid-source mediumx1+slowx1; hot-items-co mediumx1+slowx2,"Source: bid-source, bid-watermarks|hot-items-count",quedarse,solo mide,10,2869,,0.0,0.05,1.0,593.0,3836.0,-13135.0
+21:33:46,1601,2520,1627,0.6456,28637.0,bid-source mediumx1+slowx1; hot-items-co mediumx1+slowx2,"Source: bid-source, bid-watermarks|hot-items-count",quedarse,solo mide,10,2869,,0.0,0.081,1.0,465.0,5073.0,-18536.0

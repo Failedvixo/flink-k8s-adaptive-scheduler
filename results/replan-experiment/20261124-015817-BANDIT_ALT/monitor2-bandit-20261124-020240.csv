@@ -1,0 +1,19 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+02:05:12,152,115303,115093,0.9982,2257.0,q11-sessions fastx1+mediumx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,115303,,0.005,0.216,0.0,257.0,0.0,-14284.0
+02:08:01,321,113512,114696,1.0,2251.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,cambio anterior -0.00,0.028,0.0,0.0,230.0,0.0,-14151.5
+02:09:15,395,105564,107131,1.0,2312.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.015,0.0,0.042,208.0,0.0,-19854.5
+02:10:29,469,94630,96251,1.0,2288.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.003,0.0,0.0,180.0,0.0,-25579.5
+02:11:43,543,82392,84307,1.0,2294.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.005,0.0,0.0,153.0,0.0,-31463.0
+02:12:54,614,70581,71699,1.0,2281.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,131.0,0.0,-38638.5
+02:14:05,686,60393,61685,1.0,2275.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,112.0,0.0,-45154.0
+02:15:17,757,52904,53426,1.0,2294.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,105.0,0.0,-52149.5
+02:16:29,829,48805,48739,0.9987,2291.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,103.0,0.0,-60373.5
+02:17:43,904,48569,48075,0.9898,2314.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,111.0,0.0,-66999.0
+02:18:59,980,52576,51598,0.9814,2278.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.003,0.0,0.0,127.0,0.0,-74158.0
+02:20:11,1051,60254,59488,0.9873,2269.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.003,0.0,0.0,151.0,0.0,-81338.0
+02:21:23,1123,70240,69569,0.9904,2290.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.0,0.0,0.0,176.0,0.0,-88505.5
+02:22:38,1198,82210,81178,0.9875,2283.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.01,0.0,0.0,203.0,0.0,-95670.5
+02:23:53,1273,94450,93480,0.9897,2266.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.015,0.0,0.0,225.0,0.0,-102845.0
+02:25:09,1349,105269,104748,0.9951,2269.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.041,0.0,0.016,245.0,0.0,-110015.5
+02:26:28,1428,113529,113202,0.9971,2280.0,q11-sessions fastx2,q11-sessions,quedarse,,2,115303,,0.075,0.0,0.003,256.0,0.0,-117183.5
+02:27:50,1510,117566,117815,1.0,2262.0,q11-sessions fastx2,q11-sessions,mover,mover un q11-sessions de fast a medium (aguanta >= 115303); checkpoint 2 s,2,117566,,0.065,0.0,0.0,257.0,0.0,-127937.5

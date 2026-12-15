@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+17:59:26,177,2542,949,0.3734,38519.0,hot-items-co slowx2,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 25 s,3,949,,0.0,0.0,1.0,915.0,4037.0,-3878.5
+18:02:36,366,3988,1847,0.4632,25021.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (nunca medido); checkpoint 15 s,4,1847,cambio anterior -0.27,0.007,0.0,1.0,1019.0,5176.0,-4191.0
+18:05:35,545,4919,3616,0.7351,15644.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a medium (nunca medido); checkpoint 9 s,3,3616,cambio anterior -0.41,0.855,0.0,0.0,797.0,2484.0,-5714.0
+18:08:36,727,4633,4135,0.8925,14089.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido); checkpoint 7 s,4,4135,cambio anterior -0.12,0.053,0.913,0.0,568.0,689.0,-5049.0
+18:11:40,911,3442,1842,0.535,23838.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 15 s,4,4135,cambio anterior +0.52,0.0,0.246,1.0,550.0,4475.0,-5515.0
+18:14:30,1080,2229,2241,1.0,10275.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,4135,cambio anterior -0.26,0.0,0.992,0.002,4.0,0.0,-4427.5
+18:15:42,1152,2046,2031,0.9926,2573.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,4135,,0.0,0.554,0.0,4.0,0.0,-7607.0
+18:16:55,1226,2056,2003,0.9743,2542.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,4135,,0.0,0.541,0.0,3.0,0.0,-9991.5
+18:18:07,1298,2259,2180,0.9651,3724.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,4135,,0.0,0.954,0.0,4.0,0.0,-12216.5
+18:19:40,1390,2630,2450,0.9316,14708.0,hot-items-co mediumx2,hot-items-count,mover,mover un hot-items-count de medium a fast (capacidad 4135); checkpoint 13 s,3,4135,,0.0,0.998,0.0,385.0,166.0,-14470.5
+18:22:24,1555,4039,3899,0.9653,3975.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,4,4135,,0.037,0.9,0.002,9.0,0.0,-5784.0
+18:23:38,1629,4506,4329,0.9606,9595.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,4,4213,cambio anterior -0.40,0.06,0.865,0.0,337.0,0.0,-8167.0

@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+06:34:30,148,22427,22587,1.0,138.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,22427,,0.0,0.023,0.156,,,-6552.25
+06:35:45,222,20468,20480,1.0,147.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,22427,,0.0,0.065,0.274,,,-9850.25
+06:36:59,296,20538,20294,0.9881,155.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,22427,,0.0,0.02,0.108,,,-14805.75
+06:38:13,371,22515,22090,0.9811,151.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,22515,,0.0,0.07,0.171,,,-18366.0
+06:39:26,444,26146,25806,0.987,158.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,26146,,0.0,0.104,0.344,,,-21868.25
+06:40:40,518,30962,30393,0.9816,192.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,30962,,0.0,0.065,0.454,,,-25412.5
+06:41:57,595,36465,35854,0.9832,180.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,36465,,0.0,0.151,0.523,,,-28985.25
+06:43:12,670,41655,40468,0.9715,2209.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,41655,,0.0,0.454,0.647,,,-34916.25
+06:44:27,745,45923,46085,1.0,1930.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,45923,,0.0,0.339,0.819,,,-39827.25
+06:45:44,822,48769,44504,0.9125,577.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (+1 en fast),4,44504,,0.0,0.335,0.878,,,-44791.75
+06:50:40,1118,38101,38941,1.0,167.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,,1,44504,,0.0,0.044,0.257,,,-11081.25
+06:51:54,1192,32732,33067,1.0,158.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (el mejor medido con 2),1,44504,,0.014,0.088,0.533,,,-16992.75
+06:54:43,1361,22767,22925,1.0,154.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,,1,44504,,0.0,0.011,0.055,,,-27399.75
+06:57:34,1532,21467,21142,0.9849,165.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (-1 en slow),1,44504,,0.0,0.022,0.123,,,-9452.5

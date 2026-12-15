@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+02:16:39,145,48663,47934,0.985,2276.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,48663,,0.0,0.062,0.0,112.0,0.0,-1.0
+02:17:55,220,53112,51588,0.9713,2280.0,q11-sessions mediumx2,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,3,53112,,0.0,0.137,0.0,126.0,0.0,-1.0
+02:20:36,381,77917,75470,0.9686,2270.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,53112,,0.0,0.054,0.0,193.0,0.0,0.0
+02:21:45,451,90498,88792,0.9811,2295.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,90498,cambio anterior -0.25,0.0,0.197,0.0,218.0,0.0,0.0
+02:22:54,520,102128,101339,0.9923,2294.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,102128,,0.0,0.303,0.0,240.0,0.0,-0.5
+02:24:04,589,111304,110122,0.9894,2305.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,111304,,0.005,0.378,0.0,255.0,0.0,-0.5
+02:26:45,751,117333,117953,1.0,2282.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117333,,0.0,0.484,0.0,246.0,0.0,-1.0
+02:29:38,923,98455,100657,1.0,2298.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,117333,,0.0,0.031,0.582,191.0,0.0,-1.0
+02:30:48,993,86331,87552,1.0,2298.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,117333,,0.0,0.019,0.38,163.0,0.0,-0.5
+02:31:58,1063,73616,76175,1.0,2295.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,117333,,0.0,0.006,0.17,138.0,0.0,-1.0
+02:33:07,1133,62164,63864,1.0,2295.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,quedarse,,1,117333,,0.0,0.003,0.099,115.0,0.0,-1.0
+02:34:17,1202,53596,54216,1.0,2298.0,q11-sessions fastx1+mediumx1+slowx1,q11-sessions,escalar,q11-sessions 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,117333,,0.0,0.002,0.044,105.0,0.0,-1.0
+02:38:42,1467,58418,57249,0.98,2246.0,q11-sessions fastx1+mediumx1,q11-sessions,mover,mover un q11-sessions de fast a medium (aguanta >= 53112); checkpoint 2 s,2,117333,,0.0,0.01,0.0,145.0,0.0,-1.0
+02:41:23,1629,86513,72614,0.8393,8084.0,q11-sessions mediumx2,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,117333,cambio anterior +0.29,0.0,1.0,0.0,13411.0,20733.0,-0.5

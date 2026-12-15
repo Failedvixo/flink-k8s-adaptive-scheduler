@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:19:39,150,64763,63155,0.9752,2313.0,q11-sessions mediumx2,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,4,64763,,0.0,0.668,0.0,162.0,0.0,-10958.0
+14:22:26,317,95237,93955,0.9865,2262.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,95237,cambio anterior -0.14,0.055,0.0,0.0,228.0,0.0,-11854.5
+14:23:37,388,105794,105226,0.9946,2291.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,105794,,0.135,0.0,0.01,247.0,0.0,-16860.0
+14:24:50,461,113566,113122,0.9961,2285.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,113566,,0.148,0.0,0.002,259.0,0.0,-21779.0
+14:26:04,534,117672,117763,1.0,2280.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.176,0.0,0.013,257.0,0.0,-26704.5
+14:27:17,608,117409,117915,1.0,2276.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.153,0.0,0.002,246.0,0.0,-31633.5
+14:28:34,684,112638,113751,1.0,2261.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.068,0.0,0.002,228.0,0.0,-36493.5
+14:29:47,758,104208,105851,1.0,2271.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.036,0.0,0.003,208.0,0.0,-43416.0
+14:30:57,828,93157,94013,1.0,2276.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.029,0.0,0.0,178.0,0.0,-47786.5
+14:32:09,900,81110,82269,1.0,2263.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,4,117672,,0.01,0.0,0.002,151.0,0.0,-51734.5
+14:33:21,972,69056,70225,1.0,2271.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,4,117672,,0.002,0.0,0.0,126.0,0.0,-55410.5
+14:34:33,1043,58766,60188,1.0,2268.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.003,0.0,0.0,113.0,0.0,-59066.5
+14:35:44,1114,51514,52086,1.0,2265.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,117672,,0.0,0.0,0.0,104.0,0.0,-62676.5
+14:38:29,1280,50429,49794,0.9874,2271.0,q11-sessions fastx2,q11-sessions,quedarse,solo mide,3,117672,,0.002,0.0,0.0,120.0,0.0,-71205.5
+14:41:39,1470,87422,85196,0.9745,3166.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,117672,,0.0,0.0,0.0,3479.0,0.0,-10194.5

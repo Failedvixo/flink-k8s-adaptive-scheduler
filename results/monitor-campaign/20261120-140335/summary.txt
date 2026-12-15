@@ -1,0 +1,17 @@
+
+ÚLTIMOS 10 MIN de cada corrida (estado estable, como CAPSys):
+  V4       entrega  90.4%  latencia p50   2.9 s   90.1%  90.3%  91.2%  90.0%  90.3%
+  HEUR     entrega  91.2%  latencia p50   3.1 s   88.2%  93.0%  91.1%  93.2%  90.5%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4        5     84.6%         6.5 s   11.2 s      1.0   83.1%  84.8%  85.2%  84.6%  85.1%
+HEUR      5     85.4%         6.5 s   11.6 s      1.0   83.2%  85.4%  86.7%  87.2%  84.6%
+
+Comparaciones (por corrida; prueba de permutación):
+  HEUR vs V4: entrega +1.0%  p=0.294  (n=5 vs 5)
+  HEUR vs V4: latencia p50 -0.5%  p=0.905  (n=5 vs 5)
+  HEUR vs V4: latencia p99 +3.1%  p=0.468  (n=5 vs 5)
+  HEUR vs V4: entrega últimos 10 min +0.9%  p=0.341  (n=5 vs 5)
+  HEUR vs V4: latencia p50 últimos 10 min +4.7%  p=0.437  (n=5 vs 5)

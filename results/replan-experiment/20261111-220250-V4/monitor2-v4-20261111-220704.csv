@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:09:40,156,91825,92497,1.0,2387.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 4 s,3,91825,,0.0,0.909,0.015,171.0,0.0,-13532.75
+22:12:30,326,66271,67893,1.0,2366.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,91825,cambio anterior -0.00,0.0,0.018,0.002,117.0,0.0,-11645.0
+22:13:53,409,57032,57550,1.0,2354.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,91825,,0.003,0.042,0.01,102.0,0.0,-19585.75
+22:15:11,487,50643,51050,1.0,2361.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,91825,,0.0,0.011,0.0,98.0,0.0,-24602.0
+22:16:26,563,48033,47840,0.996,2373.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (Flink coloca),5,91825,,0.0,0.02,0.02,98.0,0.0,-29349.0
+22:19:20,736,55976,54682,0.9769,2358.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,91825,,0.0,0.089,0.002,126.0,0.0,-42728.5
+22:22:14,910,83700,82567,0.9865,2383.0,q6-winning-b mediumx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (Flink coloca),3,91825,,0.0,0.555,0.0,187.0,0.0,-13479.0
+22:25:34,1110,103636,103608,0.9997,2359.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,103636,,0.005,0.237,0.003,213.0,2614.0,-12173.25
+22:26:56,1192,104220,103877,0.9967,2356.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.005,0.249,0.137,208.0,2614.0,-20442.0
+22:28:16,1272,100713,102208,1.0,2377.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.01,0.182,0.008,190.0,2614.0,-24331.5
+22:29:35,1352,93553,94703,1.0,2377.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.005,0.133,0.024,175.0,2614.0,-31945.75
+22:30:54,1430,83984,85419,1.0,2394.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.003,0.093,0.021,151.0,2614.0,-37193.0
+22:32:12,1508,73152,74138,1.0,2361.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.0,0.035,0.0,131.0,2614.0,-42439.5
+22:33:33,1589,62703,64083,1.0,2353.0,q6-winning-b fastx1+mediumx1,q6-winning-bids,quedarse,solo mide,5,104220,,0.002,0.055,0.023,111.0,2614.0,-47517.75

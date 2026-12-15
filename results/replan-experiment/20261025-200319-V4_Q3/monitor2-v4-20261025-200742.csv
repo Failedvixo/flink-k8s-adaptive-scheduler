@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:10:35,173,20000,14301,0.715,16705.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 17 s,4,14301,,0.0,0.0,1.0,,,-3605.25
+20:13:24,343,20000,20040,1.0,7995.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,cambio anterior -0.36,0.0,0.4,0.0,,,-3332.5
+20:14:37,416,20000,19856,0.9928,8356.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.573,0.0,,,-5975.5
+20:15:52,490,20000,19824,0.9912,7881.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.607,0.0,,,-7881.75
+20:17:06,564,20000,20249,1.0,8644.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.411,0.0,,,-9726.0
+20:18:22,640,20000,19779,0.989,9247.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.571,0.0,,,-11504.75
+20:19:37,715,20000,20062,1.0,7990.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.408,0.002,,,-14174.75
+20:20:51,789,20000,19990,0.9995,8289.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.518,0.0,,,-15980.25
+20:22:05,864,20000,20024,1.0,8817.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.43,0.0,,,-17740.25
+20:23:21,939,20000,19825,0.9912,18220.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.42,0.0,,,-19780.0
+20:24:34,1013,20000,18524,0.9262,8072.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.37,0.0,,,-22592.0

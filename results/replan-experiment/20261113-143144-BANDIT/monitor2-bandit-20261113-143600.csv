@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:38:28,148,11657,11492,0.9858,8759.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,11657,,0.0,0.0,0.497,,,-14446.5
+14:40:02,242,13718,13241,0.9653,9555.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 12 s,4,11657,,0.0,0.0,0.868,,,-20073.75
+14:42:52,412,20932,20555,0.982,8305.0,new-users-jo mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,3,20932,cambio anterior +0.02,0.0,0.513,0.0,,,-11530.0
+14:44:14,494,23092,22758,0.9855,10605.0,Map fastx1+mediumx1; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,el bandit decide solo al reescalar,7,23092,,0.0,0.779,0.0,,,-17306.0
+14:45:31,571,24468,24366,0.9958,8674.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 3 (bandit: +1 en fast),3,24468,,0.0,0.817,0.0,,,-25293.0
+14:49:35,815,21414,22004,1.0,7745.0,new-users-jo fastx1+mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,5,24468,,0.005,0.205,0.002,,,-13275.5
+14:50:55,895,18747,19115,1.0,7414.0,new-users-jo fastx1+mediumx2,new-users-join,escalar,new-users-join 3 -> 2 (bandit: -1 en medium),5,24468,,0.01,0.207,0.013,,,-16841.25
+14:53:47,1067,12967,13175,1.0,7480.0,new-users-jo fastx1+mediumx2,new-users-join,quedarse,el bandit decide solo al reescalar,5,24468,,0.006,0.108,0.002,,,-30120.0
+14:56:43,1243,10193,10076,0.9885,7558.0,new-users-jo fastx1+mediumx1,new-users-join,escalar,new-users-join 2 -> 1 (bandit: -1 en medium),5,24468,,0.002,0.049,0.0,,,-10613.5
+15:00:34,1474,15911,10651,0.6694,19799.0,new-users-jo fastx1,new-users-join,quedarse,el bandit decide solo al reescalar,3,24468,,0.059,0.014,0.049,,,-9125.25
+15:01:51,1551,18461,8184,0.4433,36272.0,new-users-jo fastx1,new-users-join,escalar,new-users-join 1 -> 2 (bandit: +1 en fast),3,24468,,0.061,0.007,0.024,,,-16807.25

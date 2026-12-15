@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:11:43,172,3458,2039,0.5898,21066.0,hot-items-co fastx1+slowx1,hot-items-count,mover,plan inicial de v4; checkpoint 13 s,5,2039,,0.01,0.0,1.0,535.0,4037.0,-10704.0
+23:14:34,343,2256,2244,0.9947,2458.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,cambio anterior -0.31,0.003,0.082,0.0,3.0,0.0,-13473.5
+23:15:50,419,2055,2029,0.9874,2461.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,,0.0,0.089,0.0,3.0,0.0,-18693.0
+23:17:06,495,2050,2005,0.9777,2478.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,,0.0,0.076,0.0,3.0,0.0,-24133.5
+23:18:25,574,2245,2172,0.9674,2490.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,,0.005,0.172,0.0,4.0,0.0,-29745.0
+23:19:41,650,2597,2504,0.9643,2484.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,,0.003,0.216,0.0,6.0,0.0,-38208.5
+23:20:58,727,3082,2960,0.9606,2576.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,2,2256,,0.008,0.499,0.0,6.0,0.0,-44031.0
+23:22:14,803,3623,3502,0.9665,2629.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,2256,,0.029,0.665,0.0,7.0,0.0,-49652.0
+23:28:02,1151,4833,2804,0.5801,21913.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 13 s,5,2804,,0.005,0.258,1.0,897.0,5042.0,-11168.0
+23:31:10,1339,3715,3374,0.9081,16210.0,hot-items-co fastx1+mediumx2,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 10 s,4,3374,cambio anterior -0.18,0.005,0.998,0.0,248.0,449.0,-13606.5
+23:33:56,1505,2437,2449,1.0,2453.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,,3,3374,cambio anterior -0.19,0.01,0.037,0.0,4.0,0.0,-13970.0
+23:35:13,1582,2139,2132,0.9967,2469.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (se mantiene; Flink coloca lo nuevo),3,3374,,0.0,0.032,0.0,3.0,0.0,-19637.0

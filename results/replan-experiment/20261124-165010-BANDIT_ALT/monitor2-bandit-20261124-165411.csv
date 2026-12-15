@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:56:40,148,48144,47797,0.9928,2342.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,48144,,0.0,0.039,0.002,101.0,0.0,-12339.5
+16:57:58,226,51163,50262,0.9824,2351.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,51163,,0.0,0.263,0.005,114.0,0.0,-17798.0
+16:59:26,314,57691,56698,0.9828,2356.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 2 s,4,57691,,0.0,0.334,0.0,131.0,0.0,-23384.5
+17:02:14,482,84204,83478,0.9914,2363.0,q6-winning-b fastx2,q6-winning-bids,quedarse,,1,84204,cambio anterior -0.13,0.066,0.0,0.0,189.0,0.0,-11191.0
+17:03:36,565,93553,92557,0.9893,2370.0,q6-winning-b fastx2,q6-winning-bids,quedarse,,1,93553,,0.181,0.0,0.026,203.0,0.0,-19836.0
+17:04:52,641,100608,101079,1.0,2376.0,q6-winning-b fastx2,q6-winning-bids,quedarse,,1,100608,,0.268,0.0,0.0,211.0,0.0,-25704.25
+17:06:12,721,104137,104128,0.9999,2375.0,q6-winning-b fastx2,q6-winning-bids,quedarse,,1,104137,,0.338,0.0,0.04,214.0,0.0,-31705.75
+17:07:32,800,103769,93585,0.9019,2365.0,q6-winning-b fastx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,104137,,0.272,0.0,0.031,204.0,10508.0,-37665.25
+17:12:14,1082,68731,69766,1.0,2326.0,q6-winning-b fastx2+mediumx1,q6-winning-bids,quedarse,,1,104137,,0.0,0.01,0.0,123.0,0.0,-12258.25
+17:13:37,1166,59064,59437,1.0,2366.0,q6-winning-b fastx2+mediumx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),1,104137,,0.005,0.013,0.018,106.0,0.0,-21170.75
+17:18:56,1485,56345,55504,0.9851,2367.0,q6-winning-b fastx2,q6-winning-bids,quedarse,,2,104137,,0.023,0.0,0.013,129.0,385.0,-15409.5
+17:20:27,1576,65505,64188,0.9799,2354.0,q6-winning-b fastx2,q6-winning-bids,mover,el mejor medido (aguanta >= 57691); checkpoint 5 s,2,104137,,0.024,0.0,0.023,151.0,385.0,-18393.0

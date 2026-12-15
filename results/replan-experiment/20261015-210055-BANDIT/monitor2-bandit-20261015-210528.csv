@@ -1,0 +1,20 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs
+21:07:59,152,5930,3946,0.6654,14121.0,hot-items-co fastx1+slowx1,hot-items-count,mover,plan inicial de v4,6,3946,,0.0,0.0,0.868,996.0,5602.0
+21:10:46,318,5867,3446,0.5875,20605.0,hot-items-co mediumx2,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido),4,3946,cambio anterior +0.12,0.0,0.637,0.0,1903.0,5662.0
+21:13:33,485,5186,4674,0.9012,10018.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,5,3946,,0.0,0.051,0.0,82.0,206.0
+21:14:46,558,4750,4909,1.0,2904.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido),5,4750,cambio anterior -0.47,0.0,0.029,0.0,7.0,206.0
+21:17:32,725,3614,3492,0.9662,2556.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,5.0,0.0
+21:18:44,797,3139,3026,0.9639,2547.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,5.0,0.0
+21:19:56,869,2719,2658,0.9775,2496.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,cambio anterior +0.01,0.0,0.0,0.0,4.0,0.0
+21:21:09,941,2380,2342,0.984,2503.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,4.0,0.0
+21:22:23,1015,2144,2116,0.9869,2485.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,2.0,0.0
+21:23:35,1087,2027,2008,0.9908,2528.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,4.0,0.0
+21:24:47,1159,2036,2025,0.9946,2499.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,4.0,0.0
+21:25:59,1231,2169,2155,0.9937,2537.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,4.0,0.0
+21:27:11,1303,2417,2381,0.985,2507.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,5.0,0.0
+21:28:22,1374,2762,2728,0.9878,2495.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,6.0,0.0
+21:29:34,1446,3183,3112,0.9775,2531.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4750,,0.0,0.0,0.0,6.0,0.0
+21:30:46,1518,3659,3578,0.978,2673.0,hot-items-co fastx2,hot-items-count,quedarse,,4,4750,,0.0,0.0,0.0,8.0,0.0
+21:31:58,1590,4152,4069,0.9799,2653.0,hot-items-co fastx2,hot-items-count,quedarse,,4,4750,,0.0,0.0,0.0,9.0,0.0
+21:33:11,1663,4643,4559,0.9819,3155.0,hot-items-co fastx2,hot-items-count,quedarse,,4,4750,,0.0,0.0,0.0,9.0,0.0
+21:34:24,1736,5093,4864,0.9551,8658.0,hot-items-co fastx2,hot-items-count,mover,"mover un hot-items-count de fast a medium (aguanta >= 4750, penalización 0.05)",4,4864,,0.002,0.0,0.0,481.0,0.0

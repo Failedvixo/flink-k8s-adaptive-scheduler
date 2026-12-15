@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+08:14:59,150,50117,50381,1.0,2358.0,q6-winning-b fastx1+slowx1,q6-winning-bids,quedarse,solo mide,5,50117,,0.0,0.0,0.145,96.0,0.0,-5471.25
+08:16:16,226,47994,47761,0.9951,2341.0,q6-winning-b fastx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (Flink coloca),5,50117,,0.002,0.0,0.15,99.0,0.0,-7641.0
+08:21:14,524,76398,7261,0.095,100399.0,q6-winning-b slowx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (Flink coloca),3,50117,,0.0,0.0,1.0,141671.0,171487.0,-4584.5
+08:24:28,719,100303,49265,0.4912,13446.0,q6-winning-b fastx1+slowx1,q6-winning-bids,quedarse,solo mide,6,49265,,0.0,0.0,1.0,28505.0,167436.0,-5159.0
+08:25:48,799,104122,39392,0.3783,19700.0,q6-winning-b fastx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),6,45316,,0.011,0.005,0.586,39776.0,233777.0,-7467.5
+08:30:50,1100,79939,20048,0.2508,14753.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,45316,,0.0,0.0,1.0,12751.0,186895.0,-6161.25
+08:32:07,1177,69004,39191,0.568,9565.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,45316,,0.0,0.0,0.903,6981.0,235684.0,-8854.5
+08:33:24,1255,59344,51427,0.8666,2493.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,45316,,0.0,0.0,0.919,106.0,238547.0,-12671.0
+08:34:41,1332,51967,53267,1.0,2398.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,51967,,0.0,0.005,0.677,98.0,238547.0,-15167.0
+08:35:59,1410,48308,48377,1.0,2389.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,51967,,0.0,0.0,0.568,96.0,238547.0,-17620.75
+08:37:16,1487,48828,48342,0.9901,2391.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,51967,,0.0,0.0,0.757,105.0,238547.0,-21292.75
+08:38:33,1564,53434,52434,0.9813,2402.0,q6-winning-b fastx1+slowx2,q6-winning-bids,quedarse,solo mide,6,53434,,0.0,0.0,0.797,120.0,238547.0,-23747.0

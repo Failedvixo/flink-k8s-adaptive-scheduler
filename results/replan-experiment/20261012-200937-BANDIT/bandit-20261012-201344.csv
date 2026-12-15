@@ -1,0 +1,6 @@
+time,elapsed_s,context,offered,ratio,latency_ms,reward,placement,decision,why,candidates
+20:17:49,245,alta,5977,0.8034,13637.0,0.5422,bid-sourc@f hot-items@f hot-items@m q5-sink@m bid-sourc@s hot-items@m hot-items@m q5-sink@s,quedarse,quedarse,11
+20:20:08,384,alta,5859,0.8536,12369.0,0.602,bid-sourc@f hot-items@f hot-items@m q5-sink@m bid-sourc@s hot-items@m hot-items@m q5-sink@s,mover,propuesta de v4,11
+20:24:33,649,alta,5346,0.8393,12639.0,0.5856,bid-sourc@f hot-items@m hot-items@m q5-sink@m bid-sourc@f hot-items@m hot-items@s q5-sink@s,quedarse,quedarse,6
+20:26:51,787,alta,4956,0.8974,13272.0,0.6388,bid-sourc@f hot-items@m hot-items@m q5-sink@m bid-sourc@f hot-items@m hot-items@s q5-sink@s,quedarse,quedarse,7
+20:29:10,926,media,4510,1.0,8906.0,0.7813,bid-sourc@f hot-items@m hot-items@m q5-sink@m bid-sourc@f hot-items@m hot-items@s q5-sink@s,quedarse,quedarse,6

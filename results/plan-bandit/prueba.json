@@ -1,0 +1,21 @@
+{
+ "contexts": {
+  "alta": {
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-1-slow\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-3-fast\"], \"hot-items-max\": [\"tm-2-medium\", \"tm-2-medium\"]}": {
+    "mean": 0.5721076887626703,
+    "n": 2
+   },
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.6122151998871114,
+    "n": 2
+   }
+  },
+  "media": {
+   "{\"Sink: q5-sink\": [\"tm-1-slow\", \"tm-2-medium\"], \"Source: bid-source, bid-watermarks\": [\"tm-3-fast\", \"tm-3-fast\"], \"hot-items-count\": [\"tm-2-medium\", \"tm-2-medium\"], \"hot-items-max\": [\"tm-1-slow\", \"tm-2-medium\"]}": {
+    "mean": 0.7813274793100489,
+    "n": 1
+   }
+  }
+ },
+ "updated": "2026-10-12 20:29:10"
+}

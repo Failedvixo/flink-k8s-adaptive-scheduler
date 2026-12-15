@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs
+04:17:22,146,3689,3568,0.9671,2511.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,plan inicial de v4,5,3568,,0.0,0.003,0.0,5.0,0.0
+04:20:09,313,2656,2553,0.9612,2520.0,hot-items-co fastx2,hot-items-count,mover,"mover un hot-items-count de fast a slow (nunca medido, acotado por uno mejor medido)",3,3568,cambio anterior +0.04,0.0,0.0,0.0,3.0,525.0
+04:22:56,480,2074,2031,0.9793,2468.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido),5,3568,cambio anterior +0.02,0.0,0.0,0.081,3.0,0.0
+04:25:43,647,2126,2142,1.0,2926.0,hot-items-co slowx2,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido),4,3568,cambio anterior +0.02,0.0,0.0,0.928,4.0,0.0
+04:28:30,815,2797,2868,1.0,2552.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido),5,3568,cambio anterior -0.06,0.0,0.006,0.459,6.0,0.0
+04:31:16,980,3865,3966,1.0,3434.0,hot-items-co mediumx2,hot-items-count,quedarse,,4,3865,cambio anterior -0.07,0.0,0.578,0.0,9.0,0.0
+04:32:28,1052,4365,4298,0.9847,11073.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,4365,,0.0,0.886,0.0,922.0,384.0
+04:33:40,1125,4833,4083,0.8449,13118.0,hot-items-co mediumx2,hot-items-count,mover,mover un hot-items-count de medium a slow (aguanta >= 2797),3,4083,,0.0,0.982,0.0,962.0,1760.0
+04:36:28,1292,5687,3579,0.6294,16509.0,hot-items-co mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (capacidad 3568),5,4083,cambio anterior +0.14,0.0,0.024,0.884,856.0,5213.0
+04:39:15,1459,5984,4267,0.7131,13112.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de fast a medium (capacidad 4083),5,4083,cambio anterior -0.12,0.0,0.055,0.0,746.0,3583.0
+04:42:01,1625,5624,3864,0.687,14102.0,hot-items-co mediumx2,hot-items-count,quedarse,,3,3995,cambio anterior +0.02,0.0,0.917,0.0,676.0,3949.0
+04:43:14,1698,5292,3637,0.6873,18749.0,hot-items-co mediumx2,hot-items-count,mover,"mover un hot-items-count de medium a fast (capacidad 3848, penalización 0.01)",3,3852,,0.0,0.841,0.0,552.0,6514.0
+04:46:02,1866,4242,4098,0.9662,2650.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,5,3852,,0.0,0.013,0.0,7.0,0.0

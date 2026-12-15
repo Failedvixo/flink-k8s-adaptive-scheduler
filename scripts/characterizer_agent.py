@@ -135,7 +135,7 @@ def read_speeds(node):
     return speeds
 
 
-def publish_plan(sections, node):
+def publish_plan(sections, node, rest_flink=False):
     """One section per width, so the job can cycle between them without a gap.
 
     A width the agent has not measured yet has no section, and the fork falls back to LPT for
@@ -148,6 +148,9 @@ def publish_plan(sections, node):
         # plan published after measuring job k is applied in job k+1.
         for task, tm in sorted(sections[count].items()):
             out.append(f"task {task} {tm}")
+        if rest_flink:
+            # The slices this section does not name are placed by stock Flink (fork, 2026-11-12).
+            out.append("rest flink")
     content = "\n".join(out) + "\n"
     _, error = node_command(
         node, ["sh", "-c", f"cat > {PLAN_FILE}.tmp && mv -f {PLAN_FILE}.tmp {PLAN_FILE}"
@@ -358,8 +361,9 @@ class SliceSarsa:
     """One table shared by every slice: the policy is a function of what a slice looks like
     and of what room is left, never of which slice or which query it is."""
 
-    def __init__(self, alpha, gamma, path, min_visits=0, ucb=0.0):
+    def __init__(self, alpha, gamma, path, min_visits=0, ucb=0.0, alpha_visits=False):
         self.alpha, self.gamma, self.path = alpha, gamma, path
+        self.alpha_visits = alpha_visits     # step 1/n(s,a) instead of the constant alpha
         self.min_visits = min_visits
         self.ucb = ucb
         self.q, self.n = {}, {}
@@ -483,11 +487,84 @@ class SliceSarsa:
             reward + self.gamma * future - old)
         self.n.setdefault(state, {})[str(action)] = self.visits(state, action) + 1
 
+    def update_plan(self, steps, reward, lam, local=None):
+        """SARSA(lambda) over ONE plan, the episode (2026-11-21, the reviewer's correction).
+
+        The plan is the episode: decision t is taken in state s_t, and its successor is decision
+        t+1 OF THE SAME PLAN — s_{t+1} is the state that taking a_t in s_t produces (one slot less,
+        one heavy slice more on that machine). The measured throughput arrives once, after the last
+        decision, as the terminal reward; `local` adds an optional per-decision reward r_{t+1}.
+        update() chained decision i with position i of the NEXT plan, which is not a transition of
+        this MDP. One-step SARSA with the right successor does not learn here: with a reward only
+        at the end, a plan of 5-10 decisions and ~30 episodes, the first decision — the one that
+        places the heavy operator — stays at Q~0 (offline ablation, 2026-11-19). Eligibility traces
+        (Sutton & Barto 2018, s.12.7, replacing traces) carry the terminal TD error back to every
+        decision of the plan in the same episode, weighted by (gamma*lambda)^(T-1-t).
+
+        Updates are applied in decision order once the reward is known: the reward only exists
+        after the plan has run, so online and end-of-episode application see the same values.
+        """
+        traces = {}
+        last = len(steps) - 1
+        for t, (state, action) in enumerate(steps):
+            r = (reward if t == last else 0.0) + (local[t] if local else 0.0)
+            future = 0.0 if t == last else self.value(steps[t + 1][0], steps[t + 1][1])
+            delta = r + self.gamma * future - self.value(state, action)
+            self.n.setdefault(state, {})[str(action)] = self.visits(state, action) + 1
+            for key in traces:
+                traces[key] *= self.gamma * lam
+            traces[(state, str(action))] = 1.0
+            for (s_, a_), e in traces.items():
+                step = 1.0 / max(1, self.visits(s_, a_)) if self.alpha_visits else self.alpha
+                self.q.setdefault(s_, {})[a_] = self.value(s_, a_) + step * delta * e
+
     def save(self):
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.path.write_text(json.dumps({"q": self.q, "n": self.n},
                                             indent=2, sort_keys=True))
+
+
+class HeuristicPolicy:
+    """A FIXED RULE THAT SEES WHAT THE AGENT SEES (2026-11-20, the reviewer's open question).
+
+    The thesis compares SARSA with Flink's strategies, which know nothing about the resource that
+    limits each operator. That leaves open how much of the gain comes from LEARNING and how much
+    from simply HAVING the load/disk attributes. This policy answers it: it is handed exactly the
+    agent's state (load HIGH/LOW, disk Y/N, room per machine, heavy slices per machine) and the
+    same decision order (saturated first, then by cost, via decide()), and replaces the table by a
+    rule written by hand, fixed before any run:
+
+      - heavy AND disk-intensive -> the fastest machine with room whose disk is NOT limited
+                                    (any machine with room if none is left);
+      - heavy, not disk          -> the fastest machine with room;
+      - light                    -> the slowest machine with room (keeps the good machines free).
+
+    The rule also knows WHICH machine has the limited disk (`disk_limited`, ranks in speed order,
+    set by the caller from the TaskManager names): a person writing the rule would know it, and
+    the agent has to learn it. Drop-in for SliceSarsa: decide() only calls choose().
+    """
+
+    def __init__(self, disk_limited=()):
+        self.disk_limited = set(disk_limited)
+        self.q, self.n, self.path = {}, {}, None
+
+    def choose(self, state, allowed, epsilon=0.0):
+        if not allowed:
+            return None
+        tags = SliceSarsa._tags(state)
+        if tags.get("load") == "HIGH":
+            if tags.get("disk") == "Y":
+                ok = [a for a in allowed if a not in self.disk_limited]
+                return min(ok or allowed)
+            return min(allowed)
+        return max(allowed)
+
+    def update(self, *_a, **_k):
+        pass
+
+    def save(self):
+        pass
 
 
 def room_bucket(free, capacity):
@@ -625,6 +702,23 @@ def main():
     ap.add_argument("--latency-weight", type=float, default=0.0,
                     help="subtract this times the relative end-to-end delay from the reward; "
                          "0 keeps the reward on throughput alone")
+    ap.add_argument("--update", choices=["cross", "inplan"], default="cross",
+                    help="cross: the rule of the thesis' tables (successor = same position of the "
+                         "next plan); inplan: SARSA(lambda) within the plan (2026-11-21)")
+    ap.add_argument("--lam", type=float, default=0.9, help="lambda of --update inplan")
+    ap.add_argument("--alpha-schedule", choices=["constant", "visits"], default="constant",
+                    help="visits: step 1/n(s,a) (sample average; Robbins-Monro), so the values "
+                         "settle instead of following the last episodes")
+    ap.add_argument("--reward-ref", type=float, default=0.0,
+                    help="> 0: reward = rps / this - 1 (the requested rate: a FIXED reference, so "
+                         "the target is stationary); 0 keeps the running per-width baseline")
+    ap.add_argument("--converge-window", type=int, default=0,
+                    help="> 0: stop learning when the greedy plan of every geometry seen has not "
+                         "changed for this many credited episodes and its values moved less than "
+                         "--converge-tol; writes converged.txt in --out-dir (the driver stops)")
+    ap.add_argument("--converge-tol", type=float, default=0.02)
+    ap.add_argument("--min-episodes", type=int, default=30,
+                    help="credited episodes before convergence may be declared")
     ap.add_argument("--qtable", default=None)
     ap.add_argument("--freeze", action="store_true",
                     help="evaluate: act greedily, never update the table")
@@ -643,7 +737,12 @@ def main():
     # UCB only while LEARNING: exploring during a frozen evaluation would mix the policy with its
     # own search, and the evaluation is supposed to measure the policy.
     agent = SliceSarsa(args.alpha, args.gamma, qpath, args.min_visits,
-                       ucb=0.0 if args.freeze else args.ucb)
+                       ucb=0.0 if args.freeze else args.ucb,
+                       alpha_visits=args.alpha_schedule == "visits")
+    # CONVERGENCE (2026-11-21). For every slice geometry seen (the multiset of load|disk profiles)
+    # keep its last inputs; after each credited episode recompute the plan a FROZEN evaluation
+    # would apply to each (no UCB, min_visits as in plan_bandit.py) and the values of its pairs.
+    geometries, last_greedy, stable, credited_episodes = {}, None, 0, 0
     csv_path = out / f"agent-episodes-{time.strftime('%Y%m%d-%H%M%S')}.csv"
 
     print("=" * 60)
@@ -776,6 +875,8 @@ def main():
             # measuring four repetitions without one. A stall still counts against the plan that
             # caused it once a baseline exists (reward -1); it just cannot BE the baseline.
             reward = 0.0 if not base else rps / base - 1.0
+            if args.reward_ref > 0:
+                reward = rps / args.reward_ref - 1.0
             if rps > 0:
                 baselines[width] = rps if not base else (
                     args.baseline_decay * base + (1 - args.baseline_decay) * rps)
@@ -830,7 +931,14 @@ def main():
                 why = ", sin plan pendiente (se perdio o no se publico)"
             else:
                 why = ", el plan se publico despues de empezar la epoca"
-            if credited and not args.freeze:
+            if credited and not args.freeze and args.update == "inplan":
+                previous = waiting[1]
+                local = [-args.local_credit * min(1.0, sum(stall_frac.get(t, 0.0) for t in m))
+                         for _s, _a, m in previous] if args.local_credit else None
+                agent.update_plan([(st, ac_) for st, ac_, _m in previous], reward, args.lam, local)
+                agent.save()
+                credited_episodes += 1
+            elif credited and not args.freeze:
                 previous = waiting[1]
                 for i, (state, action, members) in enumerate(previous):
                     nxt = trajectory[i] if i < len(trajectory) else (None, None, None)
@@ -846,6 +954,43 @@ def main():
                     agent.update(state, action, reward - args.local_credit * local,
                                  nxt[0], nxt[1])
                 agent.save()
+
+            if args.converge_window > 0 and not args.freeze:
+                greedy = SliceSarsa(0.0, 0.0, None, args.min_visits)
+                greedy.q, greedy.n = agent.q, agent.n
+                inputs = (per_slice, capacity, per_slice_disk)
+                _p, gt = decide(greedy, *inputs[:2], 0.0, args.busy_cut, disk=inputs[2],
+                                machine_load=args.machine_load, disk_floor=args.disk_floor)
+                # Keyed by the profiles IN DECISION ORDER (2026-11-22): the order comes from the
+                # measured costs, so one multiset of profiles can be decided in several orders, and
+                # refreshing a multiset's inputs every epoch made the "greedy plan" change with
+                # measurement noise rather than with learning. For one ordered key the states the
+                # greedy plan visits depend only on the table, so its inputs are kept from first sight.
+                geometries.setdefault(tuple(st_.split("|free=")[0] for st_, _a, _i in gt), inputs)
+                now = {}
+                for g, (ps, cap, dk) in geometries.items():
+                    _p, gt = decide(greedy, ps, cap, 0.0, args.busy_cut, disk=dk,
+                                    machine_load=args.machine_load, disk_floor=args.disk_floor)
+                    now[g] = tuple((st_, a_) for st_, a_, _i in gt)
+                if credited:
+                    moved = max((abs(agent.value(st_, a_) - last_greedy[1].get((st_, a_), 1e9))
+                                 for g in now for st_, a_ in now[g]), default=1e9) \
+                        if last_greedy else 1e9
+                    same = last_greedy is not None and now == last_greedy[0]
+                    stable = stable + 1 if same and moved < args.converge_tol else 0
+                    last_greedy = (now, {(st_, a_): agent.value(st_, a_)
+                                         for g in now for st_, a_ in now[g]})
+                    print(f"  convergencia: plan voraz estable {stable}/{args.converge_window} "
+                          f"(geometrias {len(now)}, max|dQ| {moved if moved < 1e8 else float('nan'):.4f}, "
+                          f"episodios acreditados {credited_episodes})", flush=True)
+                    if stable >= args.converge_window and credited_episodes >= args.min_episodes:
+                        (out / "converged.txt").write_text(
+                            f"episodio {credited_episodes} epoca {epoch} {time.strftime('%d-%m %H:%M')}\n"
+                            + "".join(f"{g}: {' '.join(f'{s_}:{a_}' for s_, a_ in now[g])}\n"
+                                      for g in now))
+                        print(f"  CONVERGIO tras {credited_episodes} episodios acreditados — "
+                              f"tabla final en {qpath}", flush=True)
+                        return 0
 
             chosen = [ranked[plan[i]][0] for i in range(width)]
             plans[width] = {f"{vid}:{sub}": chosen[i]

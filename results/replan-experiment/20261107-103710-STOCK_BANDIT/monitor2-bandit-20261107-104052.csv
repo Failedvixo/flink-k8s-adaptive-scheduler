@@ -1,0 +1,9 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:43:18,146,22049,14112,0.64,16695.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 3 (+1 en fast),3,14112,,0.0,0.0,1.0,,,-3565.5
+10:47:01,369,24787,16084,0.6489,13345.0,new-users-jo fastx1+slowx2,new-users-join,mover,mover un new-users-join de slow a fast (nunca medido); checkpoint 17 s,4,16084,,0.005,0.0,1.0,,,-2768.25
+10:49:55,543,20357,20760,1.0,8147.0,new-users-jo fastx2+slowx1,new-users-join,quedarse,,2,20357,cambio anterior -0.26,0.102,0.089,0.262,,,-3470.5
+10:51:10,618,17616,15926,0.9041,7914.0,new-users-jo fastx2+slowx1,new-users-join,escalar,new-users-join 3 -> 2 (el mejor medido con 2),2,20357,,0.069,0.04,0.188,,,-5142.0
+10:56:25,933,10144,10065,0.9922,7942.0,new-users-jo slowx2,new-users-join,quedarse,,1,20357,,0.0,0.0,0.303,,,-4516.25
+10:57:43,1011,10913,10039,0.9199,8118.0,new-users-jo slowx2,new-users-join,escalar,new-users-join 2 -> 1 (-1 en slow),1,20357,,0.0,0.0,0.646,,,-6432.5
+11:03:00,1328,21466,12541,0.5842,20683.0,new-users-jo slowx1,new-users-join,escalar,new-users-join 1 -> 2 (el mejor medido con 2),3,20357,,0.0,0.0,0.993,,,-4870.0
+11:06:31,1538,24873,12647,0.5085,18238.0,new-users-jo slowx2,new-users-join,mover,mover un new-users-join de slow a fast (nunca medido); checkpoint 14 s,3,20357,,0.0,0.0,1.0,,,-4510.5

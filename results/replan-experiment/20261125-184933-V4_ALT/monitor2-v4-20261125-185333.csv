@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:56:02,149,48189,48024,0.9966,2349.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,48189,,0.0,0.019,0.248,97.0,1620.0,-13395.75
+18:57:31,237,49099,48400,0.9858,2346.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 5 s,6,49099,,0.0,0.032,0.338,106.0,1620.0,-18649.0
+19:00:20,407,67105,65995,0.9834,2323.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,67105,cambio anterior -0.07,0.051,0.0,0.0,153.0,0.0,-13607.0
+19:01:39,485,77728,76162,0.9799,2344.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,77728,,0.06,0.003,0.006,177.0,0.0,-18702.0
+19:02:57,564,88207,87491,0.9919,2398.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,88207,,0.192,0.0,0.005,198.0,0.0,-23672.75
+19:04:18,645,97099,95945,0.9881,2395.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,97099,,0.387,0.0,0.016,660.0,0.0,-28743.5
+19:05:37,724,102693,102820,1.0,2391.0,q6-winning-b fastx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,102693,,0.196,0.0,0.016,214.0,0.0,-35563.75
+19:10:12,999,85752,86740,1.0,2396.0,q6-winning-b fastx2+slowx1,q6-winning-bids,quedarse,solo mide,4,102693,,0.012,0.0,0.511,155.0,886.0,-9637.5
+19:11:30,1077,75511,76523,1.0,2386.0,q6-winning-b fastx2+slowx1,q6-winning-bids,quedarse,solo mide,4,102693,,0.005,0.002,0.352,133.0,886.0,-15710.75
+19:12:50,1157,65038,65727,1.0,2365.0,q6-winning-b fastx2+slowx1,q6-winning-bids,escalar,q6-winning-bids 3 -> 2 (se mantiene; Flink coloca lo nuevo),4,102693,,0.002,0.0,0.174,115.0,886.0,-21529.0
+19:16:44,1391,48223,47867,0.9926,2372.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,4,102693,,0.013,0.0,0.0,102.0,0.0,-11602.25
+19:18:03,1469,51511,50695,0.9842,2361.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,4,102693,,0.01,0.002,0.014,116.0,0.0,-16929.0
+19:19:21,1548,58369,57518,0.9854,2351.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,4,102693,,0.053,0.0,0.0,133.0,0.0,-22311.75
+19:20:43,1630,67730,66973,0.9888,2383.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,102693,,0.071,0.01,0.016,158.0,0.0,-29822.0

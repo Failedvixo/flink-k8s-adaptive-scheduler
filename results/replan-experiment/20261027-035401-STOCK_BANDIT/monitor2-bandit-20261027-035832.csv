@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+04:01:01,149,16596,16137,0.9723,8339.0,(sin pesados),,quedarse,,1,16596,,0.018,0.162,0.199,,,-13121.0
+04:02:58,266,19369,17389,0.8978,15748.0,new-users-jo fastx1+mediumx1,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 33 s,5,17389,,0.032,0.164,0.333,,,-21920.75
+04:06:59,507,24795,13846,0.5584,21683.0,new-users-jo fastx2,new-users-join,mover,"mover un new-users-join de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 60 s",3,17389,cambio anterior +0.17,0.403,0.009,0.252,,,-13933.5
+04:10:26,714,20829,15453,0.7419,14642.0,Map slowx2; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de slow a fast (nunca medido); checkpoint 28 s",6,17389,cambio anterior -0.12,0.01,0.0,0.966,,,-11622.25
+04:13:20,888,13246,14020,1.0,7816.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,cambio anterior -0.06,0.002,0.0,0.272,,,-11733.5
+04:14:39,967,11345,11388,1.0,7638.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,,0.013,0.0,0.299,,,-20534.0
+04:15:57,1045,10281,10301,1.0,7611.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,,0.003,0.0,0.171,,,-26307.5
+04:17:12,1120,10235,10142,0.9908,7739.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,,0.0,0.0,0.192,,,-32173.5
+04:18:30,1198,11181,10994,0.9833,7754.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,,0.005,0.0,0.302,,,-38040.5
+04:19:51,1279,12967,12733,0.982,8465.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,2,17389,,0.005,0.0,0.362,,,-46840.25
+04:21:08,1356,15444,14870,0.9628,13604.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,,1,17389,,0.014,0.0,0.639,,,-52707.0
+04:23:07,1475,18346,15366,0.8376,12977.0,Map fastx1+slowx1; new-users-jo fastx1+slowx1,"Map, Source: auction-source, auction-watermarks|new-users-join",mover,"mover un Map, Source: auction-sou de slow a medium (nunca medido); checkpoint 31 s",5,17389,,0.015,0.0,0.936,,,-58573.5

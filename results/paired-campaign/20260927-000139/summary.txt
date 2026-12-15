@@ -1,0 +1,37 @@
+
+Estrato analizado: slices=8  (4 episodios de 4 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B
+  ----------------------------------------------------------
+  PLAN_agente      2       30476      1810    29195    31756
+  PLAN_agente_medium   2       40880       578    41289    40471
+  PLAN_agente_medium vs PLAN_agente: +34.1%  p=0.3338  (por episodio: NO citar)
+  POR JOB (n=2 vs 2): +34.1%  p=0.1667  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B
+  ----------------------------------------------------------
+  PLAN_agente      2         516        23      532      500
+  PLAN_agente_medium   2         220        26      238      201
+  PLAN_agente_medium vs PLAN_agente: -57.4%  p=0.3377  (por episodio: NO citar)
+  POR JOB (n=2 vs 2): -57.4%  p=0.3333  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B
+  ----------------------------------------------------------
+  PLAN_agente      2       15764      2104    17252    14276
+  PLAN_agente_medium   2       10100       131    10192    10007
+  PLAN_agente_medium vs PLAN_agente: -35.9%  p=0.3330  (por episodio: NO citar)
+  POR JOB (n=2 vs 2): -35.9%  p=0.3333  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B
+  ----------------------------------------------------------
+  PLAN_agente      2       35931      2545    34132    37731
+  PLAN_agente_medium   2       47224      2060    45767    48680
+  PLAN_agente_medium vs PLAN_agente: +31.4%  p=0.3292  (por episodio: NO citar)
+  POR JOB (n=2 vs 2): +31.4%  p=0.1667  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

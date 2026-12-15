@@ -1,0 +1,69 @@
+  A/LPT: 2 episodios, descartado el primero
+  A/RL: 2 episodios, descartado el primero
+  A/STOCK: 2 episodios, descartado el primero
+  B/LPT: 2 episodios, descartado el primero
+  B/RL: 2 episodios, descartado el primero
+  B/STOCK: 2 episodios, descartado el primero
+  C/LPT: 2 episodios, descartado el primero
+  C/RL: 2 episodios, descartado el primero
+  C/STOCK: 2 episodios, descartado el primero
+  D/LPT: 2 episodios, descartado el primero
+  D/RL: 2 episodios, descartado el primero
+  D/STOCK: 2 episodios, descartado el primero
+
+Estrato analizado: slices=8  (12 episodios de 12 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       20029      4900    15187    16512    25010    23406
+  RL               4       24988        21    24994    24958    25006    24994
+  STOCK            4       21074      4685    21878    14302    23178    24938
+  RL vs LPT: +24.8%  p=0.1417  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +24.8%  p=0.1429  <- este es el que vale
+  STOCK vs LPT: +5.2%  p=0.9437  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +5.2%  p=0.9429  <- este es el que vale
+  STOCK vs RL: -15.7%  p=0.0298  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -15.7%  p=0.0286  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4         319       226      515      476       25      259
+  RL               4          22        15        5       29       39       14
+  STOCK            4         330       224      312      610      335       62
+  RL vs LPT: -93.2%  p=0.0832  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -93.2%  p=0.0857  <- este es el que vale
+  STOCK vs LPT: +3.5%  p=0.9735  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +3.5%  p=0.9714  <- este es el que vale
+  STOCK vs RL: +1418.0%  p=0.0271  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +1418.0%  p=0.0286  <- este es el que vale
+
+resultados/s (sink)  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4        1408       462      986     1039     1883     1723
+  RL               4        1872         5     1878     1870     1875     1866
+  STOCK            4        1486       472     1567      799     1729     1849
+  RL vs LPT: +33.0%  p=0.1480  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +33.0%  p=0.1429  <- este es el que vale
+  STOCK vs LPT: +5.5%  p=0.9437  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +5.5%  p=0.9429  <- este es el que vale
+  STOCK vs RL: -20.6%  p=0.0289  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -20.6%  p=0.0286  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       23520      6950    16878    18252    28445    30505
+  RL               4       28532       539    27851    29169    28573    28534
+  STOCK            4       23973      8378    28608    12396    23508    31380
+  RL vs LPT: +21.3%  p=0.3435  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +21.3%  p=0.3286  <- este es el que vale
+  STOCK vs LPT: +1.9%  p=0.9170  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +1.9%  p=0.9000  <- este es el que vale
+  STOCK vs RL: -16.0%  p=0.4005  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -16.0%  p=0.4000  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

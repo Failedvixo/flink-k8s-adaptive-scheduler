@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:54:38,220,25606,22340,0.8724,189.0,q3-state-joi fastx2,q3-state-join,mover,plan inicial de v4; checkpoint 56 s,4,22340,,0.379,0.0,0.0,,,-17603.25
+22:57:25,387,21204,20791,0.9805,155.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,22340,cambio anterior -0.00,0.0,0.017,0.179,,,-8079.75
+22:58:38,461,23939,23661,0.9884,162.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,23939,,0.0,0.139,0.284,,,-12489.25
+22:59:54,536,28277,27579,0.9753,171.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,28277,,0.0,0.057,0.569,,,-16867.25
+23:01:10,612,33421,30744,0.9199,219.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,28277,,0.0,0.111,0.798,,,-21270.5
+23:02:38,700,38961,30122,0.7731,4546.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,mover un q3-state-join de slow a medium (nunca medido); checkpoint 8 s,5,30122,,0.0,0.178,0.995,,,-25659.75
+23:05:49,891,49166,35988,0.732,6560.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 15 s,4,35988,cambio anterior +0.01,0.0,0.998,0.0,,,-13904.75
+23:08:39,1061,45643,42840,0.9386,172.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,4,35988,,0.015,0.192,0.0,,,-4038.75
+23:09:55,1137,41341,41740,1.0,4854.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,4,41341,cambio anterior -0.16,0.033,0.192,0.0,,,-12300.0
+23:11:11,1213,36156,33762,0.9338,146.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,4,41341,,0.007,0.109,0.0,,,-17948.75
+23:12:27,1290,30817,31189,1.0,179.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,4,41341,,0.013,0.039,0.0,,,-23773.0
+23:13:45,1367,25911,26275,1.0,188.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,4,41341,,0.008,0.08,0.0,,,-29640.0
+23:15:25,1467,22291,22611,1.0,150.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de medium a fast (capacidad 22340); checkpoint 16 s,4,41341,,0.0,0.016,0.005,,,-35506.25

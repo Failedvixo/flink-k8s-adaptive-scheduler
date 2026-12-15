@@ -1,0 +1,29 @@
+
+Estrato analizado: slices=12  (3 episodios de 6 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  PLAN_person_lenta   2       31379       132       31286       31472
+  PLAN_person_media   1       26186         0           —       26186
+  PLAN_person_media vs PLAN_person_lenta: -16.5%  p=nan  (por episodio: NO citar)
+  POR JOB (n=2 vs 1): -16.5%  p=nan  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  PLAN_person_lenta   2         197        24         214         180
+  PLAN_person_media   1         289         0           —         289
+  PLAN_person_media vs PLAN_person_lenta: +47.1%  p=nan  (por episodio: NO citar)
+  POR JOB (n=2 vs 1): +47.1%  p=nan  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pasada A    pasada B
+  ----------------------------------------------------------------
+  PLAN_person_lenta   2       12373       151       12480       12267
+  PLAN_person_media   1       14799         0           —       14799
+  PLAN_person_media vs PLAN_person_lenta: +19.6%  p=nan  (por episodio: NO citar)
+  POR JOB (n=2 vs 1): +19.6%  p=nan  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

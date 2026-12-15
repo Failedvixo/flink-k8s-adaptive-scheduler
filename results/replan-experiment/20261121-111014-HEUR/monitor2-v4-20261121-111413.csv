@@ -1,0 +1,17 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+11:16:44,151,48305,47795,0.9894,2372.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,48305,,0.0,0.089,0.0,103.0,0.0,-7018.75
+11:18:09,236,51787,51149,0.9877,2370.0,q6-winning-b mediumx2,q6-winning-bids,mover,plan inicial de v4; checkpoint 3 s,4,51787,,0.0,0.347,0.005,114.0,0.0,-11745.0
+11:20:58,405,73297,71848,0.9802,2369.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,73297,cambio anterior -0.10,0.027,0.0,0.006,167.0,1658.0,-8532.75
+11:22:17,484,84277,83584,0.9918,2367.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,84277,,0.079,0.0,0.089,188.0,1658.0,-11487.75
+11:23:34,561,93912,92749,0.9876,2357.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,93912,,0.158,0.003,0.013,205.0,1658.0,-16234.0
+11:24:53,639,100830,99884,0.9906,2399.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,100830,,0.149,0.002,0.13,215.0,1658.0,-20178.0
+11:26:08,715,104309,104877,1.0,2383.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.221,0.0,0.031,212.0,1658.0,-23388.0
+11:27:25,792,103535,104107,1.0,2363.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.183,0.0,0.048,204.0,1658.0,-26500.75
+11:28:43,870,98852,99677,1.0,2379.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.153,0.002,0.072,187.0,1658.0,-29324.5
+11:30:00,947,90756,91968,1.0,2346.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.111,0.006,0.003,167.0,1658.0,-34605.25
+11:31:17,1024,80669,82037,1.0,2370.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.023,0.002,0.043,220.0,1658.0,-37910.25
+11:32:34,1101,69800,70194,1.0,2360.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.021,0.0,0.0,123.0,1658.0,-41211.75
+11:33:53,1180,59998,61119,1.0,2361.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,4,104309,,0.016,0.0,0.0,105.0,1658.0,-46419.75
+11:35:10,1257,52400,52506,1.0,2359.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,4,104309,,0.002,0.0,0.0,98.0,1658.0,-50073.5
+11:36:26,1333,48481,48476,0.9999,2345.0,q6-winning-b fastx2,q6-winning-bids,quedarse,solo mide,3,104309,,0.01,0.0,0.0,98.0,1658.0,-54001.25
+11:37:44,1411,48525,47798,0.985,2370.0,q6-winning-b fastx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,104309,,0.003,0.008,0.019,103.0,1658.0,-58216.0

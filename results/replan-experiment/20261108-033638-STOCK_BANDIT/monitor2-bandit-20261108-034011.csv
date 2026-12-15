@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+03:42:37,146,99274,66079,0.6656,8686.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (+1 en fast),4,66079,,0.0,0.0,0.984,18933.0,86773.0,-0.5
+03:45:42,331,117740,79486,0.6751,8832.0,q11-sessions fastx2+slowx1,q11-sessions,mover,mover un q11-sessions de slow a medium (nunca medido); checkpoint 2 s,3,79486,,0.018,0.0,0.974,17417.0,98356.0,0.0
+03:48:25,494,109098,110554,1.0,2275.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,109098,cambio anterior -0.41,0.002,0.057,0.002,220.0,0.0,0.0
+03:49:35,564,98948,100689,1.0,2268.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,109098,,0.002,0.026,0.0,194.0,0.0,0.0
+03:50:45,634,86696,88242,1.0,2275.0,q11-sessions fastx2+mediumx1,q11-sessions,escalar,q11-sessions 3 -> 2 (el mejor medido con 2),2,109098,,0.0,0.021,0.0,167.0,0.0,0.0
+03:54:21,850,53112,53429,1.0,2273.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,,1,109098,,0.0,0.0,0.22,104.0,0.0,-1.0
+03:55:30,919,48663,48914,1.0,2278.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,,1,109098,,0.0,0.0,0.161,104.0,0.0,-1.0
+03:56:39,987,48663,47998,0.9863,2269.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,,1,109098,,0.0,0.0,0.183,113.0,0.0,-1.0
+03:57:47,1056,53112,51688,0.9732,2291.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,,1,109098,,0.0,0.0,0.457,129.0,0.0,-0.5
+03:58:56,1125,61293,59877,0.9769,2904.0,q11-sessions fastx1+slowx1,q11-sessions,quedarse,,1,109098,,0.0,0.0,0.91,2443.0,0.0,-1.0
+04:00:05,1194,72387,64710,0.8939,7688.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (el mejor medido con 3),4,109098,,0.0,0.0,1.0,10951.0,6171.0,-1.0
+04:03:26,1394,106634,105592,0.9902,2296.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,109098,,0.006,0.057,0.0,248.0,0.0,0.0
+04:04:36,1464,114380,114256,0.9989,2276.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,114380,,0.01,0.102,0.0,257.0,0.0,-0.5
+04:05:46,1535,117975,118178,1.0,2279.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,117975,,0.006,0.123,0.002,254.0,0.0,-0.5
+04:06:56,1605,116891,117606,1.0,2301.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,,2,117975,,0.005,0.083,0.0,246.0,0.0,0.0

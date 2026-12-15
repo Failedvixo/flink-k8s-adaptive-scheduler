@@ -1,0 +1,9 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:15:40,159,20000,15300,0.765,15701.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 10 s,4,15300,,0.0,0.0,1.0,,,-8254.75
+10:18:27,326,20000,20004,1.0,8003.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,cambio anterior -0.30,0.0,0.348,0.0,,,-8439.75
+10:19:42,401,20000,19968,0.9984,7776.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20000,,0.0,0.437,0.0,,,-11775.0
+10:21:13,492,20000,17913,0.8956,7961.0,new-users-jo mediumx2,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 7 s,3,17913,,0.0,0.54,0.0,,,-15913.75
+10:23:58,657,20000,19932,0.9966,13738.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,20000,cambio anterior -0.05,0.023,0.192,0.092,,,-6582.5
+10:25:14,733,20000,18053,0.9027,13539.0,new-users-jo fastx1+mediumx1,new-users-join,quedarse,,2,20000,,0.062,0.194,0.106,,,-10778.5
+10:27:14,853,20000,16064,0.8032,9849.0,new-users-jo fastx1+mediumx1,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 38 s,5,17913,,0.039,0.232,0.147,,,-14258.75
+10:31:17,1096,20000,14693,0.7346,13627.0,new-users-jo fastx2,new-users-join,mover,propuesta de SARSA (capacidad 17913); checkpoint 65 s,4,17913,cambio anterior +0.08,0.294,0.017,0.297,,,-8682.25

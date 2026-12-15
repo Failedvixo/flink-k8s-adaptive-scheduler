@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:57:55,153,2211,2137,0.9667,2443.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,plan inicial de v4 ya aplicado,5,,,0.0,0.119,0.0,5.0,0.0,-11307.0
+15:59:11,228,2558,2453,0.959,2500.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,,,0.003,0.207,0.0,5.0,0.0,-15828.5
+16:00:24,301,3019,2906,0.9627,2564.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,1,,,0.007,0.424,0.0,6.0,0.0,-20434.0
+16:01:39,377,3550,3430,0.9663,2619.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (Flink coloca),1,,,0.032,0.522,0.0,7.0,0.0,-25054.0
+16:04:43,560,4615,4039,0.8753,10542.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 8 s,4,4039,,0.098,0.941,0.0,542.0,382.0,-37455.0
+16:07:50,748,4867,2695,0.5538,22349.0,hot-items-co fastx1+mediumx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 11 s,5,4039,cambio anterior +0.35,0.006,0.158,1.0,1064.0,5677.0,-10480.5
+16:10:56,933,3780,3375,0.8928,18663.0,hot-items-co fastx1+mediumx2,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido); checkpoint 10 s,4,4039,cambio anterior -0.20,0.008,1.0,0.0,249.0,708.0,-9250.5
+16:13:45,1103,2477,2496,1.0,2502.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,3,4039,cambio anterior -0.20,0.0,0.292,0.418,3.0,0.0,-11050.0
+16:15:01,1178,2162,2162,1.0,2545.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,3,4039,,0.0,0.158,0.525,4.0,0.0,-15408.5
+16:16:18,1255,2030,2001,0.9855,2513.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,3,4039,,0.0,0.101,0.414,3.0,0.0,-20810.0
+16:17:34,1331,2098,2050,0.9773,2510.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,3,4039,,0.0,0.18,0.443,3.0,0.0,-25672.0
+16:18:53,1410,2367,2297,0.9707,2680.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,3,4039,,0.0,0.364,0.63,5.0,0.0,-30870.5
+16:20:10,1487,2784,2694,0.9677,8299.0,hot-items-co mediumx2+slowx1,hot-items-count,quedarse,,4,4039,,0.0,0.589,0.995,5.0,0.0,-38759.0
+16:21:48,1585,3323,3109,0.9357,14203.0,hot-items-co mediumx2+slowx1,hot-items-count,mover,mover un hot-items-count de slow a fast (capacidad 3375); checkpoint 16 s,3,4039,,0.0,0.83,0.976,682.0,337.0,-41425.0

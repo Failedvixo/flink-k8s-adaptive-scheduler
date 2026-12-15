@@ -1,0 +1,17 @@
+
+ÚLTIMOS 10 MIN de cada corrida (estado estable, como CAPSys):
+  V4_Q5    entrega  42.1%  latencia p50  24.9 s   44.2%  41.8%  40.8%  41.3%  42.3%
+  V4_ALT   entrega  49.6%  latencia p50  20.1 s   50.3%  46.4%  51.7%  49.7%  49.6%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4_Q5     5     45.8%        23.8 s   30.9 s      1.0   48.7%  45.9%  44.3%  44.7%  45.6%
+V4_ALT    5     51.4%        19.9 s   24.8 s      0.2   52.3%  49.2%  52.9%  50.8%  51.8%
+
+Comparaciones (por corrida; prueba de permutación):
+  V4_ALT vs V4_Q5: entrega +12.1%  p=0.008  (n=5 vs 5)
+  V4_ALT vs V4_Q5: latencia p50 -16.5%  p=0.008  (n=5 vs 5)
+  V4_ALT vs V4_Q5: latencia p99 -19.5%  p=0.008  (n=5 vs 5)
+  V4_ALT vs V4_Q5: entrega últimos 10 min +17.8%  p=0.008  (n=5 vs 5)
+  V4_ALT vs V4_Q5: latencia p50 últimos 10 min -19.5%  p=0.008  (n=5 vs 5)

@@ -1,0 +1,2 @@
+epoch,time,slices,rps,baseline,e2e_ms,e2e_base,reward,credited,epsilon,plan,applied
+3,01:13:43,7,30106.3,30106.3,11728.7,11728.7,0.0,False,0.274,load=HIGH|free=222:0 load=HIGH|free=122:0 load=LOW|free=022:1 load=LOW|free=022:1 load=LOW|free=012:1 load=LOW|free=012:1 load=LOW|free=002:2,"0->tm-2-medium, 1->tm-3-fast, 2->tm-2-medium, 3->tm-1-slow, 4->tm-2-medium, 5->tm-3-fast, 6->tm-2-medium"

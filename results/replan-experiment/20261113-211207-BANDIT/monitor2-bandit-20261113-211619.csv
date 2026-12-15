@@ -1,0 +1,13 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+21:18:49,150,58003,57213,0.9864,2253.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,58003,,0.0,0.029,0.0,146.0,0.0,-14339.0
+21:20:03,224,68230,67162,0.9844,2271.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,plan inicial de v4 ya aplicado,5,68230,,0.0,0.114,0.0,173.0,0.0,-19863.0
+21:21:17,298,80380,78425,0.9757,2274.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,5,80380,,0.0,0.192,0.0,197.0,0.0,-25445.5
+21:22:33,374,92981,91133,0.9801,2282.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,5,92981,,0.0,0.442,0.0,222.0,0.0,-30700.5
+21:23:47,448,104275,102816,0.986,2416.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 3 (bandit: +1 en fast),5,104275,,0.0,0.918,0.0,502.0,0.0,-35897.0
+21:28:27,728,109808,111072,1.0,2297.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,4,109808,,0.011,0.172,0.0,221.0,0.0,-6667.0
+21:29:44,805,99912,101882,1.0,2270.0,q11-sessions fastx2+mediumx1,q11-sessions,quedarse,el bandit decide solo al reescalar,4,109808,,0.0,0.133,0.0,192.0,0.0,-11325.5
+21:30:59,880,88416,90360,1.0,2276.0,q11-sessions fastx2+mediumx1,q11-sessions,escalar,q11-sessions 3 -> 2 (bandit: -1 en medium),4,109808,,0.002,0.053,0.0,165.0,0.0,-19920.5
+21:34:59,1120,51252,51766,1.0,2256.0,q11-sessions fastx2,q11-sessions,quedarse,el bandit decide solo al reescalar,3,109808,,0.0,0.0,0.0,102.0,0.0,-11405.0
+21:36:13,1194,48236,47973,0.9945,2252.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (bandit: -1 en fast),3,109808,,0.0,0.0,0.0,106.0,0.0,-19830.0
+21:41:25,1506,84224,83002,0.9855,2415.0,q11-sessions fastx1,q11-sessions,quedarse,el bandit decide solo al reescalar,3,109808,,0.002,0.0,0.0,275.0,0.0,-12268.0
+21:42:38,1579,96343,91033,0.9449,6143.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (bandit: +1 en medium),3,109808,,0.0,0.0,0.0,12277.0,1228.0,-17746.0

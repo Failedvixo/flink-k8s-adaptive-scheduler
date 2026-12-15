@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+18:41:45,155,86329,85171,0.9866,2291.0,q11-sessions fastx1+mediumx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,86329,,0.0,0.293,0.0,209.0,0.0,-14472.5
+18:44:30,320,112161,111977,0.9984,2290.0,q11-sessions fastx2,q11-sessions,quedarse,,2,112161,cambio anterior -0.04,0.155,0.0,0.0,253.0,0.0,-14729.0
+18:45:42,391,117149,116848,0.9974,2278.0,q11-sessions fastx2,q11-sessions,quedarse,,2,117149,,0.158,0.0,0.0,258.0,0.0,-20657.5
+18:46:57,467,117876,118410,1.0,2242.0,q11-sessions fastx2,q11-sessions,quedarse,,2,117876,,0.17,0.0,0.0,248.0,0.0,-27251.0
+18:48:12,542,114244,115283,1.0,2265.0,q11-sessions fastx2,q11-sessions,quedarse,,2,117876,,0.072,0.0,0.0,235.0,0.0,-33466.0
+18:49:37,627,106729,108429,1.0,2269.0,q11-sessions fastx2,q11-sessions,mover,mover un q11-sessions de fast a medium (aguanta >= 86329); checkpoint 2 s,2,117876,,0.073,0.0,0.0,211.0,0.0,-39994.5
+18:52:25,795,71537,73247,1.0,2262.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117876,cambio anterior -0.00,0.0,0.054,0.0,131.0,0.0,-13247.0
+18:53:43,873,60456,61133,1.0,2265.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,2,117876,,0.0,0.026,0.0,112.0,0.0,-19713.5
+18:54:55,945,52541,52903,1.0,2292.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (-1 en medium),2,117876,,0.0,0.008,0.0,104.0,0.0,-26451.5
+18:58:50,1180,58519,57535,0.9832,2277.0,q11-sessions fastx1,q11-sessions,quedarse,,1,117876,,0.0,0.0,0.0,147.0,0.0,-11768.0
+19:00:00,1250,68467,66208,0.967,2275.0,q11-sessions fastx1,q11-sessions,quedarse,,1,117876,,0.0,0.0,0.0,173.0,0.0,-16495.0
+19:01:12,1322,80288,78507,0.9778,2326.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (el mejor medido con 2),1,117876,,0.0,0.0,0.0,830.0,0.0,-21088.0
+19:05:20,1570,116650,116645,0.9999,2254.0,q11-sessions fastx2,q11-sessions,quedarse,,2,117876,,0.158,0.0,0.0,257.0,0.0,-9323.0

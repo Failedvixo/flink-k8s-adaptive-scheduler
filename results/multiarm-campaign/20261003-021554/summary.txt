@@ -1,0 +1,85 @@
+
+Estrato analizado: slices=8  (16 episodios de 16 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       19581     10283    34935    13229    15624    14533
+  PLAN_rl_v2       4       35213      2470    34245    33378    38858    34370
+  RL               4       37714      1701    36182    37651    40102    36921
+  STOCK            4       27131      8586    32202    14289    31436    30598
+  PLAN_rl_v2 vs LPT: +79.8%  p=0.1149  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +79.8%  p=0.1143  <- este es el que vale
+  RL vs LPT: +92.6%  p=0.0316  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +92.6%  p=0.0286  <- este es el que vale
+  STOCK vs LPT: +38.6%  p=0.4604  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +38.6%  p=0.4429  <- este es el que vale
+  RL vs PLAN_rl_v2: +7.1%  p=0.1695  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +7.1%  p=0.1714  <- este es el que vale
+  STOCK vs PLAN_rl_v2: -23.0%  p=0.0272  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -23.0%  p=0.0143  <- este es el que vale
+  STOCK vs RL: -28.1%  p=0.0271  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -28.1%  p=0.0143  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4         650       105      494      706      684      715
+  PLAN_rl_v2       4         444        45      449      448      384      493
+  RL               4         365        50      426      370      304      360
+  STOCK            4         584        98      565      726      503      542
+  PLAN_rl_v2 vs LPT: -31.8%  p=0.0314  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -31.8%  p=0.0286  <- este es el que vale
+  RL vs LPT: -43.8%  p=0.0258  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -43.8%  p=0.0286  <- este es el que vale
+  STOCK vs LPT: -10.1%  p=0.4891  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -10.1%  p=0.4857  <- este es el que vale
+  RL vs PLAN_rl_v2: -17.7%  p=0.0578  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -17.7%  p=0.0571  <- este es el que vale
+  STOCK vs PLAN_rl_v2: +31.7%  p=0.0270  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +31.7%  p=0.0286  <- este es el que vale
+  STOCK vs RL: +60.0%  p=0.0279  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +60.0%  p=0.0286  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       28650     10626    12965    36249    31615    33769
+  PLAN_rl_v2       4       13816      1877    13935    16366    12980    11984
+  RL               4       11540      1068    10973    11095    10953    13139
+  STOCK            4       20261      8630    15823    33205    16180    15838
+  PLAN_rl_v2 vs LPT: -51.8%  p=0.1119  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -51.8%  p=0.1000  <- este es el que vale
+  RL vs LPT: -59.7%  p=0.0576  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -59.7%  p=0.0571  <- este es el que vale
+  STOCK vs LPT: -29.3%  p=0.3731  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -29.3%  p=0.3714  <- este es el que vale
+  RL vs PLAN_rl_v2: -16.5%  p=0.0826  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -16.5%  p=0.0857  <- este es el que vale
+  STOCK vs PLAN_rl_v2: +46.6%  p=0.1143  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +46.6%  p=0.1000  <- este es el que vale
+  STOCK vs RL: +75.6%  p=0.0268  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +75.6%  p=0.0286  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       14862     19281    43270      686     9475     6018
+  PLAN_rl_v2       4       42534      5617    44900    43091    47572    34575
+  RL               4       45902      2650    42581    45175    48738    47114
+  STOCK            4       29126     12239    32900    11520    32201    39883
+  PLAN_rl_v2 vs LPT: +186.2%  p=0.0854  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +186.2%  p=0.0857  <- este es el que vale
+  RL vs LPT: +208.9%  p=0.0575  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +208.9%  p=0.0429  <- este es el que vale
+  STOCK vs LPT: +96.0%  p=0.3195  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +96.0%  p=0.3143  <- este es el que vale
+  RL vs PLAN_rl_v2: +7.9%  p=0.4016  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +7.9%  p=0.3857  <- este es el que vale
+  STOCK vs PLAN_rl_v2: -31.5%  p=0.0568  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -31.5%  p=0.0429  <- este es el que vale
+  STOCK vs RL: -36.5%  p=0.0289  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -36.5%  p=0.0143  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

@@ -1,0 +1,6 @@
+slice 0 -> tm-3-fast  load=259.0  Map, Source: auction-source, auction-watermarks
+slice 1 -> tm-3-fast  load=628.0  new-users-join
+slice 2 -> tm-2-medium  load=0.0  Sink: q8-sink
+slice 3 -> tm-2-medium  load=21.0  Map, Source: person-source, person-watermarks
+slice 4 -> tm-1-slow  load=0.0  Map, auction-watermarks
+slice 5 -> tm-2-medium  load=20.0  Map, Source: person-source, person-watermarks

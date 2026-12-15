@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:27:00,179,104442,20265,0.194,23479.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,mover,plan inicial de v4; checkpoint 20 s,5,20265,,0.0,0.384,0.688,46433.0,188492.0,-7524.75
+16:29:49,348,89005,90823,1.0,2406.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,cambio anterior -1.00,0.0,0.68,0.005,163.0,46008.0,-9005.5
+16:31:07,426,78319,79578,1.0,2394.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,,0.0,0.582,0.006,141.0,46008.0,-12215.5
+16:32:27,506,67735,69454,1.0,2372.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,,0.0,0.556,0.0,120.0,46008.0,-18817.75
+16:33:42,581,58348,59089,1.0,2377.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,,0.0,0.46,0.01,106.0,46008.0,-22687.75
+16:34:59,658,51611,52047,1.0,2363.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,,0.0,0.237,0.0,96.0,46008.0,-27243.25
+16:36:17,736,48242,48245,1.0,2356.0,q6-winning-b mediumx2,q6-winning-bids,quedarse,,2,89005,,0.0,0.162,0.0,97.0,46008.0,-32093.25
+16:37:37,816,48992,48431,0.9886,2374.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 1 (se mantiene; Flink coloca lo nuevo),2,89005,,0.0,0.172,0.011,105.0,46008.0,-36846.5
+16:42:44,1122,88348,87336,0.9885,2363.0,q6-winning-b mediumx1,q6-winning-bids,quedarse,,1,89005,,0.0,0.488,0.015,194.0,0.0,-9525.75
+16:44:01,1200,96785,95989,0.9918,2389.0,q6-winning-b mediumx1,q6-winning-bids,escalar,q6-winning-bids 1 -> 2 (se mantiene; Flink coloca lo nuevo),1,96785,,0.0,0.693,0.018,738.0,0.0,-16400.5
+16:49:11,1510,93796,95200,1.0,2363.0,q6-winning-b mediumx2,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (se mantiene; Flink coloca lo nuevo),2,96785,,0.0,0.915,0.0,175.0,6167.0,-9322.0

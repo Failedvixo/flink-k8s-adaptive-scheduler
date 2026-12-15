@@ -1,0 +1,182 @@
+\chapter{Introducción}\label{sec:intro}
+En este capítulo se presenta el contexto del problema abordado y la motivación del trabajo, junto
+con la formulación del problema de investigación, los objetivos que orientan el trabajo y sus
+contribuciones. El propósito es delimitar el área de estudio, el \textit{scheduling} de aplicaciones de
+\textit{stream processing} sobre recursos heterogéneos, y establecer las bases necesarias para justificar
+las decisiones de diseño que se presentan en los capítulos posteriores. \\
+
+\section{Contexto y motivación}
+\label{sec:intro-contexto}
+
+En los últimos años, el crecimiento exponencial en la generación de datos, impulsado por la expansión del Internet de las Cosas (IoT, por sus siglas en inglés), las redes sociales, las aplicaciones móviles y los sistemas instrumentados en tiempo real, ha transformado radicalmente las necesidades de procesamiento de información. Los volúmenes de datos son cada vez mayores, las fuentes son más heterogéneas y las aplicaciones demandan resultados inmediatos para generar conocimiento accionable. En este contexto, los sistemas tradicionales de \textit{batch processing} (procesamiento por lotes), basados en la acumulación y procesamiento periódico de grandes conjuntos de datos, comenzaron a mostrar limitaciones significativas, principalmente en aplicaciones que requieren baja latencia y respuestas en tiempo real. Aunque el procesamiento por lotes sigue siendo útil para análisis históricos y generación de reportes agregados, introduce retardos que resultan inaceptables en escenarios dinámicos como la detección de fraudes \cite{fraudSPvsB}, el análisis financiero de alta frecuencia \cite{financelowlatency}, la supervisión hospitalaria o la gestión de infraestructuras críticas \cite{iotlatency}. \\
+
+Frente a estas limitaciones, surge el paradigma de \textit{Stream Processing} (SP), definido formalmente como un modelo de computación distribuida orientado a la captura, procesamiento y análisis de flujos de datos continuos, heterogéneos y potencialmente infinitos en el momento en que son generados, produciendo resultados parciales o finales en tiempo real \cite{StreamProcessing2014}. Este enfoque rompe con la lógica tradicional de almacenar primero y analizar después, permitiendo que los sistemas respondan de manera inmediata. Su objetivo principal es minimizar la latencia y maximizar la eficiencia mediante la ejecución incremental y continua de las operaciones, haciendo posible la toma de decisiones oportunas en entornos dinámicos y altamente distribuidos. Estas características han permitido que el \textit{stream processing} sea adoptado ampliamente en áreas críticas como la ciberseguridad, la analítica de redes sociales, la detección de anomalías en infraestructuras, la supervisión de pacientes en tiempo real y la coordinación de redes IoT \cite{iotanomaly}. Por ejemplo, permite procesar los datos emitidos continuamente por sensores de dispositivos inteligentes en ciudades, fábricas o sistemas de salud, habilitando desde el control eficiente del tráfico urbano hasta la detección temprana de fallas en máquinas industriales. En el ámbito financiero, el \textit{stream processing} es esencial para la detección de fraudes, ya que posibilita analizar transacciones en curso y marcar patrones sospechosos en cuestión de milisegundos, reduciendo riesgos y pérdidas económicas. En ciberseguridad, el flujo constante de datos permite identificar intrusiones, ataques distribuidos de denegación de servicio (DDoS, por sus siglas en inglés) o comportamientos anómalos en la red prácticamente en tiempo real. Más allá de estos ejemplos, el \textit{stream processing} se extiende a sistemas de recomendación en plataformas digitales, que ajustan contenidos según las interacciones inmediatas del usuario; a la gestión de infraestructuras críticas, como plantas de energía o redes de distribución de agua, donde cada variación puede indicar un riesgo operacional; e incluso al análisis de datos provenientes de redes sociales, útil para captar tendencias, analizar opiniones o detectar eventos emergentes.\\
+
+La evolución hacia arquitecturas híbridas dio lugar al concepto de \textit{micro-batching}, utilizado por \textit{frameworks} como Apache Spark Streaming\footnote{\url{https://spark.apache.org/streaming/}}, que divide los flujos continuos de datos en pequeños lotes procesados en intervalos muy cortos. Este modelo combina la eficiencia del procesamiento por lotes con parte de la inmediatez del \textit{stream processing}, pero introduce una latencia ligeramente mayor que los sistemas de \textit{stream processing} puro, lo que lo hace menos adecuado para aplicaciones que requieren respuestas estrictamente inmediatas. Por el contrario, los sistemas diseñados específicamente para \textit{stream processing} puro, es decir, basados en eventos (\textit{event based}), como Apache Flink\footnote{\url{https://flink.apache.org/}}, Google Dataflow\footnote{\url{https://cloud.google.com/dataflow}} o IBM Streams\footnote{\url{https://www.ibm.com/docs/en/streams}}, procesan cada evento en el momento en que llega, alcanzando latencias de milisegundos y habilitando escenarios donde la inmediatez es crítica. De esta forma, se establece un gradiente claro entre paradigmas: mientras que el \textit{batch processing} ofrece alta latencia y se orienta principalmente a análisis históricos y generación de reportes agregados, el \textit{micro-batching} logra un compromiso entre eficiencia y baja latencia en escenarios semitemporales, y el \textit{stream processing} puro garantiza la mínima latencia, siendo esencial para aplicaciones altamente sensibles al tiempo.\\
+
+El modelo conceptual que sustenta muchos de estos sistemas es el \textit{stream dataflow}, el cual representa las aplicaciones como un grafo acíclico dirigido (DAG, por sus siglas en inglés), donde los vértices corresponden a operadores que aplican transformaciones, filtrados o agregaciones, y las aristas representan el flujo continuo de datos entre ellos \cite{StreamProcessing2014}. Esta representación facilita el diseño modular y escalable de aplicaciones, permitiendo desplegar operadores en vértices distribuidos y optimizar el uso de recursos en entornos de cómputo de gran escala. Además, habilita mecanismos avanzados como ventanas de procesamiento, consistencia de estados y tolerancia a fallos, lo que convierte a este modelo en una base sólida para construir sistemas robustos y resilientes en tiempo real. En la Fig. \ref{fig:stream} se puede ver un ejemplo de esto, donde los datos llegan al vértice $a_{1}$ y salen por el vértice $a_{4}$ y pasan por los operadores intermedios donde son analizados. En este caso, los vértices $a_{1}$, $a_{2}$, $a_{3}$ y $a_{4}$ representan operadores, que realizan operaciones sobre los eventos, y cada
+arista, el flujo de datos entre ellos.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/stream1.png}
+    \caption{Ejemplo de una aplicación de \textit{stream processing} representada como un grafo acíclico dirigido: los eventos entran por el operador $a_1$, pasan por $a_2$ y $a_3$ y salen por $a_4$.}
+    \label{fig:stream}
+\end{figure}
+
+En escenarios donde los flujos de datos presentan tasas de llegada altamente variables, surge el concepto de \textit{streaming} adaptativo, que incorpora técnicas dinámicas para ajustar en tiempo real la asignación de recursos, la topología de los operadores y las políticas de procesamiento, con el objetivo de mantener niveles estables de desempeño medidos en términos de latencia, \textit{throughput}, disponibilidad y pérdida de eventos, incluso bajo condiciones cambiantes \cite{roger2019survey,fragkoulis2024survey}. Este enfoque resulta esencial para aplicaciones que enfrentan cambios abruptos en la carga, como sistemas IoT con sensores intermitentes, plataformas de transmisión de video o redes financieras durante períodos de alta actividad. La naturaleza variable y dinámica de estos flujos implica que el volumen, la velocidad y la distribución de los datos pueden cambiar de forma repentina e impredecible \cite{floratou2017dhalion,kalavri2018ds2}, lo que constituye uno de los principales desafíos en el diseño de sistemas de \textit{stream processing}. Por ejemplo, un sistema que solo funciona de manera eficiente en condiciones de bajo tráfico puede colapsar ante aumentos inesperados de la carga, mientras que una asignación inadecuada de recursos puede generar sobrecargas en nodos específicos, provocando cuellos de botella que degradan el rendimiento global y derivan en la pérdida de eventos críticos para el análisis. En el extremo opuesto, el \textit{overprovisioning} (asignar más recursos de los necesarios para anticipar posibles fluctuaciones, de modo que no se pierdan eventos) introduce un uso ineficiente de la infraestructura y un aumento significativo de costos operativos \cite{roger2019survey}. Entre las estrategias más comunes para enfrentar estas problemáticas destacan el escalamiento horizontal o adaptación lógica mediante réplicas de operadores \cite{heinze2014autoscaling,kalavri2018ds2}, la modificación dinámica de tamaños de ventana y la reconfiguración de la topología de procesamiento, lo que permite cumplir con los requisitos de calidad de servicio (QoS, por sus siglas en inglés) y mantener estables métricas críticas como la latencia, el \textit{throughput} y la disponibilidad incluso bajo condiciones cambiantes \cite{karimov2018benchmarking}.\\
+
+No obstante, este enfoque pone el énfasis en la elasticidad lógica del sistema, dejando en un segundo plano la asignación y optimización de los recursos físicos que deben ser gestionados. En otras palabras, mientras la adaptación lógica se centra en reorganizar el nivel de los operadores, sigue siendo necesaria una asignación adecuada de las tareas de procesamiento sobre los recursos físicos o máquinas.\\
+
+A esta variabilidad de la carga se suma la de los propios recursos. Los clústeres sobre los que
+se ejecutan los SPS rara vez están formados por máquinas idénticas. Un mismo clúster puede reunir
+servidores adquiridos en distintos años, con procesadores, memoria y discos de distinta
+capacidad; instancias de nube de distintos tipos, cada una con su propio número de núcleos,
+memoria y precio; o nodos \textit{edge} con muchos menos recursos que los servidores de un centro de
+datos \cite{li2023cetsa,huang2021tata,ecker2025latency}. En ese escenario, el
+rendimiento de una aplicación ya no depende solo de cuántas réplicas tiene cada operador, sino
+también de en qué máquina se ejecuta cada una: un mismo operador puede sostener una carga en una
+máquina y saturarse en otra. Repartir el trabajo sin distinguir la capacidad de cada máquina,
+como lo hacen por defecto SPS de uso extendido como Apache Flink y Apache Storm
+\cite{flink2023flip370,peng2015rstorm}, deja de ser suficiente. \\
+
+La variabilidad de la carga y de los recursos enfatiza la necesidad de mecanismos de gestión de recursos que no sean estáticos, sino que puedan adaptarse dinámicamente a las condiciones cambiantes del flujo. Esta última parte es especialmente crítica en escenarios sensibles, como el análisis de fraude en transacciones financieras, donde los retrasos en la detección pueden traducirse en pérdidas económicas significativas, o en contextos de análisis de datos tras desastres naturales, donde la pérdida de eventos o los retrasos en la entrega de información pueden tener consecuencias graves. En este último caso, una respuesta pronta resulta crucial para minimizar los efectos del desastre: según Castillo \cite{BigCrisisData2019}, el análisis en tiempo real de los mensajes publicados en redes sociales durante una emergencia puede apoyar la toma de decisiones oportunas y, con ello, salvar vidas. \\
+
+
+%En la actualidad, muchos modelos en esta área han priorizado estrategias de adaptación lógica, como la replicación de operadores o tareas, con el objetivo de responder a variaciones en la carga de trabajo o en las condiciones del flujo de datos. Sin embargo, estas aproximaciones suelen dejar en segundo plano el scheduling de los recursos físicos, lo que puede limitar su eficiencia en escenarios con alta variabilidad y restricciones de hardware. Por ejemplo en el framework Apache Storm el scheduler por defecto utiliza el algoritmo Round-robin el cual asigna recursos a las disitintas tareas un operadores según un ciclo definido, por otro lado el scheduler por defecto de Apache Spark utiliza el algoritmo FIFO (First In First Out). Lo cual muestra que no hay una solución más sofisticada en estos entornos para resolver el problema del scheduling.\\%
+
+Antes de entrar en profundidad en el problema a abordar, es necesario definir qué se entiende por \textit{scheduling}. En el ámbito de la computación, el \textit{scheduling} es el proceso mediante el cual se asignan y gestionan los recursos de un sistema con el fin de ejecutar tareas de manera ordenada y eficiente. Dichos recursos pueden ser variados, incluyendo tiempo de CPU, memoria, almacenamiento, ancho de banda de red o incluso dispositivos periféricos. El \textit{scheduler} es el componente encargado de asignar, distribuir y gestionar los operadores de procesamiento sobre los recursos de cómputo disponibles, buscando optimizar el rendimiento global del sistema y así disminuir las violaciones de los acuerdos de nivel de servicio (SLA, por sus siglas en inglés). \\
+
+La importancia del \textit{scheduling} radica en que es un componente esencial para garantizar el funcionamiento equilibrado y eficiente de cualquier sistema computacional. Un \textit{scheduling} adecuado no solo mejora la utilización de los recursos disponibles, sino que también impacta directamente en el tiempo de respuesta, la productividad, la equidad entre procesos y la calidad del servicio entregado a los usuarios o aplicaciones. De hecho, un \textit{scheduler} mal diseñado puede llevar a problemas como sobrecarga de recursos, inanición de procesos, aumento de la latencia o incluso fallos críticos en la operación del sistema. \\
+
+El \textit{scheduling} es también fundamental porque permite adaptar el comportamiento del sistema a diferentes objetivos o restricciones. Por ejemplo, en los sistemas operativos multitarea el objetivo es repartir el tiempo de CPU entre las aplicaciones; en los sistemas de tiempo real, cumplir plazos de ejecución estrictos; y en los sistemas distribuidos, decidir en qué nodos ejecutar cada tarea para balancear la carga y reducir los costos de comunicación. Cada escenario requiere estrategias de \textit{scheduling} específicas que pueden basarse en reglas estáticas, heurísticas dinámicas o incluso enfoques más avanzados, como algoritmos predictivos y de aprendizaje automático. \\
+
+%En el ámbito del stream processing, el scheduling se refiere al proceso de planificar y asignar, de manera controlada, los recursos físicos disponibles del sistema a las distintas tareas u operadores que conforman un flujo de procesamiento. Su correcta implementación es fundamental para maximizar el rendimiento del sistema, reducir el desperdicio de recursos y evitar sobrecargas que puedan comprometer la latencia o la estabilidad del procesamiento. %\\
+
+
+
+
+
+%En la actualidad, muchos modelos en esta área han priorizado estrategias de adaptación lógica, como la replicación de operadores o tareas, con el objetivo de responder a variaciones en la carga de trabajo o en las condiciones del flujo de datos. Sin embargo, estas aproximaciones suelen dejar en segundo plano el scheduling de los recursos físicos, lo que puede limitar su eficiencia en escenarios con alta variabilidad y restricciones de hardware. Por ejemplo en el framework Apache Storm el scheduler por defecto utiliza el algoritmo Round-robin el cual asigna recursos a las disitintas tareas un operadores según un ciclo definido, por otro lado el scheduler por defecto de Apache Spark utiliza el algoritmo FIFO (First In First Out). Lo cual muestra que no hay una solución más sofisticada en estos entornos para resolver el problema del scheduling.\\%
+
+
+De acuerdo con \cite{StreamProcessing2014}, existen dos objetivos fundamentales en el \textit{scheduling} para \textit{stream processing}: (i) proveer balance de carga, lo cual implica distribuir el trabajo de manera equitativa entre los recursos disponibles, evitando tanto sobrecargas como inactividad innecesaria, y (ii) garantizar la eficiencia de ejecución de las aplicaciones, asegurando que los sistemas cumplan o superen las métricas de QoS establecidas, tales como baja latencia, alto \textit{throughput} y disponibilidad. \\
+
+En este contexto, un \textit{scheduler} que asigna recursos sin considerar el dinamismo del entorno resulta inherentemente ineficiente. Esto puede derivar en subutilización de recursos, donde los recursos asignados permanecen ociosos, generando costos innecesarios y mayor consumo energético; o, en el extremo opuesto, en sobrecarga del sistema, cuando la demanda de trabajo supera la capacidad de los recursos disponibles, provocando retrasos, pérdida de datos o degradación del servicio. Por lo tanto, el diseño de algoritmos de \textit{scheduling} que sean conscientes de la variabilidad del entorno se vuelve esencial para garantizar la estabilidad, escalabilidad y eficiencia de los sistemas de procesamiento en tiempo real. \\
+
+Pese a ello, la mayoría de los \textit{schedulers}, tanto los incluidos en los SPS como los propuestos en
+la literatura, deciden la ubicación de los operadores una sola vez, al desplegar la aplicación, y
+la mantienen mientras esta se ejecuta. No se trata de un descuido de configuración, sino de una
+consecuencia de su diseño: la ubicación se calcula con la información disponible antes del
+despliegue, y el sistema no cuenta con un mecanismo que la revise a partir de lo que se observa
+durante la ejecución. Si esa primera decisión resulta deficiente, o si la carga o los recursos
+cambian, la aplicación continúa con la misma ubicación hasta que se detiene y se vuelve a
+desplegar. Las propuestas que sí reubican operadores en ejecución son pocas; un ejemplo temprano
+es el \textit{scheduler} adaptativo en línea de Aniello et al.\ \cite{aniello2013adaptive}, que revisa
+periódicamente la ubicación a partir del tráfico observado entre las tareas. Un \textit{scheduler} que
+se adapte al dinamismo del entorno debe, por lo tanto, ser capaz no solo de decidir una buena
+ubicación inicial, sino también de corregirla durante la ejecución. \\
+
+Un \textit{scheduler} eficaz debe equilibrar varios objetivos: maximizar el volumen de datos procesados,
+minimizar el tiempo de respuesta, evitar cuellos de botella y adaptarse a cambios en la carga.
+Por eso, la evaluación de estrategias de \textit{scheduling} en \textit{stream processing} se apoya en métricas de
+calidad de servicio ampliamente aceptadas, como el \textit{throughput} y la latencia extremo a extremo
+\cite{karimov2018benchmarking}, que se definen con precisión en la Sección~\ref{sec:met-metricas}.
+Por ejemplo, Janßen et al.\ \cite{rener2018} buscan optimizar ambas métricas evitando la
+congestión del ancho de banda. \\
+
+Esto se vuelve especialmente complejo en arquitecturas distribuidas, donde las decisiones de \textit{scheduling} afectan múltiples nodos y deben considerar también la ubicación de los datos y el costo de comunicación entre ellos, ya que una mala asignación de recursos puede llegar a provocar la pérdida de eventos, lo que conlleva a una disminución en la precisión de los datos analizados por el sistema. \\
+
+
+\section{Problema de investigación}
+\label{sec:intro-problema}
+
+Los SPS distribuyen las subtareas de cada operador entre las máquinas de un clúster, y esa
+ubicación determina cuánta carga puede sostener la aplicación. Los \textit{schedulers} por defecto de SPS
+de uso extendido suponen, implícitamente, máquinas equivalentes \cite{peng2015rstorm}. En Apache
+Flink, por ejemplo, el \textit{scheduler} por defecto asigna las subtareas a los \textit{slots} libres en el orden en que los recorre, y su
+alternativa de balanceo reparte el número de subtareas por igual entre las máquinas
+\cite{flink2023flip370}; ninguno de los dos considera que una máquina pueda tener más capacidad
+de procesamiento que otra, ni que un operador pueda estar limitado por un recurso distinto de la
+CPU, como el disco, la memoria o la red \cite{wang2025capsys}. \\
+
+Como se describió en la sección anterior, los clústeres reales rara vez son homogéneos. Sobre
+máquinas heterogéneas, la ubicación agrega una decisión que no existe en un clúster homogéneo:
+qué máquina recibe cada operador. Esa decisión depende del recurso que limita a cada operador.
+Un operador intensivo en CPU rinde más en la máquina con más núcleos, pero un operador cuyo
+estado se escribe intensamente en disco puede rendir menos en esa misma máquina si su disco es
+más lento. Del mismo modo, un operador que mantiene un estado grande en memoria necesita una
+máquina con memoria suficiente, y dos operadores que intercambian un gran volumen de datos
+rinden más si quedan en la misma máquina que si deben comunicarse a través de la red. \\
+
+Las propuestas existentes para ubicar operadores sobre recursos heterogéneos dependen de
+información que en la práctica no está disponible o es costosa de obtener. Las heurísticas y
+metaheurísticas optimizan un modelo de costo que requiere conocer de antemano el costo de cada
+operador \cite{cardellini2016optimal,li2023cetsa,ecker2025latency}; los enfoques de aprendizaje
+por refuerzo profundo requieren un número elevado de episodios, por lo que suelen entrenarse
+sobre un simulador o un estimador del \textit{throughput} \cite{ni2020,huang2021tata}; y, entre los trabajos revisados, los
+que usan aprendizaje por refuerzo sin redes profundas, que requieren menos interacciones para
+aprender, se concentran en decidir el grado de paralelismo de los operadores y no su ubicación
+\cite{heinze2014autoscaling,cardellini2018modelbased,russorusso2019heterogeneous}. \\
+
+A esto se suma que casi todas estas propuestas, al igual que los \textit{schedulers} de los SPS, deciden
+la ubicación una sola vez, al desplegar la aplicación. Por diseño, no observan cómo se comporta
+la ubicación elegida una vez que la aplicación está en ejecución, de modo que una decisión
+basada en un modelo de costo inexacto, o tomada antes de que cambie la carga, no se corrige. En
+un clúster heterogéneo esto es especialmente costoso, porque el error de ubicar el operador
+dominante en la máquina equivocada se mantiene durante toda la ejecución. \\
+
+El problema que aborda este trabajo es, por lo tanto, cómo ubicar los operadores de una
+aplicación de \textit{stream processing} sobre un clúster heterogéneo cuando el costo de cada operador y
+su rendimiento en cada máquina no se conocen de antemano y solo pueden medirse con la aplicación
+en ejecución, y cómo corregir esa ubicación durante la ejecución cuando resulta deficiente.
+
+\section{Objetivos}
+\label{sec:intro-objetivos}
+
+\paragraph{Objetivo general.} Diseñar, implementar y evaluar una estrategia de \textit{scheduling}
+adaptativa que aborde conjuntamente la ubicación de los operadores y las decisiones de
+\textit{rescheduling} en un SPS sobre un clúster heterogéneo, para reducir la latencia y las violaciones
+de los acuerdos de nivel de servicio (SLA) bajo cargas de trabajo dinámicas.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}
+  \item Analizar el estado del arte del \textit{scheduling} en \textit{stream processing} y el comportamiento de
+    los \textit{schedulers} de los SPS, para identificar las limitaciones de las estrategias existentes
+    sobre recursos heterogéneos.
+  \item Diseñar una técnica de \textit{scheduling} capaz de aprender a ubicar de manera eficiente las
+    tareas de procesamiento sobre recursos heterogéneos.
+  \item Diseñar un mecanismo que permita el \textit{rescheduling} de las tareas en tiempo de ejecución.
+  \item Implementar ambos diseños sobre un SPS.
+  \item Evaluar la propuesta en distintos escenarios en términos de latencia y \textit{throughput},
+    comparándola con técnicas del estado del arte.
+\end{enumerate}
+
+\section{Contribuciones}
+\label{sec:intro-contribuciones}
+
+Las contribuciones de este trabajo son las siguientes:
+
+\begin{itemize}
+  \item Una estrategia de \textit{scheduling} que aprende a ubicar las tareas de procesamiento sobre
+    recursos heterogéneos a partir de lo que se observa durante la ejecución, sin requerir
+    conocer de antemano el costo de cada operador ni su rendimiento en cada máquina.
+  \item Un mecanismo de \textit{rescheduling} en línea que evalúa la ubicación vigente mientras la
+    aplicación se ejecuta y la corrige cuando resulta deficiente, incluso bajo carga variable.
+  \item Una implementación sobre Apache Flink 2.3 que agrega al \textit{scheduler} la capacidad de
+    aplicar un plan de ubicación decidido fuera de él y de reubicar un \textit{job} en ejecución sin
+    cambiar su paralelismo, y que en ausencia de un plan delega en el código original de Flink.
+  \item Una metodología de evaluación sobre un clúster heterogéneo emulado, con comparaciones
+    declaradas antes de experimentar, pruebas de permutación corregidas por comparaciones
+    múltiples y tres condiciones de carga, que separa el aporte de cada módulo de la propuesta.
+\end{itemize}
+
+\section{Estructura del documento}
+\label{sec:intro-estructura}
+
+El Capítulo~\ref{sec:marco} presenta los conceptos en que se basa el trabajo (la arquitectura de
+un SPS distribuido) y revisa el estado del arte en
+algoritmos de \textit{scheduling} y en su aplicación al \textit{stream processing}. El
+Capítulo~\ref{cap:metodologia} describe la metodología de trabajo y sus fases, y el
+Capítulo~\ref{cap:diseno}, el diseño y la implementación de la propuesta. El Capítulo~\ref{sec:res} presenta los resultados y su discusión, y el
+Capítulo~\ref{sec:concl}, las conclusiones. \\

@@ -1,0 +1,358 @@
+{
+  "profile_rate": 75000.0,
+  "speeds": {
+    "tm-1-slow": 1.0,
+    "tm-2-medium": 2.0,
+    "tm-3-fast": 4.0
+  },
+  "vertices": {
+    "fd284ac709e9399fee261d8743ff1dcc": {
+      "name": "Source: nexmark-source",
+      "cpu_ms_per_record": NaN,
+      "bytes_per_record": 78.6526761111111,
+      "busy_ms_s": NaN,
+      "records_s": 37500.0,
+      "subtasks": 2
+    },
+    "4b1a828c6066b037ae50b0be25eee9b3": {
+      "name": "Timestamps/Watermarks",
+      "cpu_ms_per_record": 0.000866628152427508,
+      "bytes_per_record": 157.30409574138673,
+      "busy_ms_s": 32.5,
+      "records_s": 37502.083333333336,
+      "subtasks": 2
+    },
+    "85fb242f62b477bf967e6175da7250c7": {
+      "name": "filter-persons",
+      "cpu_ms_per_record": 0.005797902447736686,
+      "bytes_per_record": 1.995217931329984,
+      "busy_ms_s": 217.5,
+      "records_s": 37509.308333333334,
+      "subtasks": 2
+    },
+    "0efd7a10add621d722c6d33b81534d20": {
+      "name": "project-person",
+      "cpu_ms_per_record": 0.0,
+      "bytes_per_record": 81.49639095084319,
+      "busy_ms_s": 0.0,
+      "records_s": 752.7541666666666,
+      "subtasks": 2
+    },
+    "767701c4cf09e16d27cbc0a33511356a": {
+      "name": "Map",
+      "cpu_ms_per_record": 0.0,
+      "bytes_per_record": 82.97945253609846,
+      "busy_ms_s": 0.0,
+      "records_s": 752.0583333333333,
+      "subtasks": 2
+    },
+    "078fb204d75ed2ca3eeedaff8b6ab1b1": {
+      "name": "filter-auctions",
+      "cpu_ms_per_record": 0.0005393692975014549,
+      "bytes_per_record": 6.745308898643429,
+      "busy_ms_s": 13.5,
+      "records_s": 25029.233333333334,
+      "subtasks": 3
+    },
+    "80f303663a06bc1a945ba89c3fa3ff23": {
+      "name": "project-auction",
+      "cpu_ms_per_record": 0.0,
+      "bytes_per_record": 94.5566475399829,
+      "busy_ms_s": 0.0,
+      "records_s": 1501.6833333333334,
+      "subtasks": 3
+    },
+    "c7c21d50742b1f414d7c10577349f679": {
+      "name": "Map",
+      "cpu_ms_per_record": 0.0,
+      "bytes_per_record": 95.74808270718415,
+      "busy_ms_s": 0.0,
+      "records_s": 1501.6833333333334,
+      "subtasks": 3
+    },
+    "cf781b7e29887bc42626415736da0038": {
+      "name": "new-users-join",
+      "cpu_ms_per_record": 0.08988651827068325,
+      "bytes_per_record": 0.0979735478060947,
+      "busy_ms_s": 180.0,
+      "records_s": 2002.525,
+      "subtasks": 3
+    },
+    "ec6fcb5a4044c9b28f2cf9c2be6d9835": {
+      "name": "Sink: q8-sink",
+      "cpu_ms_per_record": NaN,
+      "bytes_per_record": NaN,
+      "busy_ms_s": 0.0,
+      "records_s": 0.0,
+      "subtasks": 2
+    }
+  },
+  "detail": {
+    "fd284ac709e9399fee261d8743ff1dcc": {
+      "name": "Source: nexmark-source",
+      "subtasks": [
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": NaN,
+          "records_s": 37500.0,
+          "bytes_out_s": 2949563.1416666666,
+          "cpu_ms_per_record": NaN,
+          "bytes_per_record": 78.6550171111111
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": NaN,
+          "records_s": 37500.0,
+          "bytes_out_s": 2949387.566666667,
+          "cpu_ms_per_record": NaN,
+          "bytes_per_record": 78.65033511111112
+        }
+      ]
+    },
+    "4b1a828c6066b037ae50b0be25eee9b3": {
+      "name": "Timestamps/Watermarks",
+      "subtasks": [
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 26.0,
+          "records_s": 37504.16666666667,
+          "bytes_out_s": 5899880.033333333,
+          "cpu_ms_per_record": 0.0006932563048550161,
+          "bytes_per_record": 157.31265503832904
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 39.0,
+          "records_s": 37500.0,
+          "bytes_out_s": 5898582.616666667,
+          "cpu_ms_per_record": 0.00104,
+          "bytes_per_record": 157.29553644444445
+        }
+      ]
+    },
+    "85fb242f62b477bf967e6175da7250c7": {
+      "name": "filter-persons",
+      "subtasks": [
+        {
+          "taskmanager": "tm-3-fast",
+          "speed": 4.0,
+          "busy_ms_s": 435.0,
+          "records_s": 37513.566666666666,
+          "bytes_out_s": 75189.15,
+          "cpu_ms_per_record": 0.011595804895473372,
+          "bytes_per_record": 2.0043188819689233
+        },
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 37505.05,
+          "bytes_out_s": 74489.41666666667,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 1.9861169806910446
+        }
+      ]
+    },
+    "0efd7a10add621d722c6d33b81534d20": {
+      "name": "project-person",
+      "subtasks": [
+        {
+          "taskmanager": "tm-3-fast",
+          "speed": 4.0,
+          "busy_ms_s": 0.0,
+          "records_s": 755.9916666666667,
+          "bytes_out_s": 61583.85,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 81.46101698651881
+        },
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 749.5166666666667,
+          "bytes_out_s": 61109.416666666664,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 81.53176491516756
+        }
+      ]
+    },
+    "767701c4cf09e16d27cbc0a33511356a": {
+      "name": "Map",
+      "subtasks": [
+        {
+          "taskmanager": "tm-3-fast",
+          "speed": 4.0,
+          "busy_ms_s": 0.0,
+          "records_s": 754.5999999999999,
+          "bytes_out_s": 62466.23333333334,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 82.7805901581412
+        },
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 749.5166666666667,
+          "bytes_out_s": 62343.53333333333,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 83.17831491405573
+        }
+      ]
+    },
+    "078fb204d75ed2ca3eeedaff8b6ab1b1": {
+      "name": "filter-auctions",
+      "subtasks": [
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 25015.891666666666,
+          "bytes_out_s": 168739.91666666666,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 6.745308898643429
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 19.0,
+          "records_s": 25029.233333333334,
+          "bytes_out_s": 168992.22499999998,
+          "cpu_ms_per_record": 0.0007591123446316773,
+          "bytes_per_record": 6.751793902330207
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 13.5,
+          "records_s": 25029.233333333334,
+          "bytes_out_s": 167772.15,
+          "cpu_ms_per_record": 0.0005393692975014549,
+          "bytes_per_record": 6.703047902652498
+        }
+      ]
+    },
+    "80f303663a06bc1a945ba89c3fa3ff23": {
+      "name": "project-auction",
+      "subtasks": [
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1501.6833333333334,
+          "bytes_out_s": 141994.14166666666,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 94.5566475399829
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1503.6083333333333,
+          "bytes_out_s": 142046.45,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 94.47037958688267
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1492.8166666666666,
+          "bytes_out_s": 141176.25,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 94.57038707588563
+        }
+      ]
+    },
+    "c7c21d50742b1f414d7c10577349f679": {
+      "name": "Map",
+      "subtasks": [
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1501.6833333333334,
+          "bytes_out_s": 143783.3,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 95.74808270718415
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1504.0666666666666,
+          "bytes_out_s": 143629.9,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 95.49437081689642
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 0.0,
+          "records_s": 1492.05,
+          "bytes_out_s": 142881.73333333334,
+          "cpu_ms_per_record": 0.0,
+          "bytes_per_record": 95.76202763535628
+        }
+      ]
+    },
+    "cf781b7e29887bc42626415736da0038": {
+      "name": "new-users-join",
+      "subtasks": [
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 190.0,
+          "records_s": 2002.2083333333333,
+          "bytes_out_s": 196.3,
+          "cpu_ms_per_record": 0.09489521986140304,
+          "bytes_per_record": 0.09804174557259693
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 180.0,
+          "records_s": 2008.025,
+          "bytes_out_s": 196.73333333333332,
+          "cpu_ms_per_record": 0.08964031822312969,
+          "bytes_per_record": 0.0979735478060947
+        },
+        {
+          "taskmanager": "tm-1-slow",
+          "speed": 1.0,
+          "busy_ms_s": 180.0,
+          "records_s": 2002.525,
+          "bytes_out_s": 196.1,
+          "cpu_ms_per_record": 0.08988651827068325,
+          "bytes_per_record": 0.09792636796044993
+        }
+      ]
+    },
+    "ec6fcb5a4044c9b28f2cf9c2be6d9835": {
+      "name": "Sink: q8-sink",
+      "subtasks": [
+        {
+          "taskmanager": "tm-3-fast",
+          "speed": 4.0,
+          "busy_ms_s": 0.0,
+          "records_s": 0.0,
+          "bytes_out_s": 0.0,
+          "cpu_ms_per_record": NaN,
+          "bytes_per_record": NaN
+        },
+        {
+          "taskmanager": "tm-2-medium",
+          "speed": 2.0,
+          "busy_ms_s": 0.0,
+          "records_s": 0.0,
+          "bytes_out_s": 0.0,
+          "cpu_ms_per_record": NaN,
+          "bytes_per_record": NaN
+        }
+      ]
+    }
+  }
+}

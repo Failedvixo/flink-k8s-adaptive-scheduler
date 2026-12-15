@@ -36,7 +36,7 @@ import report_session as rs                                       # noqa: E402
 # Fixed arm order and colour (reference categorical palette, slots in order; Flink in neutral gray).
 ARMS = ["STOCK", "STOCK_TASKS", "V4", "BANDIT", "STOCK_BANDIT", "V4_PRIOR_BANDIT"]
 LIGHT = {"V4": "#2a78d6", "BANDIT": "#eb6834", "STOCK_BANDIT": "#1baf7a", "V4_PRIOR_BANDIT": "#eda100",
-         "STOCK_TASKS": "#8b5cc8"}
+         "STOCK_TASKS": "#e87ba4"}     # same as plot_thesis.py
 DARK = {"V4": "#3987e5", "BANDIT": "#d95926", "STOCK_BANDIT": "#199e70", "V4_PRIOR_BANDIT": "#c98500",
         "STOCK_TASKS": "#9d74dc"}
 BLOCKS = [("A", "constante", 600.0), ("V", "carga variable (sinusoide)", 1200.0),
@@ -53,9 +53,20 @@ def load(q, block, span):
     sess = ROOT / "results" / "sessions" / q
     if not (sess / f"block-{block}.done").exists():
         return []
-    if block in ("A", "V"):
-        return rs.load_merged(sess, block, span)
-    return rs.load_campaign(ROOT / (sess / f"block-{block}.done").read_text().strip(), span)
+    first = rs.load_merged(sess, block, span) if block in ("A", "V") else \
+        rs.load_campaign(ROOT / (sess / f"block-{block}.done").read_text().strip(), span)
+    if block == "R":
+        # Block R as the thesis reports it (report_session.R_SOURCES): Flink from R3, SARSA and
+        # SARSA + bandit from R4; the original R's arms (and V4_PRIOR_BANDIT) are not shown.
+        redone = rs.load_r(sess, span)
+        if redone is not None:
+            first = redone
+    # Second session (A2/V2/R2, 2026-11-07): balanced tasks scheduling, and Flink + bandit in R.
+    # Never pool an arm across the two sessions: an arm already in the first one is skipped.
+    mark = sess / f"block-{block}2.done"
+    second = rs.load_campaign(ROOT / mark.read_text().strip(), span) if mark.exists() else []
+    have = {r["arm"] for r in first}
+    return first + [r for r in second if r["arm"] not in have]
 
 
 def panels(block):
@@ -66,11 +77,21 @@ def panels(block):
         out.append(("eff", "Throughput por subtarea", "% de la tasa ofrecida / paralelismo", 100.0))
     out += [("w_lat", "Latencia extremo a extremo p50", "segundos", 1.0),
             ("w_p99", "Latencia extremo a extremo p99", "segundos", 1.0),
-            ("w_bp", "Backpressure en las fuentes", "ms bloqueados por segundo", 1.0)]
+            ("w_bp", "Backpressure en las sources", "ms bloqueados por segundo", 1.0)]
     return out
 
 
 MAIN = ("w", "w_lat", "w_bp")     # the metrics of the hypothesis: one slide per block
+
+
+# The thesis's strategy names (the same as plot_thesis.py and the chapters' tables), not the session
+# reports' shorthand ("Flink + bandit"), so the annex figures read like the text around them.
+THESIS_NAME = {"STOCK": "Flink por defecto", "STOCK_TASKS": "Balanceo de tareas de Flink",
+               "V4": "SARSA", "BANDIT": "SARSA con bandit", "STOCK_BANDIT": "Flink con bandit"}
+
+
+def arm_label(a):
+    return THESIS_NAME.get(a, rs.arm_name(a))
 
 
 def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
@@ -79,16 +100,17 @@ def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
     if not ps:
         return
     # More than four metrics go on two rows, so the figure keeps a slide's proportions.
-    cols = len(ps) if len(ps) <= 4 else (len(ps) + 1) // 2
-    rows = 1 if len(ps) <= 4 else 2
+    # Thesis page (2026-11-09): four panels in one row came out too small on the page, so they
+    # go 2x2; slides keep one row when they fit.
+    one_row = len(ps) <= (4 if big else 3)
+    cols = len(ps) if one_row else (len(ps) + 1) // 2
+    rows = 1 if one_row else 2
     # Slides: at most three panels, drawn wider and taller so the type survives being projected.
     w, h = (4.6, 5.0) if big else (3.4, 3.9)
     fig, axes = plt.subplots(rows, cols, figsize=(w * cols, h * rows + 0.6), squeeze=False)
     axes = list(axes.flat)
     for ax in axes[len(ps):]:
         ax.set_visible(False)
-    names = [rs.arm_name(a).replace(" + ", "\n+ ").replace(" (", "\n(").replace(" sin entrenar", "\nsin entrenar")
-             for a in arms]
     fs = 1.35 if big else 1.0
     for ax, (key, name, unit, scale) in zip(axes, ps):
         for i, a in enumerate(arms):
@@ -105,7 +127,8 @@ def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
         ax.set_ylim(0, 110 if scale == 100.0 else None)
         if key == "w_bp":
             ax.set_ylim(0, 1000)
-        ax.set_xticks(range(len(arms)), names, fontsize=8 * fs)
+        ax.set_xticks([])          # arms are named in the shared legend below (six names overlap)
+        ax.set_xlim(-0.6, len(arms) - 0.4)
         ax.yaxis.grid(True, color=p1.GRID, linewidth=0.8)
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
@@ -113,11 +136,19 @@ def block_plot(q, block, title, span, runs, dark, path, keys=None, big=False):
     fig.suptitle(f"{q.upper()} — Bloque {disp}: {title}", x=0.01, ha="left", fontweight="bold",
                  fontsize=12 * fs, color=p1.TITLE)
     meas = "últimos 10 min" if span == 600.0 else "un periodo completo de la sinusoide (20 min)"
-    fig.text(0.01, 1 - (0.2 if big else 0.19) / rows, f"{meas} · punto = un run · raya = media\n"
-             f"throughput entregado = eventos que emiten las fuentes / eventos que genera la carga (tasa ofrecida)\n"
+    fig.text(0.01, 1 - (0.2 if big else 0.19) / rows, f"{meas} · punto = una ejecución · raya = media\n"
+             f"throughput entregado = eventos que emiten las sources / eventos que genera la carga (tasa ofrecida)\n"
              f"throughput: más alto es mejor; latencias y backpressure: más bajo es mejor", fontsize=9 * fs,
              color=p1.INK2)
-    fig.tight_layout(rect=(0, 0, 1, 1 - (0.215 if big else 0.2) / rows))
+    from matplotlib.lines import Line2D
+    ncol = 3
+    legend_rows = -(-len(arms) // ncol)
+    handles = [Line2D([], [], marker="o", linestyle="", markersize=7 * fs, markerfacecolor=colour(a, dark),
+                      markeredgecolor=p1.SURFACE, label=arm_label(a)) for a in arms]
+    fig.legend(handles=handles, loc="lower center", ncol=ncol, frameon=False,
+               fontsize=9 * fs, bbox_to_anchor=(0.5, 0.0))
+    bottom = (0.10 if big else 0.06) * legend_rows / rows
+    fig.tight_layout(rect=(0, bottom, 1, 1 - (0.215 if big else 0.2) / rows))
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
@@ -135,7 +166,7 @@ def summary_plot(q, data, dark, path):
         if not pts:
             continue
         c = colour(a, dark)
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c, linewidth=2, marker="o", label=rs.arm_name(a),
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c, linewidth=2, marker="o", label=arm_label(a),
                 markersize=8, markeredgecolor=p1.SURFACE, markeredgewidth=1.5, zorder=3)
         for x, m, lo, hi in pts:
             ax.vlines(x, lo, hi, color=c, linewidth=1, alpha=0.5)
@@ -162,7 +193,7 @@ def summary_plot(q, data, dark, path):
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
     ax.set_title(f"{q.upper()} — throughput entregado medio por estrategia y bloque", loc="left", pad=22)
-    ax.text(0, 1.02, "punto = media de 5 runs · línea vertical = rango entre runs",
+    ax.text(0, 1.02, "punto = media de 5 ejecuciones · línea vertical = rango entre ejecuciones",
             transform=ax.transAxes, fontsize=9, color=p1.INK2)
     fig.tight_layout()
     fig.savefig(path, dpi=200)

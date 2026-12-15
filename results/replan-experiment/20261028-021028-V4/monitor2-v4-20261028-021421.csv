@@ -1,0 +1,18 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+02:16:49,148,2061,2016,0.978,2499.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,plan inicial de v4 ya aplicado,5,2061,,0.0,0.096,0.0,3.0,0.0,-1.0
+02:18:00,220,2282,2211,0.9689,2479.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2061,,0.0,0.167,0.0,4.0,0.0,-1.0
+02:19:12,291,2674,2579,0.9643,2538.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2061,,0.003,0.201,0.0,5.0,0.0,-0.5
+02:20:23,363,3174,3083,0.9712,2531.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,3174,,0.003,0.447,0.0,7.0,0.0,-1.0
+02:21:36,436,3727,3641,0.9768,2945.0,hot-items-co fastx1+mediumx1,hot-items-count,escalar,hot-items-count 2 -> 3 (plan de v4 para 3),5,3727,,0.024,0.619,0.0,7.0,0.0,-1.0
+02:24:23,603,4764,2141,0.4494,6387.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,2141,,0.793,0.675,0.0,9.0,0.0,0.0
+02:25:58,698,4974,4924,0.9901,2969.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.414,0.504,0.003,10.0,0.0,-0.5
+02:27:12,771,4889,4867,0.9954,3840.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,5,4974,,0.533,0.489,0.0,9.0,0.0,0.0
+02:28:25,845,4604,4603,0.9998,2576.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.193,0.417,0.0,8.0,0.0,-0.5
+02:29:38,917,4159,4176,1.0,2543.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.139,0.303,0.0,7.0,0.0,0.0
+02:30:51,990,3620,3649,1.0,2521.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.064,0.197,0.0,6.0,0.0,0.0
+02:32:04,1063,3063,3091,1.0,2523.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.01,0.157,0.0,4.0,0.0,0.0
+02:33:17,1137,2569,2605,1.0,2527.0,hot-items-co fastx2+mediumx1,hot-items-count,quedarse,solo mide,4,4974,,0.057,0.099,0.0,4.0,0.0,0.0
+02:34:31,1210,2206,2208,1.0,2483.0,hot-items-co fastx2+mediumx1,hot-items-count,escalar,hot-items-count 3 -> 2 (plan de v4 para 2),4,4974,,0.005,0.03,0.0,3.0,0.0,0.0
+02:37:59,1418,2274,2199,0.9671,2527.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,4974,,0.0,0.17,0.0,4.0,0.0,-0.5
+02:39:10,1490,2661,2575,0.9677,2579.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,4974,,0.003,0.246,0.0,5.0,0.0,-1.0
+02:40:22,1561,3167,3071,0.9698,2618.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,solo mide,5,4974,,0.002,0.391,0.0,7.0,0.0,-0.5

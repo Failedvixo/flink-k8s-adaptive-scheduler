@@ -1,0 +1,12 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+01:14:17,152,23221,23481,1.0,181.0,(sin pesados),,quedarse,solo mide,1,23221,,0.0,0.0,0.237,,,-11733.75
+01:15:33,228,20791,20851,1.0,154.0,(sin pesados),,escalar,q3-state-join 2 -> 1 (Flink coloca),1,23221,,0.005,0.0,0.25,,,-17600.25
+01:18:23,398,22401,22091,0.9862,158.0,(sin pesados),,quedarse,solo mide,1,23221,,0.0,0.0,0.198,,,-30915.25
+01:21:31,586,35925,18309,0.5096,7640.0,q3-state-joi slowx1,q3-state-join,escalar,q3-state-join 1 -> 2 (Flink coloca),3,23221,,0.0,0.0,1.0,,,-11256.25
+01:25:08,802,48638,39340,0.8088,6078.0,q3-state-joi fastx1+slowx1,q3-state-join,quedarse,solo mide,6,39340,,0.01,0.0,0.91,,,-13114.5
+01:26:23,877,49738,39846,0.8011,6382.0,q3-state-joi fastx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),6,39543,,0.044,0.0,0.779,,,-15206.25
+01:29:19,1054,43634,35774,0.8199,6390.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,39543,,0.0,0.058,1.0,,,-11569.75
+01:30:36,1131,38961,36477,0.9362,4050.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,6,39543,,0.0,0.11,0.903,,,-18807.0
+01:31:50,1205,33651,34465,1.0,1096.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,39543,,0.0,0.044,0.743,,,-24616.0
+01:33:07,1282,28520,29433,1.0,146.0,q3-state-joi mediumx1+slowx2,q3-state-join,quedarse,solo mide,5,39543,,0.0,0.024,0.286,,,-30475.25
+01:34:24,1359,24116,24217,1.0,161.0,q3-state-joi mediumx1+slowx2,q3-state-join,escalar,q3-state-join 3 -> 2 (Flink coloca),5,39543,,0.0,0.014,0.254,,,-36353.25

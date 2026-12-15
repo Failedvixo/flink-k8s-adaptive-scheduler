@@ -1,0 +1,9 @@
+slice 0 -> tm-1-slow  load=131.0  disco=0.0MB/s  Source: auction-source, auction-watermarks
+slice 1 -> tm-2-medium  load=85.0  disco=0.0MB/s  Sink: q6-sink
+slice 2 -> tm-3-fast  load=1141.0  disco=0.0MB/s  SATURADO  Source: bid-source, bid-watermarks
+slice 3 -> tm-1-slow  load=156.0  disco=0.2MB/s  q6-seller-avg
+slice 4 -> tm-2-medium  load=1000.0  disco=1.7MB/s  SATURADO  q6-winning-bids
+slice 5 -> tm-2-medium  load=131.0  disco=0.0MB/s  Source: auction-source, auction-watermarks
+slice 6 -> tm-2-medium  load=85.0  disco=0.0MB/s  Sink: q6-sink
+slice 7 -> tm-3-fast  load=1141.0  disco=0.0MB/s  SATURADO  Source: bid-source, bid-watermarks
+slice 8 -> tm-1-slow  load=156.0  disco=0.2MB/s  q6-seller-avg

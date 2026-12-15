@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+01:46:49,145,117758,118256,1.0,2280.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,plan inicial de v4 ya aplicado,5,117758,,0.0,0.215,0.0,251.0,0.0,-14301.5
+01:48:03,219,113780,114517,1.0,2273.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.176,0.0,231.0,0.0,-20037.0
+01:49:18,294,105907,106930,1.0,2294.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.142,0.0,209.0,0.0,-26453.0
+01:50:33,369,95401,96958,1.0,2302.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.064,0.0,180.0,0.0,-33313.0
+01:51:44,440,83033,84179,1.0,2292.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.021,0.0,156.0,0.0,-40229.0
+01:53:01,517,71358,72138,1.0,2292.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.02,0.0,135.0,0.0,-48447.5
+01:54:14,590,60545,60970,1.0,2284.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.002,0.0,115.0,0.0,-53586.0
+01:55:28,664,52738,53111,1.0,2297.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,,1,117758,,0.0,0.0,0.0,104.0,0.0,-59548.5
+01:56:41,737,48495,48567,1.0,2297.0,q11-sessions fastx1+mediumx1,q11-sessions,escalar,q11-sessions 2 -> 1 (se mantiene; Flink coloca lo nuevo),1,117758,,0.0,0.003,0.0,105.0,0.0,-62261.0
+01:59:57,933,68134,66275,0.9727,2253.0,q11-sessions fastx1,q11-sessions,quedarse,,1,117758,,0.0,0.0,0.0,172.0,0.0,-13333.0
+02:01:08,1004,80469,78435,0.9747,2263.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (se mantiene; Flink coloca lo nuevo),1,117758,,0.007,0.0,0.0,197.0,0.0,-16264.0
+02:06:32,1328,118038,62111,0.5262,10473.0,q11-sessions fastx1+slowx1,q11-sessions,escalar,q11-sessions 2 -> 3 (se mantiene; Flink coloca lo nuevo),4,117758,,0.0,0.0,1.0,23090.0,158361.0,-11741.0
+02:09:46,1522,99437,48411,0.4869,11301.0,q11-sessions fastx1+slowx2,q11-sessions,mover,propuesta de SARSA (nunca medido); checkpoint 2 s,5,117758,,0.0,0.0,1.0,21008.0,154249.0,-6835.0

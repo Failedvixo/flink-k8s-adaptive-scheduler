@@ -1,0 +1,15 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+01:24:29,169,46949,44750,0.9532,5599.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 9 s,5,,,0.0,0.299,0.928,,,-6451.75
+01:27:16,336,48960,44221,0.9032,7176.0,q3-state-joi mediumx2,q3-state-join,quedarse,,1,,,0.0,0.998,0.0,,,-6583.25
+01:28:46,426,46285,32268,0.6972,5663.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 10 s,3,32268,cambio anterior +0.30,0.0,1.0,0.0,,,-9222.75
+01:31:34,594,33497,34651,1.0,171.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,cambio anterior -0.39,0.008,0.054,0.0,,,-6707.25
+01:32:47,667,28273,28969,1.0,144.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.016,0.098,0.0,,,-9403.75
+01:34:02,741,23945,24505,1.0,148.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.0,0.078,0.0,,,-12525.25
+01:35:16,815,21169,21396,1.0,158.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.0,0.023,0.0,,,-15488.75
+01:36:31,891,20256,20131,0.9939,167.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.01,0.065,0.0,,,-20022.75
+01:37:45,965,21365,20999,0.9829,169.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.0,0.013,0.0,,,-22984.0
+01:39:27,1067,24579,23945,0.9742,183.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.009,0.242,0.0,,,-27337.75
+01:40:41,1141,30702,30001,0.9772,136.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,33497,,0.003,0.191,0.0,,,-30255.5
+01:41:56,1216,36156,35391,0.9788,146.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,2,36156,,0.021,0.178,0.0,,,-33258.25
+01:43:51,1331,41418,36804,0.8886,2083.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 36 s,5,36804,,0.037,0.178,0.0,,,-36084.0
+01:48:13,1593,49630,19791,0.3988,1927.0,q3-state-joi fastx2,q3-state-join,mover,"mover un q3-state-join de fast a slow (nunca medido, acotado por uno mejor medido); ! checkpoint manual falló (el checkpoint no terminó a tiempo), replan inmediato",3,36804,cambio anterior +0.48,0.306,0.046,0.0,,,-5694.25

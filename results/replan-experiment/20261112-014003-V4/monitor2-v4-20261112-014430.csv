@@ -1,0 +1,5 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+01:47:03,154,103940,22648,0.2179,50206.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,plan inicial de v4 ya aplicado,5,22648,,0.0,0.21,0.976,121251.0,225997.0,-10705.25
+01:48:22,233,99348,7992,0.0804,118123.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),5,16786,,0.0,0.219,0.998,235223.0,338767.0,-14730.0
+01:51:14,405,78907,5901,0.0748,189291.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,quedarse,solo mide,5,12432,,0.0,0.071,1.0,348622.0,509063.0,-23227.0
+01:52:33,483,68232,771,0.0113,235252.0,q6-winning-b mediumx1+slowx1,q6-winning-bids,escalar,q6-winning-bids 2 -> 3 (Flink coloca),5,7768,,0.0,0.024,1.0,348622.0,509063.0,-28309.75

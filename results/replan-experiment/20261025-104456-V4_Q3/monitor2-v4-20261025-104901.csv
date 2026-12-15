@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+10:51:26,145,95000,94974,0.9997,2292.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,plan inicial de v4 ya aplicado,5,95000,,0.0,0.112,0.0,206.0,0.0,-5976.5
+10:52:39,217,95000,94989,0.9999,2283.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.114,0.0,206.0,0.0,-9691.0
+10:53:49,288,95000,95042,1.0,2284.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.107,0.0,206.0,0.0,-12696.5
+10:55:02,360,95000,94930,0.9993,2291.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.002,0.109,0.002,205.0,0.0,-16414.0
+10:56:13,432,95000,95058,1.0,2281.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.125,0.0,207.0,0.0,-19486.0
+10:57:25,504,95000,94963,0.9996,2289.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.096,0.0,206.0,0.0,-22180.0
+10:58:37,575,95000,94960,0.9996,2292.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.129,0.0,205.0,0.0,-25187.5
+10:59:49,647,95000,95035,1.0,2302.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.09,0.0,207.0,0.0,-28221.5
+11:01:02,721,95000,94928,0.9992,2268.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.104,0.0,206.0,0.0,-31197.5
+11:02:14,793,95000,95028,1.0,2293.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.146,0.0,205.0,0.0,-35770.0
+11:03:26,865,95000,94985,0.9998,2290.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.134,0.0,205.0,0.0,-38804.5
+11:04:38,937,95000,94950,0.9995,2276.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.164,0.0,206.0,0.0,-41777.5
+11:05:50,1009,95000,94995,0.9999,2291.0,q11-sessions fastx1+mediumx1,q11-sessions,quedarse,solo mide,5,95000,,0.0,0.077,0.0,205.0,0.0,-44838.5

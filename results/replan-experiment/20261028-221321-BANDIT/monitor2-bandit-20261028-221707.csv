@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+22:19:32,145,27761,27106,0.9764,171.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,27761,,0.0,0.173,0.439,,,-3259.25
+22:21:05,237,32960,30700,0.9314,4877.0,q3-state-joi mediumx1+slowx1,q3-state-join,mover,plan inicial de v4; checkpoint 12 s,5,30700,,0.0,0.115,0.75,,,-4582.0
+22:24:38,450,46039,43338,0.9413,930.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (nunca medido); checkpoint 41 s,3,43338,cambio anterior -0.44,0.0,0.98,0.0,,,-3517.0
+22:27:25,618,48594,43976,0.905,172.0,q3-state-joi fastx1+mediumx1,q3-state-join,quedarse,,3,43338,,0.041,0.2,0.002,,,-2809.0
+22:29:29,742,45619,42602,0.9339,1535.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,"mover un q3-state-join de medium a fast (nunca medido, penalización 0.04); checkpoint 28 s",5,43338,cambio anterior +0.07,0.034,0.244,0.0,,,-4473.75
+22:32:16,908,29967,27950,0.9327,176.0,q3-state-joi fastx2,q3-state-join,quedarse,,4,43338,,0.111,0.0,0.0,,,-2696.0
+22:33:29,982,25248,25640,1.0,171.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,43338,cambio anterior -0.22,0.116,0.0,0.0,,,-4134.5
+22:34:42,1055,21840,21126,0.9673,166.0,q3-state-joi fastx2,q3-state-join,quedarse,,2,43338,,0.102,0.0,0.0,,,-5379.0
+22:35:54,1127,20327,20266,0.997,151.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,43338,,0.003,0.0,0.0,,,-7254.25
+22:37:07,1200,20797,20312,0.9767,165.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,43338,,0.091,0.008,0.0,,,-8504.0
+22:38:19,1272,23181,22949,0.99,147.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,43338,,0.031,0.0,0.0,,,-9780.5
+22:39:32,1345,27229,26612,0.9773,168.0,q3-state-joi fastx2,q3-state-join,quedarse,,3,43338,,0.039,0.0,0.0,,,-11128.5
+22:41:57,1490,32426,26582,0.8198,5934.0,q3-state-joi fastx2,q3-state-join,mover,el mejor medido (capacidad 43338); checkpoint 66 s,4,43338,,0.478,0.002,0.0,,,-12508.75

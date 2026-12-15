@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+09:07:12,141,24733,11170,0.4516,23956.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 15 s,4,11170,,0.0,0.0,1.0,,,-5854.0
+09:09:59,309,20322,20551,1.0,7841.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,cambio anterior -0.56,0.002,0.533,0.0,,,-7591.75
+09:11:15,384,17654,17942,1.0,7918.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.402,0.0,,,-10781.75
+09:12:33,462,14858,15391,1.0,7779.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.211,0.0,,,-13931.25
+09:13:46,536,12538,12840,1.0,7761.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.217,0.0,,,-18573.0
+09:15:01,611,10900,11072,1.0,7608.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.112,0.0,,,-21856.5
+09:16:17,686,10157,10139,0.9982,7712.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.117,0.0,,,-25262.75
+09:17:29,758,10423,10217,0.9802,8005.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.241,0.0,,,-28212.75
+09:18:46,835,11701,11482,0.9812,7928.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.143,0.032,,,-31352.75
+09:20:02,911,13749,13454,0.9785,7810.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.256,0.0,,,-36066.25
+09:21:17,986,16347,15881,0.9715,9094.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.372,0.0,,,-39213.25
+09:22:38,1067,19145,18712,0.9774,8267.0,new-users-jo mediumx2,new-users-join,quedarse,,1,20322,,0.0,0.42,0.0,,,-42331.25
+09:24:14,1164,22077,18378,0.8325,8336.0,new-users-jo mediumx2,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 7 s,3,18378,,0.0,0.858,0.0,,,-47000.5
+09:27:49,1378,24656,19439,0.7884,10411.0,new-users-jo fastx1+mediumx1,new-users-join,mover,mover un new-users-join de medium a fast (nunca medido); checkpoint 40 s,4,19439,cambio anterior -0.02,0.037,0.657,0.123,,,-7952.75
+09:31:45,1614,18843,14850,0.7881,12122.0,new-users-jo fastx2,new-users-join,mover,el mejor medido (capacidad 18378); checkpoint 58 s,4,19439,cambio anterior +0.23,0.22,0.065,0.16,,,-7929.5

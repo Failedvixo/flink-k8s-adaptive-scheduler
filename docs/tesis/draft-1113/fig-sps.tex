@@ -1,0 +1,51 @@
+% Figura de la arquitectura de un SPS distribuido (marco teórico, fig:sps).
+% Mismo estilo que fig-arquitectura.tex. Requiere tikz con arrows.meta, fit, backgrounds.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    sub/.style={draw, align=center, minimum width=1.4cm, minimum height=0.6cm,
+                inner sep=1pt, font=\footnotesize, fill=white},
+    subest/.style={sub, fill=blue!6},
+    caja/.style={draw, rounded corners=2pt, align=center, inner sep=4pt},
+    flecha/.style={-{Stealth[length=2.2mm]}, thick},
+    etiqueta/.style={font=\footnotesize, align=center, fill=white, inner sep=1.5pt},
+  ]
+
+  % ---------------- Ejecución en el clúster ----------------
+  % Coordinador
+  \node[caja, fill=gray!10, text width=5.4cm, minimum height=1.0cm] (coord) at (5.2, -3.0)
+       {\textbf{Coordinador}\\ scheduler, checkpoints, recuperación};
+
+  % Trabajador 1: dos slots
+  \node[subest] (w1s1) at (0.2, -5.6) {Ventana$_1$};
+  \node[sub]    (w1s2) at (1.75, -5.6) {\textit{Source}$_1$\\[-2pt] Filtro$_1$};
+  % Trabajador 2: tres slots
+  \node[subest] (w2s1) at (3.9, -5.6) {Ventana$_2$};
+  \node[sub]    (w2s2) at (5.45, -5.6) {\textit{Source}$_2$\\[-2pt] Filtro$_2$};
+  \node[sub]    (w2s3) at (7.0, -5.6) {Sink$_1$};
+  % Trabajador 3: dos slots, uno libre
+  \node[sub, dashed, text=gray] (w3s1) at (9.3, -5.6) {libre};
+  \node[sub, dashed, text=gray] (w3s2) at (10.85, -5.6) {libre};
+
+  \begin{scope}[on background layer]
+    \node[draw, rounded corners=4pt, inner sep=6pt, fill=gray!3, fit=(w1s1)(w1s2),
+          label={[font=\footnotesize\bfseries]above:Trabajador 1}] (w1) {};
+    \node[draw, rounded corners=4pt, inner sep=6pt, fill=gray!3, fit=(w2s1)(w2s3),
+          label={[font=\footnotesize\bfseries]above:Trabajador 2}] (w2) {};
+    \node[draw, rounded corners=4pt, inner sep=6pt, fill=gray!3, fit=(w3s1)(w3s2),
+          label={[font=\footnotesize\bfseries]above:Trabajador 3}] (w3) {};
+  \end{scope}
+
+  \draw[flecha] (coord.south) -- ++(0,-0.45) -| node[etiqueta, pos=0.25, above] {ubica subtareas en slots} ([yshift=0.5cm]w1.north);
+  \draw[flecha] (coord.south) -- ++(0,-0.45) -| ([yshift=0.5cm]w2.north);
+  \draw[flecha] (coord.south) -- ++(0,-0.45) -| ([yshift=0.5cm]w3.north);
+
+  % Almacenamiento de checkpoints
+  \node[caja, fill=white, text width=4.6cm] (store) at (5.2, -7.6)
+       {Almacenamiento externo\\ (checkpoints del estado)};
+  \draw[flecha, gray!70!black] (w1.south) |- (store.west);
+  \draw[flecha, gray!70!black] (w2.south) -- (w2.south |- store.north);
+
+
+\end{tikzpicture}%
+}

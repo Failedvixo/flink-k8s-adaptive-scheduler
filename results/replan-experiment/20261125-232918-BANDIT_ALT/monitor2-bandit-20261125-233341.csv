@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+23:36:12,151,20291,15861,0.7817,156.0,q3-state-joi fastx2,q3-state-join,quedarse,plan inicial de v4 ya aplicado,3,15861,,0.002,0.0,0.0,,,-13776.75
+23:37:28,227,20991,20720,0.9871,133.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,20991,,0.0,0.0,0.0,,,-19554.5
+23:38:41,300,23471,21565,0.9188,190.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,20991,,0.08,0.005,0.0,,,-25520.0
+23:39:57,376,27436,26917,0.9811,197.0,q3-state-joi fastx2,q3-state-join,quedarse,,1,27436,,0.206,0.0,0.0,,,-31462.0
+23:41:46,485,32582,30276,0.9292,324.0,q3-state-joi fastx2,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 23 s,3,30276,,0.325,0.0,0.0,,,-37486.75
+23:45:46,725,47535,43753,0.9204,936.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de fast a medium (nunca medido); checkpoint 63 s,5,43753,cambio anterior -0.14,0.042,0.289,0.0,,,-15302.5
+23:48:33,892,46447,45938,0.989,238.0,q3-state-joi mediumx2,q3-state-join,quedarse,,2,46447,cambio anterior -0.18,0.0,0.767,0.0,,,-15121.5
+23:50:23,1001,42333,38399,0.9071,5389.0,q3-state-joi mediumx2,q3-state-join,mover,mover un q3-state-join de medium a fast (capacidad 43753); checkpoint 1 s,3,43753,,0.0,0.756,0.0,,,-19980.75
+23:53:52,1211,26939,25407,0.9432,155.0,q3-state-joi fastx1+mediumx1,q3-state-join,mover,mover un q3-state-join de medium a fast (capacidad 30276); checkpoint 38 s,3,43753,,0.0,0.038,0.0,,,-11995.75
+23:56:40,1378,20327,19821,0.9751,130.0,q3-state-joi fastx2,q3-state-join,quedarse,,2,43753,cambio anterior -0.17,0.0,0.0,0.0,,,-14024.5
+23:57:56,1454,21807,21470,0.9845,130.0,q3-state-joi fastx2,q3-state-join,quedarse,,2,43753,,0.002,0.0,0.0,,,-19331.75
+23:59:11,1530,25087,23175,0.9238,158.0,q3-state-joi fastx2,q3-state-join,quedarse,,2,43753,,0.028,0.0,0.002,,,-24673.25
+00:00:27,1606,29650,29137,0.9827,215.0,q3-state-joi fastx2,q3-state-join,quedarse,,2,43753,,0.406,0.0,0.0,,,-29809.5

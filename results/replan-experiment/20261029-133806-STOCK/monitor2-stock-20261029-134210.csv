@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:44:37,147,47559,33092,0.6958,8358.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,33092,,0.0,0.051,1.0,,,-13464.75
+13:48:05,355,47678,29599,0.6208,8693.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,31695,,0.0,0.019,1.0,,,-13798.0
+13:49:22,432,44028,26732,0.6072,7625.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,29710,,0.0,0.087,1.0,,,-19138.75
+13:50:42,511,39002,27749,0.7115,6480.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,28925,,0.0,0.04,1.0,,,-24329.25
+13:51:59,588,33460,27860,0.8326,6502.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,28499,,0.0,0.028,1.0,,,-30182.75
+13:53:15,665,28345,24964,0.8807,201.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,27085,,0.0,0.011,0.637,,,-36745.25
+13:54:29,738,24019,24549,1.0,177.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,27085,,0.0,0.017,0.337,,,-41458.0
+13:55:45,815,21231,21301,1.0,169.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (Flink coloca),5,27085,,0.0,0.029,0.35,,,-46175.5
+14:01:11,1141,34421,33293,0.9672,1392.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (Flink coloca),5,29568,,0.0,0.044,0.934,,,-12165.5
+14:04:47,1356,47922,29786,0.6215,9138.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,29655,,0.0,0.018,1.0,,,-12567.75
+14:06:05,1434,49573,22104,0.4459,9606.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,26635,,0.0,0.05,1.0,,,-22535.25
+14:07:25,1514,49327,28143,0.5705,8643.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,27238,,0.0,0.013,1.0,,,-28786.25
+14:08:46,1596,46923,27639,0.589,8053.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,27398,,0.0,0.068,1.0,,,-35256.0

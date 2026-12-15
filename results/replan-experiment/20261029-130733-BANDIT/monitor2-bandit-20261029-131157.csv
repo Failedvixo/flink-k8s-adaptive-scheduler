@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+13:14:19,141,23221,23671,1.0,180.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23221,,0.0,0.033,0.135,,,-13503.0
+13:15:32,215,20854,20795,0.9972,155.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23221,,0.0,0.065,0.185,,,-19137.0
+13:16:42,285,20286,20143,0.9929,156.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23221,,0.0,0.014,0.149,,,-23229.25
+13:18:01,364,21612,21215,0.9816,164.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,23221,,0.0,0.021,0.126,,,-28649.0
+13:19:19,442,24694,24072,0.9748,140.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,24694,,0.0,0.144,0.194,,,-36997.75
+13:20:36,518,29363,28763,0.9795,151.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,29363,,0.0,0.055,0.282,,,-42576.75
+13:21:49,592,34498,33570,0.9731,1708.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,34498,,0.0,0.173,0.604,,,-47946.5
+13:23:05,668,39844,39052,0.9801,1268.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,,1,39844,,0.0,0.56,0.618,,,-53047.0
+13:24:22,744,44550,38450,0.8631,675.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (+1 en fast),4,38450,,0.0,0.306,0.873,,,-58115.0
+13:27:30,932,48796,47479,0.973,5154.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,quedarse,,1,48796,,0.002,0.39,0.675,,,-9697.0
+13:29:58,1081,45825,43490,0.949,5731.0,q3-state-joi fastx1+mediumx1+slowx1,q3-state-join,mover,propuesta de SARSA (nunca medido); checkpoint 17 s,6,43490,,0.009,0.157,0.601,,,-16693.0
+13:32:43,1246,28378,29471,1.0,143.0,q3-state-joi mediumx3,q3-state-join,quedarse,,1,43490,cambio anterior -0.36,0.0,0.113,0.0,,,-5890.75
+13:33:58,1320,24070,24215,1.0,184.0,q3-state-joi mediumx3,q3-state-join,escalar,q3-state-join 3 -> 2 (el mejor medido con 2),1,43490,,0.0,0.204,0.0,,,-10488.75

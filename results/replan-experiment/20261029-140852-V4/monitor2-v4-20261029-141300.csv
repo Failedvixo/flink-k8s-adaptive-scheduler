@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+14:15:23,143,21040,21144,1.0,151.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21040,,0.0,0.051,0.142,,,-15625.5
+14:16:39,219,20293,20131,0.992,158.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21040,,0.0,0.064,0.186,,,-21763.5
+14:17:56,296,21532,21188,0.984,163.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,21532,,0.0,0.031,0.114,,,-27966.5
+14:19:12,372,24561,24068,0.9799,179.0,(sin pesados),,quedarse,plan inicial de v4: esperando un operador pesado,1,24561,,0.0,0.049,0.475,,,-34197.25
+14:20:31,451,29036,28376,0.9773,142.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,plan inicial de v4 ya aplicado,5,29036,,0.0,0.05,0.316,,,-40441.0
+14:21:48,528,34191,33692,0.9854,182.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,34191,,0.0,0.113,0.491,,,-49937.75
+14:23:06,606,39514,38473,0.9737,3817.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,39514,,0.0,0.294,0.811,,,-56884.75
+14:24:24,684,44297,44007,0.9935,193.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 3 (plan de v4 para 3),5,44297,,0.0,0.202,0.718,,,-63706.5
+14:28:53,953,45530,45926,1.0,216.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,45530,,0.0,0.735,0.306,,,-13749.0
+14:30:11,1031,41165,41870,1.0,191.0,q3-state-joi mediumx2+slowx1,q3-state-join,quedarse,solo mide,5,45530,,0.0,0.376,0.326,,,-23909.75
+14:31:31,1111,35809,36482,1.0,146.0,q3-state-joi mediumx2+slowx1,q3-state-join,escalar,q3-state-join 3 -> 2 (plan de v4 para 2),5,45530,,0.002,0.096,0.16,,,-30768.25
+14:35:56,1377,20389,20318,0.9965,159.0,q3-state-joi mediumx1+slowx1,q3-state-join,quedarse,solo mide,5,45530,,0.0,0.021,0.15,,,-13326.75
+14:37:11,1451,20669,19697,0.953,167.0,q3-state-joi mediumx1+slowx1,q3-state-join,escalar,q3-state-join 2 -> 1 (plan de v4 para 1),5,45530,,0.0,0.089,0.242,,,-18746.25

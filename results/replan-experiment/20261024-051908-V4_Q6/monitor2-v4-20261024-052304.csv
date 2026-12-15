@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+05:25:26,142,20000,20043,1.0,7875.0,new-users-jo mediumx2,new-users-join,quedarse,plan inicial de v4 ya aplicado,3,20000,,0.0,0.267,0.0,,,12397.75
+05:26:49,226,20000,19180,0.959,8395.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.42,0.053,,,19836.25
+05:27:58,294,20000,20075,1.0,8145.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.27,0.0,,,24795.25
+05:29:04,360,20000,19963,0.9981,8599.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.368,0.0,,,32234.0
+05:30:12,428,20000,20081,1.0,8067.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.323,0.0,,,34713.5
+05:31:21,497,20000,20002,1.0,12411.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.368,0.003,,,43325.0
+05:32:30,566,20000,19900,0.995,8067.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.32,0.0,,,48283.75
+05:33:44,640,20000,19626,0.9813,7948.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,20000,,0.0,0.354,0.006,,,55723.25
+05:34:56,712,20000,16317,0.8159,8212.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,16317,,0.0,0.354,0.013,,,60682.75
+05:36:07,783,20000,16101,0.8051,8886.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,5,16317,,0.0,0.296,0.0,,,64334.75
+05:37:21,857,20000,19944,0.9972,7999.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,4,20000,,0.0,0.406,0.0,,,71772.75
+05:38:35,931,20000,19892,0.9946,7962.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,4,20000,,0.0,0.296,0.0,,,79212.0
+05:39:48,1004,20000,19868,0.9934,8151.0,Map fastx2; new-users-jo mediumx2,"Map, Source: auction-source, auction-watermarks|new-users-join",quedarse,solo mide,4,20000,,0.0,0.392,0.0,,,84170.75

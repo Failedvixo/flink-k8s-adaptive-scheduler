@@ -1,0 +1,145 @@
+
+Estrato analizado: slices=8  (16 episodios de 16 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4        4363       124     4472     4224     4462     4296
+  RL_V4            4        4410        74     4455     4420     4303     4462
+  ROUND_ROBIN      4        3773        19     3791     3763     3787     3752
+  STOCK            4        3254       929     3624     3714     1865     3813
+  RL_V4 vs RL_V3: +1.1%  p=0.6287  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +1.1%  p=0.6286  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: -13.5%  p=0.0316  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -13.5%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V3: -25.4%  p=0.0298  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -25.4%  p=0.0286  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: -14.4%  p=0.0260  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -14.4%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V4: -26.2%  p=0.0272  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -26.2%  p=0.0286  <- este es el que vale
+  STOCK vs ROUND_ROBIN: -13.8%  p=0.1710  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -13.8%  p=0.1714  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4         269       134      197      399      117      365
+  RL_V4            4         305       185      399      399      395       27
+  ROUND_ROBIN      4         400         1      400      399      400      400
+  STOCK            4         400         0      400      400      400      400
+  RL_V4 vs RL_V3: +13.1%  p=0.8304  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +13.1%  p=0.8286  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: +48.3%  p=0.0258  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +48.3%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V3: +48.4%  p=0.0289  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +48.4%  p=0.0286  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: +31.2%  p=0.0288  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +31.2%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V4: +31.3%  p=0.0270  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +31.3%  p=0.0286  <- este es el que vale
+  STOCK vs ROUND_ROBIN: +0.1%  p=0.7116  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.1%  p=0.7143  <- este es el que vale
+
+resultados/s (sink)  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4           1         0        1        1        1        1
+  RL_V4            4           1         0        1        1        1        1
+  ROUND_ROBIN      4           1         0        1        1        1        1
+  STOCK            4           1         0        1        1        1        1
+  RL_V4 vs RL_V3: -0.5%  p=0.7158  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -0.5%  p=0.7143  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: +0.0%  p=1.0000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.0%  p=1.0000  <- este es el que vale
+  STOCK vs RL_V3: +0.0%  p=1.0000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.0%  p=1.0000  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: +0.5%  p=0.4931  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.5%  p=0.4857  <- este es el que vale
+  STOCK vs RL_V4: +0.5%  p=0.4842  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.5%  p=0.4857  <- este es el que vale
+  STOCK vs ROUND_ROBIN: +0.0%  p=1.0000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +0.0%  p=1.0000  <- este es el que vale
+
+latencia por registro p50 ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4        9104      3613     6492    13192     5669    11061
+  RL_V4            4        9069      3449    10448    10724    11188     3916
+  ROUND_ROBIN      4       14491       572    14641    14729    13654    14939
+  STOCK            4       17072      5987    15457    15119    25740    11973
+  RL_V4 vs RL_V3: -0.4%  p=1.0000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -0.4%  p=1.0000  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: +59.2%  p=0.0290  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +59.2%  p=0.0143  <- este es el que vale
+  STOCK vs RL_V3: +87.5%  p=0.0583  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +87.5%  p=0.0571  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: +59.8%  p=0.0301  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +59.8%  p=0.0143  <- este es el que vale
+  STOCK vs RL_V4: +88.2%  p=0.0296  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +88.2%  p=0.0286  <- este es el que vale
+  STOCK vs ROUND_ROBIN: +17.8%  p=0.6000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +17.8%  p=0.5857  <- este es el que vale
+
+latencia por registro p99 ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4       11067      3999     8158    15688     7321    13101
+  RL_V4            4       10798      3692    12001    12796    13092     5303
+  ROUND_ROBIN      4       16482       754    16348    16752    15517    17310
+  STOCK            4       19755      7727    17249    16782    31126    13863
+  RL_V4 vs RL_V3: -2.4%  p=0.9433  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -2.4%  p=0.9286  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: +48.9%  p=0.0581  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +48.9%  p=0.0571  <- este es el que vale
+  STOCK vs RL_V3: +78.5%  p=0.0570  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +78.5%  p=0.0571  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: +52.6%  p=0.0296  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +52.6%  p=0.0143  <- este es el que vale
+  STOCK vs RL_V4: +83.0%  p=0.0284  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +83.0%  p=0.0143  <- este es el que vale
+  STOCK vs ROUND_ROBIN: +19.9%  p=0.6888  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +19.9%  p=0.6714  <- este es el que vale
+
+atraso del sink (watermark) ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4       19935      8752    10773    18154    18973    31841
+  RL_V4            4       19534      4004    16056    16283    24083    21714
+  ROUND_ROBIN      4       31102     11528    46623    19664    26012    32107
+  STOCK            4       34726      9111    45194    25480    39273    28955
+  RL_V4 vs RL_V3: -2.0%  p=1.0000  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -2.0%  p=0.9857  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: +56.0%  p=0.1458  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +56.0%  p=0.1429  <- este es el que vale
+  STOCK vs RL_V3: +74.2%  p=0.0861  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +74.2%  p=0.0714  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: +59.2%  p=0.1160  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +59.2%  p=0.1000  <- este es el que vale
+  STOCK vs RL_V4: +77.8%  p=0.0271  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +77.8%  p=0.0143  <- este es el que vale
+  STOCK vs ROUND_ROBIN: +11.7%  p=0.6568  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +11.7%  p=0.6429  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  RL_V3            4        4953       162     5036     4842     5139     4796
+  RL_V4            4        5199       123     5361     5135     5224     5078
+  ROUND_ROBIN      4        4239       227     3909     4409     4363     4274
+  STOCK            4        3729      1051     4092     4286     2162     4376
+  RL_V4 vs RL_V3: +5.0%  p=0.0855  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +5.0%  p=0.0857  <- este es el que vale
+  ROUND_ROBIN vs RL_V3: -14.4%  p=0.0281  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -14.4%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V3: -24.7%  p=0.0266  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -24.7%  p=0.0286  <- este es el que vale
+  ROUND_ROBIN vs RL_V4: -18.5%  p=0.0282  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -18.5%  p=0.0286  <- este es el que vale
+  STOCK vs RL_V4: -28.3%  p=0.0286  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -28.3%  p=0.0286  <- este es el que vale
+  STOCK vs ROUND_ROBIN: -12.0%  p=0.5705  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -12.0%  p=0.5714  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

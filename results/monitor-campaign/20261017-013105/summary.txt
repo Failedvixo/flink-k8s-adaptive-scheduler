@@ -1,0 +1,9 @@
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4        5     85.5%         6.3 s    8.9 s      1.0   80.0%  87.9%  87.5%  85.9%  86.1%
+BANDIT    5     85.2%         7.4 s   12.1 s      3.6   85.0%  81.7%  80.9%  87.6%  90.9%
+
+Comparaciones (por corrida; prueba de permutación):
+  BANDIT vs V4: entrega -0.3%  p=0.897  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 +16.1%  p=0.111  (n=5 vs 5)
+  BANDIT vs V4: latencia p99 +36.2%  p=0.024  (n=5 vs 5)

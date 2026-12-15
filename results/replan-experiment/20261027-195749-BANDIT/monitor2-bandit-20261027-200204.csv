@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+20:04:49,165,4769,1731,0.363,26962.0,hot-items-co fastx1+slowx1,hot-items-count,mover,plan inicial de v4; checkpoint 13 s,5,1731,,0.005,0.0,1.0,1480.0,7450.0,-5582.0
+20:07:50,346,4845,4035,0.8327,14439.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (nunca medido); checkpoint 9 s,4,4035,cambio anterior -0.54,0.066,0.966,0.0,564.0,1228.0,-6275.0
+20:10:37,513,3799,3884,1.0,7953.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,cambio anterior -0.06,0.792,0.0,0.0,7.0,0.0,-8226.5
+20:11:51,587,3254,3313,1.0,2481.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.155,0.0,0.0,5.0,0.0,-11880.5
+20:13:05,662,2743,2775,1.0,2523.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.072,0.0,0.0,3.0,0.0,-15459.5
+20:14:20,736,2335,2328,0.9967,2505.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.018,0.0,0.0,4.0,0.0,-19019.0
+20:15:36,813,2086,2066,0.9903,2521.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.027,0.0,0.0,4.0,0.0,-22611.0
+20:16:50,887,2031,1991,0.9806,2504.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.006,0.0,0.0,3.0,0.0,-27845.0
+20:18:05,961,2176,2106,0.9674,2465.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.029,0.0,0.0,4.0,0.0,-31050.5
+20:19:19,1035,2497,2402,0.962,2511.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.079,0.0,0.0,5.0,0.0,-34415.5
+20:20:34,1110,2957,2838,0.9595,2505.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.175,0.0,0.0,6.0,0.0,-37786.0
+20:21:50,1186,3492,3391,0.971,3009.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.667,0.0,0.0,8.0,0.0,-42662.0
+20:23:05,1261,4035,3938,0.9759,7264.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4035,,0.979,0.0,0.0,193.0,0.0,-46268.0
+20:24:35,1351,4503,3850,0.8549,13447.0,hot-items-co fastx2,hot-items-count,mover,propuesta de SARSA (nunca medido); checkpoint 10 s,4,4035,,0.958,0.0,0.0,557.0,898.0,-49739.0
+20:27:39,1535,4892,2066,0.4224,23550.0,hot-items-co mediumx2,hot-items-count,mover,el mejor medido (capacidad 3850); checkpoint 13 s,4,4035,cambio anterior +0.49,0.0,1.0,0.0,1104.0,7776.0,-8553.5

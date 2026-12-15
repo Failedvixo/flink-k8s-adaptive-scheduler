@@ -1,0 +1,85 @@
+
+Estrato analizado: slices=8  (16 episodios de 16 totales)
+
+reg/s  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       22677     10124    33197    14728    13320    29465
+  LPT_ORACLE       4       11579       786    11140    11671    10860    12645
+  RL               4       25229     10925    31055    16193    15941    37728
+  STOCK            4       19250      5017    26667    15682    17756    16895
+  LPT_ORACLE vs LPT: -48.9%  p=0.0290  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -48.9%  p=0.0286  <- este es el que vale
+  RL vs LPT: +11.3%  p=0.6028  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +11.3%  p=0.6000  <- este es el que vale
+  STOCK vs LPT: -15.1%  p=0.6301  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -15.1%  p=0.6143  <- este es el que vale
+  RL vs LPT_ORACLE: +117.9%  p=0.0260  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +117.9%  p=0.0286  <- este es el que vale
+  STOCK vs LPT_ORACLE: +66.2%  p=0.0272  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +66.2%  p=0.0143  <- este es el que vale
+  STOCK vs RL: -23.7%  p=0.3745  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -23.7%  p=0.3571  <- este es el que vale
+
+bp ms/s  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4         630       100      527      712      720      561
+  LPT_ORACLE       4         743         2      744      745      743      741
+  RL               4         584       146      505      708      705      418
+  STOCK            4         616       116      448      661      638      715
+  LPT_ORACLE vs LPT: +18.0%  p=0.0314  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +18.0%  p=0.0286  <- este es el que vale
+  RL vs LPT: -7.3%  p=0.5160  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -7.3%  p=0.5143  <- este es el que vale
+  STOCK vs LPT: -2.2%  p=0.9135  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -2.2%  p=0.9143  <- este es el que vale
+  RL vs LPT_ORACLE: -21.4%  p=0.0288  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -21.4%  p=0.0286  <- este es el que vale
+  STOCK vs LPT_ORACLE: -17.1%  p=0.0270  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -17.1%  p=0.0286  <- este es el que vale
+  STOCK vs RL: +5.5%  p=0.8583  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +5.5%  p=0.8571  <- este es el que vale
+
+e2e ms  (menor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       24740     11723    12915    31056    37920    17069
+  LPT_ORACLE       4       41516      3154    42076    42452    44479    37057
+  RL               4       23357      9997    16268    31453    32433    13276
+  STOCK            4       26074      7359    15498    32486    28798    27517
+  LPT_ORACLE vs LPT: +67.8%  p=0.0534  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +67.8%  p=0.0429  <- este es el que vale
+  RL vs LPT: -5.6%  p=0.7939  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -5.6%  p=0.7857  <- este es el que vale
+  STOCK vs LPT: +5.4%  p=0.8876  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +5.4%  p=0.8714  <- este es el que vale
+  RL vs LPT_ORACLE: -43.7%  p=0.0277  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -43.7%  p=0.0143  <- este es el que vale
+  STOCK vs LPT_ORACLE: -37.2%  p=0.0290  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -37.2%  p=0.0286  <- este es el que vale
+  STOCK vs RL: +11.6%  p=0.8279  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +11.6%  p=0.8286  <- este es el que vale
+
+reg/s MEDIANA de la ventana  (mayor es mejor)
+  brazo            n       media        sd    pas A    pas B    pas C    pas D
+  ----------------------------------------------------------------------------
+  LPT              4       23506     20214    40889    12768      356    40011
+  LPT_ORACLE       4         779       815        0     1913      734      469
+  RL               4       25153     15548    32861    11267    13175    43307
+  STOCK            4       19583      8369    31022    16611    19506    11192
+  LPT_ORACLE vs LPT: -96.7%  p=0.1136  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -96.7%  p=0.1000  <- este es el que vale
+  RL vs LPT: +7.0%  p=0.8007  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +7.0%  p=0.7857  <- este es el que vale
+  STOCK vs LPT: -16.7%  p=0.7424  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -16.7%  p=0.7286  <- este es el que vale
+  RL vs LPT_ORACLE: +3128.2%  p=0.0301  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +3128.2%  p=0.0286  <- este es el que vale
+  STOCK vs LPT_ORACLE: +2413.3%  p=0.0296  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): +2413.3%  p=0.0286  <- este es el que vale
+  STOCK vs RL: -22.1%  p=0.5689  (por episodio: NO citar)
+  POR JOB (n=4 vs 4): -22.1%  p=0.5714  <- este es el que vale
+
+LECTURA. Un brazo que gana en las DOS pasadas ganó por mérito.
+Uno que solo gana en la pasada donde va primero ganó por posición.

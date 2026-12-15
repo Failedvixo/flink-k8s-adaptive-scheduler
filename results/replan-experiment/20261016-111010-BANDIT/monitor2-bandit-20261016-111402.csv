@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs
+11:16:36,155,4045,3868,0.9562,2549.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4; checkpoint 2 s,4,3868,,0.0,0.258,0.0,6.0,0.0
+11:19:27,325,2922,2797,0.9572,2504.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido); checkpoint 2 s,4,3868,cambio anterior +0.04,0.0,0.0,0.0,3.0,0.0
+11:22:17,495,2174,2112,0.9713,2460.0,hot-items-co fastx1+slowx1,hot-items-count,mover,mover un hot-items-count de slow a medium (nunca medido); checkpoint 2 s,5,3868,cambio anterior +0.03,0.0,0.0,0.105,3.0,0.0
+11:25:00,658,2051,2071,1.0,2437.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,5,3868,cambio anterior -0.00,0.0,0.0,0.0,3.0,0.0
+11:26:19,737,2202,2249,1.0,2465.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a slow (aguanta >= 2174); checkpoint 3 s,5,3868,,0.0,0.002,0.0,5.0,0.0
+11:29:02,900,2986,3092,1.0,2577.0,hot-items-co fastx1+slowx1,hot-items-count,quedarse,,6,3868,cambio anterior -0.07,0.0,0.0,0.396,6.0,0.0
+11:30:13,971,3436,3580,1.0,2815.0,hot-items-co fastx1+slowx1,hot-items-count,quedarse,,6,3868,,0.0,0.0,0.687,7.0,0.0
+11:31:35,1053,3927,4042,1.0,5886.0,hot-items-co fastx1+slowx1,hot-items-count,mover,"mover un hot-items-count de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 5 s",6,3927,,0.0,0.0,0.819,140.0,0.0
+11:34:30,1229,5067,1924,0.3797,19127.0,hot-items-co slowx2,hot-items-count,mover,mover un hot-items-count de slow a fast (aguanta >= 3927); checkpoint 8 s,4,3927,,0.0,0.0,0.986,1503.0,9296.0
+11:37:14,1392,5837,3509,0.6012,14224.0,hot-items-co fastx1+slowx1,hot-items-count,quedarse,,6,3927,,0.0,0.0,0.759,1149.0,5824.0
+11:38:37,1476,5965,3180,0.5331,16316.0,hot-items-co fastx1+slowx1,hot-items-count,mover,"mover un hot-items-count de fast a slow (nunca medido, acotado por uno mejor medido); checkpoint 8 s",6,3868,cambio anterior +0.47,0.0,0.0,0.743,1396.0,10451.0
+11:41:20,1638,5767,1946,0.3375,21818.0,hot-items-co slowx2,hot-items-count,quedarse,,4,3868,,0.0,0.0,1.0,1732.0,11101.0
+11:42:46,1725,5496,1725,0.3138,23927.0,hot-items-co slowx2,hot-items-count,mover,"mover un hot-items-count de slow a medium (nunca medido, acotado por uno mejor medido); checkpoint 10 s",4,3868,cambio anterior +0.36,0.0,0.0,0.998,1493.0,17219.0

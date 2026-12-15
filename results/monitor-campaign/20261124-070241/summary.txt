@@ -1,0 +1,10 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  BANDIT_ALT entrega  90.5%  latencia p50  10.0 s   94.3%  90.8%  92.2%  95.1%  80.1%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+BANDIT_ALT  5     90.6%        10.2 s   15.6 s      2.6   90.5%  92.3%  91.7%  94.7%  83.7%
+
+Comparaciones (por corrida; prueba de permutación):

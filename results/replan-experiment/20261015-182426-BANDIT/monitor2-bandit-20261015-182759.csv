@@ -1,0 +1,21 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged
+18:29:54,116,3510,3449,0.9826,2823.0,hot-items-co mediumx2,hot-items-count,mover,plan inicial de v4,4,3510,
+18:32:10,251,4450,4384,0.9851,2925.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a slow (nunca medido),4,4450,cambio anterior +0.02
+18:34:22,383,5260,4119,0.7832,15819.0,hot-items-co fastx1+slowx1,hot-items-count,mover,propuesta de SARSA (aguanta >= 3510),6,4450,cambio anterior +0.39
+18:36:38,519,5821,4486,0.7707,14043.0,hot-items-co mediumx2,hot-items-count,mover,el mejor medido (aguanta >= 4450),4,4486,cambio anterior -0.07
+18:38:48,650,5983,5009,0.8373,12680.0,hot-items-co fastx2,hot-items-count,mover,mover un hot-items-count de fast a medium (nunca medido),4,5009,cambio anterior -0.08
+18:41:05,786,5717,5617,0.9824,7270.0,hot-items-co fastx1+mediumx1,hot-items-count,quedarse,,5,5717,cambio anterior -0.14
+18:42:15,856,5426,4985,0.9188,11671.0,hot-items-co fastx1+mediumx1,hot-items-count,mover,mover un hot-items-count de medium a fast (capacidad 5009),5,5009,
+18:44:31,992,4636,4831,1.0,5354.0,hot-items-co fastx2,hot-items-count,quedarse,,4,5009,cambio anterior -0.06
+18:45:42,1063,4156,4262,1.0,2591.0,hot-items-co fastx2,hot-items-count,quedarse,,4,5009,
+18:46:53,1134,3669,3780,1.0,2544.0,hot-items-co fastx2,hot-items-count,quedarse,,4,5009,
+18:48:03,1204,3199,3301,1.0,2614.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:49:14,1275,2783,2870,1.0,2485.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:50:24,1345,2436,2488,1.0,2457.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:51:35,1416,2187,2241,1.0,2546.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:52:45,1487,2044,2058,1.0,2514.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:53:56,1557,2020,2000,0.9898,2538.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:55:07,1628,2117,2061,0.9738,2449.0,hot-items-co fastx2,hot-items-count,quedarse,,3,5009,
+18:56:16,1698,2326,2216,0.953,2493.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4985,
+18:57:26,1768,2628,2498,0.9503,2537.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4985,
+18:58:38,1839,3022,2850,0.9431,2572.0,hot-items-co fastx2,hot-items-count,quedarse,,3,4985,

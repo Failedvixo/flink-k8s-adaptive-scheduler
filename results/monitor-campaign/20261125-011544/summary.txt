@@ -1,0 +1,10 @@
+
+ÚLTIMOS 20 MIN de cada corrida (estado estable, como CAPSys):
+  V4_ALT   entrega  76.3%  latencia p50   2.7 s   79.0%  68.1%  68.6%  89.8%  75.7%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+V4_ALT    5     71.5%         3.8 s   10.4 s      0.8   73.5%  67.9%  60.0%  87.0%  69.1%
+
+Comparaciones (por corrida; prueba de permutación):

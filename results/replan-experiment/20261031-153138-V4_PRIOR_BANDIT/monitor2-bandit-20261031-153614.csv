@@ -1,0 +1,16 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+15:38:54,159,58259,56508,0.9699,2259.0,q11-sessions fastx1+mediumx1,q11-sessions,mover,plan inicial de v4; checkpoint 2 s,5,,,0.0,0.015,0.0,143.0,0.0,-10210.5
+15:41:42,328,87146,84810,0.9732,2268.0,q11-sessions fastx2,q11-sessions,quedarse,,1,87146,cambio anterior +0.03,0.02,0.0,0.002,212.0,0.0,-13202.0
+15:42:57,403,99007,98017,0.99,2274.0,q11-sessions fastx2,q11-sessions,quedarse,,1,99007,,0.101,0.0,0.005,234.0,0.0,-19171.5
+15:44:12,477,109122,108869,0.9977,2280.0,q11-sessions fastx2,q11-sessions,quedarse,,1,109122,,0.119,0.0,0.002,250.0,0.0,-24712.0
+15:45:26,552,115651,115744,1.0,2287.0,q11-sessions fastx2,q11-sessions,quedarse,,1,115651,,0.127,0.0,0.003,257.0,0.0,-30081.0
+15:46:40,626,118103,118393,1.0,2283.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.23,0.0,0.013,253.0,0.0,-35435.0
+15:47:55,701,116039,117295,1.0,2278.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.145,0.0,0.002,242.0,0.0,-41252.0
+15:49:06,772,109823,110930,1.0,2286.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.119,0.0,0.002,221.0,0.0,-47330.0
+15:50:25,851,100308,102134,1.0,2300.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.033,0.0,0.0,198.0,0.0,-53507.5
+15:51:38,924,88509,90304,1.0,2277.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.015,0.0,0.0,168.0,0.0,-61341.0
+15:52:50,996,76474,77453,1.0,2261.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.012,0.0,0.0,142.0,0.0,-67221.0
+15:54:04,1070,65160,65322,1.0,2243.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.0,0.0,0.0,120.0,0.0,-73049.0
+15:55:18,1144,55709,56386,1.0,2259.0,q11-sessions fastx2,q11-sessions,quedarse,,1,118103,,0.003,0.0,0.002,106.0,0.0,-78883.0
+15:56:32,1218,49855,50151,1.0,2272.0,q11-sessions fastx2,q11-sessions,escalar,q11-sessions 2 -> 1 (-1 en fast),1,118103,,0.0,0.0,0.0,103.0,0.0,-84734.5
+16:01:14,1500,81750,80227,0.9814,2305.0,q11-sessions fastx1,q11-sessions,escalar,q11-sessions 1 -> 2 (el mejor medido con 2),1,118103,,0.0,0.0,0.0,975.0,0.0,-11650.0

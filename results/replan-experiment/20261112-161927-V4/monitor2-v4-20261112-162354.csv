@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+16:26:46,172,24865,11881,0.4778,21641.0,new-users-jo slowx2,new-users-join,mover,plan inicial de v4; checkpoint 17 s,4,11881,,0.0,0.0,1.0,,,-10671.0
+16:29:41,347,21370,21689,1.0,8190.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,21370,cambio anterior -0.54,0.0,0.341,0.0,,,-10567.0
+16:31:04,430,18385,17349,0.9437,7795.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,21370,,0.0,0.58,0.0,,,-17679.0
+16:32:21,507,15668,16030,1.0,8126.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,21370,,0.0,0.223,0.0,,,-23637.0
+16:33:38,584,13118,13283,1.0,7746.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 1 (se mantiene; Flink coloca lo nuevo),3,21370,,0.0,0.131,0.0,,,-28297.0
+16:36:27,753,10198,10179,0.9981,7427.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,21370,,0.0,0.095,0.0,,,-42285.5
+16:39:18,924,13090,12553,0.959,7570.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,21370,,0.0,0.237,0.0,,,-13121.25
+16:40:34,1000,15482,15287,0.9874,7863.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,21370,,0.0,0.342,0.0,,,-18401.5
+16:41:47,1073,18136,17861,0.9848,8023.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,21370,,0.0,0.322,0.0,,,-23814.25
+16:43:04,1150,20705,20400,0.9852,8076.0,new-users-jo mediumx1,new-users-join,quedarse,solo mide,3,21370,,0.0,0.462,0.0,,,-29395.0
+16:44:22,1228,22942,17585,0.7665,8555.0,new-users-jo mediumx1,new-users-join,escalar,new-users-join 1 -> 2 (se mantiene; Flink coloca lo nuevo),3,21370,,0.0,0.907,0.0,,,-34915.75
+16:49:35,1541,21381,22022,1.0,8588.0,new-users-jo mediumx2,new-users-join,quedarse,solo mide,3,21381,,0.0,0.344,0.0,,,-11900.0
+16:50:55,1621,18785,18212,0.9695,16200.0,new-users-jo mediumx2,new-users-join,escalar,new-users-join 2 -> 3 (se mantiene; Flink coloca lo nuevo),3,18212,,0.0,0.54,0.0,,,-19752.25

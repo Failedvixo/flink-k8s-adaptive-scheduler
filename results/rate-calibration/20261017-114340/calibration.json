@@ -1,0 +1,51 @@
+{
+  "query": "q11",
+  "submit_par": 3,
+  "slot_sharing": "PER_STAGE",
+  "warmup_s": 90,
+  "window_s": 60,
+  "tolerance": 0.95,
+  "sustained_rate": 80000,
+  "steps": [
+    {
+      "rate": 10000,
+      "source_out_rps": 9988.9,
+      "ratio": 0.999,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 20000,
+      "source_out_rps": 19952.916666666664,
+      "ratio": 0.998,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 40000,
+      "source_out_rps": 40005.433333333334,
+      "ratio": 1.0,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 80000,
+      "source_out_rps": 80063.76666666666,
+      "ratio": 1.001,
+      "backpressure_ms_s": 0.0,
+      "busy_ms_s": NaN,
+      "sustained": true
+    },
+    {
+      "rate": 160000,
+      "source_out_rps": 71624.38333333333,
+      "ratio": 0.448,
+      "backpressure_ms_s": 997.1666666666667,
+      "busy_ms_s": NaN,
+      "sustained": false
+    }
+  ]
+}

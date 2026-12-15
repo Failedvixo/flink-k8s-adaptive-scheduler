@@ -1,0 +1,14 @@
+time,elapsed_s,offered,rps,ratio,latency_ms,arm,heavy,decision,why,candidates,best_capacity,judged,throttled_fast,throttled_medium,throttled_slow,source_lag_epochs,skipped_epochs,clock_skew_ms
+05:00:35,146,95000,73861,0.7775,8311.0,q11-sessions mediumx2,q11-sessions,quedarse,plan inicial de v4 ya aplicado,3,73861,,0.0,1.0,0.0,14221.0,55918.0,-2321.0
+05:01:45,216,95000,72765,0.766,8490.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73423,,0.0,0.99,0.0,14021.0,92671.0,-3334.5
+05:02:54,285,95000,72639,0.7646,8376.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73109,,0.0,0.998,0.0,14567.0,120111.0,-4541.5
+05:04:05,355,95000,73385,0.7725,8306.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73219,,0.0,1.0,0.0,13397.0,151194.0,-5811.5
+05:05:14,425,95000,73709,0.7759,8190.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73415,,0.0,1.0,0.0,13642.0,183692.0,-7068.0
+05:06:24,495,95000,73808,0.7769,8406.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73572,,0.0,1.0,0.0,13805.0,216067.0,-8678.5
+05:07:34,564,95000,73009,0.7685,8269.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73347,,0.0,1.0,0.0,13834.0,248701.0,-10301.0
+05:08:43,634,95000,74127,0.7803,8410.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73659,,0.0,1.0,0.0,14440.0,279768.0,-11586.5
+05:09:53,703,95000,73703,0.7758,8302.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73677,,0.0,0.997,0.0,13043.0,312318.0,-12764.0
+05:11:02,773,95000,73733,0.7761,8326.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73699,,0.0,1.0,0.0,13014.0,343879.0,-13818.5
+05:12:12,843,95000,73080,0.7693,8316.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73452,,0.0,0.995,0.0,13004.0,377433.0,-14750.5
+05:13:21,912,95000,74137,0.7804,8355.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73726,,0.0,1.0,0.0,14132.0,403971.0,-15156.5
+05:14:30,981,95000,73419,0.7728,8383.0,q11-sessions mediumx2,q11-sessions,quedarse,solo mide,3,73603,,0.0,1.0,0.0,13402.0,438344.0,-15599.0

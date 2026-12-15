@@ -1,0 +1,46 @@
+
+ÚLTIMOS 10 MIN de cada corrida (estado estable, como CAPSys):
+  STOCK    entrega  52.5%  latencia p50  10.1 s   54.5%  36.7%  62.5%  75.3%  33.6%
+  V4       entrega  92.2%  latencia p50   2.3 s   91.8%  92.1%  92.4%  92.2%  92.7%
+  STOCK_BANDIT entrega  92.3%  latencia p50   2.3 s   93.2%  92.3%  92.3%  91.6%  92.1%
+  BANDIT   entrega  92.2%  latencia p50   2.3 s   92.1%  92.1%  92.6%  91.8%  92.6%
+
+TODA LA CORRIDA (incluye asentamiento, reinicios y exploración):
+
+brazo     n   entrega  latencia p50      p99  cambios   por pasada (entrega, toda la corrida)
+STOCK     5     52.8%        10.6 s   14.0 s      0.0   56.1%  35.6%  63.1%  75.8%  33.3%
+V4        5     90.1%         3.8 s    5.9 s      1.0   90.6%  89.7%  90.0%  89.9%  90.1%
+STOCK_BANDIT  5     84.8%         4.8 s    7.3 s      1.2   86.5%  87.6%  88.0%  85.6%  76.4%
+BANDIT    5     92.2%         3.1 s    4.6 s      0.4   92.6%  93.6%  91.3%  92.9%  90.4%
+
+Comparaciones (por corrida; prueba de permutación):
+  V4 vs STOCK: entrega +70.7%  p=0.008  (n=5 vs 5)
+  V4 vs STOCK: latencia p50 -63.8%  p=0.008  (n=5 vs 5)
+  V4 vs STOCK: latencia p99 -57.7%  p=0.008  (n=5 vs 5)
+  V4 vs STOCK: entrega últimos 10 min +75.6%  p=0.008  (n=5 vs 5)
+  V4 vs STOCK: latencia p50 últimos 10 min -77.4%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK: entrega +60.7%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK: latencia p50 -55.1%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK: latencia p99 -48.1%  p=0.016  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK: entrega últimos 10 min +75.8%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs STOCK: latencia p50 últimos 10 min -77.1%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: entrega +74.6%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: latencia p50 -71.1%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: latencia p99 -67.3%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: entrega últimos 10 min +75.7%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK: latencia p50 últimos 10 min -77.4%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs V4: entrega -5.8%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs V4: latencia p50 +24.0%  p=0.008  (n=5 vs 5)
+  STOCK_BANDIT vs V4: latencia p99 +22.7%  p=0.048  (n=5 vs 5)
+  STOCK_BANDIT vs V4: entrega últimos 10 min +0.1%  p=0.841  (n=5 vs 5)
+  STOCK_BANDIT vs V4: latencia p50 últimos 10 min +1.5%  p=0.730  (n=5 vs 5)
+  BANDIT vs V4: entrega +2.3%  p=0.016  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 -20.1%  p=0.048  (n=5 vs 5)
+  BANDIT vs V4: latencia p99 -22.6%  p=0.135  (n=5 vs 5)
+  BANDIT vs V4: entrega últimos 10 min +0.0%  p=0.960  (n=5 vs 5)
+  BANDIT vs V4: latencia p50 últimos 10 min +0.2%  p=0.103  (n=5 vs 5)
+  BANDIT vs STOCK_BANDIT: entrega +8.6%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK_BANDIT: latencia p50 -35.5%  p=0.008  (n=5 vs 5)
+  BANDIT vs STOCK_BANDIT: latencia p99 -36.9%  p=0.032  (n=5 vs 5)
+  BANDIT vs STOCK_BANDIT: entrega últimos 10 min -0.1%  p=0.849  (n=5 vs 5)
+  BANDIT vs STOCK_BANDIT: latencia p50 últimos 10 min -1.2%  p=0.873  (n=5 vs 5)
